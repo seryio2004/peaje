@@ -21,3 +21,6 @@ pnpm-debug.log*
 
 # Material de TikTok (vídeos, logo y generadores)
 /tiktok/
+
+# Clave de ElevenLabs (nunca subir)
+/tiktok/apielevenlaps

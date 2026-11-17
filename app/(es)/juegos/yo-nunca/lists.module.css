@@ -1,0 +1,18 @@
+/* Content pages of the phrase games (/juegos/<slug>/<lista>/): long, readable lists without JavaScript. */
+.prose { max-width: 760px; }
+.prose p { color: #e0ddd6; line-height: 1.75; }
+.prose h3 { margin: 26px 0 8px; color: #f6f2e8; font: 900 1.05rem var(--font-mono); }
+.prose a { color: #ebcc7e; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 24px 0 0; padding: 0; list-style: none; }
+.jump a { color: #ebcc7e; font: 700 .85rem var(--font-mono); }
+.groupLead { max-width: 760px; color: #c4cbc6; line-height: 1.7; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px 26px; margin: 18px 0 0; padding-left: 2.6rem; }
+.list li { padding: 6px 0; border-bottom: 1px dashed #82928744; color: #e9e5dc; line-height: 1.5; }
+.list li::marker { color: #ebcc7e; font: 700 .8rem var(--font-mono); }
+.dilemma { display: inline; }
+.dilemma em { color: #ebcc7e; font-style: normal; font-weight: 800; }
+.subhead { margin: 30px 0 4px; color: #f6f2e8; font: 900 1.05rem var(--font-mono); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+@media (max-width: 520px) {
+  .list { padding-left: 2.2rem; }
+}

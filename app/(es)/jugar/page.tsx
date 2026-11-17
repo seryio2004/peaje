@@ -17,8 +17,8 @@ export default function PlayPage() {
         </div>
         <p>
           Consulta las <Link prefetch={false} href="/como-jugar">reglas completas</Link>, compara
-          los <Link prefetch={false} href="/modos-de-juego">modos y dificultades</Link> o descubre <Link prefetch={false} href="/juegos-de-beber">cómo adaptar El Peaje a una previa</Link> antes de
-          elegir una nueva configuración.
+          los <Link prefetch={false} href="/modos-de-juego">modos y dificultades</Link> o descubre <Link prefetch={false} href="/previa">cómo adaptar El Peaje a una previa</Link> antes de
+          elegir una nueva configuración. Si os apetece cambiar de juego, tenéis <Link prefetch={false} href="/juegos">más juegos para previas</Link>.
         </p>
       </section>
     </main>

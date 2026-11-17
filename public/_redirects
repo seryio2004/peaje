@@ -1,7 +1,24 @@
 # Cloudflare Pages: añadir aquí solo redirecciones de rutas que realmente cambien.
-# Ejemplo (NO activo):
-# /reglas/ /como-jugar/ 301
 # No redirigir todas las rutas al inicio ni activar reglas con dominios de ejemplo.
 
 /modos /modos-de-juego/ 301
 /modos/ /modos-de-juego/ 301
+
+# Migración a juegos para previas (noviembre de 2026): páginas retiradas.
+# Las rutas de origen son URLs antiguas que ya no existen en el sitio.
+/juegos-de-beber / 301
+/juegos-de-beber/ / 301
+/en/drinking-games /en/ 301
+/en/drinking-games/ /en/ 301
+/it/giochi-da-bere /it/ 301
+/it/giochi-da-bere/ /it/ 301
+/de/trinkspiele /de/ 301
+/de/trinkspiele/ /de/ 301
+/fr/jeux-a-boire /fr/ 301
+/fr/jeux-a-boire/ /fr/ 301
+/pt/jogos-de-beber /pt/ 301
+/pt/jogos-de-beber/ /pt/ 301
+/variantes /modos-de-juego/ 301
+/variantes/ /modos-de-juego/ 301
+/desarrollo /sobre-el-juego/ 301
+/desarrollo/ /sobre-el-juego/ 301

@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { faqStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { FAQS } from "../../../lib/site-content";
 import AdPlacement from "../../ad-placement";
@@ -9,6 +9,7 @@ export const metadata = pageMetadata("/preguntas-frecuentes");
 export default function FaqPage() {
   return (
     <main className="content-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData("/preguntas-frecuentes", FAQS)) }} />
       <div className="content-shell">
         <PageHero path="/preguntas-frecuentes" kicker="Respuestas rápidas" title="Preguntas frecuentes">
           <p>

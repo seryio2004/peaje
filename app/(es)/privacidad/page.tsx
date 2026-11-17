@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <main className="content-page legal-page">
       <div className="content-shell narrow-content">
         <PageHero path="/privacidad" kicker="Información legal" title="Política de privacidad">
-          <p>Última actualización: 5 de octubre de 2026.</p>
+          <p>Última actualización: 17 de noviembre de 2026.</p>
         </PageHero>
         <div className="content-ad-layout">
           <div className="legal-copy">
@@ -20,7 +20,8 @@ export default function PrivacyPage() {
           </section>
           <section>
             <h2>Datos tratados y finalidades</h2>
-            <p>El juego no exige registro ni formulario. Las cartas y el estado de la partida se mantienen en la memoria del navegador; no enviamos los resultados a un servidor propio. Guardamos localmente tu elección de privacidad para recordarla y respetarla.</p>
+            <p>El juego no exige registro ni formulario. Las cartas y el estado de la partida se mantienen en la memoria del navegador; no enviamos los resultados a un servidor propio. Guardamos localmente tu elección de privacidad para recordarla y respetarla. Si escribes nombres de jugadores en un juego, se guardan solo en tu navegador para la siguiente partida y puedes borrarlos desde el propio juego. Algunos juegos guardan también en tu navegador tu mejor racha, la partida en curso (para recuperarla si recargas) o las cartas ya vistas en la sesión; el detalle está en la <Link prefetch={false} href="/cookies">página de cookies</Link>. Nada de eso sale de tu dispositivo.</p>
+            <p>En la frente puede leer la inclinación del móvil para detectar los aciertos y los pases. Solo lo hace durante un turno en pantalla y si tienes activada la opción de inclinación; en iPhone, además, el navegador te pide permiso. Las lecturas se procesan en el propio dispositivo y se descartan al momento: no se guardan ni se envían a ningún servidor ni a la analítica.</p>
             <p>Cloudflare, proveedor de alojamiento de este sitio mediante Workers y recursos estáticos, recibe los datos técnicos necesarios para atender las solicitudes y proteger el servicio, como la dirección IP y los datos de la petición. La base de este tratamiento es el interés legítimo en mantener la web disponible y segura.</p>
             <p>La analítica {siteConfig.analyticsEnabled ? "es opcional en esta versión" : "está desactivada en esta versión"}. Si se habilita y la aceptas, Cloudflare Web Analytics podrá medir visitas y rendimiento; los eventos internos de partidas no tienen actualmente un receptor remoto. La base para activar esa medición opcional es tu consentimiento.</p>
           </section>

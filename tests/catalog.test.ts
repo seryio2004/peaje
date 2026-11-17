@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { GAMES, gamePath, playHref, relatedGames, formatPlayers } from "../lib/games";
+import { SITE_PAGES } from "../lib/site-routes";
+
+const BANNED = /alcohol|beber|bebid|trago|chupito|cerveza|borrach|drink|trink|boire|boisson|álcool|alkohol|alcool|\bcopas?\b|sorbo|brindis/i;
+const titleOf = (title: string) => title.includes("El Peaje") ? title : title + " | El Peaje";
+
+test("the catalog has the planned games with valid, unique metadata", () => {
+  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo"]);
+  assert.equal(GAMES.find(game => game.slug === "el-peaje")?.status, "playable");
+  const titles = new Set<string>(), descriptions = new Set<string>(), h1s = new Set<string>();
+  for (const game of GAMES) {
+    assert.match(game.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(game.players.min >= 1);
+    assert.ok(game.players.max === null || game.players.max >= game.players.min);
+    assert.ok(game.players.ideal[0] >= game.players.min && game.players.ideal[0] <= game.players.ideal[1]);
+    assert.ok(game.players.max === null || game.players.ideal[1] <= game.players.max);
+    assert.ok(game.tones.length > 0 && game.durations.length > 0);
+    assert.ok(game.minutes[0] > 0 && game.minutes[0] <= game.minutes[1]);
+    assert.ok(titleOf(game.seo.title).length <= 60, game.slug + " title too long");
+    assert.ok(game.seo.description.length >= 110 && game.seo.description.length <= 165, game.slug + " description length " + game.seo.description.length);
+    for (const text of [game.name, game.summary, game.seo.title, game.seo.description, game.seo.h1, game.seo.kicker]) assert.ok(!BANNED.test(text), game.slug + ": " + text);
+    assert.ok(!titles.has(game.seo.title) && !descriptions.has(game.seo.description) && !h1s.has(game.seo.h1));
+    titles.add(game.seo.title); descriptions.add(game.seo.description); h1s.add(game.seo.h1);
+    for (const slug of game.related ?? []) assert.ok(GAMES.some(other => other.slug === slug && other.slug !== game.slug), game.slug + " related " + slug);
+    for (const page of game.contentPages ?? []) assert.match(page.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(formatPlayers(game).includes("jugador"));
+  }
+});
+
+test("every game and content page is registered as a route with its own metadata", () => {
+  for (const game of GAMES) {
+    const entry = SITE_PAGES[gamePath(game.slug)];
+    assert.equal(entry?.title, game.seo.title);
+    assert.equal(entry?.parent, "/juegos");
+    for (const page of game.contentPages ?? []) assert.equal(SITE_PAGES[`/juegos/${game.slug}/${page.slug}`]?.parent, gamePath(game.slug));
+    assert.ok(playHref(game).startsWith("/"));
+    const related = relatedGames(game);
+    assert.equal(related.length, 3);
+    assert.ok(!related.includes(game));
+  }
+});
+
+test("the content of every game is free of banned topics", async () => {
+  for (const game of GAMES) {
+    const { content } = await import(`../lib/games/${game.slug}/content`);
+    assert.ok(content.rules.length >= 3 && content.faqs.length >= 3, game.slug);
+    assert.ok(!BANNED.test(JSON.stringify(content)), game.slug + " content mentions a banned topic");
+  }
+});

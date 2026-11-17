@@ -78,8 +78,8 @@ export default function RulesPage() {
           <p className="content-kicker">Juego responsable</p>
           <h2>Define un peaje seguro antes de empezar.</h2>
           <p>
-            El juego no exige alcohol. Utiliza puntos, agua, preguntas o retos
-            breves adecuados para todas las personas del grupo.
+            El peaje lo decide el grupo: puntos, preguntas o retos breves
+            adecuados para todas las personas de la mesa. Cualquiera puede pasar.
           </p>
           <Link prefetch={false} href="/previa">Cómo organizar El Peaje para una previa →</Link>
         </section>

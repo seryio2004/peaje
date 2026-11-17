@@ -1,0 +1,5 @@
+.list li { margin-block: 14px; }
+.list strong { color: #f6f2e8; }
+.examples { display: block; margin-top: 2px; color: #c4cbc6; font-size: .9rem; line-height: 1.55; }
+.toc { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 0; margin: 16px 0 0; list-style: none; }
+.toc a { color: #ebcc7e; }

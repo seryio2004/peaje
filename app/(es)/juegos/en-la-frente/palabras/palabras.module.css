@@ -1,0 +1,12 @@
+.packNav { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.packNav a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid #82928788; border-radius: 6px; background: #1d2521; color: #f6f2e8; font-weight: 800; font-size: .88rem; text-decoration: none; }
+.packNav a:hover { border-color: #ebcc7e; }
+.packNav a:focus-visible { outline: 3px solid #ebcc7e; outline-offset: 2px; }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 28px; }
+.tips h3 { margin: 0 0 6px; color: #f6f2e8; font: 900 1rem var(--font-mono); }
+.tips p { margin: 0; color: #c4cbc6; line-height: 1.65; }
+.pack { margin-top: 26px; scroll-margin-top: 150px; }
+.pack h3 { margin: 0 0 10px; color: #f6f2e8; font: 900 1.1rem var(--font-mono); }
+.pack h3 span { color: #c4cbc6; font-size: .85rem; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 6px 14px; padding: 0; margin: 0; list-style: none; }
+.words li { padding: 7px 10px; border-left: 3px solid #ebcc7e; background: #1d2521; color: #ece7db; font-size: .92rem; }

@@ -118,7 +118,7 @@ const VARIANT_OPTIONS: Array<{
   {
     id: "safe-toll",
     name: "Peaje seguro",
-    description: "Retos y pruebas sin bebidas. Acordadlos antes, que luego hay quejas.",
+    description: "Retos y pruebas que decide el grupo. Acordadlos antes, que luego hay quejas.",
   },
   {
     id: "hot-potato",

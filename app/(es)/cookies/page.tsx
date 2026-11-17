@@ -7,7 +7,7 @@ import PageHero from "../../page-hero";
 export const metadata = pageMetadata("/cookies");
 export default function CookiesPage() {
   return <main className="content-page legal-page"><div className="content-shell narrow-content">
-    <PageHero path="/cookies" kicker="Información legal" title="Cookies y tecnologías similares"><p>Última actualización: 5 de octubre de 2026.</p></PageHero>
+    <PageHero path="/cookies" kicker="Información legal" title="Cookies y tecnologías similares"><p>Última actualización: 17 de noviembre de 2026.</p></PageHero>
     <div className="content-ad-layout">
       <div className="legal-copy">
       <section><h2>Para qué se utilizan</h2><p>El Peaje utiliza almacenamiento del navegador para recordar tu elección de privacidad. Solo si se habilita la analítica y la aceptas, se utiliza también para medir el uso del juego. No se guardan tus partidas en un servidor propio.</p><p>Analítica: <strong>{siteConfig.analyticsEnabled ? "opcional" : "desactivada"}</strong>.</p></section>
@@ -16,6 +16,10 @@ export default function CookiesPage() {
         <thead><tr><th scope="col">Tecnología y proveedor</th><th scope="col">Finalidad</th><th scope="col">Duración y permiso</th></tr></thead>
         <tbody>
           <tr><td>peaje.consent.v2<br />localStorage · El Peaje</td><td>Recordar aceptación o rechazo, versión de la política y fecha de elección.</td><td>Hasta 180 días. Necesaria para gestionar tus preferencias.</td></tr>
+          <tr><td>peaje.players.v1<br />localStorage · El Peaje</td><td>Recordar los nombres de jugadores que escribas en los juegos de pasar el móvil, para no teclearlos en cada partida. No sale de tu navegador.</td><td>Hasta que borres la lista o el almacenamiento del navegador. Solo se crea si añades jugadores.</td></tr>
+          <tr><td>peaje.mayor-o-menor.record.v1<br />localStorage · El Peaje</td><td>Guardar tu mejor racha en Mayor o menor exprés para mostrarla en la siguiente partida. Es solo un número.</td><td>Hasta que borres el almacenamiento del navegador. Solo se crea al jugar a Mayor o menor.</td></tr>
+          <tr><td>peaje.impostor.v1<br />sessionStorage · El Peaje</td><td>Recuperar la partida de El impostor en curso si recargas la página (jugadores, palabra y marcador de la sesión).</td><td>Hasta cerrar la pestaña. Solo se crea al jugar a El impostor.</td></tr>
+          <tr><td>peaje.cartas-vistas.v1<br />sessionStorage · El Peaje</td><td>Recordar qué frases o preguntas ya han salido en los juegos de cartas para no repetirlas en la misma sesión.</td><td>Hasta cerrar la pestaña. Solo se crea al jugar a esos juegos.</td></tr>
           <tr><td>peaje.analytics-session.v1<br />sessionStorage · El Peaje</td><td>Identificador aleatorio y contador de partidas por sesión. No incluye nombres ni correos.</td><td>Hasta cerrar la pestaña; se renueva tras 30 minutos sin eventos. Solo con consentimiento analítico.</td></tr>
           <tr><td>Cloudflare Web Analytics<br />Cloudflare</td><td>Visitas y rendimiento de páginas. No utiliza cookies ni recibe eventos personalizados del juego.</td><td>Solo se carga si está configurado y aceptas analítica. No añade almacenamiento de cookies propio.</td></tr>
         </tbody>

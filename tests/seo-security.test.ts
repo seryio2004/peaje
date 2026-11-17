@@ -3,8 +3,11 @@ import test from "node:test";
 import { createHash } from "node:crypto";
 import { documentPolicy, inlineScriptHashes, securityHeaders } from "../scripts/security.mjs";
 import { validateSiteUrl } from "../scripts/site-environment.mjs";
-import { serializeJsonLd, pageMetadata, pageStructuredData, siteStructuredData } from "../lib/seo";
-import { SITE_PAGES } from "../lib/site-routes";
+import { serializeJsonLd, pageMetadata, pageStructuredData, siteStructuredData, localizedPageStructuredData, faqStructuredData, breadcrumbTrail, gamePageStructuredData, gameListStructuredData } from "../lib/seo";
+import { GAMES, getGame } from "../lib/games";
+import { localizedMetadata } from "../lib/i18n";
+import { FAQS } from "../lib/site-content";
+import { SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
 
 test("CSP permits only exact inline contents and configured analytics origins", () => {
  const script = 'self.__next_f.push([1,"test"]);';
@@ -27,17 +30,43 @@ test("production URLs use the one canonical domain", () => {
 test("JSON-LD cannot escape its script element and each route has its own canonical", () => {
  const serialized = serializeJsonLd({name:'</script><script>alert(1)</script>'});
  assert.ok(!serialized.includes("<")); assert.equal(JSON.parse(serialized).name,'</script><script>alert(1)</script>');
- const canonicals = Object.keys(SITE_PAGES).map(path => pageMetadata(path as keyof typeof SITE_PAGES).alternates?.canonical);
+ const canonicals = SITE_PATHS.map(path => pageMetadata(path).alternates?.canonical);
  assert.equal(new Set(canonicals).size, Object.keys(SITE_PAGES).length);
 });
 test("page breadcrumbs match canonical navigation and the game advertises its real free web offer", () => {
- const graph = pageStructuredData("/juegos-de-beber", "El Peaje: juego de beber con cartas")["@graph"];
+ const graph = pageStructuredData("/castigos-para-previas", "Castigos y retos para previas")["@graph"] as { url?: string; "@id"?: string; breadcrumb?: { "@id": string }; itemListElement?: { item: string }[] }[];
  const page = graph[0], breadcrumb = graph[1];
- assert.equal(page.url, pageMetadata("/juegos-de-beber").alternates?.canonical);
+ assert.equal(page.url, pageMetadata("/castigos-para-previas").alternates?.canonical);
  assert.equal(page.breadcrumb?.["@id"], breadcrumb["@id"]);
  assert.deepEqual(breadcrumb.itemListElement?.map(item => item.item), ["https://elpejae.com/", page.url]);
  const game = siteStructuredData()["@graph"].find(node => Array.isArray(node["@type"]) && node["@type"].includes("VideoGame"));
  assert.equal(game?.offers?.price, 0);
  assert.equal(game?.offers?.priceCurrency, "EUR");
- assert.ok((pageMetadata("/juegos-de-beber").title as { absolute: string }).absolute.endsWith("online gratis"));
+ assert.ok((pageMetadata("/jugar").title as { absolute: string }).absolute.endsWith("online gratis"));
+});
+test("game pages and El Peaje guides build nested breadcrumbs from the route registry", () => {
+ assert.deepEqual(breadcrumbTrail("/juegos/el-impostor", "El impostor").map(item => item.path), ["/", "/juegos", "/juegos/el-impostor"]);
+ assert.deepEqual(breadcrumbTrail("/como-jugar", "Cómo jugar").map(item => item.path), ["/", "/juegos", "/juegos/el-peaje", "/como-jugar"]);
+ const graph = gamePageStructuredData(getGame("el-impostor"))["@graph"] as { "@type": string | string[]; "@id"?: string; itemListElement?: { item: string }[]; about?: { "@id": string } }[];
+ assert.deepEqual(graph[1].itemListElement?.map(item => item.item), ["https://elpejae.com/", "https://elpejae.com/juegos/", "https://elpejae.com/juegos/el-impostor/"]);
+ assert.equal(graph[0].about?.["@id"], "https://elpejae.com/juegos/el-impostor/#game");
+ assert.deepEqual(graph[2]["@type"], ["Game", "WebApplication"], "Playable games are also web applications");
+ const peaje = gamePageStructuredData(getGame("el-peaje"))["@graph"] as { about?: { "@id": string } }[];
+ assert.equal(peaje.length, 2, "El Peaje reuses the site-wide game node");
+ assert.equal(peaje[0].about?.["@id"], "https://elpejae.com/#game");
+ assert.equal(gameListStructuredData("/").itemListElement.length, GAMES.length);
+ const meta = pageMetadata("/juegos/el-peaje");
+ assert.equal(meta.alternates?.languages && (meta.alternates.languages as Record<string, string>).en, "https://elpejae.com/en/");
+ assert.equal(pageMetadata("/").alternates?.languages, undefined, "The new home has no translated alternates");
+});
+test("translated pages describe themselves in their language and link to the shared site", () => {
+ const [page, breadcrumb] = localizedPageStructuredData("de", "rules", "Spielregeln", "Beschreibung", "Start")["@graph"] as unknown as [{ url: string; inLanguage: string; isPartOf: { "@id": string } }, { itemListElement: { item: string }[] }];
+ assert.equal(page.url, "https://elpejae.com/de/spielregeln/");
+ assert.equal(page.inLanguage, "de");
+ assert.equal(page.isPartOf["@id"], siteStructuredData()["@graph"][0]["@id"]);
+ assert.deepEqual(breadcrumb.itemListElement.map(item => item.item), ["https://elpejae.com/de/", "https://elpejae.com/de/spielregeln/"]);
+ assert.equal(localizedPageStructuredData("en", "play", "Play", "d", "Home")["@graph"].length, 1);
+ const og = localizedMetadata("pt", "home", "t", "d").openGraph as { locale: string; alternateLocale: string[] };
+ assert.equal(og.locale, "pt_PT"); assert.ok(og.alternateLocale.includes("es_ES")); assert.ok(!og.alternateLocale.includes("pt_PT"));
+ assert.equal(faqStructuredData("/preguntas-frecuentes", FAQS).mainEntity.length, FAQS.length);
 });

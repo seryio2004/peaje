@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { FOREIGN_LOCALES, LOCAL_PAGES, localPath, languageAlternates } from "../lib/i18n";
-import { SITE_PAGES, type SitePath } from "../lib/site-routes";
+import { FOREIGN_LOCALES, LOCAL_PAGES, OG_LOCALES, localPath, languageAlternates } from "../lib/i18n";
+import { SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
+import { GAMES, gamePath } from "../lib/games";
+import { breadcrumbTrail } from "../lib/seo";
 import { inlineScriptHashes } from "./security.mjs";
 
 const decode = (text: string) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
@@ -19,7 +21,9 @@ if (process.env.NEXT_PUBLIC_SITE_URL) assert.equal(canonicalRoot, process.env.NE
 const production = !/<meta name="robots" content="[^"]*noindex/.test(home);
 if (production) assert.equal(canonicalRoot, "https://elpejae.com/");
 const titles = new Set<string>();
-const pages = Object.keys(SITE_PAGES) as SitePath[];
+const pages = SITE_PATHS;
+const descriptions = new Set<string>();
+const pathUrl = (path: string) => canonicalRoot + (path === "/" ? "" : path.slice(1) + "/");
 for (const path of pages) {
  const file = "out" + (path === "/" ? "" : path) + "/index.html";
  assert.ok(existsSync(file), "Missing export for " + path);
@@ -29,7 +33,9 @@ for (const path of pages) {
  assert.ok(decode(title).length <= 60, path + " title exceeds the editorial 60-character guideline");
  assert.equal((html.match(/<h1\b/g) || []).length, 1, path + " must contain one primary heading");
  for (const image of html.matchAll(/<img\b[^>]*>/g)) assert.ok(/\balt="[^"]*"/.test(image[0]), path + " image needs an alt attribute");
- assert.ok(attribute(html, "meta", 'name="description"', "content").length > 0);
+ const description = attribute(html, "meta", 'name="description"', "content");
+ assert.ok(description.length > 0);
+ assert.ok(!descriptions.has(description), "Repeated description on " + path); descriptions.add(description);
  assert.equal(attribute(html, "meta", 'name="robots"', "content"), production ? "index, follow" : "noindex, nofollow");
  if (production && process.env.GOOGLE_SITE_VERIFICATION) {
    assert.equal(attribute(html, "meta", 'name="google-site-verification"', "content"), process.env.GOOGLE_SITE_VERIFICATION);
@@ -50,7 +56,8 @@ for (const path of pages) {
    const structuredData = JSON.parse(script[1]);
    for (const node of structuredData["@graph"] || []) if (node["@type"] === "BreadcrumbList") {
      assert.equal(node.url, expected);
-     assert.deepEqual(node.itemListElement.map((item: { position: number; item: string }) => [item.position, item.item]), [[1, canonicalRoot], [2, expected]]);
+     const trail = path === "/" ? [] : breadcrumbTrail(path, "").map((item, index) => [index + 1, pathUrl(item.path)]);
+     assert.deepEqual(node.itemListElement.map((item: { position: number; item: string }) => [item.position, item.item]), trail, path + " breadcrumb must follow the route registry");
      breadcrumbFound = true;
    }
    if (production) for (const node of structuredData["@graph"] || []) {
@@ -58,6 +65,9 @@ for (const path of pages) {
      assert.ok(node.url?.startsWith(canonicalRoot), path + " has an off-domain structured-data URL");
    }
  }
+ const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1])).find(node => node["@type"] === "FAQPage");
+ if (path === "/preguntas-frecuentes" || /^\/juegos\/[^/]+$/.test(path)) assert.ok(faq, path + " needs FAQPage structured data");
+ if (faq) assert.equal(faq.mainEntity?.length, (html.match(/<summary\b(?![^>]*site-menu-toggle)/g) || []).length, path + ": FAQPage must mirror the visible questions");
  if (path !== "/" && path !== "/jugar") assert.ok(breadcrumbFound, path + " needs its visible breadcrumb structured data");
  for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
    const href = decode(match[1]);
@@ -67,12 +77,19 @@ for (const path of pages) {
    assert.ok(target in SITE_PAGES || existsSync("out" + target), path + " broken link: " + href);
  }
 }
-for (const source of ["out/index.html", "out/previa/index.html", "out/jugar/index.html"]) {
+// The home page and /juegos/ link to every game in the static HTML (no JavaScript needed).
+for (const source of ["out/index.html", "out/juegos/index.html"]) {
  const main = read(source).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
- assert.ok(/href="\/juegos-de-beber\/?"/.test(main), source + " must link contextually to the drinking guide");
+ for (const game of GAMES) assert.ok(main.includes(`href="${gamePath(game.slug)}/"`), source + " must link to " + game.slug + " without JavaScript");
 }
-for (const entry of readdirSync("app/(es)", { withFileTypes: true })) {
- if (entry.isDirectory() && existsSync("app/(es)/" + entry.name + "/page.tsx")) assert.ok("/" + entry.name in SITE_PAGES, "Register new route: " + entry.name);
+// Every page.tsx under app/(es), at any depth, must be a registered route (games register through meta.ts).
+const pageDirs = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).filter(entry => entry.isDirectory()).flatMap(entry => {
+ const child = dir + "/" + entry.name;
+ return [...(existsSync(child + "/page.tsx") ? [child] : []), ...pageDirs(child)];
+});
+for (const dir of pageDirs("app/(es)")) {
+ const route = dir.slice("app/(es)".length);
+ assert.ok(route in SITE_PAGES, "Register new route: " + route + " (lib/site-routes.ts or the game's meta.ts contentPages)");
 }
 for (const lang of FOREIGN_LOCALES) for (const page of LOCAL_PAGES) {
  const path = localPath(lang, page);
@@ -86,6 +103,11 @@ for (const lang of FOREIGN_LOCALES) for (const page of LOCAL_PAGES) {
  assert.equal(attribute(html, "meta", 'name="robots"', "content"), production ? "index, follow" : "noindex, nofollow");
  assert.equal((html.match(/<h1\b/g) || []).length, 1, path + " needs one H1");
  assert.ok(attribute(html, "meta", 'name="description"', "content").length > 0);
+ assert.equal(attribute(html, "meta", 'property="og:locale"', "content"), OG_LOCALES[lang], path + " needs a regional og:locale");
+ const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+ const webPage = graphs.flatMap(graph => graph["@graph"] || [graph]).find(node => node["@type"] === "WebPage");
+ assert.equal(webPage?.url, url, path + " needs WebPage structured data for its canonical URL");
+ assert.equal(webPage?.inLanguage, lang, path + " structured data has the wrong language");
  for (const [language, url] of Object.entries(languageAlternates(page))) {
    assert.ok(html.includes(`hrefLang="${language}"`), path + " missing hreflang " + language);
    assert.ok(html.includes(url), path + " missing alternate URL " + url);
@@ -98,6 +120,14 @@ for (const lang of FOREIGN_LOCALES) for (const page of LOCAL_PAGES) {
    const target = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
    assert.ok(target in SITE_PAGES || existsSync("out" + target), path + " broken link: " + href);
  }
+}
+// Banned topic: no mention anywhere in the published export. public/_redirects is the one
+// exception: its source paths are retired URLs that must keep redirecting.
+const BANNED = /alcohol|\bbeber\b|bebida|\btragos?\b|chupito|cerveza|borrach|drink|trinkspiel|getränk|\bboire\b|boisson|álcool|alkohol|\balcool\b|\balcol\b|bevand/i;
+const exportFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? exportFiles(dir + "/" + entry.name) : /\.(html|txt|xml|json)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+for (const file of exportFiles("out")) {
+ const match = read(file).match(BANNED);
+ assert.ok(!match, file + " mentions a banned topic: " + match?.[0]);
 }
 const sitemap = read("out/sitemap.xml");
 assert.equal((sitemap.match(/<loc>/g) || []).length, production ? pages.length + FOREIGN_LOCALES.length * LOCAL_PAGES.length : 0);

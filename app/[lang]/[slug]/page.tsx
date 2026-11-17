@@ -4,6 +4,7 @@ import { FOREIGN_LOCALES, isForeignLocale, LOCAL_PAGES, localPath, localizedMeta
 import { translations } from "@/lib/translations";
 import GameWithAds from "../../game-with-ads";
 import LocalizedContent from "../localized-content";
+import { localizedPageStructuredData, serializeJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,6 +26,7 @@ export default async function LocalizedPage({ params }: PageProps<"/[lang]/[slug
   if (page !== "play") return <LocalizedContent lang={lang} page={page} />;
   const content = translations[lang].pages.play;
   return <main className="play-page localized-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(localizedPageStructuredData(lang, "play", content.title, content.description, translations[lang].homeLabel)) }} />
     <section className="content-shell" aria-label={content.title}>
       <p className="content-kicker">{content.kicker}</p><p>{content.intro}</p>
     </section>

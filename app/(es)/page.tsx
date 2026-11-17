@@ -1,87 +1,89 @@
-import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { GAMES, gamePath } from "@/lib/games";
+import { gameListStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
+import GameCard from "../games-shared/game-card";
+import HomeRecommender from "../home-recommender";
+import { SITUATIONS, situationPath } from "@/lib/situations";
 
 export const metadata = pageMetadata("/");
 
-const EXITS = [
-  { number: "01", suit: "♠", title: "Tiene reglas y todo", text: "Adivina la carta, avanza y resuelve los peajes. Está explicado aquí por si lo de pulsar cosas no funciona.", href: "/como-jugar", action: "Leer las reglas" },
-  { number: "02", suit: "♦", title: "El problema, a tu gusto", text: "Seis modos, incluido La patata para grupos. Había que poner ajustes para que esto pareciera serio.", href: "/modos-de-juego", action: "Ver los modos" },
-  { number: "03", suit: "♣", title: "¿Pero esto por qué?", text: "Qué pasa al fallar, cuándo cambia el turno y cuándo acaba la partida. Todo menos por qué has elegido esa carta.", href: "/preguntas-frecuentes", action: "Resolver dudas" },
-];
+const link = (slug: string, text: string) => <Link prefetch={false} href={gamePath(slug)}>{text}</Link>;
 
 export default function Home() {
   return (
-    <main className="landing-page">
-      <section className="landing-hero">
-        <div className="landing-copy">
-          <p className="road-label"><span>EP-52</span> UN PEAJE. SÍ, EN INTERNET.</p>
-          <h1>El Peaje.<br /><em>Juego de cartas online gratis.</em></h1>
-          <p>Juega a El Peaje online, gratis y sin registro, solo, en pareja o en grupo. Predice la siguiente carta: si aciertas, avanzas; si fallas, retrocedes, y si cruzas un peaje, toca confirmarlo. Puedes explicarle a la pantalla por qué tenías razón. Le da igual.</p>
-          <div className="landing-actions">
-            <Link prefetch={false} className="primary-button" href="/jugar">Venga, reparte <span aria-hidden="true">↗</span></Link>
-            <Link prefetch={false} className="secondary-button" href="/como-jugar">Pero cómo se juega</Link>
-          </div>
-          <p className="landing-smallprint">Gratis y sin registro. Bastante tienes con las cartas.</p>
-        </div>
-        <div className="toll-scene" aria-label="Ilustración de cartas y una cabina de peaje">
-          <div className="toll-sign" aria-hidden="true"><span>PEAJE</span><span className="lane-light">↓</span><small>NO GOLPEAR LA CABINA</small></div>
-          <div className="card-fan" aria-hidden="true">
-            <div className="souvenir-card card-back"><span>EL<br />PEAJE</span><small>♠ ♥ ♣ ♦</small></div>
-            <div className="souvenir-card card-diamond"><span>A<br />♦</span><b>♦</b><span>A<br />♦</span></div>
-            <div className="souvenir-card card-spade"><span>A<br />♠</span><b>♠</b><span>A<br />♠</span></div>
-          </div>
-          <div className="toll-barrier" aria-hidden="true" />
-          <div className="toll-ticket"><span>GUARDE ESTE PAPEL PARA NADA</span><strong>52 cartas. Tú sabrás.</strong><div><span>1–8 JUGADORES</span><span>0,00 €</span></div></div>
-        </div>
-      </section>
+    <main className="content-page home-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(gameListStructuredData("/")) }} />
+      <div className="content-shell">
+        <section className="home-hero" aria-labelledby="home-title">
+          <p className="road-label"><span>EP-52</span> SALIDA: LA PREVIA</p>
+          <h1 id="home-title">Juegos para previas <em>con un solo móvil.</em></h1>
+          <p>Elige un juego según cuántos sois y el ambiente que os apetece, y empezad en un minuto: sin registro, sin descargas y sin preparar nada. Un móvil en la mesa o pasando de mano en mano basta para {GAMES.length} juegos de grupo, desde las cartas de El Peaje hasta El impostor o Verdad o reto.</p>
+          <HomeRecommender />
+        </section>
 
-      <div className="route-strip" aria-label="Características del juego">
-        <div><strong>52</strong><span>cartas. Las hemos contado.</span></div>
-        <div><strong>1–8</strong><span>jugadores según el modo</span></div>
-        <div><strong>06</strong><span>modos de juego</span></div>
-        <div><strong>2–3</strong><span>dificultades según el modo</span></div>
+        <section className="home-section" aria-labelledby="catalogo-title">
+          <div className="content-heading">
+            <p className="content-kicker">El catálogo</p>
+            <h2 id="catalogo-title">Todos los juegos</h2>
+            <p>Cada juego tiene su página con reglas, consejos y dudas frecuentes, y todos se juegan directamente en el navegador con un solo móvil, sin instalar nada.</p>
+          </div>
+          <div className="gs-grid">{GAMES.map(game => <GameCard game={game} key={game.slug} />)}</div>
+          <p><Link prefetch={false} className="secondary-button" href="/juegos">Filtrar juegos por jugadores y ambiente →</Link></p>
+        </section>
+
+        <section className="home-section" aria-labelledby="situaciones-title">
+          <div className="content-heading">
+            <p className="content-kicker">Según el plan</p>
+            <h2 id="situaciones-title">Juegos para cada situación</h2>
+          </div>
+          <ul className="gs-links">{SITUATIONS.map(situation => <li key={situation.slug}><Link prefetch={false} href={situationPath(situation.slug)}>{situation.h1}</Link></li>)}</ul>
+        </section>
+
+        <section className="home-section" aria-labelledby="elegir-title">
+          <div className="content-heading">
+            <p className="content-kicker">Antes de proponer nada</p>
+            <h2 id="elegir-title">Cómo elegir juego para la previa</h2>
+          </div>
+          <div className="home-prose">
+            <article>
+              <h3>Según cuántos sois</h3>
+              <p>En pareja funcionan los dilemas de {link("que-prefieres", "¿Qué prefieres?")} y las cartas de {link("el-peaje", "El Peaje")} o {link("mayor-o-menor", "Mayor o menor")}. De cuatro a ocho personas casi todo encaja; con más de diez, mejor juegos por equipos como {link("palabras-prohibidas", "Palabras prohibidas")} o rondas rápidas como {link("la-bomba", "La bomba")}, donde el turno vuelve pronto.</p>
+            </article>
+            <article>
+              <h3>Según el ambiente</h3>
+              <p>«Tranquilo» son juegos para charlar sin levantar la voz. «Risas» son los de reírse de las respuestas y de uno mismo. «Atrevido» sube un punto con preguntas de ligoteo o algo de vergüenza ligera: {link("yo-nunca", "Yo nunca")} o {link("verdad-o-reto", "Verdad o reto")} funcionan mejor cuando ya hay confianza.</p>
+            </article>
+            <article>
+              <h3>Según el tiempo</h3>
+              <p>Si salís en diez minutos, elegid algo rápido: una ronda de La bomba o de Mayor o menor. Si la previa va para largo, un juego por equipos con marcador mantiene a todo el mundo dentro. Empezad por uno corto y alargad si el grupo se anima.</p>
+            </article>
+            <article>
+              <h3>Si no os conocéis todos</h3>
+              <p>Evitad al principio los juegos que se basan en conoceros, como {link("quien-es-mas-probable", "¿Quién es más probable?")}. {link("el-impostor", "El impostor")} y las cartas rompen el hielo sin preguntar nada personal, y después ya habrá historias que contar.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="home-section" aria-labelledby="normas-title">
+          <div className="content-heading">
+            <p className="content-kicker">Tres normas de la casa</p>
+            <h2 id="normas-title">Para que todos quieran repetir</h2>
+          </div>
+          <div className="home-prose">
+            <article><h3>Cualquiera puede pasar</h3><p>Ninguna pregunta ni reto es obligatorio. «Paso» es una respuesta completa y no necesita explicación.</p></article>
+            <article><h3>Penalizaciones cortas</h3><p>Si un juego tiene penalización, que sean puntos o un reto de menos de un minuto que se cumpla en la mesa. Tenéis ideas en la <Link prefetch={false} href="/castigos-para-previas">tabla de retos para previas</Link>.</p></article>
+            <article><h3>Un móvil para todos</h3><p>Los juegos están pensados para una sola pantalla. Si alguien quiere abrir la web en su móvil, puede usar el <Link prefetch={false} href="/compartir">QR para compartir</Link>, pero cada dispositivo es una partida independiente.</p></article>
+          </div>
+        </section>
+
+        <section className="home-section" aria-labelledby="sitio-title">
+          <div className="content-heading">
+            <p className="content-kicker">Qué es esto</p>
+            <h2 id="sitio-title">Un sitio de juegos para previas, hecho alrededor de una baraja</h2>
+          </div>
+          <p>El Peaje empezó como un juego de cartas online: predices la siguiente carta, avanzas o retrocedes y cumples los peajes que cruzas. Sigue siendo el juego principal, con seis modos y guías de <Link prefetch={false} href="/como-jugar">reglas</Link>, <Link prefetch={false} href="/probabilidades">probabilidades</Link> y <Link prefetch={false} href="/estrategia">estrategia</Link>. A su alrededor reunimos otros juegos de grupo clásicos, explicados con reglas claras y textos propios. Más sobre el proyecto en <Link prefetch={false} href="/sobre-el-juego">sobre el sitio</Link>.</p>
+        </section>
       </div>
-
-      <section className="landing-section" aria-labelledby="discover-title">
-        <div className="content-heading">
-          <p className="content-kicker">El manual que vas a saltarte</p>
-          <h2 id="discover-title">Luego no digas que no estaba explicado.</h2>
-          <p>Reglas, modos y respuestas. Está todo aquí, bastante a mano.</p>
-        </div>
-        <div className="landing-card-grid">
-          {EXITS.map((exit) => (
-            <Link prefetch={false} className="exit-card" href={exit.href} key={exit.number}>
-              <div className="exit-card-top"><span>SALIDA {exit.number}</span><span aria-hidden="true">{exit.suit}</span></div>
-              <h3>{exit.title}</h3><p>{exit.text}</p>
-              <span className="exit-card-action">{exit.action}<span aria-hidden="true">↗</span></span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="landing-section" aria-labelledby="learn-title">
-        <div className="content-heading"><p className="content-kicker">Antes de echarle la culpa al mazo</p><h2 id="learn-title">Hay decisiones detrás de cada carta.</h2><p>Un 8 da las mismas opciones de mayor y menor al empezar. Después de revelar cartas, esa igualdad puede desaparecer. El recorrido combina esa información con retrocesos y peajes: no basta con acertar una vez.</p></div>
-        <div className="landing-card-grid">
-          <Link prefetch={false} className="exit-card" href="/probabilidades"><h3>Cuenta las posibilidades</h3><p>Una tabla para cada valor y ejemplos calculados con la baraja de 52 cartas del juego.</p><span className="exit-card-action">Ver probabilidades →</span></Link>
-          <Link prefetch={false} className="exit-card" href="/estrategia"><h3>Decide con lo que sabes</h3><p>Cuándo ayuda recordar cartas y qué cuesta un fallo cerca de un peaje.</p><span className="exit-card-action">Leer estrategia →</span></Link>
-          <Link prefetch={false} className="exit-card" href="/variantes"><h3>Prepara vuestra sesión</h3><p>Duelos, equipos y conversación con los modos que ya puedes elegir.</p><span className="exit-card-action">Explorar variantes →</span></Link>
-        </div>
-      </section>
-
-      <section className="landing-section" aria-labelledby="drinking-games-title">
-        <div className="content-heading">
-          <p className="content-kicker">Para la previa o la sobremesa</p>
-          <h2 id="drinking-games-title">¿Buscas juegos de beber gratis?</h2>
-          <p>El Peaje se juega con cartas online y funciona en un solo móvil. El grupo decide qué significa cada peaje: una pregunta, un punto, un reto o, entre adultos, una bebida voluntaria. La partida también funciona sin alcohol.</p>
-          <Link prefetch={false} className="secondary-button" href="/juegos-de-beber">El Peaje como juego de beber con cartas →</Link>
-        </div>
-      </section>
-
-      <section className="landing-responsible">
-        <div><p className="content-kicker">Un segundo de seriedad</p><h2>Que mañana<br />os sigáis hablando.</h2></div>
-        <div><p>El peaje lo ponéis vosotros: puntos, preguntas o retos cortos. Acordad algo seguro y que os apetezca a todos. Si alguien pasa, se respeta. No hace falta alcohol ni montar un interrogatorio por una carta.</p><Link prefetch={false} href="/previa">El Peaje para la previa <span aria-hidden="true">↗</span></Link></div>
-      </section>
-      <section className="landing-section share-invitation"><p className="content-kicker">Para el grupo de los 400 mensajes sin leer</p><h2>Mándales algo que se pueda jugar.</h2><p>Pásales el QR. No hay que hacerse una cuenta ni descargarse nada. Cada móvil abre su propia partida; para jugar en grupo, compartid una pantalla.</p><Link prefetch={false} className="secondary-button" href="/compartir">Compartir el QR o el enlace →</Link></section>
     </main>
   );
 }

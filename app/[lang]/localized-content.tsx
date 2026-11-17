@@ -2,12 +2,14 @@ import Link from "next/link";
 import type { ForeignLocale, LocalPage } from "@/lib/i18n";
 import { localPath } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
+import { localizedPageStructuredData, serializeJsonLd } from "@/lib/seo";
 
 export default function LocalizedContent({ lang, page }: { lang: ForeignLocale; page: Exclude<LocalPage, "play"> }) {
   const copy = translations[lang];
   const content = copy.pages[page];
-  const ctaPage = page === "home" || page === "rules" || page === "modes" || page === "drinking" || page === "party" || page === "faq" ? "play" : "home";
+  const ctaPage = page === "home" || page === "rules" || page === "modes" || page === "party" || page === "faq" ? "play" : "home";
   return <main className="content-page localized-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(localizedPageStructuredData(lang, page, content.title, content.description, copy.homeLabel)) }} />
     <div className="content-shell">
       <header className="content-page-hero">
         <div className="guide-wayfinding"><Link prefetch={false} href={localPath(lang, "home")}>← {copy.homeLabel}</Link><span>EP-52 / {copy.guideLabel}</span></div>

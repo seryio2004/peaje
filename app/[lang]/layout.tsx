@@ -4,15 +4,19 @@ import { notFound } from "next/navigation";
 import { siteConfig } from "@/lib/config";
 import { FOREIGN_LOCALES, isForeignLocale, LOCAL_PAGES, localPath } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
+import { serializeJsonLd, siteStructuredData } from "@/lib/seo";
 import LanguageSwitcher from "../language-switcher";
 import PrivacySettingsButton from "../privacy-settings-button";
 import { gameText as t } from "@/lib/game-i18n";
 import PrivacyRuntime from "../privacy-runtime";
+import { fontVariables } from "../fonts";
 import "../globals.css";
 import "../editorial.css";
 import "../journey.css";
 import "../measurement.css";
 import "../sharing.css";
+import "../games-shared/games.css";
+import "../neon.css";
 
 export const metadata: Metadata = {
   robots: siteConfig.environment === "production" ? { index: true, follow: true } : { index: false, follow: false },
@@ -27,7 +31,9 @@ export default async function LanguageLayout({ children, params }: LayoutProps<"
   const { lang } = await params;
   if (!isForeignLocale(lang)) notFound();
   const copy = translations[lang];
-  return <html lang={lang}><body><div className="site-page">
+  return <html lang={lang} className={fontVariables}><body>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteStructuredData()) }} />
+    <div className="site-page">
     <header className="site-header">
       <Link prefetch={false} className="site-brand" href={localPath(lang, "home")} ><span aria-hidden="true">P</span>El Peaje</Link>
       <nav aria-label={t(lang, "Navegación principal")}>{LOCAL_PAGES.filter(page => page !== "party" && page !== "faq").map(page => <Link prefetch={false} href={localPath(lang, page)} key={page}>{copy.nav[page]}</Link>)}</nav>

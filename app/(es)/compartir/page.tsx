@@ -29,7 +29,7 @@ export default function SharePage() {
       <h2 id="share-help-title">Qué recibe quien abre el enlace</h2>
       <p>El QR lleva al inicio de El Peaje. Cada persona puede leer las reglas o abrir su propia partida; no recibe tus cartas, tu posición ni una invitación a una sala compartida. Para La patata, compartid un solo móvil en la misma mesa.</p>
       <p>Si el navegador permite compartir, el botón abre sus opciones. También puedes copiar el enlace; si no dispones de JavaScript, selecciona y copia la dirección visible o escanea el QR. No hace falta instalar una app.</p>
-      <p>Antes de empezar en grupo, consulta las <Link prefetch={false} href="/variantes">propuestas para organizar una sesión</Link>.</p>
+      <p>Antes de empezar en grupo, consulta las <Link prefetch={false} href="/modos-de-juego#variantes">propuestas para organizar una sesión</Link>.</p>
     </section>
   </div></main>;
 }

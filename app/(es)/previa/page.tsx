@@ -39,11 +39,11 @@ export default function PreviaPage() {
 
         <AdPlacement position="after-previa" />
 
-        <section className="responsible-section" aria-labelledby="bebidas-title">
-          <p className="content-kicker">Bebidas y alternativas</p>
-          <h2 id="bebidas-title">Si alguien entra o sale del grupo</h2>
+        <section className="responsible-section" aria-labelledby="grupo-cambia-title">
+          <p className="content-kicker">Grupos que cambian</p>
+          <h2 id="grupo-cambia-title">Si alguien entra o sale del grupo</h2>
           <p>La patata fija el número de jugadores al empezar. Si cambia el grupo, terminad o interrumpid esa partida e iniciad otra con la nueva configuración. Para más de ocho personas, dividid la mesa o utilizad un operador por equipo; no existen salas compartidas entre móviles.</p>
-          <Link prefetch={false} href="/juegos-de-beber">El Peaje como juego de beber con cartas y sin alcohol →</Link>
+          <Link prefetch={false} href="/juegos">Más juegos para la previa con un solo móvil →</Link>
         </section>
       </div>
     </main>

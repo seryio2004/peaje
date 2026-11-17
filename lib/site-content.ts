@@ -59,8 +59,8 @@ export const GAME_MODES = [
   {
     number: "05",
     title: "Peaje seguro",
-    summary: "Retos sin bebidas",
-    text: "Sustituye las instrucciones del peaje por una prueba breve, una pregunta divertida o un reto seguro acordado por el grupo. El cambio está en los mensajes y en vuestra consecuencia social: las predicciones, los fallos y los cruces siguen funcionando igual. No hay un catálogo automático de retos. Preparad una pregunta breve o un punto simbólico y permitid omitirlo; también podéis jugar sin alcohol en cualquiera de los otros modos.",
+    summary: "Retos que decide el grupo",
+    text: "Sustituye las instrucciones del peaje por una prueba breve, una pregunta divertida o un reto seguro acordado por el grupo. El cambio está en los mensajes y en vuestra consecuencia social: las predicciones, los fallos y los cruces siguen funcionando igual. No hay un catálogo automático de retos. Preparad una pregunta breve o un punto simbólico y permitid omitirlo. Si os faltan ideas, la tabla de retos para previas tiene una por cada valor de carta.",
   },
   {
     number: "06",
@@ -109,11 +109,6 @@ export const FAQS = [
     question: "¿Qué significa redonda o picuda?",
     answer:
       "Corazones y tréboles se consideran redondos. Diamantes y picas se consideran picudos por la forma principal de su símbolo.",
-  },
-  {
-    question: "¿Se puede jugar sin consumir alcohol?",
-    answer:
-      "Sí. Aunque algunas personas buscan El Peaje como juego de beber para la previa, la web no asigna bebidas ni exige consumir alcohol. Podéis utilizar puntos, pruebas breves, preguntas, agua o cualquier penalización segura acordada por el grupo.",
   },
   {
     question: "¿Cuándo termina una partida?",

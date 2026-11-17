@@ -15,7 +15,9 @@ test("each translated page has a unique route and reciprocal language alternativ
     if (page !== "home") assert.equal(pageForSlug(lang, localPath(lang, page).split("/")[2]), page);
   }
   assert.equal(pageMetadata("/jugar").alternates?.languages?.en, "https://elpejae.com/en/play/");
-  assert.equal(pageMetadata("/juegos-de-beber").alternates?.languages?.de, "https://elpejae.com/de/trinkspiele/");
+  assert.equal(pageMetadata("/modos-de-juego").alternates?.languages?.de, "https://elpejae.com/de/spielmodi/");
+  assert.equal(localPath("es", "home"), "/juegos/el-peaje/", "Translated home pages are alternates of the El Peaje page");
+  assert.equal(languageAlternates("home")["x-default"], "https://elpejae.com/juegos/el-peaje/");
 });
 
 test("game questions and dynamic results are translated for every supported language", () => {

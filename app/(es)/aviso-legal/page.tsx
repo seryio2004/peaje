@@ -9,14 +9,14 @@ export default function LegalNoticePage() {
     <main className="content-page legal-page">
       <div className="content-shell narrow-content">
         <PageHero path="/aviso-legal" kicker="Información legal" title="Aviso legal">
-          <p>Última actualización: 21 de septiembre de 2026.</p>
+          <p>Última actualización: 17 de noviembre de 2026.</p>
         </PageHero>
         <div className="content-ad-layout">
           <div className="legal-copy">
-          <section><h2>Objeto del sitio</h2><p>El Peaje es un juego de cartas gratuito accesible desde <a href={siteConfig.siteUrl}>{siteConfig.siteUrl}</a>. Ofrece una partida digital y contenido informativo relacionado con sus reglas y modos.</p></section>
+          <section><h2>Objeto del sitio</h2><p>El Peaje es un sitio gratuito de juegos para previas y quedadas que se juegan con un solo móvil, accesible desde <a href={siteConfig.siteUrl}>{siteConfig.siteUrl}</a>. Ofrece juegos que funcionan en el navegador, sin registro ni instalación, y contenido informativo sobre sus reglas, consejos y listas de preguntas, palabras y retos. Los juegos están pensados para grupos de personas adultas que se reúnen en casa.</p></section>
           <section><h2>Uso del contenido</h2><p>Los textos, el diseño, el código y los recursos gráficos están protegidos por la normativa aplicable y por las condiciones de licencia que, en su caso, figuren en el repositorio del proyecto. No se concede autorización para presentarlos como obra propia.</p></section>
-          <section><h2>Responsabilidad</h2><p>Se procura mantener el juego disponible y correcto, pero no se garantiza un funcionamiento ininterrumpido en todos los dispositivos. Las personas usuarias deben adaptar las dinámicas del peaje a alternativas seguras y apropiadas.</p></section>
-          <section><h2>Enlaces externos</h2><p>Las páginas de GitHub enlazadas pertenecen a un tercero y se rigen por sus propias condiciones y políticas.</p></section>
+          <section><h2>Responsabilidad</h2><p>Se procura mantener los juegos disponibles y correctos, pero no se garantiza un funcionamiento ininterrumpido en todos los dispositivos. Las penalizaciones, peajes y retos de cualquier juego los decide cada grupo: deben ser voluntarios, breves y seguros, y cualquier persona puede pasar sin dar explicaciones. El sitio no propone ni avala consecuencias que pongan en riesgo a nadie.</p></section>
+          <section><h2>Enlaces externos</h2><p>Las páginas de GitHub, Cloudflare y Google enlazadas pertenecen a terceros y se rigen por sus propias condiciones y políticas.</p></section>
           <section><h2>Contacto</h2><p>Para consultas sobre el sitio, privacidad o derechos relacionados con los datos personales, escribe a <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.</p></section>
           </div>
         </div>
