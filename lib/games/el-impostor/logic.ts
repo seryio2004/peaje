@@ -4,6 +4,7 @@
  * every rule can be tested deterministically.
  */
 import { IMPOSTOR_PACKS } from "./data/palabras";
+import { IMPOSTOR_PACK_NAVIDAD } from "./data/navidad";
 import { createRng, shuffle, type Rng } from "../shared/random";
 import { roundStarter, turnOrder } from "../shared/turns";
 
@@ -22,19 +23,21 @@ export const POINTS_IMPOSTOR_WIN = 2;
 export type ImpostorWord = { key: string; category: string; categoryName: string; word: string; hint: string };
 export type ImpostorCategory = { id: string; name: string; words: readonly ImpostorWord[] };
 
-export const IMPOSTOR_CATEGORIES: readonly ImpostorCategory[] = IMPOSTOR_PACKS.map(pack => ({
+export const IMPOSTOR_CATEGORIES: readonly ImpostorCategory[] = [...IMPOSTOR_PACKS, IMPOSTOR_PACK_NAVIDAD].map(pack => ({
   id: pack.id,
   name: pack.nombre,
   words: pack.palabras.map(entry => ({ key: wordKey(pack.id, entry.palabra), category: pack.id, categoryName: pack.nombre, word: entry.palabra, hint: entry.pista })),
 }));
 export const CATEGORY_IDS: readonly string[] = IMPOSTOR_CATEGORIES.map(category => category.id);
+export const CHRISTMAS_CATEGORY_ID = IMPOSTOR_PACK_NAVIDAD.id;
+const DEFAULT_CATEGORY_IDS = CATEGORY_IDS.filter(id => id !== CHRISTMAS_CATEGORY_ID);
 
 export function wordKey(categoryId: string, word: string): string {
   return categoryId + "/" + word;
 }
 
 export type ImpostorSettings = {
-  /** Selected category ids. Empty or unknown ids fall back to every category. */
+  /** Selected category ids. Empty or unknown ids fall back to the regular categories. */
   categories: string[];
   /** Requested impostors; clamped by maxImpostors(). */
   impostors: 1 | 2;
@@ -43,12 +46,12 @@ export type ImpostorSettings = {
   /** Seconds per clue, 0 = no timer. */
   clueSeconds: ClueSeconds;
 };
-export const DEFAULT_SETTINGS: ImpostorSettings = { categories: [...CATEGORY_IDS], impostors: 1, easy: false, clueSeconds: 0 };
+export const DEFAULT_SETTINGS: ImpostorSettings = { categories: [...DEFAULT_CATEGORY_IDS], impostors: 1, easy: false, clueSeconds: 0 };
 
-/** Keeps only known category ids, in catalog order; all of them if none is valid. */
+/** Keeps known ids in catalog order. An empty selection uses the regular categories. */
 export function normalizeCategories(ids: readonly string[]): string[] {
   const valid = CATEGORY_IDS.filter(id => ids.includes(id));
-  return valid.length ? valid : [...CATEGORY_IDS];
+  return valid.length ? valid : [...DEFAULT_CATEGORY_IDS];
 }
 /** Every word of the selected categories. */
 export function wordPool(categoryIds: readonly string[]): ImpostorWord[] {

@@ -58,7 +58,7 @@ test("measurement errors never interrupt game actions", () => {
 
 test("stable catalog IDs are unique and no skipping event exists", () => {
  for (const ids of [Object.values(QUESTION_CATALOG).map(q => q.id), Object.values(MODE_IDS), Object.values(CATEGORY_IDS)]) assert.equal(new Set(ids).size, ids.length);
- assert.deepEqual(EVENT_NAMES, ["game_start", "game_end", "game_abandon", "game_repeat", "game_share"]);
+ assert.deepEqual(EVENT_NAMES, ["game_start", "game_end", "game_abandon", "game_repeat", "game_share", "game_next_click"]);
 });
 test("game lifecycle deduplicates completion and abandonment; repeats get a new ID", () => {
  const events: { name: string; props?: EventProperties }[] = [];
@@ -122,8 +122,12 @@ test("storage failure, consent gates, session counts and adapter isolation", () 
   assert.equal(received[0].session_id,received[1].session_id);
   assert.equal(received[0].properties.score,undefined);
   assert.equal(received[0].properties.question_id,undefined);
+  // End-of-match block: suggested game opened, slugs only.
+  assert.equal(trackEvent("game_next_click",{game_slug:"la-bomba",target_slug:"el-impostor"}),true);
+  assert.deepEqual(received.pop()?.properties,{game_slug:"la-bomba",target_slug:"el-impostor"});
   saveConsent({analytics:false,advertising:false});
   assert.equal(trackEvent("game_end"),false);
+  assert.equal(trackEvent("game_next_click",{game_slug:"la-bomba",target_slug:"el-impostor"}),false);
   clearAnalyticsSession(); assert.equal(session.has(ANALYTICS_SESSION_KEY),false);
   local.set("broken","{");
   assert.equal(readStored("broken",(v):v is string=>typeof v==="string"),null);

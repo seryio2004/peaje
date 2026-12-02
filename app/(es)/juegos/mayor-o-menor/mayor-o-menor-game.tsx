@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import PlayingCard from "../../../playing-card";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
+import GameEnd from "../../../games-shared/game-end";
 import { readStored, writeStored } from "@/lib/storage";
 import { siteConfig } from "@/lib/config";
 import { createRng, randomSeed, type Rng } from "@/lib/games/shared/random";
@@ -102,11 +103,11 @@ export default function MayorOMenorGame() {
   const backToMenu = () => { setMode("menu"); setState(null); setMatch(null); setShareNote(""); };
 
   const options = <div className={styles.options}>
-    <label><input type="checkbox" checked={vibration} onChange={event => setVibration(event.target.checked)} /> Vibrar al acertar y al fallar</label>
+    <label className="gs-toggle"><input type="checkbox" checked={vibration} onChange={event => setVibration(event.target.checked)} /> Vibrar al acertar y al fallar</label>
   </div>;
 
   if (mode === "menu") return <div className={styles.game}>
-    <p className={styles.note} aria-live="polite">{record > 0 ? <>Tu récord en este móvil: <strong>{record}</strong> {record === 1 ? "carta" : "cartas"} seguidas.</> : "Todavía no tienes récord en este móvil."}</p>
+    <p className="gs-note" aria-live="polite">{record > 0 ? <>Tu récord en este móvil: <strong>{record}</strong> {record === 1 ? "carta" : "cartas"} seguidas.</> : "Todavía no tienes récord en este móvil."}</p>
     <div className={styles.modes}>
       <button type="button" className={styles.mode} onClick={startSolo}><strong>Jugar solo</strong><span>Racha infinita: la baraja se vuelve a mezclar cuando se acaba. Se guarda tu récord.</span></button>
       <button type="button" className={styles.mode} onClick={() => setMode("setup")}><strong>Por turnos</strong><span>Cada persona juega su racha y pasa el móvil. Ranking al terminar las vueltas.</span></button>
@@ -117,8 +118,8 @@ export default function MayorOMenorGame() {
   if (mode === "setup") return <div className={styles.game}>
     {ready && <PlayerListEditor players={players} onChange={setPlayers} min={2} max={8} />}
     <div className={styles.options}>
-      <label>Vueltas
-        <select value={laps} onChange={event => setLaps(Number(event.target.value))}>
+      <label className={`gs-field ${styles.laps}`}><span className="rec-label">Vueltas</span>
+        <select className="gs-select" value={laps} onChange={event => setLaps(Number(event.target.value))}>
           {LAP_OPTIONS.map(value => <option key={value} value={value}>{value}</option>)}
         </select>
       </label>
@@ -135,9 +136,9 @@ export default function MayorOMenorGame() {
   if (mode === "turns" && match?.finished) {
     const rows = ranking(match.players, match.best);
     return <div className={styles.game}>
-      <div className={styles.result} ref={resultRef} tabIndex={-1} aria-live="polite">
+      <div className={`gs-panel ${styles.result}`} ref={resultRef} tabIndex={-1} aria-live="polite">
         <h3>{rows[0].best > 0 ? `Gana ${rows.filter(row => row.position === 1).map(row => row.name).join(" y ")}` : "Nadie ha acertado ninguna"}</h3>
-        <table className={styles.ranking}>
+        <table className="gs-table">
           <caption className="sr-only">Mejor racha de cada jugador</caption>
           <thead><tr><th scope="col">#</th><th scope="col">Jugador</th><th scope="col">Mejor racha</th></tr></thead>
           <tbody>{rows.map(row => <tr key={row.name}><td>{row.position}</td><th scope="row">{row.name}</th><td>{row.best}</td></tr>)}</tbody>
@@ -147,6 +148,7 @@ export default function MayorOMenorGame() {
           <button type="button" className="primary-button" onClick={startTurns}>Revancha</button>
         </div>
       </div>
+      <GameEnd game="mayor-o-menor" players={match.players.length} />
     </div>;
   }
 
@@ -162,14 +164,14 @@ export default function MayorOMenorGame() {
       <PlayingCard key={state.current.id + state.reshuffles} card={state.current} reference label="Referencia" />
       <div className={styles.pile} aria-hidden="true"><div className={styles.back}>?</div>{state.deck.length} en el mazo</div>
     </div>
-    <p className={styles.status} data-result={result} role="status">{describe(state)}</p>
-    {!state.failed && <div className={styles.guesses}>
-      <button type="button" className="primary-button" onClick={() => guess("mayor")} aria-keyshortcuts="ArrowUp">↑ Mayor</button>
-      <button type="button" className="primary-button" onClick={() => guess("menor")} aria-keyshortcuts="ArrowDown">↓ Menor</button>
+    <p className={`gs-message ${styles.status}`} data-result={result} role="status">{describe(state)}</p>
+    {!state.failed && <div className="gs-answers">
+      <button type="button" className="secondary-button gs-pick" onClick={() => guess("mayor")} aria-keyshortcuts="ArrowUp">↑ Mayor</button>
+      <button type="button" className="secondary-button gs-pick" onClick={() => guess("menor")} aria-keyshortcuts="ArrowDown">↓ Menor</button>
     </div>}
-    {!state.failed && <p className={styles.note}>Con teclado: flecha arriba para mayor, flecha abajo para menor. El 2 es la más baja y el as la más alta.</p>}
+    {!state.failed && <p className="gs-note">Con teclado: flecha arriba para mayor, flecha abajo para menor. El 2 es la más baja y el as la más alta.</p>}
     {!state.failed && <button type="button" className="secondary-button" onClick={backToMenu}>{player ? "Salir de la partida" : "Volver al menú"}</button>}
-    {state.failed && <div className={styles.result} ref={resultRef} tabIndex={-1}>
+    {state.failed && <div className={`gs-panel ${styles.result}`} ref={resultRef} tabIndex={-1}>
       {player && match ? <>
         <h3>{player}: racha de {state.streak}</h3>
         <p>{match.turn === match.players.length - 1 && match.lap + 1 >= match.laps ? "Era el último turno." : `Pasa el móvil a ${match.players[(match.turn + 1) % match.players.length]}. La carta que ha salido es su referencia.`}</p>
@@ -185,7 +187,7 @@ export default function MayorOMenorGame() {
           {record > 0 && <button type="button" className="secondary-button" onClick={share}>Compartir récord</button>}
           <button type="button" className="secondary-button" onClick={backToMenu}>Menú</button>
         </div>
-        {shareNote && <p className={styles.note} role="status">{shareNote}</p>}
+        {shareNote && <p className="gs-note" role="status">{shareNote}</p>}
       </>}
     </div>}
     {options}

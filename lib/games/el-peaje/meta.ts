@@ -14,9 +14,9 @@ export const meta: GameMeta = {
   playPath: "/jugar",
   related: ["mayor-o-menor", "la-bomba", "el-impostor"],
   seo: {
-    title: "El Peaje: juego online gratis de cartas para grupos",
-    description: "Juega a El Peaje online y gratis, sin registro: predice cartas, supera peajes y elige entre seis modos para 1 a 8 personas con un solo móvil.",
-    h1: "El Peaje: juego de cartas online gratis",
-    kicker: "52 cartas · de 1 a 8 jugadores",
+    title: "El Peaje, juego de cartas con peajes",
+    description: "El Peaje es el juego de cartas con peajes gratis y sin registro: predice cartas de la baraja francesa, avanza por la ruta y juega en 6 modos con un móvil.",
+    h1: "El Peaje, juego de cartas con peajes",
+    kicker: "52 cartas · De 1 a 8 jugadores · Gratis",
   },
 };

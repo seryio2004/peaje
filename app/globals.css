@@ -30,6 +30,17 @@
   --green: #7fcb9a;
   --green-dark: #1f2723;
   --green-soft: rgba(127, 203, 154, 0.12);
+  /* UI-05: the few extra shades the games need, so modules never carry loose hex */
+  --tone-risas-soft: rgba(232, 196, 104, 0.12);
+  --red-text: #f2978a; /* red text on dark surfaces (AA on --bg and --surface) */
+  --cream-ink-soft: #2b312d; /* body text on cream */
+  --cream-red: #a32e1f; /* red labels on cream (AA) */
+  --cream-blue: #2d6087; /* blue labels and marks on cream (AA) */
+  --card-alt: #dde8f1; /* the second option card of ¿Qué prefieres? */
+  --card-shade: #e6dfcf; /* a dial face drawn on a cream card */
+  --hit-bg: #1f5136; /* full-screen flash: correct */
+  --pass-bg: #6e5214; /* full-screen flash: pass */
+  --alarm-bg: #2a1512; /* full-screen state: time is up */
   /* Type */
   --font-display: var(--font-display-face), "Arial Narrow", system-ui, sans-serif;
   --font-body: var(--font-body-face), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -37,9 +48,12 @@
   --card-width: clamp(58px, 7.6vw, 98px);
 }
 
+/* Guías (UI-01): the sticky header measures 65px (64px + its border) at 390px and on desktop,
+   in Spanish and in the translations; anchors land 16px below it. */
+:root { --site-header-h: 65px; }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: calc(var(--site-header-h) + 16px);
 }
 
 * {
@@ -59,7 +73,7 @@ html {
 
 body {
   margin: 0;
-  background: radial-gradient(120% 60% at 50% -10%, #18201c 0%, var(--bg) 60%) fixed, var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-tap-highlight-color: transparent;
@@ -172,7 +186,6 @@ button:focus-visible {
   box-shadow:
     0 24px 70px rgba(0, 0, 0, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(12px);
 }
 
 .setup-panel {
@@ -453,7 +466,6 @@ h1 {
   font-style: italic;
   letter-spacing: -0.065em;
   line-height: 0.92;
-  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
 }
 
 h2 {
@@ -781,12 +793,10 @@ h2 {
   transform: rotateY(180deg);
 }
 
+/* UI-05: a sand edge marks the reference card; no coloured glow (green means a hit) */
 .playing-card.is-reference {
-  border-color: #92d2a9;
-  box-shadow:
-    0 0 0 3px rgba(112, 197, 143, 0.2),
-    0 0 22px rgba(112, 197, 143, 0.21),
-    0 7px 15px rgba(0, 0, 0, 0.34);
+  border-color: var(--tone-risas);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.34);
 }
 
 .card-red {
@@ -833,17 +843,6 @@ h2 {
   place-items: center;
   font-size: clamp(1.55rem, calc(var(--card-width) * 0.47), 2.8rem);
   filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.08));
-}
-
-.card-shine {
-  position: absolute;
-  width: 36%;
-  height: 150%;
-  top: -25%;
-  left: -65%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-  rotate: 18deg;
-  animation: card-shine 850ms 420ms ease-out both;
 }
 
 .game-root[data-card-style="pixel-toll"] .playing-card.card-face-front {
@@ -1097,14 +1096,15 @@ h2 {
 }
 
 .success-button {
-  background: linear-gradient(#62bf84, #3e5147);
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--card-ink);
 }
 
 .danger-button {
-  border-color: #f09f95;
-  background: linear-gradient(#ed8b7f, #c94534);
-  box-shadow: 0 4px 0 #812a1f, 0 8px 18px rgba(198, 58, 40, 0.2);
-  color: #250905;
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--red-ink);
 }
 
 .failure-action {
@@ -1185,12 +1185,6 @@ h2 {
   0% { transform: rotateY(-180deg) rotateZ(-5deg); }
   68% { transform: rotateY(8deg) rotateZ(1deg); }
   100% { transform: rotateY(0) rotateZ(0); }
-}
-
-@keyframes card-shine {
-  0%, 25% { opacity: 0; left: -65%; }
-  40% { opacity: 0.75; }
-  100% { opacity: 0; left: 140%; }
 }
 
 @keyframes active-slot {

@@ -16,8 +16,8 @@ export default function Home() {
       <div className="content-shell">
         <section className="home-hero" aria-labelledby="home-title">
           <p className="road-label"><span>EP-52</span> SALIDA: LA PREVIA</p>
-          <h1 id="home-title">Juegos para previas <em>con un solo móvil.</em></h1>
-          <p>Elige un juego según cuántos sois y el ambiente que os apetece, y empezad en un minuto: sin registro, sin descargas y sin preparar nada. Un móvil en la mesa o pasando de mano en mano basta para {GAMES.length} juegos de grupo, desde las cartas de El Peaje hasta El impostor o Verdad o reto.</p>
+          <h1 id="home-title">Juegos para previas <em>con un solo móvil</em></h1>
+          <p>Elige juegos para previas online antes de salir según cuántos sois y el ambiente del grupo, gratis, sin registro y con un solo móvil. En la mesa o pasando el teléfono de mano en mano tenéis {GAMES.length} juegos para la previa con amigos, con El Peaje, El impostor, Yo nunca, Verdad o reto y el resto del catálogo.</p>
           <HomeRecommender />
         </section>
 
@@ -59,7 +59,7 @@ export default function Home() {
             </article>
             <article>
               <h3>Si no os conocéis todos</h3>
-              <p>Evitad al principio los juegos que se basan en conoceros, como {link("quien-es-mas-probable", "¿Quién es más probable?")}. {link("el-impostor", "El impostor")} y las cartas rompen el hielo sin preguntar nada personal, y después ya habrá historias que contar.</p>
+              <p>Evitad al principio los juegos que se basan en conoceros, como {link("quien-es-mas-probable", "¿Quién es más probable?")} {link("el-impostor", "El impostor")} y las cartas rompen el hielo sin preguntar nada personal, y después ya habrá historias que contar.</p>
             </article>
           </div>
         </section>
@@ -81,7 +81,7 @@ export default function Home() {
             <p className="content-kicker">Qué es esto</p>
             <h2 id="sitio-title">Un sitio de juegos para previas, hecho alrededor de una baraja</h2>
           </div>
-          <p>El Peaje empezó como un juego de cartas online: predices la siguiente carta, avanzas o retrocedes y cumples los peajes que cruzas. Sigue siendo el juego principal, con seis modos y guías de <Link prefetch={false} href="/como-jugar">reglas</Link>, <Link prefetch={false} href="/probabilidades">probabilidades</Link> y <Link prefetch={false} href="/estrategia">estrategia</Link>. A su alrededor reunimos otros juegos de grupo clásicos, explicados con reglas claras y textos propios. Más sobre el proyecto en <Link prefetch={false} href="/sobre-el-juego">sobre el sitio</Link>.</p>
+          <p>El Peaje empezó como un juego de cartas online: predices la siguiente carta, avanzas o retrocedes y cumples los peajes que cruzas. Sigue siendo el juego principal, con seis modos y guías de <Link prefetch={false} href="/como-jugar">reglas</Link>, <Link prefetch={false} href="/probabilidades">probabilidades</Link> y <Link prefetch={false} href="/estrategia">estrategia</Link>. A su alrededor hemos reunido otros {GAMES.length - 1} juegos de grupo listos para jugar en el navegador, con sus propias listas de palabras, frases y retos. Más sobre el proyecto en <Link prefetch={false} href="/sobre-el-juego">sobre el sitio</Link>.</p>
         </section>
       </div>
     </main>

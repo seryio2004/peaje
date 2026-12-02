@@ -10,6 +10,7 @@ import { createGameAnalytics } from "@/lib/game-analytics";
 import { hasConsent, subscribeConsent } from "@/lib/consent";
 import PrivacySettingsButton from "./privacy-settings-button";
 import ShareGame from "./share-game";
+import GameEnd from "./games-shared/game-end";
 import RouteBoard, { type TollCrossing } from "./route-board";
 import {
   answerSinglePlayer,
@@ -448,6 +449,10 @@ function ActionPanel({
           {t(locale, "Jugar otra vez")}
         </button>
         <ShareGame locale={locale} game={game} onShared={onShared} />
+        {locale === "es" ? (
+          <GameEnd game="el-peaje" share={false}
+            players={game.mode === "group" ? game.playerCount ?? 3 : game.mode === "one-player" ? 1 : 2} />
+        ) : null}
       </div>
     );
   }

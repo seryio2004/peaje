@@ -20,10 +20,11 @@ export type PhraseGroup = {
  * FAQPage JSON-LD and links back to the playable game. Works without JavaScript.
  * The editorial text is passed in by each game: it must not be shared.
  */
-export default function PhraseListPage({ game, page, kicker, title, intro, editorial, groups, faqs }: {
+export default function PhraseListPage({ game, page, playHref, kicker, title, intro, editorial, groups, faqs }: {
   game: GameMeta;
   /** Slug of the content page as declared in meta.contentPages. */
   page: string;
+  playHref?: string;
   kicker: string;
   title: string;
   intro: ReactNode;
@@ -33,12 +34,14 @@ export default function PhraseListPage({ game, page, kicker, title, intro, edito
   faqs: readonly { question: string; answer: string }[];
 }) {
   const path = contentPagePath(game.slug, page);
+  const href = playHref ?? gamePath(game.slug);
+  const playLabel = playHref ? "Jugar con esta lista" : `Jugar a ${game.name}`;
   return <main className="content-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData(path, faqs)) }} />
     <div className="content-shell">
       <PageHero path={path} kicker={kicker} title={title}>
         {intro}
-        <Link prefetch={false} className="primary-button" href={gamePath(game.slug)}>Jugar a {game.name}</Link>
+        <Link prefetch={false} className="primary-button" href={href}>{playLabel}</Link>
       </PageHero>
       <nav aria-label="Tonos de la lista"><ul className={styles.jump}>
         {groups.map(group => <li key={group.id}><a href={`#${group.id}`}>{group.title}</a></li>)}
@@ -65,7 +68,7 @@ export default function PhraseListPage({ game, page, kicker, title, intro, edito
         <div className="content-heading"><p className="content-kicker">Sin copiar nada</p><h2 id="jugar-ahora">Mejor, que las saque el móvil</h2></div>
         <p className={styles.groupLead}>En la página del juego estas mismas tarjetas salen de una en una, barajadas y sin repetir, con el tono que elijáis.</p>
         <div className={styles.cta}>
-          <Link prefetch={false} className="primary-button" href={gamePath(game.slug)}>Jugar a {game.name}</Link>
+          <Link prefetch={false} className="primary-button" href={href}>{playLabel}</Link>
           <Link prefetch={false} className="secondary-button" href="/juegos">Ver todos los juegos</Link>
         </div>
       </section>

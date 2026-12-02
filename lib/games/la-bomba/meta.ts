@@ -13,10 +13,10 @@ export const meta: GameMeta = {
   symbol: "✹",
   related: ["palabras-prohibidas", "el-impostor", "mayor-o-menor"],
   seo: {
-    title: "La bomba: juego de categorías con temporizador",
-    description: "Juega a La bomba con un solo móvil: sale una categoría, suena el tic-tac y nadie sabe cuándo explota. 90 categorías, vidas o puntos y reglas claras.",
-    h1: "La bomba: categorías a contrarreloj pasando el móvil",
-    kicker: "De 3 a 12+ jugadores · 5–15 min",
+    title: "La bomba, juego de palabras contrarreloj",
+    description: "Juega gratis a La bomba, juego de palabras online con un solo móvil: categorías en tres tonos, temporizador oculto y vidas o puntos sin registro.",
+    h1: "La bomba, el juego de pasar el móvil",
+    kicker: "De 3 a 12+ jugadores · Gratis · Temporizador oculto",
   },
   contentPages: [{
     slug: "categorias",

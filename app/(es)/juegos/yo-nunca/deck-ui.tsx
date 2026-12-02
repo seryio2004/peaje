@@ -87,8 +87,8 @@ export function ToneChooser({ pool, value, onChange, legend = "Tono" }: { pool: 
 export function PhraseCard({ label, tone, children, hint }: { label: string; tone?: GameTone; children: ReactNode; hint?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { ref.current?.focus({ preventScroll: false }); }, []);
-  return <div className={styles.card} ref={ref} tabIndex={-1} role="group" aria-roledescription="tarjeta" aria-label={label}>
-    <div className={styles.cardTop} aria-hidden="true"><span>{label}</span>{tone && <span>{TONE_LABELS[tone]}</span>}</div>
+  return <div className={`gs-cardface ${styles.card}`} ref={ref} tabIndex={-1} role="group" aria-roledescription="tarjeta" aria-label={label}>
+    <div className={`gs-label ${styles.cardTop}`} aria-hidden="true"><span>{label}</span>{tone && <span>{TONE_LABELS[tone]}</span>}</div>
     <div aria-live="polite" aria-atomic="true">{children}</div>
     {hint && <p className={styles.cardHint}>{hint}</p>}
   </div>;
@@ -136,7 +136,7 @@ export function Ranking({ ranked, unit, detail }: { ranked: readonly RankedPlaye
 
 /** Labelled checkbox used for optional features (scoreboard, ranking). */
 export function Toggle({ checked, onChange, children }: { checked: boolean; onChange: (checked: boolean) => void; children: ReactNode }) {
-  return <label className={styles.toggle}><input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} />{children}</label>;
+  return <label className="gs-toggle"><input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} />{children}</label>;
 }
 
 /** «Cambiar el tono» during the game, without losing the session memory. */
@@ -145,10 +145,10 @@ export function ToneSwitcher({ pool, deck }: { pool: readonly TonedCard[]; deck:
   const id = useId();
   if (!deck.deck) return null;
   return <div>
-    <button type="button" className={`secondary-button ${styles.small}`} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+    <button type="button" className="secondary-button gs-small" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
       {open ? "Cerrar" : "Cambiar el tono"}
     </button>
-    {open && <div id={id} className={styles.panel} style={{ marginTop: 10 }}>
+    {open && <div id={id} className={`gs-panel ${styles.drawer}`}>
       <ToneChooser pool={pool} value={deck.deck.tones} onChange={deck.setTones} legend="Tono de las próximas tarjetas" />
     </div>}
   </div>;

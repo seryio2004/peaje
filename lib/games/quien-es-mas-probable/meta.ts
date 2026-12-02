@@ -13,10 +13,10 @@ export const meta: GameMeta = {
   symbol: "★",
   related: ["yo-nunca", "verdad-o-reto", "que-prefieres"],
   seo: {
-    title: "¿Quién es más probable? Juego online en grupo",
-    description: "Juega a ¿Quién es más probable? con un móvil: 180 preguntas en tres tonos, cuenta atrás para señalar a la vez y ranking opcional de la persona más señalada.",
-    h1: "¿Quién es más probable? Cuenta atrás, dedo y ranking",
-    kicker: "De 3 a 12+ jugadores · 10–25 min",
+    title: "¿Quién es más probable? Juego online",
+    description: "Juega gratis a ¿Quién es más probable? online con un solo móvil: 180 preguntas en tres tonos, cuenta atrás para señalar a la vez y ranking opcional.",
+    h1: "Juega a ¿Quién es más probable? con amigos",
+    kicker: "De 3 a 12+ jugadores · Gratis · Un solo móvil",
   },
   contentPages: [{
     slug: "preguntas",

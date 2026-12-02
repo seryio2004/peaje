@@ -41,11 +41,37 @@ export function useCountdown(durationMs: number, { onEnd }: { onEnd?: () => void
   return { remaining, running, start, pause, reset };
 }
 
-/** Seconds left, announced to screen readers only every 10 s and in the last 5 s. */
-export function CountdownDisplay({ remaining, urgentBelowMs = 10_000, label = "Tiempo restante" }: { remaining: number; urgentBelowMs?: number; label?: string }) {
+type CountdownDisplayProps = {
+  remaining: number;
+  urgentBelowMs?: number;
+  label?: string;
+  announceEvery?: number;
+  className?: string;
+  showUnit?: boolean;
+  finishedText?: string;
+};
+
+/** Announces at the configured interval and throughout the final 5 seconds. */
+export function CountdownDisplay({
+  remaining,
+  urgentBelowMs = 10_000,
+  label = "Tiempo restante",
+  announceEvery = 10,
+  className = "gs-timer",
+  showUnit = true,
+  finishedText,
+}: CountdownDisplayProps) {
   const seconds = Math.ceil(remaining / 1000);
-  const announce = seconds <= 5 || seconds % 10 === 0;
-  return <div className="gs-timer" data-urgent={remaining > 0 && remaining <= urgentBelowMs} role="timer" aria-label={label} aria-live={announce ? "polite" : "off"}>
-    {seconds}<small>s</small>
+  const finished = finishedText !== undefined;
+  const announce = !finished && (seconds <= 5 || seconds % announceEvery === 0);
+  return <div
+    className={className}
+    data-urgent={remaining > 0 && remaining <= urgentBelowMs}
+    role="timer"
+    aria-label={label}
+    aria-live={announce ? "polite" : "off"}
+    aria-atomic={announceEvery === 1 || undefined}
+  >
+    {finishedText ?? seconds}{showUnit && !finished && <small>s</small>}
   </div>;
 }

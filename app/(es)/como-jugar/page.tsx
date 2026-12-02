@@ -10,11 +10,12 @@ export default function RulesPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/como-jugar" kicker="Guía completa" title="Cómo jugar a El Peaje">
+        <PageHero path="/como-jugar" kicker="Reglas de cartas · Guía completa" title="Cómo jugar a El Peaje paso a paso">
           <p>
-            El objetivo es superar una ruta de predicciones sobre una baraja
-            francesa. Los aciertos te acercan al final; los fallos te hacen
-            retroceder y pueden obligarte a cruzar un peaje.
+            Aprende cómo jugar a El Peaje con las reglas de cartas paso a paso:
+            predice sobre una baraja francesa de 52 cartas, avanza por la ruta al
+            acertar, retrocede al fallar y repasa cómo funcionan los peajes y
+            cuándo termina la partida.
           </p>
           <Link prefetch={false} className="primary-button" href="/jugar">Empezar una partida</Link>
         </PageHero>
@@ -60,7 +61,7 @@ export default function RulesPage() {
           </div>
           <div className="content-prose">
             <p>Cada persona juega su propia partida, con sus cartas, posición, fallos y peajes. La web verifica la respuesta al pulsar una opción.</p>
-            <p>Mientras aciertas, sigues con tu ruta. Al fallar, tu estado queda guardado —incluida la carta revelada— y el turno pasa a la otra persona. Cuando vuelva tu turno, retomarás exactamente esa partida.</p>
+            <p>Mientras aciertas, sigues con tu ruta. Al fallar, tu estado queda guardado (incluida la carta revelada) y el turno pasa a la otra persona. Cuando vuelva tu turno, retomarás exactamente esa partida.</p>
           </div>
         </section>
 

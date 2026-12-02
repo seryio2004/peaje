@@ -1,7 +1,7 @@
 export const RULES = [
   {
     number: "01",
-    title: "Descubre la referencia",
+    title: "Mira la referencia",
     text: "La partida comienza con una carta visible. Esa carta será la primera referencia para decidir qué aparecerá después.",
   },
   {
@@ -90,7 +90,7 @@ export const DIFFICULTIES = [
 
 export const FAQS = [
   { question: "¿Funciona en móvil y en ordenador?", answer: "El Peaje se juega desde un navegador actual en ambos dispositivos. La interfaz ajusta el tablero y los controles al tamaño y la orientación. Para una partida en grupo compartid una pantalla; abrir el mismo enlace en dos móviles crea partidas independientes." },
-  { question: "¿Hace falta conexión durante toda la partida?", answer: "Necesitas conexión para abrir la web y descargar sus recursos. Las decisiones y el mazo se gestionan en el navegador, pero no hay un modo offline instalado ni se garantiza que todos los recursos sigan disponibles sin conexión." },
+  { question: "¿Hace falta conexión durante toda la partida?", answer: "Necesitas conexión la primera vez para abrir la web y guardar los recursos de los juegos en la caché del navegador. Una vez cargada, las cartas y las decisiones se gestionan en tu móvil aunque falle la cobertura; puedes borrar esa caché desde los ajustes del navegador." },
   { question: "¿Un fallo en la primera pregunta cambia la carta de referencia?", answer: "No. La primera pregunta sigue comparando con la carta inicial. La carta fallada queda visible en la posición del tablero y sale del mazo, pero no sustituye esa referencia." },
   { question: "¿Un peaje consume una carta?", answer: "No. Confirmarlo cambia la posición y permite continuar. Cada respuesta que revela una carta sí reduce el mazo, incluso si fallas o repites una pregunta." },
   { question: "¿Cómo se calcula el resultado por puntos?", answer: "Se suma un punto por fallo y dos por cada cruce de peaje, incluyendo los de retroceso. Cuatro fallos y tres peajes son diez puntos. Compara resultados de la misma dificultad y distingue las rutas completadas de las partidas que agotan el mazo." },
@@ -137,7 +137,7 @@ export const FAQS = [
   },
   {
     question: "¿Cómo se juega a La patata?",
-    answer: "Elegid entre 3 y 8 jugadores y repartíos los números. Empieza el jugador 1. Aproximadamente el 40 % de las cartas permite pasar el móvil si aciertas; no se indican antes de responder. Puedes elegir a cualquier otra persona o quedártelo. Al fallar, retrocedes según las reglas habituales y mantienes el móvil. Cumple los peajes antes de cederlo. Normal tiene el recorrido difícil habitual; Difícil añade par o impar antes del palo exacto.",
+    answer: "Elegid entre 3 y 8 jugadores y repartíos los números. Empieza el jugador 1. Al empezar se eligen al azar 20 de las 51 cartas del mazo que permiten pasar el móvil si aciertas; no se indican antes de responder. Puedes elegir a cualquier otra persona o quedártelo. Al fallar, retrocedes según las reglas habituales y mantienes el móvil. Cumple los peajes antes de cederlo. Normal tiene el recorrido difícil habitual; Difícil añade par o impar antes del palo exacto.",
   },
   {
     question: "¿Las figuras y el as cuentan como pares o impares?",

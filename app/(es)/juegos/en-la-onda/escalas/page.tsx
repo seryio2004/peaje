@@ -33,8 +33,8 @@ export default function EscalasPage() {
   return <main className="content-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData(PATH, FAQS)) }} />
     <div className="content-shell">
-      <PageHero path={PATH} kicker={`En la onda · ${ESCALAS.length} escalas`} title="Escalas para jugar a En la onda">
-        <p>Estas son las {ESCALAS.length} escalas originales que usa En la onda, ordenadas por tono. Cada una va de un extremo a otro con una gradación clara, para que quien da la pista tenga margen y el grupo, algo que discutir. En la versión del móvil salen barajadas, sin repetir, con un objetivo secreto distinto cada vez.</p>
+      <PageHero path={PATH} kicker={`${ESCALAS.length} escalas originales · Con ejemplos de pistas`} title={`${ESCALAS.length} escalas para jugar a En la onda`}>
+        <p>Lista de {ESCALAS.length} escalas para jugar a En la onda con pares de extremos ordenados por tono y ejemplos reales de pistas (como «Infravalorado ↔ Sobrevalorado» o «Cringe ↔ Aura»). Sirven para jugar dibujando la escala en papel o en el modo online con diana secreta y un solo móvil.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/en-la-onda">Jugar a En la onda</Link>
       </PageHero>
 

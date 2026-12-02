@@ -11,8 +11,8 @@ export default function GamesIndexPage() {
     <main className="content-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(gameListStructuredData("/juegos")) }} />
       <div className="content-shell">
-        <PageHero path="/juegos" kicker="Catálogo" title="Juegos para previas y quedadas">
-          <p>Todos los juegos del sitio, con cuántas personas admiten, cuánto duran y qué ambiente tienen. Filtra por jugadores o por tono y entra en cada uno para ver las reglas, consejos y dudas frecuentes. Si no sabes por dónde empezar, el <Link prefetch={false} href="/">recomendador de la portada</Link> elige por ti.</p>
+        <PageHero path="/juegos" kicker="Catálogo · Gratis · Un solo móvil" title="Todos los juegos para quedadas con amigos">
+          <p>Aquí tienes todos los juegos para quedadas con amigos en casa, gratis y sin registro. Son juegos de grupo con un solo móvil que puedes filtrar por número de jugadores y ambiente; si también quieres ajustar el tiempo o si os conocéis, el <Link prefetch={false} href="/">recomendador de la portada</Link> te propone tres.</p>
         </PageHero>
         <section className="content-section" aria-label="Lista de juegos">
           <GameFilter />

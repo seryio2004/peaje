@@ -13,15 +13,15 @@ const dares = (tone: string) => RETOS.filter(card => card.tono === tone).map(car
 const group = (tone: string) => [{ title: "Verdades", items: truths(tone) }, { title: "Retos", items: dares(tone) }];
 
 const FAQS = [
-  { question: "¿Qué preguntas de verdad son buenas para Verdad o reto?", answer: "Las que piden una anécdota en lugar de un secreto: el peor regalo, la excusa más mala, la palabra que pronunciaste mal durante años. Se contestan con una historia, no con un sí o un no." },
+  { question: "¿Qué preguntas de verdad son buenas para Verdad o reto?", answer: "Las que piden una anécdota en lugar de un secreto: tu primer nombre de usuario en internet, la captura más random que guardas o tu opinión impopular sobre comida. Se contestan con una historia, no con un sí o un no." },
   { question: "¿Qué retos son adecuados para hacer en casa?", answer: "Los que duran menos de un minuto, se hacen sin moverse del salón y no necesitan material: imitaciones, mímica, voces, anuncios inventados o pequeñas actuaciones." },
   { question: "¿Hay retos que impliquen tocar a alguien o escribir a otras personas?", answer: "No. Ningún reto de la lista obliga a contacto físico, a salir de casa, a gastar dinero ni a llamar o escribir a nadie que no esté jugando." },
   { question: "¿Cómo se sortea a quién le toca sin móvil?", answer: "Con papelitos en un vaso o una taza: cada nombre sale una vez y no se devuelve hasta que han salido todos. Es lo mismo que hace el sorteo del juego online." },
 ];
 
 export default function VerdadORetoListaPage() {
-  return <PhraseListPage game={meta} page="preguntas-y-retos" kicker={`${VERDADES.length} verdades y ${RETOS.length} retos`} title="Preguntas y retos para Verdad o reto"
-    intro={<p>Verdad o reto vive de dos cosas: preguntas que den ganas de contestar y retos que den más risa que miedo. Aquí tenéis {VERDADES.length} verdades y {RETOS.length} retos originales, separados por tono, todos pensados para hacerse en un salón y en menos de un minuto.</p>}
+  return <PhraseListPage game={meta} page="preguntas-y-retos" kicker={`${VERDADES.length + RETOS.length} ideas originales · Para amigos y en pareja`} title={`${VERDADES.length} preguntas y ${RETOS.length} retos para Verdad o reto`}
+    intro={<p>Aquí tienes {VERDADES.length} preguntas de Verdad o reto y {RETOS.length} retos divertidos originales para jugar con amigos o en pareja. Están separados en tres tonos (tranquilo, risas y atrevido) y todos los retos duran menos de un minuto y se cumplen en el salón, sin material ni mensajes a terceros.</p>}
     editorial={<section className="content-section" aria-labelledby="nuestras-reglas">
       <div className="content-heading"><p className="content-kicker">Lo que no vas a encontrar aquí</p><h2 id="nuestras-reglas">Las reglas con las que están escritas</h2></div>
       <div className={styles.prose}>
@@ -35,9 +35,9 @@ export default function VerdadORetoListaPage() {
       </div>
     </section>}
     groups={[
-      { id: "tranquilas", title: "Verdades y retos tranquilos", lead: "Para empezar o para grupos que se acaban de conocer: preguntas sobre gustos y costumbres, y retos de ingenio que se hacen sentado.", lists: group("tranquilo") },
-      { id: "risas", title: "Verdades y retos de risas", lead: "Torpezas, letras de canciones inventadas e imitaciones. El objetivo es que se ría también quien cumple el reto.", lists: group("risas") },
-      { id: "atrevidas", title: "Verdades y retos atrevidos", lead: "Citas, ex, ligoteo y mensajes con doble intención. Sugerente como mucho y nunca explícito; solo si todo el grupo está cómodo.", lists: group("atrevido") },
+      { id: "tranquilas", title: "Preguntas y retos tranquilos para empezar o en pareja", lead: "Para empezar, jugar en pareja o romper el hielo: preguntas sobre gustos y costumbres, y retos de ingenio que se hacen sentado.", lists: group("tranquilo") },
+      { id: "risas", title: "Preguntas y retos divertidos para amigos", lead: "Torpezas, imitaciones de la mesa, teletienda con un cojín y gestos de NPC para el salón. El objetivo es que se ría también quien cumple el reto.", lists: group("risas") },
+      { id: "atrevidas", title: "Preguntas y retos atrevidos de citas y ligoteo", lead: "Citas, ex, ligoteo y mensajes con doble intención. Sugerente como mucho y nunca explícito; solo si todo el grupo está cómodo.", lists: group("atrevido") },
     ]}
     faqs={FAQS} />;
 }

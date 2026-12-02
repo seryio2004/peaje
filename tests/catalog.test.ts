@@ -7,7 +7,7 @@ const BANNED = /alcohol|beber|bebid|trago|chupito|cerveza|borrach|drink|trink|bo
 const titleOf = (title: string) => title.includes("El Peaje") ? title : title + " | El Peaje";
 
 test("the catalog has the planned games with valid, unique metadata", () => {
-  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo"]);
+  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo", "amigo-invisible"]);
   assert.equal(GAMES.find(game => game.slug === "el-peaje")?.status, "playable");
   const titles = new Set<string>(), descriptions = new Set<string>(), h1s = new Set<string>();
   for (const game of GAMES) {

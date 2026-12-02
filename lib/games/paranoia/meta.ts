@@ -13,10 +13,10 @@ export const meta: GameMeta = {
   symbol: "?",
   related: ["quien-es-mas-probable", "yo-nunca", "verdad-o-reto"],
   seo: {
-    title: "Paranoia: el juego de la pregunta secreta",
-    description: "Juega a Paranoia con un solo móvil: 150 preguntas secretas, un nombre dicho en voz alta y una moneda que decide si el grupo se entera. Con comodines.",
-    h1: "Paranoia: ¿por qué ha dicho tu nombre?",
-    kicker: "De 3 a 12+ jugadores · 10–30 min",
+    title: "Paranoia, juego online de preguntas secretas",
+    description: "Juega gratis a Paranoia, el juego online de preguntas secretas con un solo móvil: 150 preguntas, un nombre en voz alta y moneda para saber si se revela.",
+    h1: "Juega a Paranoia con preguntas secretas",
+    kicker: "Pregunta secreta y moneda · De 3 a 12+ · Gratis",
   },
   contentPages: [{
     slug: "preguntas",

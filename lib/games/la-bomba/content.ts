@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "La bomba es un juego rápido de categorías con una mecha oculta. Sale una categoría, quien tiene el móvil dice una palabra que encaje y lo pasa. El tic-tac se acelera, pero nadie sabe cuánto queda: cuando explota, pierde quien lo tenga en la mano. Una ronda dura menos de un minuto y se aprende en diez segundos.",
+  intro: "La bomba es un juego de palabras online contrarreloj para pasar un solo móvil en grupo, gratis y sin registro. Sale una categoría en pantalla, quien tiene el teléfono dice una palabra que encaje y lo pasa a su izquierda antes de que explote el temporizador oculto. El tic-tac acelera, nadie sabe cuánto queda y pierde una vida quien tenga el móvil al sonar la explosión.",
   setup: [
     "Sentaos en corro, lo bastante cerca para pasaros el móvil en la mano sin levantaros.",
     "Escribid los nombres (tres como mínimo), elegid el tipo de categorías y la mecha: corta, normal o larga.",
@@ -26,10 +26,9 @@ export const content: GameContent = {
     { title: "Por parejas", text: "Con grupos grandes, jugad por parejas que comparten vidas: cualquiera de los dos puede responder cuando el móvil llega a la pareja." },
   ],
   faqs: [
-    { question: "¿Cuánto dura cada ronda de La bomba?", answer: "Depende de la mecha que elijáis: corta (10 a 30 segundos), normal (20 a 60) o larga (40 a 90). Dentro de ese rango, el momento exacto es al azar y no aparece en la pantalla." },
-    { question: "¿Se puede saber cuándo va a explotar?", answer: "No. El tic-tac se acelera solo según el tiempo que lleva encendida, igual en todas las rondas, así que no da pistas sobre el momento real de la explosión." },
-    { question: "¿Qué pasa si alguien dice una palabra que no vale?", answer: "El grupo decide en el momento. Si no vale, esa persona tiene que decir otra antes de pasar el móvil, y la mecha sigue corriendo." },
-    { question: "¿Se puede jugar sin sonido?", answer: "Sí. Desactivad el sonido en los ajustes: la explosión se ve porque la pantalla entera cambia a rojo y, en los móviles que lo permiten, vibra." },
-    { question: "¿Cuántos jugadores hacen falta?", answer: "Tres como mínimo. Con más de diez, el móvil tarda en volver a cada persona; podéis jugar por parejas o hacer dos corros." },
+    { question: "¿Cómo funciona el temporizador oculto de La bomba online?", answer: "Elegís mecha corta (10 a 30 segundos), normal (20 a 60) o larga (40 a 90). El momento exacto es al azar, no aparece en pantalla y el tic-tac se acelera solo por el tiempo transcurrido, así que no da pistas." },
+    { question: "¿Qué pasa si alguien repite o dice una palabra que no encaja en la categoría?", answer: "El grupo decide al instante. Si no vale o ya se ha dicho, esa persona tiene que decir otra antes de pasar el móvil mientras la mecha sigue corriendo." },
+    { question: "¿Se puede jugar a pasar la bomba sin sonido?", answer: "Sí. Si desactiváis el sonido en los ajustes, la explosión se nota igual porque toda la pantalla se pone roja y el móvil vibra si el navegador lo permite." },
+    { question: "¿Cuántos jugadores hacen falta y cuántas categorías hay?", answer: "Tres como mínimo y sin límite superior; con más de diez podéis jugar por parejas o hacer dos corros. Trae 90 categorías en tres tonos y no pide registro." },
   ],
 };

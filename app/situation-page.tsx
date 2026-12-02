@@ -13,7 +13,11 @@ export function situationMetadata(slug: SituationSlug) {
 export default function SituationPage({ slug }: { slug: SituationSlug }) {
   const situation = getSituation(slug);
   const path = situationPath(slug);
-  const picks = situation.picks.map(pick => ({ ...pick, game: getGame(pick.slug) }));
+  const picks = situation.picks.map(pick => {
+    const game = getGame(pick.slug);
+    const packHref = pick.pack ? `${gamePath(game.slug)}/?pack=${pick.pack}` : null;
+    return { ...pick, game, packHref };
+  });
   const lists = picks.flatMap(({ game }) => (game.contentPages ?? []).map(page => ({ href: contentPagePath(game.slug, page.slug), label: `${page.label} (${game.name})` })));
   const itemList = { "@type": "ItemList", "@id": siteUrl(path) + "#games", url: siteUrl(path), name: situation.h1,
     itemListElement: picks.map(({ game }, index) => ({ "@type": "ListItem", position: index + 1, name: game.name, url: siteUrl(gamePath(game.slug)) })) };
@@ -33,11 +37,11 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
 
       <section className="content-section" id="seleccion" aria-labelledby="seleccion-title">
         <div className="content-heading"><p className="content-kicker">La selección</p><h2 id="seleccion-title">Los juegos que mejor funcionan</h2></div>
-        <div className="variants-grid mode-detail-grid">{picks.map(({ game, why }) => <article key={game.slug}>
-          <h3><Link prefetch={false} href={gamePath(game.slug)}>{game.name}</Link></h3>
+        <div className="variants-grid mode-detail-grid">{picks.map(({ game, why, packHref }) => <article key={game.slug}>
+          <h3><Link prefetch={false} href={packHref ?? gamePath(game.slug)}>{game.name}</Link></h3>
           <p>{why}</p>
           <GameFacts game={game} />
-          <p><Link prefetch={false} className="secondary-button" href={playHref(game)}>Jugar a {game.name}</Link></p>
+          <p><Link prefetch={false} className="secondary-button" href={packHref ?? playHref(game)}>Jugar a {game.name}</Link></p>
         </article>)}</div>
       </section>
 

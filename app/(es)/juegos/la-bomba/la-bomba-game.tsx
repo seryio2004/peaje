@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
+import GameEnd from "../../../games-shared/game-end";
 import { createDrawPile, createRng, draw, randomSeed, type DrawPile, type Rng } from "@/lib/games/shared/random";
 import { GAME_TONES, TONE_LABELS, type GameTone } from "@/lib/games/types";
-import { CATEGORIAS_BOMBA } from "@/lib/games/la-bomba/data/categorias";
 import {
-  bombStandings, categoryPool, createBombMatch, DEFAULT_FUSE, drawFuseMs, explode, FUSE_RANGES, isActive, LIFE_OPTIONS,
+  BOMB_PACKS, bombStandings, categoryPool, createBombMatch, DEFAULT_FUSE, drawFuseMs, explode, FUSE_RANGES, isActive, LIFE_OPTIONS,
   ROUND_OPTIONS, tickInterval, type BombCategory, type BombMatch, type PenaltyMode,
 } from "@/lib/games/la-bomba/logic";
-import { boom, tick, unlockAudio, vibrate } from "./sound";
+import { bombExplosion, bombTick, unlockAudio, vibrate } from "../../../games-shared/sound";
+import { PackSelector, useContentPack } from "../yo-nunca/pack-selector";
 import styles from "./la-bomba.module.css";
 
 type Phase = "setup" | "ready" | "running" | "boom" | "final";
@@ -20,7 +21,7 @@ const MODES: { value: string; mode: PenaltyMode; amount: number; label: string }
 const countLabel = (value: number, one: string, many: string) => `${value} ${value === 1 ? one : many}`;
 
 function Scores({ match }: { match: BombMatch }) {
-  return <ul className={styles.scores} aria-label="Marcador">
+  return <ul className="gs-scoreline" aria-label="Marcador">
     {match.players.map((name, index) => <li key={name} data-out={!isActive(match, index)}>
       {name} <strong>{match.mode === "vidas" ? "♥".repeat(match.counts[index]) || "fuera" : match.counts[index]}</strong>
       <span className="sr-only">: {match.mode === "vidas" ? countLabel(match.counts[index], "vida", "vidas") : countLabel(match.counts[index], "explosión", "explosiones")}</span>
@@ -32,6 +33,7 @@ export default function LaBombaGame() {
   const rngRef = useRef<Rng | null>(null);
   const rng = () => (rngRef.current ??= createRng(randomSeed()));
   const { players, setPlayers, ready } = usePlayerList();
+  const [pack, setPack, packReady] = useContentPack();
   const [tones, setTones] = useState<GameTone[]>(["tranquilo", "risas"]);
   const [fuseId, setFuseId] = useState(DEFAULT_FUSE.id);
   const [modeValue, setModeValue] = useState(MODES[1].value);
@@ -50,7 +52,7 @@ export default function LaBombaGame() {
   useEffect(() => { stageRef.current?.focus(); }, [phase]);
 
   const nextCategory = (current: DrawPile<BombCategory> | null) => {
-    const result = draw(current ?? createDrawPile(categoryPool(CATEGORIAS_BOMBA, tones), rng()), rng());
+    const result = draw(current ?? createDrawPile(categoryPool(BOMB_PACKS[pack], tones), rng()), rng());
     setPile(result.pile);
     setCategory(result.item);
   };
@@ -73,12 +75,12 @@ export default function LaBombaGame() {
       const now = performance.now();
       if (now >= fuse.explodeAt) {
         fuseRef.current = null;
-        if (soundRef.current) boom();
+        if (soundRef.current) bombExplosion();
         vibrate([400, 100, 400]);
         setPhase("boom");
         return;
       }
-      if (soundRef.current) tick();
+      if (soundRef.current) bombTick();
       setBeat(previous => (previous === "a" ? "b" : "a"));
       timeout = window.setTimeout(step, Math.min(tickInterval(now - fuse.start, fuse.rangeMax), fuse.explodeAt - now));
     };
@@ -118,27 +120,28 @@ export default function LaBombaGame() {
     const option = MODES.find(candidate => candidate.value === modeValue);
     return <div className={styles.game}>
       {ready && <PlayerListEditor players={players} onChange={setPlayers} min={3} />}
-      <div className={styles.settings}>
-        <fieldset className={styles.fieldset}>
+      <div className="gs-settings">
+        <fieldset className="gs-field">
           <legend>Categorías</legend>
           <div className="rec-options">{GAME_TONES.map(tone => <label className="rec-chip" key={tone}>
             <input type="checkbox" checked={tones.includes(tone)} onChange={event => setTones(event.target.checked ? [...tones, tone] : tones.filter(other => other !== tone))} /><span>{TONE_LABELS[tone]}</span>
           </label>)}</div>
         </fieldset>
-        <label className={styles.fieldset}><span className="rec-label">Mecha</span>
-          <select className={styles.select} value={fuseId} onChange={event => setFuseId(event.target.value)}>
+        <PackSelector value={pack} onChange={setPack} />
+        <label className="gs-field"><span className="rec-label">Mecha</span>
+          <select className="gs-select" value={fuseId} onChange={event => setFuseId(event.target.value)}>
             {FUSE_RANGES.map(range => <option key={range.id} value={range.id}>{range.label}</option>)}
           </select>
         </label>
-        <label className={styles.fieldset}><span className="rec-label">Partida</span>
-          <select className={styles.select} value={modeValue} onChange={event => setModeValue(event.target.value)}>
+        <label className="gs-field"><span className="rec-label">Partida</span>
+          <select className="gs-select" value={modeValue} onChange={event => setModeValue(event.target.value)}>
             {MODES.map(mode => <option key={mode.value} value={mode.value}>{mode.label}</option>)}
           </select>
         </label>
       </div>
-      <label className={styles.toggle}><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} /> Sonido (tic-tac y explosión)</label>
-      <p className={styles.note}>{option?.mode === "vidas" ? "Quien explota pierde una vida; con cero, sale. Gana la última persona en pie." : "Cada explosión suma un punto negativo. Tras las rondas, gana quien tenga menos."} El tiempo real de la mecha no se muestra en ningún sitio.</p>
-      <button type="button" className="primary-button" disabled={!ready || players.length < 3} onClick={start}>Empezar partida</button>
+      <label className="gs-toggle"><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} /> Sonido (tic-tac y explosión)</label>
+      <p className="gs-note">{option?.mode === "vidas" ? "Quien explota pierde una vida; con cero, sale. Gana la última persona en pie." : "Cada explosión suma un punto negativo. Tras las rondas, gana quien tenga menos."} El tiempo real de la mecha no se muestra en ningún sitio.</p>
+      <button type="button" className="primary-button" disabled={!ready || !packReady || players.length < 3} onClick={start}>Empezar partida</button>
     </div>;
   }
 
@@ -147,25 +150,26 @@ export default function LaBombaGame() {
   if (phase === "final") {
     const winners = match.winners.map(index => match.players[index]);
     return <div className={styles.game}>
-      <div className={styles.stage} ref={stageRef} tabIndex={-1} aria-live="polite">
-        <p className={styles.label}>Fin de la partida</p>
+      <div className={`gs-screen ${styles.stage}`} ref={stageRef} tabIndex={-1} aria-live="polite">
+        <p className="gs-label">Fin de la partida</p>
         <p className={styles.category}>{winners.length === 1 ? `¡Gana ${winners[0]}!` : `Empate: ${winners.join(", ")}`}</p>
-        {message && <p className={styles.note}>{message}</p>}
-        <ol className="gs-steps">{bombStandings(match).map(row => <li key={row.name}>{row.name}: {match.mode === "vidas" ? countLabel(row.count, "vida", "vidas") : countLabel(row.count, "explosión", "explosiones")}</li>)}</ol>
+        {message && <p className="gs-note">{message}</p>}
+        <ol className={`gs-steps ${styles.standings}`}>{bombStandings(match).map(row => <li key={row.name}>{row.name}: {match.mode === "vidas" ? countLabel(row.count, "vida", "vidas") : countLabel(row.count, "explosión", "explosiones")}</li>)}</ol>
         <div className="gs-button-row">
           <button type="button" className="secondary-button" onClick={() => setPhase("setup")}>Cambiar ajustes</button>
           <button type="button" className="primary-button" onClick={start}>Revancha</button>
         </div>
       </div>
+      <GameEnd game="la-bomba" players={match.players.length} tones={tones} />
     </div>;
   }
 
   const starter = match.players[match.starter];
 
   if (phase === "boom") return <div className={styles.game}>
-    <div className={styles.stage} data-state="boom" ref={stageRef} tabIndex={-1} role="alert">
+    <div className={`gs-screen ${styles.stage}`} data-state="boom" ref={stageRef} tabIndex={-1} role="alert">
       <p className={styles.boomText}>¡BUM!</p>
-      <p className={styles.label}>La bomba ha explotado</p>
+      <p className="gs-label">La bomba ha explotado</p>
       <p><strong>¿Quién tenía el móvil en la mano?</strong></p>
       <div className={styles.who}>
         {match.players.map((name, index) => isActive(match, index) && <button key={name} type="button" className="secondary-button" onClick={() => blame(index)}>{name}</button>)}
@@ -174,21 +178,21 @@ export default function LaBombaGame() {
   </div>;
 
   if (phase === "running") return <div className={styles.game}>
-    <div className={styles.stage} data-state="running" ref={stageRef} tabIndex={-1} aria-live="polite">
-      <p className={styles.label}>Categoría</p>
+    <div className={`gs-screen ${styles.stage}`} data-state="running" ref={stageRef} tabIndex={-1} aria-live="polite">
+      <p className="gs-label">Categoría</p>
       <p className={styles.category}>{category?.texto}</p>
       <div className={styles.bomb} data-beat={beat} aria-hidden="true">✹</div>
       <p>Di una palabra de la categoría y pasa el móvil a tu izquierda.</p>
-      <p className={styles.note}>La mecha está encendida. Nadie sabe cuánto le queda.</p>
+      <p className="gs-note">La mecha está encendida. Nadie sabe cuánto le queda.</p>
     </div>
     <button type="button" className="secondary-button" onClick={cancel}>Anular ronda</button>
   </div>;
 
   return <div className={styles.game}>
     <Scores match={match} />
-    <div className={styles.stage} ref={stageRef} tabIndex={-1} aria-live="polite">
-      {message && <p className={styles.note}>{message}</p>}
-      <p className={styles.label}>Ronda {match.round + 1}{match.mode === "puntos" ? ` de ${match.amount}` : ""} · empieza {starter}</p>
+    <div className={`gs-screen ${styles.stage}`} ref={stageRef} tabIndex={-1} aria-live="polite">
+      {message && <p className="gs-note">{message}</p>}
+      <p className="gs-label">Ronda {match.round + 1}{match.mode === "puntos" ? ` de ${match.amount}` : ""} · empieza {starter}</p>
       <p className={styles.category}>{category?.texto}</p>
       <p className="gs-pass-hint">Sentaos en corro. {starter} enciende la mecha, dice una palabra y pasa el móvil. Sin repetir palabras de la ronda.</p>
       <div className="gs-button-row">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { serializeJsonLd, siteStructuredData } from "@/lib/seo";
 import PrivacyRuntime from "../privacy-runtime";
+import ServiceWorkerRegistration from "../service-worker-registration";
 import { siteConfig } from "@/lib/config";
 import SiteFooter from "../site-footer";
 import SiteHeader from "../site-header";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     "Juegos para previas y quedadas con un solo móvil: El Peaje, El impostor, Yo nunca, Verdad o reto y más, gratis y sin registro.",
   applicationName: "El Peaje",
   category: "games",
+  icons: { apple: "/peaje-192.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
           <PrivacyRuntime />
+          <ServiceWorkerRegistration />
         </div>
       </body>
     </html>

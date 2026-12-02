@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "En la frente es el juego de adivinar con el móvil en la cabeza: tú no ves la palabra y el resto sí. Te la describen, la imitan o la cantan, y tú inclinas el móvil hacia abajo cuando aciertas o hacia arriba para pasar. Hay 400 palabras en 10 packs, desde comida y animales hasta lenguaje de TikTok, piso compartido o primera cita, y el móvil lleva el tiempo y el marcador de cada jugador.",
+  intro: "En la frente es el juego del móvil en la frente online, gratis y sin registro: tú sujetas la pantalla hacia el grupo sin mirarla y los demás te dan pistas describiendo, imitando o cantando. Inclina el móvil hacia abajo cuando aciertes o hacia arriba para pasar. Hay 400 palabras en 10 packs (comida, animales, lenguaje de TikTok, piso compartido, primera cita y más) con temporizador y marcador.",
   setup: [
     "Abrid esta página en un solo móvil, con el volumen y el brillo altos.",
     "Apuntad los nombres de quienes van a jugar (mínimo tres); se recuerdan para la próxima vez.",
@@ -31,11 +31,10 @@ export const content: GameContent = {
     { title: "Pack sorpresa", text: "Marcad todos los packs y no digáis cuál sale: quien adivina no sabe si la palabra es una comida o algo del grupo de WhatsApp, lo que lo hace más difícil." },
   ],
   faqs: [
-    { question: "¿Por qué el iPhone pide permiso para el movimiento?", answer: "Safari en iPhone y iPad no deja que una web lea la inclinación sin tu permiso. Al empezar el primer turno sale el aviso: si aceptas, puedes acertar y pasar inclinando el móvil. Si lo rechazas, se juega igual con los botones de la pantalla; para volver a activarlo hay que recargar la página." },
-    { question: "¿Se guarda o se envía algo del sensor de movimiento?", answer: "No. La inclinación se lee solo mientras dura el turno, se interpreta en tu propio móvil para saber si es acierto o paso y se descarta al momento. No se guarda ni se envía a ningún sitio." },
-    { question: "¿Se puede jugar sin inclinar el móvil?", answer: "Sí. Durante el turno hay siempre dos zonas grandes, «Paso» y «Acierto», que puede tocar quien adivina o alguien del grupo. En un ordenador valen las flechas del teclado: abajo para acierto y arriba para pasar." },
-    { question: "¿Cuánto dura cada turno?", answer: "Lo elegís antes de empezar: 45, 60 o 90 segundos. Un minuto es lo más equilibrado; 45 segundos va bien con grupos grandes para que el turno vuelva antes." },
-    { question: "¿Cuántos jugadores hacen falta?", answer: "Tres como mínimo: una persona adivina y al menos dos dan pistas. No hay máximo; con mucha gente, jugad por parejas o por equipos y sumad los puntos del equipo." },
-    { question: "¿Qué pasa si el móvil marca un acierto que no era?", answer: "Al terminar el turno aparece la lista de palabras con su resultado. Tocad cualquiera para cambiarla de acierto a paso o al revés antes de sumar los puntos al marcador." },
+    { question: "¿Cómo se juega a adivinar la palabra en la frente con el móvil?", answer: "Apuntáis los nombres, elegís uno o varios packs y quien adivina se pone el móvil en la frente con la pantalla hacia el grupo. Los demás dan pistas sin decir la palabra y se inclina abajo para acertar o arriba para pasar. Gratis y sin registro." },
+    { question: "¿Por qué el iPhone pide permiso para el sensor de movimiento?", answer: "Safari en iPhone y iPad exige permiso para leer la inclinación del dispositivo. Si aceptas, puedes marcar aciertos y pases inclinando el móvil; si lo rechazas, se juega igual tocando los botones en pantalla." },
+    { question: "¿Se guarda o se envía algo del sensor de movimiento?", answer: "No. La inclinación se lee solo mientras dura el turno para distinguir acierto y pase y se descarta al instante en tu móvil. Nada se guarda ni se envía a ningún servidor." },
+    { question: "¿Se puede jugar al móvil en la frente sin inclinar la pantalla?", answer: "Sí. Durante todo el turno hay dos botones grandes de «Paso» y «Acierto» en pantalla, y en ordenador funcionan las flechas arriba y abajo del teclado." },
+    { question: "¿Cuántos jugadores hacen falta y cuánto dura cada turno?", answer: "Tres como mínimo y sin máximo (con grupos grandes podéis hacer equipos). Los turnos duran 45, 60 o 90 segundos, y al terminar se puede corregir cualquier palabra antes de sumar puntos." },
   ],
 };

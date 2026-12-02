@@ -13,10 +13,10 @@ export const meta: GameMeta = {
   symbol: "♥",
   related: ["quien-es-mas-probable", "verdad-o-reto", "que-prefieres"],
   seo: {
-    title: "Yo nunca online: frases para jugar en grupo",
-    description: "Juega a Yo nunca con un solo móvil: 240 frases en tres tonos que no se repiten, marcador opcional de «yo sí», reglas, consejos y variantes para grupos.",
-    h1: "Yo nunca: 240 frases en el móvil, sin repetir",
-    kicker: "De 3 a 12+ jugadores · 10–30 min",
+    title: "Yo nunca online con un solo móvil",
+    description: "Juega a Yo nunca online gratis con tus amigos usando un solo móvil: 240 frases en tres tonos sin repetir, marcador opcional de «yo sí» y sin registro.",
+    h1: "Juega a Yo nunca online con tus amigos",
+    kicker: "De 3 a 12+ jugadores · Gratis · Sin registro",
   },
   contentPages: [{
     slug: "frases",

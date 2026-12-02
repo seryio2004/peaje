@@ -19,8 +19,8 @@ const PACK_TIPS: { title: string; text: string }[] = [
 export default function EnLaFrenteWordsPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/en-la-frente/palabras" kicker={`${TOTAL} palabras · ${PACKS.length} packs`} title="Palabras para jugar a En la frente">
-        <p>Estas son las {TOTAL} palabras que reparte nuestro juego de En la frente, escritas para este sitio y agrupadas en {PACKS.length} packs de {PACKS[0].palabras.length}. Hay packs clásicos, como comida o deportes, y otros de lo que se habla ahora: lenguaje de TikTok, el grupo de WhatsApp, el piso compartido o la primera cita. Sirven para jugar con papelitos, para elegir packs antes de empezar o para inspiraros si queréis inventar los vuestros.</p>
+      <PageHero path="/juegos/en-la-frente/palabras" kicker={`${TOTAL} palabras · ${PACKS.length} packs · Papelitos o móvil`} title="Palabras para jugar a adivinar en la frente">
+        <p>Lista de {TOTAL} palabras para adivinar en la frente repartidas en {PACKS.length} packs de {PACKS[0].palabras.length}: temas clásicos (comida, animales, deportes) y actuales (lenguaje de TikTok, grupo de WhatsApp, piso compartido o primera cita). Valen para jugar con papelitos en la frente o gratis con un solo móvil.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/en-la-frente">Jugar con el móvil en la frente</Link>
       </PageHero>
 

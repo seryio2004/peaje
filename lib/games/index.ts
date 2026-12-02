@@ -21,13 +21,14 @@ import { meta as enLaFrente } from "./en-la-frente/meta";
 import { meta as enLaOnda } from "./en-la-onda/meta";
 import { meta as paranoia } from "./paranoia/meta";
 import { meta as dimeloSinDecirmelo } from "./dimelo-sin-decirmelo/meta";
+import { meta as amigoInvisible } from "./amigo-invisible/meta";
 
 export type { GameMeta, GameContent, GameTone, GameDuration, GameStatus, GameContentPage } from "./types";
 export { GAME_TONES, GAME_DURATIONS, TONE_LABELS, DURATION_LABELS } from "./types";
 
 export const GAMES: readonly GameMeta[] = [
   elPeaje, elImpostor, yoNunca, quienEsMasProbable, quePrefieres, verdadOReto, palabrasProhibidas, laBomba, mayorOMenor,
-  tresEnCinco, enLaFrente, enLaOnda, paranoia, dimeloSinDecirmelo,
+  tresEnCinco, enLaFrente, enLaOnda, paranoia, dimeloSinDecirmelo, amigoInvisible,
 ];
 
 export function getGame(slug: string): GameMeta {

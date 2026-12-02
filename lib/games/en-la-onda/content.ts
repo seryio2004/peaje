@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "En la onda va de comprobar si pensáis igual sin decirlo. El móvil enseña una escala entre dos extremos, por ejemplo de «cringe» a «aura», y un punto secreto que solo ve quien da la pista. Esa persona dice una sola cosa en voz alta y el resto mueve la aguja hasta donde cree que está el objetivo. Cuanto más cerca, más puntos. Se juega en cooperativo desde dos personas o por equipos desde cuatro.",
+  intro: "En la onda es un juego de escalas y pistas online gratis, sin registro y con un solo móvil. En cada turno aparece una escala entre dos extremos (como «cringe» y «aura») y un punto secreto que solo ve quien da la pista: esa persona dice una sola cosa en voz alta y el grupo coloca la aguja donde cree que está el objetivo. Se juega en cooperativo desde dos personas o por equipos desde cuatro.",
   setup: [
     "Abrid esta página en un solo móvil y escribid los nombres. El orden de la lista marca a quién le toca dar la pista.",
     "Elegid modo: cooperativo, para sumar entre todos y batir vuestro récord, o por equipos, con los nombres repartidos por orden (A, B, A, B…).",
@@ -25,15 +25,15 @@ export const content: GameContent = {
     { title: "Rival con estrategia", text: "Por equipos, el rival acierta más cuando la aguja se ha quedado en mitad de un debate largo: suele ser señal de que el equipo dudaba hacia un lado." },
   ],
   variants: [
-    { title: "Pista de nombres del grupo", text: "Las pistas solo pueden ser personas presentes. Funciona de maravilla con escalas como «Main character ↔ NPC» o «Organiza el plan ↔ Aparece y ya», siempre en buen plan." },
-    { title: "Pista en tres palabras", text: "La pista tiene que ser una frase de tres palabras exactas. Obliga a afinar y da respuestas muy creativas." },
+    { title: "Pista de nombres del grupo", text: "Las pistas solo pueden ser personas presentes. Funciona muy bien con escalas como «Main character ↔ NPC» o «Organiza el plan ↔ Aparece y ya», siempre en buen plan." },
+    { title: "Pista en tres palabras", text: "La pista tiene que ser una frase de tres palabras exactas. Obliga a afinar y saca pistas inesperadas." },
     { title: "Sin móvil a la vista", text: "Para jugar sin pantalla, una persona dibuja la escala en un papel, marca el objetivo tapándolo con la mano y el grupo señala con un boli. Las escalas están en la lista completa." },
   ],
   faqs: [
-    { question: "¿Se puede jugar a En la onda entre dos personas?", answer: "Sí. En el modo cooperativo os turnáis: uno da la pista y el otro mueve la aguja, y sumáis puntos juntos para batir vuestro récord en 5, 8 o 10 rondas." },
-    { question: "¿Cómo se puntúa?", answer: "La diana tiene tres franjas: 4 puntos en el centro, 3 a cada lado y 2 un poco más allá. Si la aguja cae fuera, 0. Por equipos, el rival puede sumar 1 punto acertando si el objetivo está a la izquierda o a la derecha." },
-    { question: "¿Qué tipo de pistas valen?", answer: "Cualquier cosa que se entienda: una comida, un lugar, una situación, un personaje o alguien del grupo. No valen números, porcentajes ni sinónimos de los extremos de la escala." },
-    { question: "¿Puede verse el objetivo mientras el grupo adivina?", answer: "No. La diana solo existe en pantalla mientras la mira quien da la pista. Al tapar, desaparece y no vuelve hasta que el grupo fija la aguja." },
-    { question: "¿Se guarda el récord?", answer: "El récord del grupo se recuerda mientras tengáis la página abierta, para que podáis jugar varias partidas seguidas. No se guarda nada al cerrarla." },
+    { question: "¿Cómo se juega a este juego de la aguja con escalas y pistas?", answer: "Quien da la pista mira el objetivo oculto en secreto, dice una única pista y tapa la diana. El resto mueve la aguja por la escala y fija su respuesta para sumar 4, 3 o 2 puntos según la cercanía. Gratis y con un solo móvil." },
+    { question: "¿Se puede jugar a En la onda entre dos personas?", answer: "Sí. En modo cooperativo os turnáis dando la pista y moviendo la aguja para sumar puntos juntos y batir vuestro récord en 5, 8 o 10 rondas." },
+    { question: "¿Qué pistas valen y cuáles están prohibidas?", answer: "Vale cualquier referencia concreta: una comida, un lugar, una película o alguien del grupo. No valen números, porcentajes ni sinónimos directos de los extremos de la escala." },
+    { question: "¿Puede verse el objetivo mientras el grupo debate?", answer: "No. La diana solo aparece mientras la mira quien da la pista; al tapar desaparece por completo hasta que el grupo fija la aguja." },
+    { question: "¿Cómo funciona la puntuación por equipos?", answer: "Al centro corresponden 4 puntos, 3 a las franjas contiguas y 2 a las exteriores. Además, el equipo rival puede sumar 1 punto si acierta si el objetivo real está a la izquierda o a la derecha de la aguja." },
   ],
 };

@@ -44,16 +44,17 @@ export default function GamePage({ game, content, children, extra, playZoneTitle
     <div className="content-shell">
       <header className="content-page-hero hero-card">
         <div className="guide-wayfinding"><PageBreadcrumb path={path} title={game.name} structuredData={gamePageStructuredData(game)} /><span>EP-52 / JUEGOS PARA PREVIAS</span></div>
+        <span className="guide-stamp" aria-hidden="true">{game.symbol}</span>
         <p className="content-kicker">{game.seo.kicker}</p>
         <h1>{game.seo.h1}</h1>
         <div className="content-page-intro">
           <p>{content.intro}</p>
           {external
             ? <Link prefetch={false} className="primary-button" href={playHref(game)}>Jugar a {game.name}</Link>
-            : <a className="primary-button" href="#jugar">{playable ? "Empezar a jugar" : "Cómo se juega"}</a>}
+            /* Only a jump to the play zone: the red action is the game's own start button (UI-05) */
+            : <a className="secondary-button" href="#jugar">{playable ? "Empezar a jugar" : "Cómo se juega"}</a>}
         </div>
         <GameFacts game={game} className="gs-facts gs-hero-facts" />
-        <span className="guide-stamp" aria-hidden="true">{game.symbol}</span>
       </header>
 
       <section className="gs-stage" id="jugar" aria-labelledby="jugar-title">

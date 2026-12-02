@@ -6,8 +6,12 @@
 import type { GameTone } from "../types";
 import { randomInt, type Rng } from "../shared/random";
 import { nextActiveTurn } from "../shared/turns";
+import { createContentPacks } from "../yo-nunca/packs";
+import { CATEGORIAS_BOMBA } from "./data/categorias";
+import { CATEGORIAS_BOMBA_NAVIDAD } from "./data/navidad";
 
 export type BombCategory = { readonly tono: GameTone; readonly texto: string };
+export const BOMB_PACKS = createContentPacks(CATEGORIAS_BOMBA, CATEGORIAS_BOMBA_NAVIDAD);
 
 export type FuseRange = { id: string; label: string; min: number; max: number };
 /** Seconds. */

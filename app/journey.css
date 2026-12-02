@@ -3,8 +3,8 @@
 .game-stage .setup-shell, .game-stage .game-shell { min-height: auto; width: min(1180px, calc(100% - 32px)); }
 .game-stage .game-shell { gap: 20px; padding: 36px 0 12px; }
 .game-stage .setup-shell { padding: 36px 0 12px; }
-.play-page .setup-panel { max-width: 1000px; border-radius: 8px; padding: clamp(22px, 4vw, 42px); background: linear-gradient(125deg, #28342e, #1e2622); }
-.play-page :is(.setup-panel, .board-panel, .action-panel, .stats) { border: 2px solid #82928766; box-shadow: 0 6px 0 #0e1310; backdrop-filter: none; }
+.play-page .setup-panel { max-width: 1000px; border-radius: 24px; padding: clamp(22px, 4vw, 42px); background: var(--surface); }
+.play-page :is(.setup-panel, .board-panel, .action-panel, .stats) { border: 1px solid var(--line-strong); box-shadow: none; backdrop-filter: none; }
 .play-page .setup-road-label { justify-content: center; margin-bottom: 24px; }
 .play-page .setup-panel h1 { font-size: clamp(2.4rem, 5vw, 3.7rem); line-height: 1.08; }
 .play-page .setup-copy { max-width: 520px; }
@@ -35,7 +35,7 @@
 .play-page .action-content h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.2; letter-spacing: -.045em; }
 .play-page .action-content > p:not(.eyebrow) { font-size: .85rem; line-height: 1.6; }
 .play-page .action-content .button-row { gap: 12px; }
-.play-page .success-button { background: #3e5147; border-color: #9aa79e; box-shadow: 0 5px #232d28; }
+.play-page .success-button { background: var(--green); border-color: var(--green); color: var(--card-ink); box-shadow: none; }
 .play-page .failure-action { background: transparent; }
 .action-controls { min-width: 0; margin: 0; padding: 0; border: 0; }
 .action-controls:disabled button { opacity: .55; cursor: wait; transform: none; }
@@ -56,7 +56,7 @@
 .journey-route { --card-width: 86px; position: relative; min-width: calc(var(--route-slots) * 132px); }
 .journey-route .route { grid-template-columns: repeat(var(--route-slots), minmax(0, 1fr)); gap: 0; }
 .journey-route .route-slot { position: relative; justify-content: flex-start; padding: 8px 4px 133px; border-radius: 5px; border: 0; background: transparent; box-shadow: none; animation: none; }
-.journey-route .route-slot.is-active { background: linear-gradient(#ebcc7e1a, #ebcc7e05); }
+.journey-route .route-slot.is-active { background: var(--tone-risas-soft); }
 .journey-route .route-slot.is-active::before { content: ""; position: absolute; top: 0; left: 20%; right: 20%; height: 3px; background: #ebcc7e; }
 .journey-route .slot-heading { min-height: 62px; justify-content: flex-start; gap: 5px; }
 .journey-route .slot-title { white-space: normal; line-height: 1.4; font: 700 .66rem/1.4 var(--font-mono); }
@@ -65,7 +65,7 @@
 .journey-route .is-toll.is-active .slot-number { background: #e66251; color: #f3eee2; }
 .journey-route .playing-card { border-radius: 6px; box-shadow: 2px 4px #0f141280; }
 .journey-board .card-label { border-radius: 3px; color: #ebcc7e; background: #232e29; border-color: #ad975e; font: 700 .53rem var(--font-mono); }
-.journey-board .playing-card.is-reference { border-color: #ebcc7e; box-shadow: 0 0 0 2px #ebcc7e33, 2px 4px #0f141280; }
+.journey-board .playing-card.is-reference { border-color: var(--tone-risas); box-shadow: 2px 4px rgba(0, 0, 0, 0.5); }
 .road-kilometer { position: absolute; bottom: 99px; color: #a8b3ac; font: .56rem var(--font-mono); }
 .road-track { position: absolute; bottom: 12px; left: 0; right: 0; height: 78px; background: repeating-linear-gradient(90deg, #ffffff02 0 1px, transparent 1px 5px), #25313b; border-top: 3px solid #e3d7ba; border-bottom: 3px solid #e3d7ba; box-shadow: 0 -5px #131916, 0 5px #131916; }
 .road-centerline { position: absolute; top: calc(50% - 1px); width: 100%; height: 2px; background: repeating-linear-gradient(90deg, #e7ddc388 0 22px, transparent 22px 44px); }
@@ -107,7 +107,7 @@
   .game-stage .game-shell { gap: 16px; }
   .play-page .journey-board { padding: 16px 12px; }
   .play-page .stats div { padding: 12px 4px; }
-  .play-page .stats span { font-size: .56rem; }
+  .play-page .stats span { font-size: .68rem; }
   .play-page .stats strong { font-size: 1.05rem; }
   .play-page .game-header .eyebrow { font-size: .56rem; }
   .play-page .game-header h1 { gap: 10px; font-size: 1.8rem; }
@@ -152,9 +152,9 @@
   .game-shell .game-route-badge { padding: 3px 5px; font-size: .65rem; border-width: 1px; }
   .play-page .game-shell .text-button { min-height: 44px; padding: 6px; font-size: .65rem; }
   .play-page .game-shell .stats div { flex-direction: column; gap: 2px; padding: 5px 3px; }
-  .play-page .game-shell .stats span { font-size: .56rem; }
+  .play-page .game-shell .stats span { font-size: .68rem; }
   .play-page .game-shell .stats strong { font-size: 1rem; line-height: 1.1; }
-  .play-page .game-shell :is(.stats, .journey-board, .action-panel) { box-shadow: 0 3px 0 #0e1310; border-radius: 5px; }
+  .play-page .game-shell :is(.stats, .journey-board, .action-panel) { box-shadow: none; border-radius: 16px; }
 
   .play-page .game-shell .journey-board {
     display: flex;

@@ -13,9 +13,9 @@ export const meta: GameMeta = {
   symbol: "♣",
   related: ["el-peaje", "la-bomba", "que-prefieres"],
   seo: {
-    title: "Mayor o menor exprés: juego de cartas online",
-    description: "Juega a Mayor o menor en el móvil: adivina la siguiente carta, encadena la racha más larga y bate tu récord, solo o por turnos. Reglas y probabilidades.",
-    h1: "Mayor o menor: el juego de cartas de la racha",
-    kicker: "De 1 a 8 jugadores · 3–10 min",
+    title: "Mayor o menor, juego de cartas online",
+    description: "Juega gratis a Mayor o menor, juego de cartas online con baraja francesa: adivina la siguiente carta, encadena tu racha y bate tu récord solo o en grupo.",
+    h1: "Mayor o menor exprés, adivina la siguiente carta",
+    kicker: "Baraja francesa · De 1 a 8 jugadores · Gratis",
   },
 };

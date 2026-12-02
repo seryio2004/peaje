@@ -13,15 +13,20 @@ export const meta: GameMeta = {
   symbol: "♦",
   related: ["yo-nunca", "quien-es-mas-probable", "que-prefieres"],
   seo: {
-    title: "Verdad o reto online: preguntas y retos",
-    description: "Juega a Verdad o reto con un móvil: sorteo de turnos sin repetir, 150 verdades y 150 retos para hacer en el salón, marcador de puntos y pase libre siempre.",
-    h1: "Verdad o reto: sorteo, tarjeta y marcador en un móvil",
-    kicker: "De 2 a 12 jugadores · 20–45 min",
+    title: "Verdad o reto online con un solo móvil",
+    description: "Juega a Verdad o reto online gratis con amigos o en pareja en un solo móvil: sorteo sin repetir, 150 verdades, 150 retos para casa y pase libre siempre.",
+    h1: "Juega a Verdad o reto online",
+    kicker: "De 2 a 12 jugadores · Gratis · Sin registro",
   },
   contentPages: [{
     slug: "preguntas-y-retos",
     title: "Preguntas y retos para Verdad o reto: 300 ideas",
     description: "150 preguntas de verdad y 150 retos originales para Verdad o reto, por tonos: retos de menos de un minuto, sin salir del salón ni escribir a nadie.",
     label: "Las 150 verdades y 150 retos",
+  }, {
+    slug: "preguntas-atrevidas",
+    title: "Preguntas atrevidas de Verdad o reto",
+    description: "Preguntas y retos atrevidos de Verdad o reto sobre citas, primeras impresiones y ligoteo. Leed las tarjetas en grupo o elegid el tono Atrevido en el móvil.",
+    label: "Preguntas y retos atrevidos",
   }],
 };

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import PassDevice from "../../../games-shared/pass-device";
+import GameEnd from "../../../games-shared/game-end";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import { PREGUNTAS_PARANOIA } from "@/lib/games/paranoia/data/preguntas";
 import {
@@ -9,10 +10,12 @@ import {
 } from "@/lib/games/paranoia/logic";
 import { createDrawPile, createRng, draw, randomSeed, type DrawPile, type Rng } from "@/lib/games/shared/random";
 import { TONE_LABELS, type GameTone } from "@/lib/games/types";
+import { ListNotice, useToneSelection } from "../yo-nunca/tone-selection";
 import styles from "./paranoia.module.css";
 
 type Phase = "read" | "name" | "flip" | "result" | "over";
 const PARANOIA_TONES: readonly GameTone[] = ["risas", "atrevido"];
+const DEFAULT_TONES: readonly GameTone[] = ["risas"];
 const wildcardsLabel = (count: number) => count === 0 ? "sin comodines" : count === 1 ? "1 comodín" : `${count} comodines`;
 
 /** Moves focus to the heading of each new step, so keyboard and screen reader users follow along. */
@@ -35,7 +38,7 @@ const prefersReducedMotion = () => typeof window !== "undefined" && window.match
  */
 export default function ParanoiaGame() {
   const { players, setPlayers, ready } = usePlayerList();
-  const [tones, setTones] = useState<GameTone[]>(["risas"]);
+  const { tones, setTones, notice, ready: toneReady } = useToneSelection(PREGUNTAS_PARANOIA, { defaults: DEFAULT_TONES });
   const [wildcardsEach, setWildcardsEach] = useState<number>(DEFAULT_WILDCARDS);
 
   const [match, setMatch] = useState<ParanoiaMatch | null>(null);
@@ -74,21 +77,22 @@ export default function ParanoiaGame() {
   if (!ready) return null;
 
   if (!match || !question) {
-    const toggleTone = (tone: GameTone) => setTones(current => current.includes(tone) ? current.filter(other => other !== tone) : [...current, tone]);
+    const toggleTone = (tone: GameTone) => setTones(tones.includes(tone) ? tones.filter(other => other !== tone) : [...tones, tone]);
     return <div className={styles.game}>
-      <p className={styles.lead}>El móvil enseña una pregunta a una sola persona, que responde en voz alta con un nombre del grupo. Después, una moneda decide si todos se enteran de qué iba.</p>
+      <p className="gs-lead">El móvil enseña una pregunta a una sola persona, que responde en voz alta con un nombre del grupo. Después, una moneda decide si todos se enteran de qué iba.</p>
       <PlayerListEditor players={players} onChange={setPlayers} min={PARANOIA_MIN_PLAYERS} label="Quién juega" />
-      <fieldset className={styles.fieldset}>
+      <ListNotice name={notice} />
+      <fieldset className="gs-field">
         <legend>Preguntas</legend>
-        <div className={styles.chips}>{PARANOIA_TONES.map(tone => <label key={tone} className={styles.chip}><input type="checkbox" checked={tones.includes(tone)} onChange={() => toggleTone(tone)} /><span>{TONE_LABELS[tone]} ({PREGUNTAS_PARANOIA.filter(question => question.tono === tone).length})</span></label>)}</div>
-        <p className={styles.note}>Atrevido = ligoteo, citas y ex, nunca nada explícito. Mejor con confianza.</p>
+        <div className="rec-options">{PARANOIA_TONES.map(tone => <label key={tone} className="rec-chip"><input type="checkbox" checked={tones.includes(tone)} onChange={() => toggleTone(tone)} /><span>{TONE_LABELS[tone]} ({PREGUNTAS_PARANOIA.filter(question => question.tono === tone).length})</span></label>)}</div>
+        <p className="gs-note">Atrevido = ligoteo, citas y ex, nunca nada explícito. Mejor con confianza.</p>
       </fieldset>
-      <fieldset className={styles.fieldset}>
+      <fieldset className="gs-field">
         <legend>Comodines por persona</legend>
-        <div className={styles.chips}>{WILDCARD_OPTIONS.map(option => <label key={option} className={styles.chip}><input type="radio" name="paranoia-wildcards" checked={wildcardsEach === option} onChange={() => setWildcardsEach(option)} /><span>{option === 0 ? "Ninguno" : option}</span></label>)}</div>
-        <p className={styles.note}>Si sale cruz, la persona nombrada puede gastar un comodín para obligar a revelar la pregunta.</p>
+        <div className="rec-options">{WILDCARD_OPTIONS.map(option => <label key={option} className="rec-chip"><input type="radio" name="paranoia-wildcards" checked={wildcardsEach === option} onChange={() => setWildcardsEach(option)} /><span>{option === 0 ? "Ninguno" : option}</span></label>)}</div>
+        <p className="gs-note">Si sale cruz, la persona nombrada puede gastar un comodín para obligar a revelar la pregunta.</p>
       </fieldset>
-      <button type="button" className="primary-button" disabled={players.length < PARANOIA_MIN_PLAYERS} onClick={start}>Empezar la partida</button>
+      <button type="button" className="primary-button" disabled={!toneReady || players.length < PARANOIA_MIN_PLAYERS} onClick={start}>Empezar la partida</button>
     </div>;
   }
 
@@ -122,9 +126,9 @@ export default function ParanoiaGame() {
   if (phase === "over") {
     const top = mostNamed(match);
     return <div className={styles.game}>
-      <section className={styles.panel} aria-labelledby="paranoia-final">
+      <section className="gs-panel" aria-labelledby="paranoia-final">
         <h3 id="paranoia-final" ref={headingRef} tabIndex={-1}>Fin de la partida</h3>
-        <p className={styles.lead} role="status">{match.turnsPlayed} turnos: {match.revealed} preguntas reveladas y {match.secret} que nadie sabrá nunca.{top.length ? ` Más nombrado: ${top.join(" y ")}.` : ""}</p>
+        <p className="gs-lead" role="status">{match.turnsPlayed} turnos: {match.revealed} preguntas reveladas y {match.secret} que nadie sabrá nunca.{top.length ? ` Más nombrado: ${top.join(" y ")}.` : ""}</p>
         {revealedLog.length > 0 && <>
           <h4 className={styles.subhead}>Las que salieron a la luz</h4>
           <ol className={styles.log}>{revealedLog.map((text, index) => <li key={index}>{text}</li>)}</ol>
@@ -134,6 +138,7 @@ export default function ParanoiaGame() {
         <button type="button" className="primary-button" onClick={start}>Otra partida</button>
         <button type="button" className="secondary-button" onClick={leave}>Cambiar ajustes</button>
       </div>
+      <GameEnd game="paranoia" players={match.players.length} tones={tones} />
     </div>;
   }
 
@@ -141,19 +146,19 @@ export default function ParanoiaGame() {
     {phase === "read" && <PassDevice key={match.turnsPlayed} to={reader} revealLabel="Soy yo: leer la pregunta" doneLabel="Tapar y decir el nombre"
       hint="Solo tú vas a leer la pregunta. Responderás con el nombre de alguien del grupo." onDone={() => setPhase("name")}>
       <div className={styles.secret}>
-        <p className={styles.tone}>{TONE_LABELS[question.tono]}</p>
+        <p className="gs-label">{TONE_LABELS[question.tono]}</p>
         <p className={styles.question}>{question.texto}</p>
-        <p className={styles.note}>Tápala y di en voz alta un nombre de los presentes. Sin explicar nada.</p>
+        <p className="gs-note">Tápala y di en voz alta un nombre de los presentes. Sin explicar nada.</p>
         <div className={styles.row}>
-          <button type="button" className={`secondary-button ${styles.small}`} onClick={() => setQuestion(nextQuestion())}>Otra pregunta</button>
-          <button type="button" className={`secondary-button ${styles.small}`} onClick={() => endTurn(true)}>Paso este turno</button>
+          <button type="button" className="secondary-button gs-small" onClick={() => setQuestion(nextQuestion())}>Otra pregunta</button>
+          <button type="button" className="secondary-button gs-small" onClick={() => endTurn(true)}>Paso este turno</button>
         </div>
       </div>
     </PassDevice>}
 
-    {phase === "name" && <section className={styles.panel} aria-labelledby="paranoia-name">
+    {phase === "name" && <section className="gs-panel" aria-labelledby="paranoia-name">
       <h3 id="paranoia-name" ref={headingRef} tabIndex={-1}>¿A quién ha nombrado {reader}?</h3>
-      <p className={styles.note}>La pregunta ya está tapada. Marcad el nombre que ha dicho en voz alta y lanzad la moneda.</p>
+      <p className="gs-note">La pregunta ya está tapada. Marcad el nombre que ha dicho en voz alta y lanzad la moneda.</p>
       <ul className={styles.names}>
         {nameOptions(match).map(index => <li key={match.players[index]}>
           <button type="button" className={styles.nameButton} aria-pressed={named === index} onClick={() => setNamed(index)}>{match.players[index]}</button>
@@ -162,7 +167,7 @@ export default function ParanoiaGame() {
       <button type="button" className="primary-button" disabled={named === null} onClick={launch}>Lanzar la moneda</button>
     </section>}
 
-    {(phase === "flip" || phase === "result") && coin !== null && <section className={styles.panel} aria-labelledby="paranoia-coin">
+    {(phase === "flip" || phase === "result") && coin !== null && <section className="gs-panel" aria-labelledby="paranoia-coin">
       <h3 id="paranoia-coin" ref={headingRef} tabIndex={-1}>{phase === "flip" ? "La moneda decide…" : coin === "cara" ? "¡Cara!" : "Cruz"}</h3>
       <div className={styles.coinStage}>
         <div className={styles.coin} data-spinning={phase === "flip"} data-result={coin} aria-hidden="true">
@@ -176,7 +181,7 @@ export default function ParanoiaGame() {
           : <>
               <p className={styles.verdict}>{coinLabel(coin)}{wildcardUsed ? `, por el comodín de ${namedName}` : ""}.</p>
               {revealed
-                ? <div className={styles.revealed}><p className={styles.tone}>{reader} respondió «{namedName}» a…</p><p className={styles.question}>{question.texto}</p></div>
+                ? <div className={styles.revealed}><p className="gs-label">{reader} respondió «{namedName}» a…</p><p className={styles.question}>{question.texto}</p></div>
                 : <p>Nadie sabrá qué le preguntaron a {reader} sobre {namedName}. Paranoia.</p>}
             </>}
       </div>
@@ -188,7 +193,7 @@ export default function ParanoiaGame() {
 
     {summary}
     <div className={styles.row}>
-      <button type="button" className={`secondary-button ${styles.small}`} onClick={() => setPhase("over")} disabled={phase === "flip"}>Terminar partida</button>
+      <button type="button" className="secondary-button gs-small" onClick={() => setPhase("over")} disabled={phase === "flip"}>Terminar partida</button>
     </div>
   </div>;
 }

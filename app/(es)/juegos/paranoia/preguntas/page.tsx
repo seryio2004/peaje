@@ -9,12 +9,12 @@ const PATH = "/juegos/paranoia/preguntas";
 export const metadata = pageMetadata(PATH);
 
 const GROUPS: readonly { tone: GameTone; id: string; title: string; lead: string }[] = [
-  { tone: "risas", id: "risas", title: "Preguntas de risas", lead: "Despistes, redes y situaciones absurdas: quién tendría la villain era más corta, quién mandaría un audio de siete minutos para decir «vale». Para cualquier grupo con un poco de confianza." },
-  { tone: "atrevido", id: "atrevidas", title: "Preguntas atrevidas", lead: "Crush, primeras citas, soft launch y ex. Sugerentes como mucho, nunca explícitas, y escritas para que salir nombrado dé risa y no apuro." },
+  { tone: "risas", id: "risas", title: "Preguntas graciosas y de risas para Paranoia", lead: "Despistes, redes y situaciones absurdas: quién tendría la villain era más corta, quién mandaría un audio de siete minutos para decir «vale». Para cualquier grupo con un poco de confianza." },
+  { tone: "atrevido", id: "atrevidas", title: "Preguntas atrevidas para Paranoia", lead: "Crush, primeras citas, soft launch y ex. Sugerentes como mucho, nunca explícitas, y escritas para que salir nombrado dé risa y no apuro." },
 ];
 
 const FAQS = [
-  { question: "¿Qué preguntas funcionan mejor en Paranoia?", answer: "Las que describen una escena concreta y se responden con un nombre sin pensar: «¿Quién de aquí contestaría «estoy llegando» todavía en pijama?». Cuanto más visual, más rápido sale el nombre y más intriga genera." },
+  { question: "¿Qué preguntas funcionan mejor en Paranoia?", answer: "Las que describen una escena concreta y se responden con un nombre sin pensar: «¿Quién de aquí contestaría “estoy llegando” todavía en pijama?». Cuanto más visual, más rápido sale el nombre y más intriga genera." },
   { question: "¿Qué preguntas conviene evitar?", answer: "Las que señalan algo que a la persona nombrada le puede doler: físico, origen, orientación, salud, dinero o la pareja actual de alguien. Ninguna de esta lista lo hace; si inventáis las vuestras, que tampoco." },
   { question: "¿Cómo se juega a Paranoia sin móvil?", answer: "Una persona susurra una pregunta de la lista a la de su derecha, que responde en voz alta con un nombre. Se lanza una moneda real: cara, se cuenta la pregunta; cruz, se queda en secreto." },
   { question: "¿Se puede pasar una pregunta?", answer: "Siempre. Quien no quiera responder dice «paso» y el turno sigue, sin explicaciones. En la versión del móvil también se puede pedir otra pregunta." },
@@ -24,8 +24,8 @@ export default function ParanoiaPreguntasPage() {
   return <main className="content-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData(PATH, FAQS)) }} />
     <div className="content-shell">
-      <PageHero path={PATH} kicker={`Paranoia · ${PREGUNTAS_PARANOIA.length} preguntas`} title="Preguntas para jugar a Paranoia">
-        <p>Estas son las {PREGUNTAS_PARANOIA.length} preguntas originales de Paranoia, separadas en risas y atrevidas. Todas empiezan por «¿Quién de aquí…?» y se responden con el nombre de alguien del grupo, que es lo que hace funcionar el juego: el nombre se oye, la pregunta no.</p>
+      <PageHero path={PATH} kicker={`${PREGUNTAS_PARANOIA.length} preguntas · Risas y atrevidas · Juego de la moneda`} title={`${PREGUNTAS_PARANOIA.length} preguntas para jugar a Paranoia`}>
+        <p>Aquí tienes {PREGUNTAS_PARANOIA.length} preguntas para jugar a Paranoia con amigos, repartidas en graciosas y atrevidas. Todas empiezan por «¿Quién de aquí…?» y se responden en voz alta con el nombre de alguien del grupo antes de tirar la moneda: sirven para susurrarlas sin móvil o para jugar gratis con un solo teléfono.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/paranoia">Jugar a Paranoia</Link>
       </PageHero>
 

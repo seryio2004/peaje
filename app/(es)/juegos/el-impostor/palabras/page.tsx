@@ -11,7 +11,7 @@ const TOTAL = IMPOSTOR_CATEGORIES.reduce((sum, category) => sum + category.words
 const CATEGORY_TIPS: { title: string; text: string }[] = [
   { title: "Si es la primera partida", text: "Empezad por Comida, Animales u Objetos de casa. Son palabras que todo el mundo visualiza al momento, así que las pistas salen solas y se entiende rápido la mecánica." },
   { title: "Si el grupo es muy variado", text: "Deportes, Profesiones y Objetos de casa funcionan con cualquiera: no dependen de edad ni de aficiones. Evitad al principio categorías de nicho donde alguien pueda quedarse en blanco sin ser el impostor." },
-  { title: "Si queréis que cueste más", text: "Grupo de WhatsApp, Vídeos de TikTok y Primera cita tienen palabras más abstractas (situaciones, formatos, sensaciones). Las pistas obvias escasean y el impostor lo tiene más fácil para colarse." },
+  { title: "Palabras difíciles para el impostor", text: "Grupo de WhatsApp, Vídeos de TikTok y Primera cita reúnen palabras más abstractas (situaciones, formatos, sensaciones). Las pistas obvias escasean y el impostor lo tiene más fácil para colarse." },
   { title: "Si os conocéis mucho", text: "Vida universitaria y Profesiones dan pie a pistas con guiño interno («lo de Marta en febrero»). Divertidas, pero cuidado: una pista que solo entiende una persona no ayuda a nadie a demostrar nada." },
 ];
 
@@ -19,8 +19,8 @@ const CATEGORY_TIPS: { title: string; text: string }[] = [
 export default function ImpostorWordsPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/el-impostor/palabras" kicker={`${TOTAL} palabras · ${IMPOSTOR_CATEGORIES.length} categorías`} title="Palabras para jugar al impostor">
-        <p>Estas son las {TOTAL} palabras que usa nuestro juego de El impostor, escritas para este sitio y ordenadas en {IMPOSTOR_CATEGORIES.length} categorías. Cada una lleva la pista que ve el impostor en modo fácil. Sirven para jugar con papelitos, para elegir categoría antes de empezar o para inspiraros si preferís inventar las vuestras.</p>
+      <PageHero path="/juegos/el-impostor/palabras" kicker={`${TOTAL} palabras · ${IMPOSTOR_CATEGORIES.length} categorías · Con pista fácil`} title={`${TOTAL} palabras para el impostor por categorías`}>
+        <p>Aquí tienes {TOTAL} palabras para el impostor repartidas en {IMPOSTOR_CATEGORIES.length} categorías, cada una con la pista que ve el impostor en modo fácil. Sirven como ideas para el impostor con papelitos, para elegir categorías difíciles o fáciles antes de empezar y para jugar gratis con un solo móvil sin preparar nada.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/el-impostor">Jugar con un solo móvil</Link>
       </PageHero>
 
@@ -60,7 +60,7 @@ export default function ImpostorWordsPage() {
       <section className="content-section" aria-labelledby="inventar">
         <h2 id="inventar">Si queréis inventar vuestras palabras</h2>
         <p>Usad sustantivos concretos que todos conozcan y evitad nombres propios, marcas o bromas que solo entiende una parte del grupo: el impostor tiene que poder fingir que sabe de qué se habla. Comprobad antes que la palabra admite al menos cinco pistas distintas; si no, la primera persona que hable la dejará al descubierto.</p>
-        <p>¿Os quedáis con ganas de más juegos de palabras? Probad <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> por equipos o <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link> con temporizador, o volved a <Link prefetch={false} href="/juegos/el-impostor">las reglas completas de El impostor</Link>.</p>
+        <p>Si queréis cambiar de juego de palabras, probad <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> por equipos o <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link> con temporizador, o volved a <Link prefetch={false} href="/juegos/el-impostor">las reglas completas de El impostor</Link>.</p>
       </section>
     </div>
   </main>;

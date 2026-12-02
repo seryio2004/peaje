@@ -13,15 +13,30 @@ export const meta: GameMeta = {
   symbol: "⇄",
   related: ["yo-nunca", "quien-es-mas-probable", "el-impostor"],
   seo: {
-    title: "¿Qué prefieres? Dilemas para votar en grupo",
-    description: "Juega a ¿Qué prefieres? en el móvil: 150 dilemas en tres tonos, votación con un toque por persona y reparto en porcentajes. Para pareja, grupo o viaje.",
-    h1: "¿Qué prefieres? Vota el dilema y mira el reparto",
-    kicker: "De 2 a 12+ jugadores · 5–20 min",
+    title: "¿Qué prefieres? Juego online de dilemas",
+    description: "Juega gratis a ¿Qué prefieres? online con un solo móvil: 150 dilemas en tres tonos, votación anónima con un toque y porcentajes para pareja o amigos.",
+    h1: "Juega a ¿Qué prefieres? en pareja o con amigos",
+    kicker: "De 2 a 12+ jugadores · Gratis · Un solo móvil",
   },
   contentPages: [{
     slug: "preguntas",
     title: "Preguntas de ¿Qué prefieres?: 150 dilemas",
     description: "150 preguntas de ¿Qué prefieres? originales y equilibradas: dilemas tranquilos para conocerse, absurdos para reír y atrevidos de citas y ligoteo suave.",
     label: "Los 150 dilemas",
+  }, {
+    slug: "preguntas-para-parejas",
+    title: "Preguntas de ¿Qué prefieres? para parejas",
+    description: "Dilemas de ¿Qué prefieres? para dos sobre convivencia, citas y planes. Elegid una opción y probad a adivinar qué votaría vuestra pareja.",
+    label: "Preguntas para parejas",
+  }, {
+    slug: "preguntas-dificiles",
+    title: "Preguntas difíciles de ¿Qué prefieres?",
+    description: "Dilemas difíciles de ¿Qué prefieres? sobre rutinas, recuerdos y decisiones sociales. Votad entre dos opciones reñidas y comparad vuestros motivos.",
+    label: "Preguntas difíciles",
+  }, {
+    slug: "preguntas-graciosas",
+    title: "Preguntas graciosas de ¿Qué prefieres?",
+    description: "Todos los dilemas del tono Risas de ¿Qué prefieres? para votar con amigos. Elegid entre situaciones absurdas, despistes y pequeñas vergüenzas.",
+    label: "Preguntas graciosas",
   }],
 };

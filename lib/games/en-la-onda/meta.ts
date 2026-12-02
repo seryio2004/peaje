@@ -13,10 +13,10 @@ export const meta: GameMeta = {
   symbol: "◠",
   related: ["que-prefieres", "quien-es-mas-probable", "el-impostor"],
   seo: {
-    title: "En la onda: juego de escalas y pistas online",
-    description: "Juega a En la onda con un solo móvil: 150 escalas como «cringe ↔ aura», un objetivo secreto, una pista y una aguja. Cooperativo o por equipos, desde 2.",
-    h1: "En la onda: ¿pensáis lo mismo?",
-    kicker: "De 2 a 12+ jugadores · 10–30 min",
+    title: "En la onda, juego de escalas y pistas online",
+    description: "Juega gratis a En la onda online con un solo móvil: 150 escalas de extremos, objetivo oculto, una pista y una aguja. Cooperativo o por equipos sin registro.",
+    h1: "En la onda, adivina en qué punto de la escala",
+    kicker: "Escalas y pistas · De 2 a 12+ jugadores · Gratis",
   },
   contentPages: [{
     slug: "escalas",

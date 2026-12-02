@@ -130,7 +130,8 @@ Referencias: [Instalación de Web Analytics](https://developers.cloudflare.com/w
 | game_end | Se alcanza el final por recorrido, mazo o límite de fallos; una vez |
 | game_abandon | Nueva configuración, salida de la ruta o pagehide sin bfcache; una vez si seguía abierta |
 | game_repeat | Se pulsa Jugar otra vez después de terminar; también emite el nuevo game_start |
-| game_share | Compartir nativo termina correctamente o copiar enlace se completa |
+| game_share | Compartir nativo termina correctamente o copiar enlace se completa (El Peaje; en el resto de juegos, «Compártelo con el grupo» del final de partida, con game_slug) |
+| game_next_click | Se abre uno de los dos juegos recomendados al final de una partida; lleva game_slug (juego terminado) y target_slug (juego abierto) |
 
 No hay función de saltar preguntas ni métrica de salto, por decisión del proyecto.
 

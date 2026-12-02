@@ -10,13 +10,13 @@ export const meta: GameMeta = {
   minutes: [15, 40],
   needsAcquaintance: false,
   status: "playable",
-  symbol: "✋",
+  symbol: "≈",
   related: ["palabras-prohibidas", "en-la-frente", "tres-en-cinco"],
   seo: {
-    title: "Dímelo sin decírmelo: mímica con restricciones",
-    description: "Juega a Dímelo sin decírmelo con un solo móvil: una palabra, una restricción al azar (solo gestos, solo sonidos, una sílaba) y tu equipo contra el reloj.",
-    h1: "Dímelo sin decírmelo: haz que lo adivinen",
-    kicker: "De 4 a 12+ jugadores · 15–40 min",
+    title: "Dímelo sin decírmelo, mímica por equipos",
+    description: "Juega gratis a Dímelo sin decírmelo online por equipos con un móvil: 240 palabras y 12 restricciones de mímica, gestos y sonidos contrarreloj sin registro.",
+    h1: "Dímelo sin decírmelo, juega con gestos y pistas",
+    kicker: "Mímica con restricciones · Por equipos · Gratis",
   },
   contentPages: [{
     slug: "palabras",

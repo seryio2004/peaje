@@ -27,7 +27,8 @@ export function GameFacts({ game, className = "gs-facts" }: { game: GameMeta; cl
 export default function GameCard({ game, headingLevel = 3 }: { game: GameMeta; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return <article className="gs-card" data-slug={game.slug} data-tone={game.tones[0]}>
-    <div className="gs-card-top"><span className="gs-status" data-status={game.status}>{statusLabel(game)}</span><span className="gs-card-symbol" aria-hidden="true">{game.symbol}</span></div>
+    {/* Every game is playable now: the badge only marks the exceptions (UI-05) */}
+    <div className="gs-card-top">{game.status !== "playable" && <span className="gs-status" data-status={game.status}>{statusLabel(game)}</span>}<span className="gs-card-symbol" aria-hidden="true">{game.symbol}</span></div>
     <Heading><Link prefetch={false} className="gs-card-link" href={gamePath(game.slug)}>{game.name}</Link></Heading>
     <p>{game.summary}</p>
     <GameFacts game={game} />

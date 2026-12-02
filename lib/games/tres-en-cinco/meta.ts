@@ -13,10 +13,10 @@ export const meta: GameMeta = {
   symbol: "5",
   related: ["la-bomba", "palabras-prohibidas", "dimelo-sin-decirmelo"],
   seo: {
-    title: "3 en 5: di tres cosas en cinco segundos",
-    description: "Juega a 3 en 5 con un solo móvil: sale una categoría y tienes cinco segundos para decir tres cosas. 150 categorías, rebotes, puntos y tres tonos.",
-    h1: "3 en 5: tres respuestas en cinco segundos",
-    kicker: "De 2 a 12+ jugadores · 5–20 min",
+    title: "Juego de 5 segundos online: 3 en 5",
+    description: "Juega gratis al juego de 5 segundos online con un solo móvil: 3 en 5 trae 150 categorías, cuenta atrás, rebotes y marcador para decir tres cosas a tiempo.",
+    h1: "3 en 5, di tres cosas en cinco segundos",
+    kicker: "Juego de 5 segundos · De 2 a 12+ jugadores · Gratis",
   },
   contentPages: [{
     slug: "categorias",

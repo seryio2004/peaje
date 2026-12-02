@@ -27,9 +27,8 @@ body { font-family: var(--font-body); }
   padding-top: 10px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
-  background: rgba(14, 19, 17, 0.94);
+  background: var(--bg);
   box-shadow: none;
-  backdrop-filter: blur(10px);
 }
 .site-brand {
   gap: 10px;
@@ -96,7 +95,7 @@ body { font-family: var(--font-body); }
   .site-nav-wide { display: none !important; }
   .site-menu { display: block; }
 }
-html { scroll-padding-top: 80px; }
+/* scroll-padding-top: see the «Guías (UI-01)» block in globals.css */
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); }
@@ -176,7 +175,7 @@ html { scroll-padding-top: 80px; }
 
 /* Play zone, rules, steps */
 .gs-stage > h2 { font: 800 1.45rem/1.15 var(--font-display); letter-spacing: -0.02em; }
-.gs-stage p, .gs-steps li { color: var(--ink-soft); }
+:where(.gs-stage) p, .gs-steps li { color: var(--ink-soft); }
 .gs-steps li::marker { color: var(--tone-risas); }
 .gs-rules li { border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); box-shadow: none; }
 .gs-rules li::before {
@@ -216,16 +215,10 @@ html { scroll-padding-top: 80px; }
 .gs-card-link::after { border-radius: 20px; }
 .gs-card:has(.gs-card-link:focus-visible) { outline: 3px solid var(--tone-risas); outline-offset: 3px; }
 .gs-card-top { color: var(--muted); font-family: var(--font-mono); }
-.gs-card-symbol {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--gs-tone);
-  font: 800 1.4rem/1 var(--font-display);
-}
+/* UI-05: the symbol is a mark in the corner, not an icon tile */
+.gs-card-top { position: absolute; top: 20px; right: 20px; }
+.gs-card-symbol { color: var(--gs-tone); font: 800 1.45rem/1 var(--font-display); }
+.gs-card :is(h2, h3) { padding-right: 36px; }
 .gs-card h3, .gs-card h2 { font: 800 1.3rem/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
 .gs-card p { color: var(--ink-soft); font-size: 0.92rem; }
 .gs-status { border-radius: 999px; padding: 4px 9px; background: var(--surface-2); color: var(--ink-soft); font-size: 0.66rem; }
@@ -242,7 +235,11 @@ html { scroll-padding-top: 80px; }
 .road-label { color: var(--tone-risas); letter-spacing: 0.12em; }
 .home-prose h3 { font: 800 1.15rem/1.2 var(--font-display); letter-spacing: -0.01em; }
 .home-prose p, .home-section > p { color: var(--ink-soft); }
-.home-prose a { color: var(--ink); text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
+.home-prose p a, .play-page .post-game-guide > p a {
+  color: var(--ink);
+  text-decoration: underline var(--tone-risas);
+  text-underline-offset: 4px;
+}
 
 /* Recommender */
 .rec-panel { padding: 22px; }
@@ -446,11 +443,16 @@ fieldset { min-width: 0; }
 .rec-result:first-child .rec-reason { color: var(--ink-soft); }
 .rec-result:first-child .rec-rank { color: var(--muted); }
 .rec-result:first-child .gs-facts li { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); }
-.rec-result .primary-button,
-.rec-result:not(:first-child) .primary-button {
+/* Same cards, but one strong button: only the best match is filled (UI-05) */
+.rec-result .primary-button {
   border-color: var(--card);
   background: var(--card);
   color: var(--card-ink);
+}
+.rec-result:not(:first-child) .primary-button {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink);
 }
 /* /jugar: same specificity as journey.css */
 .play-page :is(.setup-option, .card-style-option) { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); box-shadow: none; }
@@ -458,3 +460,132 @@ fieldset { min-width: 0; }
 .play-page :is(.setup-option strong, .card-style-copy strong) { font-family: var(--font-display); font-weight: 800; }
 .play-page .setup-option span { color: var(--ink-soft); }
 .play-page .setup-option[data-selected="true"]::after, .play-page .card-style-check { color: var(--ink); }
+
+/* Juegos (UI-02): the play zone of every game page */
+/* Secondary buttons need an edge against the play-zone surface */
+.gs-stage .secondary-button { border-color: rgba(243, 238, 226, 0.2); background: var(--surface-2); color: var(--ink); }
+.gs-stage .gs-pass .secondary-button { background: var(--surface); }
+/* Wide screens: the game keeps a phone-like reading width; the zone itself stays full width */
+@media (min-width: 900px) {
+  .gs-stage { padding: 30px 34px; }
+  .gs-stage > h2 ~ * { max-width: 760px; }
+}
+/* Pass the phone: the secret card and its buttons stay inside the screen */
+.gs-pass > * { max-width: 100%; }
+.gs-pass .gs-pass-secret { padding: 22px 18px; text-align: left; }
+.gs-pass .gs-pass-secret .gs-big,
+.gs-pass .gs-pass-secret .gs-cardface-word { color: var(--card-ink); }
+.gs-pass .gs-pass-secret .gs-note { color: var(--card-muted); }
+.gs-pass .gs-pass-secret .gs-label { color: var(--card-muted); }
+.gs-stage .gs-pass-secret .secondary-button { border-color: rgba(18, 22, 20, 0.2); background: transparent; color: var(--card-ink); }
+.gs-pass-to { margin: 0; }
+.gs-pass:focus, .gs-pass-secret:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gs-stage :is(.primary-button, .secondary-button),
+  .gs-stage :is(.primary-button, .secondary-button):is(:hover, :active) { transition: none; transform: none; }
+}
+
+/* Guías (UI-01): El Peaje's guides and the translated pages */
+/* Translated header: brand + links + languages on wide screens; below 960px the
+   same compact <details> menu as the Spanish header, with the languages inside. */
+.site-lang-wide { display: flex; margin-left: auto; }
+.site-lang-wide .language-switcher { flex-wrap: nowrap; gap: 6px; margin-left: 0; }
+.site-header .language-switcher a { min-width: 40px; min-height: 36px; }
+@media (max-width: 960px) {
+  .site-header-localized .site-nav-wide { display: none !important; }
+  .site-header-localized .site-menu { display: block; }
+}
+@media (max-width: 760px) {
+  .site-header { flex-wrap: nowrap; justify-content: space-between; padding-inline: 16px; }
+}
+.site-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 2;
+  display: grid;
+  width: max-content;
+  min-width: 250px;
+  max-width: calc(100vw - 32px);
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.site-menu .site-menu-panel nav { position: static; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.site-menu-panel .language-switcher { flex-direction: row; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 10px 4px 4px; border-top: 1px solid var(--line); }
+.site-menu .site-menu-panel .language-switcher a { display: inline-grid; min-width: 44px; min-height: 44px; padding: 0 6px; place-items: center; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); box-shadow: none; font: 700 0.72rem/1 var(--font-mono); }
+/* editorial.css paints every header link to /jugar/ red; «ES» on the translated play pages points there */
+.site-header .language-switcher a:is([href="/jugar"], [href="/jugar/"]):not([aria-current]) { padding: 0 6px; border-radius: 10px; background: transparent; color: var(--ink-soft); box-shadow: none; }
+.site-menu .site-menu-panel .language-switcher a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: var(--card-ink); }
+
+/* Anchors: the sticky header is handled by scroll-padding-top; no second offset */
+.content-section { scroll-margin-top: 0; }
+
+/* Cream header: as tall as its content, like the game sheets (no empty band on top) */
+.content-page:not(.gs-page) .hero-card { min-height: 0; }
+/* On phones the stamp floats beside the kicker and the title (block layout so the float works) */
+@media (max-width: 640px) {
+  .content-page:not(.gs-page) .hero-card { display: block; }
+  .content-page:not(.gs-page) .hero-card .content-page-intro { margin-top: 18px; }
+  .content-page:not(.gs-page) .hero-card .guide-stamp {
+    position: static;
+    float: right;
+    margin: -4px 0 6px 14px;
+    font-size: 52px;
+    line-height: 1;
+  }
+}
+
+/* Body rhythm: consecutive paragraphs breathe (the reset leaves them at 0) */
+.content-page :is(.content-section, .content-prose, .content-prose article, .responsible-section, .choice-guide, .qr-share-copy, .editorial-grid > div) > p + p { margin-top: 0.9em; }
+.content-page .content-section > h2 + p { margin-top: 14px; }
+.content-page .editorial-grid .content-heading { margin-bottom: 8px; }
+
+/* Headings inside articles use the display face, like the game rules */
+.content-page :is(.editorial-article, .legal-copy, .content-prose) h3 {
+  color: var(--ink);
+  font: 800 1.08rem/1.25 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.content-page :is(.editorial-article, .legal-copy, .content-prose) h3 + p { margin-top: 8px; }
+/* Articles start like the game sheets' first section: close to the cream header, no rule on top */
+.content-page .editorial-article { padding-top: 28px; }
+.content-page .editorial-article > section:first-child { border-top: 0; }
+
+/* Labels inside panels: the sand detail colour, not the old green */
+.content-page :is(.choice-guide, .difficulty-guide, .responsible-section) strong { color: var(--tone-risas); }
+.difficulty-guide-heading, .difficulty-guide h3 { color: var(--ink); font-family: var(--font-display); }
+
+/* /compartir: the QR ticket is a plain cream card, like the game cards */
+.qr-ticket { border: 0; border-radius: 20px; background: var(--card); color: var(--card-ink); box-shadow: none; }
+.qr-ticket .road-label { color: var(--card-muted); }
+.share-canonical, .qr-share-copy > a:not([class]) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
+
+/* Translated pages: steps and tips like the game sheets */
+.localized-page .content-heading h2 { margin-bottom: 12px; }
+.localized-page .content-heading p { color: var(--ink-soft); line-height: 1.7; }
+.localized-page .content-section + .content-section { border-top: 1px solid var(--line); }
+
+/* ---------- Revisión sin slop (UI-05) ---------- */
+/* El Peaje sheet: the figures strip sits under the play zone with air, at its width */
+.gs-page .route-strip { width: 100%; margin: 18px 0 0; }
+.gs-stage > .gs-links { margin: 14px 0 20px; }
+@media (max-width: 520px) {
+  .gs-page .route-strip > div { padding: 18px 10px; }
+}
+/* Home: the three recommendations live inside the recommender panel, so they are rows, not cards */
+.rec-result,
+.rec-result:first-child { padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+.rec-result[data-exact="false"] { border-top-style: dashed; }
+/* Game sheets on phones: the symbol floats beside the kicker, as in the guides (UI-01) */
+@media (max-width: 640px) {
+  .gs-page .hero-card { display: block; }
+  .gs-page .hero-card .guide-stamp { position: static; float: right; margin: -4px 0 6px 14px; font-size: 52px; line-height: 1; }
+  .gs-page .hero-card .content-page-intro { margin-top: 18px; }
+}
+/* /jugar: the answers to a question are a set of equal choices, in cream like the other games' pairs (UI-02); red stays for single actions */
+.play-page .answer-grid .primary-button { border-color: var(--card); background: var(--card); color: var(--card-ink); font-family: var(--font-display); font-weight: 800; }

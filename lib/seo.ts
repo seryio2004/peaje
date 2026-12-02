@@ -2,16 +2,34 @@ import type { Metadata } from "next";
 import { LANGUAGES, LOCAL_PAGES, OG_LOCALES, type ForeignLocale, type LocalPage, languageAlternates, localPath, ogAlternateLocales } from "./i18n";
 import { siteConfig } from "./config";
 import { SITE_PAGES, sitePage, type SitePath } from "./site-routes";
-import { GAMES, gamePath, type GameMeta } from "./games";
+import { GAMES, formatPlayers, gamePath, type GameMeta } from "./games";
 
 /** All public routes share one canonical origin and use trailing slashes. */
 export function siteUrl(path = "/"): string {
   return siteConfig.siteUrl + (path === "/" ? "/" : "/" + path.replace(/^\/+|\/+$/g, "") + "/");
 }
+/** Path of a game's share image, rendered at build time by app/og/[image]/route.tsx. */
+export function gameShareImagePath(slug: string): `/og/${string}.png` {
+  return `/og/${slug}.png`;
+}
+/** The game a page belongs to: its own page `/juegos/<slug>` or one of its lists `/juegos/<slug>/<list>`. */
+export function gameForPath(path: string): GameMeta | undefined {
+  return GAMES.find(game => path === gamePath(game.slug) || path.startsWith(gamePath(game.slug) + "/"));
+}
+/**
+ * og:image / twitter:image of a page: the game's own card for a game page and
+ * its lists, the site-wide image for everything else.
+ */
+export function shareImage(path: string): { url: string; width: 1200; height: 630; alt: string } {
+  const game = gameForPath(path);
+  if (!game) return { url: siteConfig.siteUrl + "/share-image.png", width: 1200, height: 630, alt: "El Peaje: juegos para previas y quedadas con un solo móvil, gratis y sin registro" };
+  return { url: siteConfig.siteUrl + gameShareImagePath(game.slug), width: 1200, height: 630,
+    alt: `${game.name}, ${formatPlayers(game).replace(/^(\d+)–/, "de $1 a ")}: se juega con un solo móvil en El Peaje` };
+}
 export function pageMetadata(path: SitePath): Metadata {
   const page = sitePage(path);
   const title = page.title.includes("El Peaje") ? page.title : page.title + " | El Peaje";
-  const images = [{ url: siteConfig.siteUrl + "/share-image.png", width: 1200, height: 630, alt: "El Peaje: juegos para previas y quedadas con un solo móvil, gratis y sin registro" }];
+  const images = [shareImage(path)];
   const translatedPage = LOCAL_PAGES.find(page => localPath("es", page) === siteUrl(path).replace(siteConfig.siteUrl, ""));
   return {
     title: { absolute: title },
@@ -74,7 +92,7 @@ export function gameNode(game: GameMeta): Record<string, unknown> {
   const url = siteUrl(gamePath(game.slug));
   const playable = game.status === "playable";
   return { "@type": playable ? ["Game", "WebApplication"] : "Game", "@id": url + "#game", name: game.name, url,
-    description: game.summary, inLanguage: "es", isAccessibleForFree: true, genre: "Juego de grupo",
+    description: game.summary, image: siteConfig.siteUrl + gameShareImagePath(game.slug), inLanguage: "es", isAccessibleForFree: true, genre: "Juego de grupo",
     numberOfPlayers: { "@type": "QuantitativeValue", minValue: game.players.min, ...(game.players.max === null ? {} : { maxValue: game.players.max }) },
     ...(playable ? { applicationCategory: "GameApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript",
       offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" } } : {}),

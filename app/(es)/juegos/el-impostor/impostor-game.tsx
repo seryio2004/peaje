@@ -4,7 +4,7 @@ import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } 
 import { readStored, removeStored, writeStored } from "@/lib/storage";
 import { randomSeed } from "@/lib/games/shared/random";
 import {
-  CLUE_SECONDS, IMPOSTOR_CATEGORIES, IMPOSTOR_MAX_PLAYERS, IMPOSTOR_MIN_PLAYERS, maxImpostors, standings, totalVotes, TWO_IMPOSTORS_FROM,
+  CHRISTMAS_CATEGORY_ID, CLUE_SECONDS, IMPOSTOR_CATEGORIES, IMPOSTOR_MAX_PLAYERS, IMPOSTOR_MIN_PLAYERS, maxImpostors, standings, totalVotes, TWO_IMPOSTORS_FROM,
   type ClueSeconds, type ImpostorRound,
 } from "@/lib/games/el-impostor/logic";
 import {
@@ -12,6 +12,7 @@ import {
 } from "@/lib/games/el-impostor/game-state";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import PassDevice from "../../../games-shared/pass-device";
+import GameEnd from "../../../games-shared/game-end";
 import { CountdownDisplay, useCountdown } from "../../../games-shared/countdown";
 import styles from "./impostor.module.css";
 
@@ -32,27 +33,32 @@ function listJoin(items: readonly string[]): string {
 export default function ImpostorGame() {
   const { players, setPlayers, ready: playersReady } = usePlayerList();
   const [state, dispatch] = useReducer(reducer, undefined, () => initialState());
-  const [loaded, setLoaded] = useState(false);
+  const [storageKey, setStorageKey] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const focusKey = `${state.phase}-${state.verdictStep}-${state.tieBreak?.join(",") ?? ""}-${state.rounds}-${state.phase === "reveal" ? state.revealIndex : ""}`;
   const lastFocusKey = useRef(focusKey);
 
   useEffect(() => {
-    const saved = readStored(IMPOSTOR_STATE_KEY, isImpostorState, "session");
-    if (saved) {
-      dispatch({ type: "restore", state: saved });
+    const christmas = new URLSearchParams(window.location.search).get("pack") === "navidad";
+    // Keep an ongoing regular game available when opening a Christmas link.
+    const key = christmas ? `${IMPOSTOR_STATE_KEY}:${CHRISTMAS_CATEGORY_ID}` : IMPOSTOR_STATE_KEY;
+    const saved = readStored(key, isImpostorState, "session");
+    if (saved) dispatch({ type: "restore", state: saved });
+    if (saved && saved.phase !== "setup") {
       // Reading browser storage after hydration is an external sync, not derived state.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved.phase !== "setup") setRestored(true);
+      setRestored(true);
+    } else if (christmas) {
+      dispatch({ type: "settings", settings: { categories: [CHRISTMAS_CATEGORY_ID] } });
     }
-    setLoaded(true);
+    setStorageKey(key);
   }, []);
   useEffect(() => {
-    if (!loaded) return;
-    if (state.phase === "setup" && !state.rounds && !Object.keys(state.scores).length) removeStored(IMPOSTOR_STATE_KEY, "session");
-    else writeStored(IMPOSTOR_STATE_KEY, state, "session");
-  }, [loaded, state]);
+    if (!storageKey) return;
+    if (state.phase === "setup" && !state.rounds && !Object.keys(state.scores).length) removeStored(storageKey, "session");
+    else writeStored(storageKey, state, "session");
+  }, [storageKey, state]);
   // Move focus to the new step's heading so keyboard and screen reader users follow the game.
   useEffect(() => {
     if (lastFocusKey.current === focusKey) return;
@@ -68,14 +74,14 @@ export default function ImpostorGame() {
     if (window.confirm("¿Volver a los ajustes? Se pierde la ronda en curso; el marcador se conserva.")) dispatch({ type: "edit" });
   }, []);
 
-  if (!loaded || !playersReady) return <div className={styles.game}>
+  if (!storageKey || !playersReady) return <div className={styles.game}>
     <p>Preparando la partida… El juego funciona en el navegador: apuntad los nombres, pasad el móvil para que cada uno vea su palabra en secreto, decid una pista por turnos y votad.</p>
     <noscript><p>Para jugar con el móvil hace falta JavaScript. Sin él podéis jugar igual con <Link prefetch={false} href="/juegos/el-impostor/palabras">la lista de palabras para el impostor</Link> y las reglas de esta página.</p></noscript>
   </div>;
 
   const round = state.round;
   const heading = (text: string, sub?: ReactNode) => <header className={styles.head}>
-    {round && state.phase !== "setup" && <p className={styles.kicker}>Ronda {state.rounds}{sub ? <> · {sub}</> : null}</p>}
+    {round && state.phase !== "setup" && <p className="gs-label">Ronda {state.rounds}{sub ? <> · {sub}</> : null}</p>}
     <h3 ref={headingRef} tabIndex={-1}>{text}</h3>
   </header>;
   const exit = state.phase !== "setup" && state.phase !== "summary" &&
@@ -116,6 +122,7 @@ export default function ImpostorGame() {
     {state.phase === "summary" && round && <>
       {heading("Resultado de la ronda")}
       <Summary state={state} round={round} dispatch={dispatch} />
+      <GameEnd game="el-impostor" players={state.players.length} />
     </>}
   </div>;
 }
@@ -135,7 +142,7 @@ function Setup({ state, dispatch, players, setPlayers, heading }: { state: Impos
   const board = standings(state.scores, players).filter(row => row.name in state.scores);
   return <>
     {heading(state.rounds ? "Ajustes de la partida" : "Preparad la partida")}
-    <p className={styles.lead}>Apuntad los nombres en el orden en que estáis sentados (de {IMPOSTOR_MIN_PLAYERS} a {IMPOSTOR_MAX_PLAYERS}). Ese será el orden para pasar el móvil y para dar pistas.</p>
+    <p className="gs-lead">Apuntad los nombres en el orden en que estáis sentados (de {IMPOSTOR_MIN_PLAYERS} a {IMPOSTOR_MAX_PLAYERS}). Ese será el orden para pasar el móvil y para dar pistas.</p>
     <PlayerListEditor players={players} onChange={setPlayers} min={IMPOSTOR_MIN_PLAYERS} max={IMPOSTOR_MAX_PLAYERS} />
 
     <fieldset className={`rec-group ${styles.fieldset}`}>
@@ -153,7 +160,7 @@ function Setup({ state, dispatch, players, setPlayers, heading }: { state: Impos
       {!allSelected && <button type="button" className={styles.linkButton} onClick={() => dispatch({ type: "settings", settings: { categories: IMPOSTOR_CATEGORIES.map(category => category.id) } })}>Marcar todas</button>}
     </fieldset>
 
-    <div className={styles.settingsGrid}>
+    <div className="gs-settings">
       <fieldset className="rec-group">
         <legend>Impostores</legend>
         <div className="rec-options">
@@ -163,7 +170,7 @@ function Setup({ state, dispatch, players, setPlayers, heading }: { state: Impos
             <span>{count}</span>
           </label>)}
         </div>
-        {!allowTwo && <p className={styles.help}>Dos impostores a partir de {TWO_IMPOSTORS_FROM} jugadores.</p>}
+        {!allowTwo && <p className="gs-note">Dos impostores a partir de {TWO_IMPOSTORS_FROM} jugadores.</p>}
       </fieldset>
       <fieldset className="rec-group">
         <legend>Tiempo por pista</legend>
@@ -180,7 +187,7 @@ function Setup({ state, dispatch, players, setPlayers, heading }: { state: Impos
         <div className="rec-options">
           <label className="rec-chip"><input type="checkbox" checked={settings.easy} onChange={event => dispatch({ type: "settings", settings: { easy: event.currentTarget.checked } })} /><span>Modo fácil</span></label>
         </div>
-        <p className={styles.help}>En modo fácil el impostor ve una pista sobre la palabra.</p>
+        <p className="gs-note">En modo fácil el impostor ve una pista sobre la palabra.</p>
       </fieldset>
     </div>
 
@@ -192,7 +199,7 @@ function Setup({ state, dispatch, players, setPlayers, heading }: { state: Impos
       </button>
       {board.length > 0 && <button type="button" className="secondary-button" onClick={() => { if (window.confirm("¿Borrar el marcador y empezar de cero?")) dispatch({ type: "reset" }); }}>Borrar marcador</button>}
     </div>
-    {error && players.length > 0 && <p className={styles.help} role="status">{error}</p>}
+    {error && players.length > 0 && <p className="gs-note" role="status">{error}</p>}
   </>;
 }
 
@@ -216,13 +223,13 @@ function RevealTurn({ state, round, onSeen }: { state: ImpostorState; round: Imp
           <p>Categoría: <strong>{round.word.categoryName}</strong></p>
           {state.settings.easy && <p>Pista: <strong>{round.word.hint}</strong></p>}
           {round.impostors.length > 1 && <p>Hay otro impostor, pero no sabes quién es.</p>}
-          <p className={styles.help}>No conoces la palabra. Escucha, disimula y di pistas que encajen.</p>
+          <p className="gs-note">No conoces la palabra. Escucha, disimula y di pistas que encajen.</p>
         </div>
       : <div className={styles.secret}>
-          <p className={styles.help}>Tu palabra secreta</p>
-          <p className={styles.word}>{round.word.word}</p>
+          <p className="gs-note">Tu palabra secreta</p>
+          <p className="gs-big">{round.word.word}</p>
           <p>Categoría: <strong>{round.word.categoryName}</strong></p>
-          <p className={styles.help}>{round.impostors.length > 1 ? "Dos jugadores no la conocen." : "Una persona no la conoce."} Da pistas sin regalarla.</p>
+          <p className="gs-note">{round.impostors.length > 1 ? "Dos jugadores no la conocen." : "Una persona no la conoce."} Da pistas sin regalarla.</p>
         </div>}
   </PassDevice>;
 }
@@ -239,9 +246,9 @@ function Clues({ state, round, dispatch }: { state: ImpostorState; round: Impost
     dispatch({ type: "nextClue" });
   };
   return <>
-    <p className={styles.lead}>Por turnos, cada uno dice <strong>una sola palabra</strong> relacionada con la secreta. El móvil se queda en la mesa.</p>
-    <div className={styles.speaker} aria-live="polite">
-      <span className={styles.kicker}>Turno {state.clueTurn + 1} de {state.players.length}</span>
+    <p className="gs-lead">Por turnos, cada uno dice <strong>una sola palabra</strong> relacionada con la secreta. El móvil se queda en la mesa.</p>
+    <div className={`gs-panel ${styles.speaker}`} aria-live="polite">
+      <span className="gs-label">Turno {state.clueTurn + 1} de {state.players.length}</span>
       <strong>{speaker !== null ? state.players[speaker] : ""}</strong>
     </div>
     {seconds > 0 && <div className={styles.timerRow}>
@@ -267,8 +274,8 @@ function Vote({ state, dispatch }: { state: ImpostorState; dispatch: Dispatch })
   const candidates = state.tieBreak ?? state.players.map((_, index) => index);
   return <>
     {state.tieBreak
-      ? <p className={styles.lead} role="status">Empate entre <strong>{names(state.players, state.tieBreak)}</strong>. Volved a señalar a la vez, solo a uno de ellos. Si vuelve a haber empate, {(state.round?.impostors.length ?? 1) > 1 ? "los impostores se escapan" : "el impostor se escapa"}.</p>
-      : <p className={styles.lead}>Contad hasta tres y <strong>señalad todos a la vez</strong> a quien creéis que es el impostor. Después apuntad aquí cuántos dedos señalan a cada uno.</p>}
+      ? <p className="gs-lead" role="status">Empate entre <strong>{names(state.players, state.tieBreak)}</strong>. Volved a señalar a la vez, solo a uno de ellos. Si vuelve a haber empate, {(state.round?.impostors.length ?? 1) > 1 ? "los impostores se escapan" : "el impostor se escapa"}.</p>
+      : <p className="gs-lead">Contad hasta tres y <strong>señalad todos a la vez</strong> a quien creéis que es el impostor. Después apuntad aquí cuántos dedos señalan a cada uno.</p>}
     <ul className={styles.votes}>
       {candidates.map(index => {
         const name = state.players[index];
@@ -281,7 +288,7 @@ function Vote({ state, dispatch }: { state: ImpostorState; dispatch: Dispatch })
         </li>;
       })}
     </ul>
-    <p className={styles.help}>{total} de {count} votos apuntados.{total > 0 && total < count ? " Podéis seguir aunque alguien no vote." : ""}</p>
+    <p className="gs-note">{total} de {count} votos apuntados.{total > 0 && total < count ? " Podéis seguir aunque alguien no vote." : ""}</p>
     <div className="gs-button-row">
       <button type="button" className="primary-button" disabled={total === 0} onClick={() => dispatch({ type: "resolveVote" })}>Ver a quién acusáis</button>
       {!state.tieBreak && <button type="button" className="secondary-button" onClick={() => dispatch({ type: "anotherLap" })}>Otra vuelta de pistas</button>}
@@ -294,18 +301,18 @@ function Verdict({ state, round, dispatch }: { state: ImpostorState; round: Impo
   const two = round.impostors.length > 1;
   return <div className={styles.verdict} aria-live="polite">
     {state.verdictStep === "accuse" && <>
-      <p className={styles.lead}>El grupo acusa a</p>
-      <p className={styles.word}>{accused}</p>
+      <p className="gs-lead">El grupo acusa a</p>
+      <p className="gs-big">{accused}</p>
       <button type="button" className="primary-button" onClick={() => dispatch({ type: "showRole" })}>Revelar su papel</button>
     </>}
     {state.verdictStep === "guess" && <>
       <p className={styles.role}>¡{accused} {two ? "era uno de los impostores" : "era el impostor"}!</p>
-      <p className={styles.lead}>Última oportunidad: antes de mirar la pantalla, {accused} dice en voz alta qué palabra cree que es. Si acierta, {two ? "los impostores ganan" : "gana"} la ronda igualmente.</p>
+      <p className="gs-lead">Última oportunidad: antes de mirar la pantalla, {accused} dice en voz alta qué palabra cree que es. Si acierta, {two ? "los impostores ganan" : "gana"} la ronda igualmente.</p>
       <button type="button" className="primary-button" onClick={() => dispatch({ type: "showWord" })}>Ya lo ha dicho: mostrar la palabra</button>
     </>}
     {state.verdictStep === "judge" && <>
-      <p className={styles.lead}>La palabra era</p>
-      <p className={styles.word}>{round.word.word}</p>
+      <p className="gs-lead">La palabra era</p>
+      <p className="gs-big">{round.word.word}</p>
       <p>¿Ha acertado {accused}? Vale un sinónimo claro; decidid entre todos.</p>
       <div className="gs-button-row">
         <button type="button" className="secondary-button" onClick={() => dispatch({ type: "judge", guessed: true })}>Sí, la ha adivinado</button>
@@ -325,7 +332,7 @@ function Summary({ state, round, dispatch }: { state: ImpostorState; round: Impo
     : `${accused} era inocente: ${two ? "ganan los impostores" : "gana el impostor"}`;
   const winners = state.players.filter((_, index) => (state.lastPoints?.[index] ?? 0) > 0);
   const points = state.lastPoints?.find(value => value > 0) ?? 0;
-  return <div className={styles.summary} aria-live="polite">
+  return <div className={`gs-panel ${styles.summary}`} aria-live="polite">
     <p className={styles.role}>{headline}</p>
     <dl className={styles.facts}>
       <div><dt>{two ? "Impostores" : "Impostor"}</dt><dd>{impostors}</dd></div>
@@ -337,12 +344,12 @@ function Summary({ state, round, dispatch }: { state: ImpostorState; round: Impo
       <button type="button" className="primary-button" onClick={() => dispatch({ type: "nextRound", seed: randomSeed() })}>Otra ronda</button>
       <button type="button" className="secondary-button" onClick={() => dispatch({ type: "edit" })}>Cambiar jugadores o ajustes</button>
     </div>
-    <p className={styles.help}>En cada ronda sale una palabra nueva y empieza las pistas la siguiente persona.</p>
+    <p className="gs-note">En cada ronda sale una palabra nueva y empieza las pistas la siguiente persona.</p>
   </div>;
 }
 
 function Scoreboard({ rows, caption }: { rows: ReturnType<typeof standings>; caption: string }) {
-  return <table className={styles.scores}>
+  return <table className="gs-table">
     <caption>{caption}</caption>
     <thead><tr><th scope="col">#</th><th scope="col">Jugador</th><th scope="col">Puntos</th></tr></thead>
     <tbody>{rows.map(row => <tr key={row.name}><td>{row.position}</td><th scope="row">{row.name}</th><td>{row.points}</td></tr>)}</tbody>

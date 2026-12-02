@@ -11,16 +11,16 @@ export const metadata = pageMetadata("/juegos/dimelo-sin-decirmelo/palabras");
 const TONE_HEADINGS: Record<GameTone, string> = { tranquilo: "Palabras tranquilas", risas: "Palabras de risas", atrevido: "Palabras atrevidas" };
 
 const TONE_INTROS: Record<GameTone, string> = {
-  tranquilo: "Objetos, animales, oficios y acciones de cada día. Se reconocen al instante con gestos, así que son ideales para aprender el juego y para grupos que se acaban de conocer.",
-  risas: "Situaciones absurdas y escenas de la vida con el móvil en la mano: del audio de siete minutos a la gaviota que te roba el bocadillo. Más largas y más divertidas de actuar.",
-  atrevido: "Citas, ligoteo y ex, todo actuable sin tocar a nadie y sin nada explícito: de la primera cita al ghosting, pasando por la duda eterna entre dos besos o la mano.",
+  tranquilo: "Objetos, animales, oficios y acciones de cada día. Se reconocen al instante con gestos, así que van bien para aprender el juego y para grupos que se acaban de conocer.",
+  risas: "Situaciones absurdas y escenas con el móvil en la mano, como el audio de siete minutos o la gaviota que te roba el bocadillo. Más largas y más divertidas de actuar.",
+  atrevido: "Citas, ligoteo y ex, todo actuable sin tocar a nadie y sin nada explícito: una primera cita, el ghosting o la duda eterna entre dos besos y dar la mano.",
 };
 
 export default function PalabrasDimeloPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/dimelo-sin-decirmelo/palabras" kicker="Dímelo sin decírmelo · lista completa" title="Palabras y restricciones para Dímelo sin decírmelo">
-        <p>Aquí están las {PALABRAS_DIMELO.length} palabras y expresiones y las {RESTRICCIONES_DIMELO.length} restricciones que usa Dímelo sin decírmelo, el juego de hacer adivinar una palabra a tu equipo con una condición al azar. En la versión del móvil salen mezcladas y sin repetir; con esta lista también podéis jugar con papelitos y un cronómetro cualquiera.</p>
+      <PageHero path="/juegos/dimelo-sin-decirmelo/palabras" kicker={`${PALABRAS_DIMELO.length} palabras · ${RESTRICCIONES_DIMELO.length} restricciones · Mímica por equipos`} title="Palabras y restricciones para Dímelo sin decírmelo">
+        <p>Estas {PALABRAS_DIMELO.length} palabras para Dímelo sin decírmelo y sus {RESTRICCIONES_DIMELO.length} restricciones (solo gestos, solo sonidos, una sílaba, de espaldas y más) sirven para jugar a mímica por equipos con papelitos y cronómetro o gratis en el navegador con un solo móvil.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/dimelo-sin-decirmelo">Jugar a Dímelo sin decírmelo</Link>
       </PageHero>
 

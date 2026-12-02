@@ -9,8 +9,8 @@ export default function PreviaPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/previa" kicker="Una partida antes de salir" title="El Peaje para la previa">
-          <p>El Peaje es un juego de cartas online para romper el hielo en una previa. Solo necesitáis un móvil: la web mezcla las 52 cartas y guía la partida.</p>
+        <PageHero path="/previa" kicker="Cartas para previas · Un solo móvil" title="Cómo jugar a El Peaje en una previa">
+          <p>Si buscáis cartas para previas sin llevar baraja encima, El Peaje convierte un solo móvil en un juego de cartas online gratis y sin registro: la web mezcla las 52 cartas y guía la partida en grupo antes de salir.</p>
           <Link prefetch={false} className="primary-button" href="/jugar">Empezar a jugar gratis</Link>
         </PageHero>
 

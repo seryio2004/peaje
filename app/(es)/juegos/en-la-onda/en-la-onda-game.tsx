@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import PassDevice from "../../../games-shared/pass-device";
+import GameEnd from "../../../games-shared/game-end";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import { ESCALAS } from "@/lib/games/en-la-onda/data/escalas";
 import {
@@ -74,9 +75,9 @@ export default function EnLaOndaGame() {
   if (!match || !card) {
     const toggleTone = (tone: GameTone) => setTones(current => current.includes(tone) ? current.filter(other => other !== tone) : [...current, tone]);
     return <div className={styles.game}>
-      <p className={styles.lead}>Quien da la pista ve en secreto un punto de la escala y dice algo que, para él, esté justo ahí. El resto coloca la aguja. Cuanto más cerca, más puntos.</p>
+      <p className="gs-lead">Quien da la pista ve en secreto un punto de la escala y dice algo que, para él, esté justo ahí. El resto coloca la aguja. Cuanto más cerca, más puntos.</p>
       <PlayerListEditor players={players} onChange={setPlayers} min={mode === "equipos" ? TEAM_MIN_PLAYERS : 2} label="Quién juega" />
-      <fieldset className={styles.fieldset}>
+      <fieldset className="gs-field">
         <legend>Modo</legend>
         <div className={styles.choices}>
           <label className={styles.choice}><input type="radio" name="onda-mode" checked={mode === "cooperativo"} onChange={() => setMode("cooperativo")} /><span><strong>Cooperativo</strong> Todo el grupo suma junto e intenta batir su récord. Desde 2 personas.</span></label>
@@ -84,22 +85,22 @@ export default function EnLaOndaGame() {
         </div>
       </fieldset>
       {mode === "cooperativo"
-        ? <fieldset className={styles.fieldset}>
+        ? <fieldset className="gs-field">
             <legend>Rondas</legend>
-            <div className={styles.chips}>{COOP_ROUND_OPTIONS.map(option => <label key={option} className={styles.chip}><input type="radio" name="onda-rounds" checked={rounds === option} onChange={() => setRounds(option)} /><span>{option} rondas</span></label>)}</div>
+            <div className="rec-options">{COOP_ROUND_OPTIONS.map(option => <label key={option} className="rec-chip"><input type="radio" name="onda-rounds" checked={rounds === option} onChange={() => setRounds(option)} /><span>{option} rondas</span></label>)}</div>
           </fieldset>
         : <>
-            <fieldset className={styles.fieldset}>
+            <fieldset className="gs-field">
               <legend>Se gana al llegar a</legend>
-              <div className={styles.chips}>{TEAM_GOAL_OPTIONS.map(option => <label key={option} className={styles.chip}><input type="radio" name="onda-goal" checked={goal === option} onChange={() => setGoal(option)} /><span>{option} puntos</span></label>)}</div>
+              <div className="rec-options">{TEAM_GOAL_OPTIONS.map(option => <label key={option} className="rec-chip"><input type="radio" name="onda-goal" checked={goal === option} onChange={() => setGoal(option)} /><span>{option} puntos</span></label>)}</div>
             </fieldset>
-            <label className={styles.toggle}><input type="checkbox" checked={rivalGuess} onChange={event => setRivalGuess(event.target.checked)} /> El equipo rival adivina «izquierda o derecha» (+1)</label>
-            {players.length >= TEAM_MIN_PLAYERS && <p className={styles.note}>Equipos por orden de la lista: {TEAM_NAMES[0]}, posiciones impares; {TEAM_NAMES[1]}, pares. Usad ↑ para recolocar.</p>}
+            <label className="gs-toggle"><input type="checkbox" checked={rivalGuess} onChange={event => setRivalGuess(event.target.checked)} /> El equipo rival adivina «izquierda o derecha» (+1)</label>
+            {players.length >= TEAM_MIN_PLAYERS && <p className="gs-note">Equipos por orden de la lista: {TEAM_NAMES[0]}, posiciones impares; {TEAM_NAMES[1]}, pares. Usad ↑ para recolocar.</p>}
           </>}
-      <fieldset className={styles.fieldset}>
+      <fieldset className="gs-field">
         <legend>Escalas</legend>
-        <div className={styles.chips}>{GAME_TONES.map(tone => <label key={tone} className={styles.chip}><input type="checkbox" checked={tones.includes(tone)} onChange={() => toggleTone(tone)} /><span>{TONE_LABELS[tone]} ({ESCALAS.filter(escala => escala.tono === tone).length})</span></label>)}</div>
-        {tones.length === 0 && <p className={styles.note}>Sin ninguna marcada, salen escalas de todos los tonos.</p>}
+        <div className="rec-options">{GAME_TONES.map(tone => <label key={tone} className="rec-chip"><input type="checkbox" checked={tones.includes(tone)} onChange={() => toggleTone(tone)} /><span>{TONE_LABELS[tone]} ({ESCALAS.filter(escala => escala.tono === tone).length})</span></label>)}</div>
+        {tones.length === 0 && <p className="gs-note">Sin ninguna marcada, salen escalas de todos los tonos.</p>}
       </fieldset>
       <button type="button" className="primary-button" disabled={!!error} onClick={start}>Empezar la partida</button>
     </div>;
@@ -135,9 +136,9 @@ export default function EnLaOndaGame() {
     const rounds = match.settings.rounds;
     return <div className={styles.game}>
       {scoreboard}
-      <section className={styles.panel} aria-labelledby="onda-final">
+      <section className="gs-panel" aria-labelledby="onda-final">
         <h3 id="onda-final" ref={headingRef} tabIndex={-1}>Fin de la partida</h3>
-        <p className={styles.lead} role="status">{teams && winner !== null
+        <p className="gs-lead" role="status">{teams && winner !== null
           ? `Gana el ${TEAM_NAMES[winner]} (${teams[winner].join(", ")}) por ${match.scores[winner]} a ${match.scores[winner === 0 ? 1 : 0]}.`
           : `Habéis sumado ${pointsLabel(match.scores[0])} de ${maxCoopScore(rounds)} posibles.${newRecord ? " ¡Nuevo récord del grupo!" : ` Vuestro récord en ${rounds} rondas sigue en ${records[rounds]}.`}`}</p>
         <ol className={styles.history}>
@@ -148,6 +149,7 @@ export default function EnLaOndaGame() {
         <button type="button" className="primary-button" onClick={start}>Otra partida</button>
         <button type="button" className="secondary-button" onClick={() => { setMatch(null); setCard(null); }}>Cambiar ajustes</button>
       </div>
+      <GameEnd game="en-la-onda" players={match.settings.players.length} tones={tones} />
     </div>;
   }
 
@@ -159,23 +161,23 @@ export default function EnLaOndaGame() {
       onDone={() => setPhase("guess")}>
       <div className={styles.secret}>
         <Dial scale={card.scale} target={card.target} />
-        <p className={styles.sr}>El objetivo está en el {card.target} de 100, {describePosition(card.target, card.scale)}.</p>
+        <p className="sr-only">El objetivo está en el {card.target} de 100, {describePosition(card.target, card.scale)}.</p>
         <p className={styles.instructions}>Di en voz alta una pista que, para ti, esté en ese punto entre <strong>{card.scale.izquierda}</strong> y <strong>{card.scale.derecha}</strong>. Una cosa, persona o situación: sin números ni sinónimos de los extremos.</p>
-        <button type="button" className={`secondary-button ${styles.small}`} onClick={() => setCard(nextCard())}>No se me ocurre nada: otra escala</button>
+        <button type="button" className="secondary-button gs-small" onClick={() => setCard(nextCard())}>No se me ocurre nada: otra escala</button>
       </div>
     </PassDevice>}
 
-    {phase === "guess" && <section className={styles.panel} aria-labelledby="onda-guess">
+    {phase === "guess" && <section className="gs-panel" aria-labelledby="onda-guess">
       <h3 id="onda-guess" ref={headingRef} tabIndex={-1}>{guessers}: ¿dónde está la pista de {giver.name}?</h3>
-      <p className={styles.note}>{giver.name} ya ha dicho su pista y no puede ayudar. Debatid y colocad la aguja.</p>
+      <p className="gs-note">{giver.name} ya ha dicho su pista y no puede ayudar. Debatid y colocad la aguja.</p>
       <Dial scale={card.scale} needle={needle} />
       <NeedleControl value={needle} onChange={setNeedle} scale={card.scale} />
       <button type="button" className="primary-button" onClick={() => teams && match.settings.rivalGuess ? setPhase("rival") : resolve(null)}>Fijar la aguja</button>
     </section>}
 
-    {phase === "rival" && rival !== null && <section className={styles.panel} aria-labelledby="onda-rival">
+    {phase === "rival" && rival !== null && <section className="gs-panel" aria-labelledby="onda-rival">
       <h3 id="onda-rival" ref={headingRef} tabIndex={-1}>{TEAM_NAMES[rival]}: ¿izquierda o derecha?</h3>
-      <p className={styles.note}>¿El objetivo está a la izquierda o a la derecha de la aguja? Si acertáis, +1 para vuestro equipo.</p>
+      <p className="gs-note">¿El objetivo está a la izquierda o a la derecha de la aguja? Si acertáis, +1 para vuestro equipo.</p>
       <Dial scale={card.scale} needle={needle} />
       <div className={styles.row}>
         <button type="button" className="secondary-button" onClick={() => resolve("izquierda")}>← A la izquierda</button>
@@ -183,7 +185,7 @@ export default function EnLaOndaGame() {
       </div>
     </section>}
 
-    {phase === "reveal" && result && <section className={styles.panel} aria-labelledby="onda-reveal">
+    {phase === "reveal" && result && <section className="gs-panel" aria-labelledby="onda-reveal">
       <h3 id="onda-reveal" ref={headingRef} tabIndex={-1}>{verdict(result.points)}</h3>
       <Dial scale={card.scale} target={result.target} needle={result.needle} animateTarget />
       <div className={styles.result} role="status" aria-live="polite">
@@ -194,7 +196,7 @@ export default function EnLaOndaGame() {
       <button type="button" className="primary-button" onClick={() => isOver(match) ? setPhase("over") : startTurn()}>{isOver(match) ? "Ver el resultado final" : `Siguiente: le toca a ${currentGiver(match).name}`}</button>
     </section>}
 
-    <button type="button" className={`secondary-button ${styles.small}`} onClick={() => { setMatch(null); setCard(null); }}>Salir de la partida</button>
+    <button type="button" className="secondary-button gs-small" onClick={() => { setMatch(null); setCard(null); }}>Salir de la partida</button>
   </div>;
 }
 
@@ -202,7 +204,7 @@ export default function EnLaOndaGame() {
 function NeedleControl({ value, onChange, scale }: { value: number; onChange: (value: number) => void; scale: Pick<Scale, "izquierda" | "derecha"> }) {
   const set = (next: number) => onChange(clampDial(next));
   return <div className={styles.control}>
-    <label className={styles.sr} htmlFor="onda-needle">Posición de la aguja, de «{scale.izquierda}» (0) a «{scale.derecha}» (100)</label>
+    <label className="sr-only" htmlFor="onda-needle">Posición de la aguja, de «{scale.izquierda}» (0) a «{scale.derecha}» (100)</label>
     <input id="onda-needle" className={styles.range} type="range" min={0} max={100} step={1} value={value}
       aria-valuetext={`${value} de 100, ${describePosition(value, scale)}`}
       onChange={event => set(Number(event.target.value))} />

@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "Paranoia es el juego de la pregunta que solo ve una persona. El móvil le enseña en secreto algo como «¿Quién de aquí tendría la villain era más corta?», la tapa y responde en voz alta con un nombre del grupo. Después, una moneda decide si la pregunta se revela o se queda en secreto para siempre. La persona nombrada puede gastar un comodín para obligar a descubrirla.",
+  intro: "Paranoia es el juego de preguntas secretas online con moneda para jugar gratis, sin registro y con un solo móvil. Una persona lee a solas una pregunta del estilo «¿Quién de aquí tendría la villain era más corta?», la tapa y responde en voz alta con el nombre de alguien del grupo. Después el móvil lanza una moneda: si sale cara se revela la pregunta y si sale cruz queda en secreto, salvo que la persona nombrada gaste un comodín.",
   setup: [
     "Sentaos en corro y abrid esta página en un solo móvil. Hacen falta al menos tres personas.",
     "Escribid los nombres: el orden de la lista es el orden en el que se lee la pregunta.",
@@ -28,10 +28,10 @@ export const content: GameContent = {
     { title: "Ronda de revancha", text: "Quien más veces ha sido nombrado elige el tono de la siguiente ronda y empieza leyendo." },
   ],
   faqs: [
-    { question: "¿Cómo se juega a Paranoia con un solo móvil?", answer: "Una persona lee la pregunta en secreto, la tapa y responde en voz alta con un nombre. El grupo marca el nombre y el móvil lanza una moneda: cara, se revela la pregunta; cruz, se queda en secreto." },
-    { question: "¿Las preguntas de Paranoia son ofensivas?", answer: "No. Son de risas o de ligoteo suave: villain eras, primeras citas, crush y ex. Ninguna habla del físico, el origen, la salud ni nada que pueda hacer daño a la persona nombrada." },
-    { question: "¿Para qué sirve el comodín?", answer: "Si sale cruz, la persona nombrada puede gastar un comodín para obligar a revelar la pregunta. Cada persona tiene los que elijáis al empezar: ninguno, uno o dos por partida." },
-    { question: "¿Se puede ver después la pregunta que quedó en secreto?", answer: "No. Cuando sale cruz y nadie gasta comodín, la pregunta no vuelve a aparecer y la partida no la guarda en ningún sitio. Al final solo se muestran las que se revelaron." },
-    { question: "¿Cuántos jugadores hacen falta?", answer: "Tres como mínimo, para que siempre haya a quién nombrar. Entre cuatro y diez es lo ideal; con más, el turno tarda en volver a cada persona." },
+    { question: "¿Cómo se juega a Paranoia online con un solo móvil y moneda?", answer: "Quien tiene el turno lee la pregunta en secreto, la tapa y dice en voz alta el nombre de alguien del grupo. Se marca ese nombre y el móvil tira una moneda: cara revela la pregunta; cruz la deja en secreto. Gratis y sin registro." },
+    { question: "¿Las preguntas de Paranoia incomodan o señalan defectos?", answer: "No. Las 150 preguntas son de risas o de ligoteo ligero (citas, crush, villain eras y despistes). Ninguna trata sobre el físico, la salud, el origen ni nada que pueda herir a quien sale nombrado." },
+    { question: "¿Para qué sirven los comodines en el juego de la pregunta secreta?", answer: "Cuando sale cruz, la persona nombrada puede gastar uno de sus comodines (cero, uno o dos por partida) para obligar a revelar la pregunta." },
+    { question: "¿Se puede ver después una pregunta que quedó en secreto?", answer: "No. Si sale cruz y no se usa comodín, la pregunta desaparece y no se guarda en ningún sitio. Al terminar solo se repasan las preguntas reveladas." },
+    { question: "¿Cuántos jugadores hacen falta para jugar a Paranoia?", answer: "Tres como mínimo para tener siempre a quién nombrar; entre cuatro y diez es lo más ágil con un solo móvil." },
   ],
 };

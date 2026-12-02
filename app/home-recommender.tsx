@@ -47,7 +47,7 @@ export default function HomeRecommender() {
 
   return <section className="rec-panel" aria-labelledby="rec-title">
     <h2 id="rec-title">¿A qué jugamos?</h2>
-    <p>Dinos cuántos sois y el ambiente que buscáis. Te proponemos tres juegos y por qué encajan.</p>
+    <p>Dinos cuántos sois y el ambiente que buscáis. Os proponemos tres juegos y por qué encajan.</p>
     <div className="rec-controls">
       <div className="rec-group">
         <label className="rec-label" htmlFor={playersId}>Jugadores</label>

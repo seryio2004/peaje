@@ -30,7 +30,7 @@ Staging lleva `noindex` y un sitemap vacío. Su URL de compilación apunta a la 
 ### Search Console y búsquedas con IA
 
 - Crea en Search Console una propiedad de dominio `elpejae.com` y añade a DNS el TXT que Google entregue. Este método cubre también `www` y no necesita un archivo HTML ni una metaetiqueta. Si eliges una propiedad de prefijo `https://elpejae.com/`, puedes verificarla por etiqueta: pon **solo el valor `content`** que te dé Google en `GOOGLE_SITE_VERIFICATION` durante el build de producción. No inventes un token.
-- Tras publicar, envía `https://elpejae.com/sitemap.xml` en el informe Sitemaps. Contiene 48 rutas: las trece páginas españolas y siete páginas traducidas por cada uno de los cinco idiomas añadidos. Incluye las rutas de juego, reglas y juegos de beber en cada idioma. Inspecciona las URLs en Search Console y revisa el informe de indexación; enviar un sitemap ayuda a descubrir páginas, pero no garantiza que Google indexe todas.
+- Tras publicar, envía `https://elpejae.com/sitemap.xml` en el informe Sitemaps. Incluye el catálogo de juegos en español y las variantes publicadas de las guías traducidas. Inspecciona las URLs en Search Console y revisa el informe de indexación.
 - `robots.txt` permite el rastreo general y declara el sitemap. También permite explícitamente `OAI-SearchBot`, el rastreador que OpenAI usa para la búsqueda de ChatGPT. `ChatGPT-User` atiende acciones iniciadas por usuarios y `GPTBot` tiene una finalidad distinta; la regla general actual los permite sin atribuirles un efecto de posicionamiento.
 - Google indica que AI Overviews y AI Mode usan los fundamentos SEO habituales: páginas indexables con texto útil, enlaces internos y datos estructurados coherentes con lo visible. No exige `llms.txt`, un archivo de «SEO para IA» ni un esquema especial. El sitio ya publica títulos y descripciones por ruta, canonicals, Open Graph y datos estructurados `WebSite` y `VideoGame`.
 
@@ -48,13 +48,13 @@ Mantén una señal de traslado en el origen y evita dejar dos sitios indexables 
 
 Las páginas traducidas usan rutas estáticas bajo `/en/`, `/it/`, `/de/`, `/fr/` y `/pt/`, con un solo idioma visible por URL, canonical propio y enlaces `hreflang` recíprocos con `x-default` hacia español. El sitemap declara las mismas variantes. El selector permite cambiar entre versiones de la página equivalente sin redirección automática por IP o navegador.
 
-El contenido traducido incluye inicio, juego interactivo, reglas, modos, juegos de beber, guía para fiestas y preguntas frecuentes. Las páginas legales y de contacto permanecen en español; el enlace al aviso legal se identifica como tal en las versiones traducidas. Traduce y revisa legalmente esos textos antes de crear URLs indexables adicionales.
+El contenido traducido incluye inicio, juego interactivo, reglas, modos, guía para fiestas y preguntas frecuentes. Las páginas legales y de contacto permanecen en español; el enlace al aviso legal se identifica como tal en las versiones traducidas. Traduce y revisa legalmente esos textos antes de crear URLs indexables adicionales.
 
-Tras publicar, inspecciona en Search Console `/en/drinking-games/`, `/it/giochi-da-bere/`, `/de/trinkspiele/`, `/fr/jeux-a-boire/` y `/pt/jogos-de-beber/`. Comprueba que Google elija el canonical de cada idioma y que no haya errores de hreflang. Consulta la [guía de Google para sitios multilingües](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites).
+Tras publicar, inspecciona en Search Console las portadas de idioma `/en/`, `/it/`, `/de/`, `/fr/` y `/pt/`. Comprueba que Google elija el canonical de cada idioma y que no haya errores de hreflang. Consulta la [guía de Google para sitios multilingües](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites).
 
 ### Seguimiento de las nuevas búsquedas
 
-- Inspecciona `/juegos-de-beber/` tras publicarla y comprueba que Google la indexa. Revisa en Search Console las consultas «juegos de beber», «juegos de beber gratis», «juego de beber online», «El Peaje juego online» y variantes reales que aparezcan en el informe de rendimiento.
+- Inspecciona `/juegos/` tras publicar el catálogo y comprueba su estado de indexación. Revisa en Search Console qué páginas aparecen para consultas como «juegos para previas» y «juegos para grupos».
 - Compara impresiones, clics, posición y páginas de destino durante varias semanas. Ajusta contenido según consultas y comportamiento reales; evita crear páginas casi idénticas para errores ortográficos o repetir términos en exceso.
 - La inclusión en resultados con IA y la primera página no se pueden garantizar. Google recomienda contenido original y útil, indexación correcta y los fundamentos SEO habituales; no hay un marcado especial para AI Overviews.
 

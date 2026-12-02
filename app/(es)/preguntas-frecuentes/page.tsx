@@ -11,10 +11,11 @@ export default function FaqPage() {
     <main className="content-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData("/preguntas-frecuentes", FAQS)) }} />
       <div className="content-shell">
-        <PageHero path="/preguntas-frecuentes" kicker="Respuestas rápidas" title="Preguntas frecuentes">
+        <PageHero path="/preguntas-frecuentes" kicker="Dudas de El Peaje · Respuestas rápidas" title="Preguntas frecuentes sobre el juego El Peaje">
           <p>
-            Aquí encontrarás las dudas habituales sobre la baraja, las reglas y
-            el funcionamiento de las partidas.
+            Resuelve tus dudas sobre el juego de cartas El Peaje: qué pasa con los
+            empates, cómo funcionan los peajes, las opciones de la baraja y cómo
+            se juega a La patata.
           </p>
           <Link prefetch={false} className="secondary-button" href="/como-jugar">Leer todas las reglas</Link>
         </PageHero>

@@ -1,14 +1,14 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "El Peaje es un juego de cartas online, gratis y sin registro. Predice la siguiente carta: si aciertas, avanzas; si fallas, retrocedes, y si cruzas un peaje, toca cumplir lo que el grupo haya acordado. Se juega en el navegador con un solo móvil, solo, en pareja o con hasta ocho personas.",
+  intro: "El Peaje es un juego de cartas con peajes gratis y sin registro para jugar online con un solo móvil. Predice la siguiente carta de la baraja francesa: si aciertas, avanzas por la ruta; si fallas, retrocedes, y al cruzar un peaje toca cumplir lo acordado por el grupo, solo, en pareja o con hasta ocho personas.",
   setup: [
     "Abrid la partida en un móvil que todos puedan ver. No hace falta baraja física: la web mezcla las 52 cartas.",
     "Elegid jugadores, modo y dificultad. Para aprender, Clásico en Fácil; para grupos de 3 a 8, La patata.",
     "Acordad qué significa cruzar un peaje antes de repartir: un punto, una pregunta breve o un reto que decida el grupo.",
   ],
   rules: [
-    { title: "Descubre la referencia", text: "La partida empieza con una carta visible. Es la primera referencia para decidir qué saldrá después." },
+    { title: "Mira la referencia", text: "La partida empieza con una carta visible. Es la primera referencia para decidir qué saldrá después." },
     { title: "Mayor o menor", text: "Predice si la siguiente carta tendrá un valor mayor o menor. El as es la carta más alta y un empate cuenta como fallo." },
     { title: "Color, forma y palo", text: "Las siguientes preguntas piden roja o negra, redonda o picuda (según la dificultad) y, al final, el palo exacto." },
     { title: "Avanza o retrocede", text: "Un acierto te hace avanzar por la ruta. Un fallo suma al marcador y te devuelve a la pregunta anterior." },

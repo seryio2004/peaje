@@ -1,33 +1,18 @@
+/* La bomba. Shared pieces (gs-screen, gs-field, gs-scoreline…) live in games.css. */
 .game { display: grid; gap: 18px; }
-.fieldset { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.fieldset legend { margin-bottom: 8px; color: #ebcc7e; font: 700 .72rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-.settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
-.select { min-height: 44px; width: 100%; padding: 0 10px; border: 1px solid #82928788; border-radius: 6px; background: #1d2521; color: #f6f2e8; font: 800 .95rem var(--font-mono); }
-.select:focus-visible { outline: 3px solid #ebcc7e; outline-offset: 2px; }
-.toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #e0ddd6; }
-.toggle input { width: 20px; height: 20px; accent-color: #ebcc7e; }
-.stage { display: grid; place-items: center; gap: 14px; min-height: 300px; padding: 24px 18px; border: 2px solid #82928766; border-radius: 10px; background: #1d2521; text-align: center; }
-.stage p { margin: 0; }
-.stage[data-state="running"] { background: radial-gradient(circle at 50% 35%, #4a2a24, #1d2521 70%); border-color: #ec807288; }
-.stage[data-state="boom"] { background: #ec8072; border-color: #f6f2e8; color: #181f1b; }
-.stage .label { color: #ebcc7e; font: 700 .75rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
-.stage[data-state="boom"] .label { color: #181f1b; }
-.stage .category { color: #f6f2e8; font: 900 clamp(1.4rem, 6.5vw, 2.2rem)/1.15 var(--font-mono); overflow-wrap: anywhere; }
-.stage[data-state="boom"] .category { color: #181f1b; }
-.bomb { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3d4742, #0f1412 70%); color: #e7ddc5; font: 900 2.6rem/1 var(--font-mono); box-shadow: 0 8px 0 #0e1310; }
+.stage[data-state="running"] { border-color: var(--red); background: var(--alarm-bg); }
+.stage[data-state="boom"] { border-color: var(--red); background: var(--red); color: var(--red-ink); }
+.stage[data-state="boom"] :is(p, strong, :global(.gs-label)) { color: var(--red-ink); }
+.category { margin: 0; color: var(--ink); font: 800 clamp(1.7rem, 7.5vw, 2.6rem)/1.08 var(--font-display); letter-spacing: -.025em; overflow-wrap: anywhere; text-wrap: balance; }
+.bomb { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--red); background: var(--bg); color: var(--red); font: 800 2.8rem/1 var(--font-display); }
 .bomb[data-beat="a"] { animation: beatA 160ms ease-out; }
 .bomb[data-beat="b"] { animation: beatB 160ms ease-out; }
 @keyframes beatA { 50% { transform: scale(1.07); } }
 @keyframes beatB { 50% { transform: scale(1.07); } }
-.stage .boomText { color: #181f1b; font: 900 clamp(3rem, 18vw, 5.5rem)/1 var(--font-mono); letter-spacing: .04em; }
+.boomText { margin: 0; color: var(--red-ink); font: 800 clamp(3.6rem, 21vw, 6.5rem)/.95 var(--font-display); letter-spacing: -.04em; }
 .who { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; width: 100%; }
-.who button { min-height: 52px; overflow-wrap: anywhere; }
-.scores { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-.scores li { display: flex; gap: 8px; align-items: baseline; padding: 6px 10px; border: 1px solid #82928766; border-radius: 6px; color: #e9e5dc; font: 700 .82rem var(--font-mono); }
-.scores li[data-out="true"] { opacity: .55; text-decoration: line-through; }
-.scores strong { color: #f6f2e8; font-size: 1.05rem; }
-.game .note { margin: 0; color: #c4cbc6; font-size: .85rem; }
+.stage .who > :global(.secondary-button) { min-height: 56px; border-color: rgba(26, 8, 6, .25); background: var(--card); color: var(--card-ink); overflow-wrap: anywhere; }
+.standings { justify-self: stretch; text-align: left; }
 @media (prefers-reduced-motion: reduce) {
   .bomb[data-beat] { animation: none; }
 }
-.stage[data-state="boom"] p { color: #181f1b; }

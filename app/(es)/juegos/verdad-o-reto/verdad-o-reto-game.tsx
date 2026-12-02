@@ -7,6 +7,7 @@ import type { GameTone } from "@/lib/games/types";
 import { CHOICE_POINTS, EMPTY_STATS, firstPlayer, nextPlayer, recordTurn, type Choice, type Outcome, type PlayerDraw, type TurnStats } from "@/lib/games/verdad-o-reto/turn";
 import { keepPlayers, pointsOf, rankTally } from "@/lib/games/yo-nunca/engine/tally";
 import { PhraseCard, Ranking, ToneChooser, useCardDeck, useFocusOnMount, useRng } from "../yo-nunca/deck-ui";
+import { ListNotice, useToneSelection } from "../yo-nunca/tone-selection";
 import styles from "../yo-nunca/deck.module.css";
 
 const MIN_PLAYERS = 2;
@@ -29,7 +30,7 @@ export default function VerdadORetoGame() {
   const truths = useCardDeck("verdad-o-reto:verdades", VERDADES);
   const dares = useCardDeck("verdad-o-reto:retos", RETOS);
   const rng = useRng();
-  const [tones, setTones] = useState<GameTone[]>(["tranquilo", "risas"]);
+  const { tones, setTones, notice, ready: toneReady } = useToneSelection(ALL_CARDS);
   const [turn, setTurn] = useState<PlayerDraw | null>(null);
   const [choice, setChoice] = useState<Choice | null>(null);
   const [stats, setStats] = useState<TurnStats>(EMPTY_STATS);
@@ -38,13 +39,17 @@ export default function VerdadORetoGame() {
 
   const canStart = players.length >= MIN_PLAYERS && players.length <= MAX_PLAYERS;
   const ranked = rankTally(stats.points, players);
-
   if (!turn || !players.includes(turn.player)) {
     return <div className={styles.setup}>
-      <p className={styles.lead}>El móvil sortea a quién le toca, sin repetir hasta que hayáis jugado todos. Una verdad cumplida vale {CHOICE_POINTS.verdad} punto y un reto, {CHOICE_POINTS.reto}. Pasar no cuesta nada.</p>
+      <p className="gs-lead">El móvil sortea a quién le toca, sin repetir hasta que hayáis jugado todos. Una verdad cumplida vale {CHOICE_POINTS.verdad} punto y un reto, {CHOICE_POINTS.reto}. Pasar no cuesta nada.</p>
       {ready && <PlayerListEditor players={players} onChange={setPlayers} min={MIN_PLAYERS} max={MAX_PLAYERS} label="Quién juega" />}
-      <ToneChooser pool={ALL_CARDS} value={tones} onChange={setTones} />
-      <button type="button" className="primary-button" disabled={!ready || !canStart} onClick={() => {
+      <ListNotice name={notice} />
+      <ToneChooser pool={ALL_CARDS} value={tones} onChange={next => {
+        setTones(next);
+        truths.stop();
+        dares.stop();
+      }} />
+      <button type="button" className="primary-button" disabled={!ready || !toneReady || !canStart} onClick={() => {
         setStats(current => ({ points: keepPlayers(current.points, players), passes: keepPlayers(current.passes, players), done: keepPlayers(current.done, players) }));
         setChoice(null);
         setTurn(firstPlayer(players, rng()));
@@ -78,9 +83,9 @@ export default function VerdadORetoGame() {
     {!card
       ? <>
           <TurnHeader key={`${turn.lap}:${turn.turnInLap}`} name={turn.player} lap={turn.lap} />
-          <div className={styles.choice}>
-            <button type="button" className="secondary-button" onClick={() => choose("verdad")}>Verdad</button>
-            <button type="button" className="primary-button" onClick={() => choose("reto")}>Reto</button>
+          <div className="gs-answers">
+            <button type="button" className="secondary-button gs-pick" onClick={() => choose("verdad")}>Verdad</button>
+            <button type="button" className="secondary-button gs-pick" onClick={() => choose("reto")}>Reto</button>
           </div>
           <p className={styles.counter}>Verdad: {pointsLabel(CHOICE_POINTS.verdad)} · Reto: {pointsLabel(CHOICE_POINTS.reto)} · {turn.player} lleva {pointsLabel(pointsOf(stats.points, turn.player))}</p>
         </>
@@ -89,22 +94,22 @@ export default function VerdadORetoGame() {
             hint={card.choice === "reto" ? "Menos de un minuto, sin moverse del salón." : "Se contesta con sinceridad o se pasa."}>
             <p className={styles.cardText}>{card.card.texto}</p>
           </PhraseCard>
-          <div className={styles.row}>
-            <button type="button" className="primary-button" onClick={() => finish("hecho")}>Hecho (+{CHOICE_POINTS[card.choice]})</button>
+          <div className="gs-answers">
+            <button type="button" className="primary-button gs-hit" onClick={() => finish("hecho")}>Hecho (+{CHOICE_POINTS[card.choice]})</button>
             <button type="button" className="secondary-button" onClick={() => finish("paso")}>Paso</button>
           </div>
-          <button type="button" className={`secondary-button ${styles.small}`} onClick={card.deck.skip}>Otra tarjeta</button>
+          <button type="button" className="secondary-button gs-small" onClick={card.deck.skip}>Otra tarjeta</button>
         </>}
     <div className={styles.row}>
-      <button type="button" className={`secondary-button ${styles.small}`} aria-expanded={panel === "marcador"} onClick={() => setPanel(panel === "marcador" ? "none" : "marcador")}>Marcador</button>
-      <button type="button" className={`secondary-button ${styles.small}`} aria-expanded={panel === "tono"} onClick={() => setPanel(panel === "tono" ? "none" : "tono")}>Tono</button>
-      <button type="button" className={`secondary-button ${styles.small}`} onClick={() => { setChoice(null); setTurn(null); }}>Jugadores</button>
+      <button type="button" className="secondary-button gs-small" aria-expanded={panel === "marcador"} onClick={() => setPanel(panel === "marcador" ? "none" : "marcador")}>Marcador</button>
+      <button type="button" className="secondary-button gs-small" aria-expanded={panel === "tono"} onClick={() => setPanel(panel === "tono" ? "none" : "tono")}>Tono</button>
+      <button type="button" className="secondary-button gs-small" onClick={() => { setChoice(null); setTurn(null); }}>Jugadores</button>
     </div>
-    {panel === "marcador" && <section className={styles.panel} aria-labelledby="vr-score">
+    {panel === "marcador" && <section className="gs-panel" aria-labelledby="vr-score">
       <h3 id="vr-score">Marcador</h3>
       <Ranking ranked={ranked} unit={pointsLabel} detail={name => `${countLabel(pointsOf(stats.done, name), "cumplido", "cumplidos")} · ${countLabel(pointsOf(stats.passes, name), "pase", "pases")}`} />
-      <button type="button" className={`secondary-button ${styles.small}`} onClick={() => { setStats(EMPTY_STATS); setLastTurn("Marcador a cero."); }}>Poner el marcador a cero</button>
+      <button type="button" className="secondary-button gs-small" onClick={() => { setStats(EMPTY_STATS); setLastTurn("Marcador a cero."); }}>Poner el marcador a cero</button>
     </section>}
-    {panel === "tono" && <div className={styles.panel}><ToneChooser pool={ALL_CARDS} value={tones} onChange={changeTones} legend="Tono de las próximas tarjetas" /></div>}
+    {panel === "tono" && <div className="gs-panel"><ToneChooser pool={ALL_CARDS} value={tones} onChange={changeTones} legend="Tono de las próximas tarjetas" /></div>}
   </div>;
 }

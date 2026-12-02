@@ -27,6 +27,8 @@ npm run seo:report -- ./carpeta-del-informe
 # Sin carpeta, detecta la exportación si solo hay una en la raíz.
 ```
 
+Consulta [la guía de Bing Webmaster Tools e IndexNow](docs/indexnow-bing.md) para registrar el sitio y avisar de los cambios tras desplegar.
+
 ## Auditoría editorial y AdSense
 
 La auditoría inicial está en [docs/adsense-audit.md](docs/adsense-audit.md) y los resultados finales en [docs/adsense-readiness.md](docs/adsense-readiness.md). No se solicita revisión de AdSense automáticamente.

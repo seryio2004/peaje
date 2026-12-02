@@ -9,7 +9,7 @@ import {
 } from "@/lib/games/en-la-frente/logic";
 import { calibrate, createTiltState, pitchFromOrientation, updateTilt, uprightRotation, type TiltState } from "@/lib/games/en-la-frente/tilt";
 import { enterImmersive, exitImmersive, keepScreenOn, motionNeedsPrompt, requestMotionAccess, type MotionAccess } from "./device";
-import { sounds, unlockAudio, vibrate } from "./sound";
+import { foreheadSounds, unlockAudio, vibrate } from "../../../games-shared/sound";
 import styles from "./en-la-frente.module.css";
 
 /** How long the green/amber flash stays after each answer. */
@@ -24,7 +24,7 @@ function subscribePortrait(onChange: () => void) {
 const isPortrait = () => window.matchMedia("(orientation: portrait)").matches;
 
 function Scoreboard({ players, scores, active }: { players: readonly string[]; scores: readonly number[]; active?: string }) {
-  return <table className={styles.scores}>
+  return <table className="gs-table">
     <caption>Marcador</caption>
     <thead><tr><th scope="col">#</th><th scope="col">Jugador</th><th scope="col">Aciertos</th></tr></thead>
     <tbody>{standings(players, scores).map(row => <tr key={row.name} data-active={row.name === active}>
@@ -63,7 +63,7 @@ export default function EnLaFrenteGame() {
 
   const timer = useCountdown(state.settings.seconds * 1000, {
     onEnd: () => {
-      if (sound) sounds.timeUp();
+      if (sound) foreheadSounds.timeUp();
       if (vibration) vibrate([200, 100, 400]);
       dispatch({ type: "end", timeUp: true });
     },
@@ -77,7 +77,7 @@ export default function EnLaFrenteGame() {
     if (phaseRef.current !== "playing") return;
     phaseRef.current = "feedback";
     dispatch({ type: "answer", result });
-    if (sound) (result === "acierto" ? sounds.hit : sounds.pass)();
+    if (sound) (result === "acierto" ? foreheadSounds.hit : foreheadSounds.pass)();
     if (vibration) vibrate(result === "acierto" ? 70 : [30, 50, 30]);
   }, [sound, vibration]);
 
@@ -90,10 +90,10 @@ export default function EnLaFrenteGame() {
     const id = window.setInterval(() => {
       left -= 1;
       setCount(left);
-      if (left > 0) { if (sound) sounds.tick(); return; }
+      if (left > 0) { if (sound) foreheadSounds.tick(); return; }
       window.clearInterval(id);
       tiltRef.current = createTiltState(calibrate(samplesRef.current));
-      if (sound) sounds.go();
+      if (sound) foreheadSounds.go();
       dispatch({ type: "go" });
       resetTimer(state.settings.seconds * 1000);
       startTimer();
@@ -125,10 +125,24 @@ export default function EnLaFrenteGame() {
     return () => window.removeEventListener("deviceorientation", onOrientation);
   }, [listening, answer]);
 
-  // Keyboard: ↓ acierto, ↑ paso, Esc ends the turn.
+  // Keep keyboard navigation inside the turn overlay while it covers the page.
   useEffect(() => {
     if (!onStage) return;
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        const stage = stageRef.current;
+        if (!stage) return;
+        const buttons = stage.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        const focused = document.activeElement;
+        const outside = focused === stage || !stage.contains(focused);
+        if (outside || focused === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
+        return;
+      }
       if (event.key === "Escape") { event.preventDefault(); endTurn(); return; }
       if (phaseRef.current !== "playing") return;
       if (event.key === "ArrowDown") { event.preventDefault(); answer("acierto"); }
@@ -170,7 +184,7 @@ export default function EnLaFrenteGame() {
   // Last five seconds: a short tick per second.
   const secondsLeft = Math.ceil(timer.remaining / 1000);
   useEffect(() => {
-    if (sound && phase === "playing" && running && secondsLeft <= 5 && secondsLeft > 0) sounds.tick();
+    if (sound && phase === "playing" && running && secondsLeft <= 5 && secondsLeft > 0) foreheadSounds.tick();
   }, [secondsLeft, phase, running, sound]);
 
   useEffect(() => { if (!onStage) focusRef.current?.focus(); }, [phase, onStage]);
@@ -201,14 +215,14 @@ export default function EnLaFrenteGame() {
     dispatch({ type: "start", players, settings, seed: randomSeed() });
   };
 
-  if (!ready) return <div className={styles.game}><p className={styles.note}>Cargando el juego…</p></div>;
+  if (!ready) return <div className={styles.game}><p className="gs-note">Cargando el juego…</p></div>;
 
   if (phase === "setup") {
     const allSelected = settings.packs.length === PACKS.length;
     const togglePack = (id: string) => setSettings({ ...settings, packs: settings.packs.includes(id) ? settings.packs.filter(pack => pack !== id) : [...settings.packs, id] });
     return <div className={styles.game} ref={rootRef}>
       <PlayerListEditor players={players} onChange={setPlayers} min={MIN_PLAYERS} max={null} label="Quién juega (por turnos)" />
-      <fieldset className={styles.fieldset}>
+      <fieldset className="gs-field">
         <legend>Packs de palabras ({settings.packs.length} de {PACKS.length})</legend>
         <div className={styles.packs}>{PACKS.map(pack => <label className={styles.pack} key={pack.id}>
           <input type="checkbox" checked={settings.packs.includes(pack.id)} onChange={() => togglePack(pack.id)} />
@@ -218,18 +232,18 @@ export default function EnLaFrenteGame() {
           {allSelected ? "Quitar todos" : "Marcar todos"}
         </button>
       </fieldset>
-      <fieldset className={styles.fieldset}>
+      <fieldset className="gs-field">
         <legend>Duración del turno</legend>
         <div className="rec-options">{TURN_SECONDS.map(seconds => <label className="rec-chip" key={seconds}>
           <input type="radio" name="elf-seconds" checked={settings.seconds === seconds} onChange={() => setSettings({ ...settings, seconds })} /><span>{seconds} s</span>
         </label>)}</div>
       </fieldset>
-      <fieldset className={styles.fieldset}>
+      <fieldset className="gs-field">
         <legend>Opciones</legend>
-        <label className={styles.toggle}><input type="checkbox" checked={useTilt} onChange={event => setUseTilt(event.target.checked)} /> Acertar y pasar inclinando el móvil</label>
-        <label className={styles.toggle}><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} /> Sonidos</label>
-        <label className={styles.toggle}><input type="checkbox" checked={vibration} onChange={event => setVibration(event.target.checked)} /> Vibración</label>
-        <p className={styles.note}>Abajo es acierto y arriba es pasar. Los botones «Acierto» y «Paso» están siempre en pantalla, y en el ordenador valen las flechas ↓ y ↑. En iPhone el navegador pide permiso para el movimiento al empezar el primer turno; la inclinación no se guarda ni se envía.</p>
+        <label className="gs-toggle"><input type="checkbox" checked={useTilt} onChange={event => setUseTilt(event.target.checked)} /> Acertar y pasar inclinando el móvil</label>
+        <label className="gs-toggle"><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} /> Sonidos</label>
+        <label className="gs-toggle"><input type="checkbox" checked={vibration} onChange={event => setVibration(event.target.checked)} /> Vibración</label>
+        <p className="gs-note">Abajo es acierto y arriba es pasar. Los botones «Acierto» y «Paso» están siempre en pantalla, y en el ordenador valen las flechas ↓ y ↑. En iPhone el navegador pide permiso para el movimiento al empezar el primer turno; la inclinación no se guarda ni se envía.</p>
         {motion === "denied" && <p className={styles.warning} role="status">El permiso de movimiento está denegado: se juega con los botones. Para activarlo, recarga la página y acepta el aviso.</p>}
       </fieldset>
       {error && <p className="gs-error" role="status">{error}</p>}
@@ -238,7 +252,7 @@ export default function EnLaFrenteGame() {
   }
 
   if (phase === "ready") return <div className={styles.game} ref={rootRef}>
-    <div className={styles.handoff}>
+    <div className={`gs-pass ${styles.handoff}`}>
       <p className="gs-pass-to">Ronda {state.round + 1} · {state.settings.seconds} s</p>
       <h3 ref={focusRef} tabIndex={-1} aria-live="polite">Le toca adivinar a <span className={styles.playerName}>{player}</span></h3>
       <ol className={styles.steps}>
@@ -259,12 +273,12 @@ export default function EnLaFrenteGame() {
     const entries = state.log.map((entry, index) => ({ ...entry, index }));
     const list = (result: Result) => entries.filter(entry => entry.result === result);
     return <div className={styles.game} ref={rootRef}>
-      <div className={styles.summary}>
+      <div className="gs-panel">
         <h3 ref={focusRef} tabIndex={-1}>{state.timeUp ? "¡Tiempo!" : "Turno terminado."} {player}: {plural(points, "acierto", "aciertos")}</h3>
-        <p className={styles.note} aria-live="polite">{plural(list("acierto").length, "palabra acertada", "palabras acertadas")} y {plural(list("paso").length, "pasada", "pasadas")}. Si el móvil se equivocó, toca una palabra para cambiarla antes de seguir.</p>
+        <p className="gs-note" aria-live="polite">{plural(list("acierto").length, "palabra acertada", "palabras acertadas")} y {plural(list("paso").length, "pasada", "pasadas")}. Si el móvil se equivocó, toca una palabra para cambiarla antes de seguir.</p>
         {(["acierto", "paso"] as const).map(result => <section key={result} aria-label={result === "acierto" ? "Acertadas" : "Pasadas"}>
           <h4 className={styles.listTitle} data-result={result}>{result === "acierto" ? "Acertadas" : "Pasadas"} ({list(result).length})</h4>
-          {list(result).length === 0 ? <p className={styles.note}>Ninguna.</p> : <ul className={styles.log}>
+          {list(result).length === 0 ? <p className="gs-note">Ninguna.</p> : <ul className={styles.log}>
             {list(result).map(entry => <li key={entry.index}>
               <button type="button" data-result={entry.result} onClick={() => dispatch({ type: "toggle", index: entry.index })}
                 aria-label={`${entry.palabra}: ${entry.result === "acierto" ? "acertada" : "pasada"}. Cambiar a ${entry.result === "acierto" ? "pasada" : "acertada"}`}>
@@ -288,6 +302,7 @@ export default function EnLaFrenteGame() {
         <span>{player} · {plural(turnPoints(state.log), "acierto", "aciertos")}</span>
         {phase !== "countdown" && <CountdownDisplay remaining={timer.remaining} />}
         <button type="button" className={styles.stop} onClick={endTurn}>{phase === "countdown" ? "Cancelar" : "Terminar turno"}</button>
+        {useTilt && !sensorSeen && phase === "playing" && <p className={styles.sensorNote}>{motion === "denied" ? "Sin permiso de movimiento" : "Sin sensor de movimiento"}: tocad Acierto o Paso.</p>}
       </div>
 
       {phase === "countdown" ? <div className={styles.countdown} aria-live="assertive">
@@ -304,7 +319,6 @@ export default function EnLaFrenteGame() {
             ? <p className={styles.feedback}>{result === "acierto" ? "¡Acierto!" : "Paso"}</p>
             : <p className={styles.word} key={state.word?.palabra}>{state.word?.palabra}</p>}
         </div>
-        {useTilt && !sensorSeen && phase === "playing" && <p className={styles.sensorNote}>{motion === "denied" ? "Sin permiso de movimiento" : "Sin sensor de movimiento"}: tocad Acierto o Paso.</p>}
       </>}
     </div>
   </div>;

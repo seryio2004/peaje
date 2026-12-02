@@ -49,7 +49,6 @@ export default function PlayingCard({
               <strong>{rankLabel(card.rank)}</strong>
               <span className={`card-suit-icon ${pixelSuitClass}`}>{SUIT_SYMBOLS[card.suit]}</span>
             </span>
-            <span className="card-shine" aria-hidden="true" />
           </div>
         </div>
       </div>

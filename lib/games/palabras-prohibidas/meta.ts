@@ -13,10 +13,10 @@ export const meta: GameMeta = {
   symbol: "✕",
   related: ["el-impostor", "la-bomba", "que-prefieres"],
   seo: {
-    title: "Palabras prohibidas: juego por equipos online",
-    description: "Juega a Palabras prohibidas con un móvil: 150 tarjetas, cuenta atrás por turno, pases limitados y marcador de 2 a 4 equipos. Reglas, consejos y variantes.",
-    h1: "Palabras prohibidas: describe sin decir lo evidente",
-    kicker: "De 4 a 12+ jugadores, por equipos · 20–40 min",
+    title: "Palabras prohibidas online por equipos",
+    description: "Juega gratis al juego de palabras prohibidas online por equipos con un solo móvil: 150 tarjetas, cuenta atrás, pases limitados y marcador sin registro.",
+    h1: "Juega a Palabras prohibidas por equipos",
+    kicker: "De 4 a 12+ jugadores · Gratis · Por equipos",
   },
   contentPages: [{
     slug: "tarjetas",

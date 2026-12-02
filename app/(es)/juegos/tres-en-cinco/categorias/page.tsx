@@ -18,8 +18,8 @@ const TONE_INTROS: Record<GameTone, string> = {
 export default function CategoriasTresPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/tres-en-cinco/categorias" kicker="3 en 5 · lista completa" title="Categorías para jugar a 3 en 5">
-        <p>Estas son las {CATEGORIAS_TRES.length} categorías que usa 3 en 5, el reto de decir tres cosas en cinco segundos. Están ordenadas por tono y cada una lleva seis respuestas de ejemplo, las más obvias, para que veáis que se puede y para resolver dudas del jurado. En la versión del móvil salen al azar y sin repetir; también podéis leerlas de aquí y contar los segundos en voz alta.</p>
+      <PageHero path="/juegos/tres-en-cinco/categorias" kicker={`${CATEGORIAS_TRES.length} preguntas con ejemplos · 3 en 5`} title={`${CATEGORIAS_TRES.length} preguntas y categorías para el juego de 5 segundos`}>
+        <p>Recopilación de {CATEGORIAS_TRES.length} preguntas y categorías para el juego de 5 segundos (3 en 5), ordenadas por tono y acompañadas de seis ejemplos de respuesta cada una para resolver dudas del jurado. Sirven para decir tres cosas en cinco segundos con nuestro temporizador online o leyendo la lista en voz alta.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/tres-en-cinco">Jugar a 3 en 5</Link>
       </PageHero>
 

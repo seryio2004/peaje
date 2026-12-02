@@ -17,10 +17,10 @@ const FAQS = [
 ];
 
 export default function QuienPreguntasPage() {
-  return <PhraseListPage game={meta} page="preguntas" kicker={`${QUIEN_ES_MAS_PROBABLE.length} preguntas · para votar con el dedo`} title="Preguntas de ¿Quién es más probable? para amigos"
-    intro={<p>Aquí el grupo es el jurado y el dedo índice, la sentencia. Estas {QUIEN_ES_MAS_PROBABLE.length} preguntas están escritas para votarse en un segundo: describen escenas que se imaginan al instante, sin señalar defectos de nadie, para que salir elegido dé risa y no apuro.</p>}
+  return <PhraseListPage game={meta} page="preguntas" kicker={`${QUIEN_ES_MAS_PROBABLE.length} preguntas para amigos · Juego de señalar`} title={`${QUIEN_ES_MAS_PROBABLE.length} preguntas de ¿Quién es más probable?`}
+    intro={<p>Recopilación de {QUIEN_ES_MAS_PROBABLE.length} preguntas de ¿Quién es más probable? para amigos, pensadas para el juego de señalar a la cuenta de tres. Están ordenadas en tranquilas, graciosas y atrevidas para votar en un segundo sin herir a nadie, en papel o con cuenta atrás en un solo móvil.</p>}
     editorial={<section className="content-section" aria-labelledby="como-elegir">
-      <div className="content-heading"><p className="content-kicker">El arte de señalar</p><h2 id="como-elegir">Cómo elegir las preguntas</h2></div>
+      <div className="content-heading"><p className="content-kicker">Antes de señalar</p><h2 id="como-elegir">Cómo elegir las preguntas</h2></div>
       <div className={styles.prose}>
         <p>¿Quién es más probable? depende de algo que las otras dinámicas no necesitan: que el grupo tenga una idea, aunque sea vaga, de cómo es cada uno. Por eso la lista va de lo que se adivina por intuición a lo que solo saben los amigos de verdad. Podéis leerlas de aquí o jugar en <Link prefetch={false} href="/juegos/quien-es-mas-probable">la versión con cuenta atrás</Link>, que además apunta quién sale más señalado.</p>
         <h3>Votar a la vez lo cambia todo</h3>
@@ -28,13 +28,13 @@ export default function QuienPreguntasPage() {
         <h3>Situaciones, no etiquetas</h3>
         <p>«¿Quién es más probable que se quede esperando delante de una puerta que ya está abierta?» invita a reírse de una escena. «¿Quién es el más despistado?» suena a diagnóstico. Todas las preguntas de esta página hablan de lo que alguien haría, nunca de cómo es.</p>
         <h3>El ranking, con humor</h3>
-        <p>Si lleváis la cuenta, quien gane más rondas se lleva un título honorífico, nada más. Si veis que los votos se concentran siempre en la misma persona, cambiad de bloque o pasad a algo sin votaciones, como <Link prefetch={false} href="/juegos/que-prefieres">¿Qué prefieres?</Link>.</p>
+        <p>Si lleváis la cuenta, quien gane más rondas se lleva un título honorífico, nada más. Si veis que los votos se concentran siempre en la misma persona, cambiad de bloque o pasad a algo sin votaciones, como <Link prefetch={false} href="/juegos/que-prefieres">¿Qué prefieres?</Link></p>
       </div>
     </section>}
     groups={[
-      { id: "tranquilas", title: "Preguntas tranquilas", lead: "Hábitos, aficiones y pequeñas costumbres que se pueden votar aunque el grupo se conozca desde hace una hora.", lists: [{ items: byTone("tranquilo") }] },
-      { id: "risas", title: "Preguntas de risas", lead: "Despistes y escenas absurdas: aquí se vota pensando en quién protagonizaría el vídeo más gracioso.", lists: [{ items: byTone("risas") }] },
-      { id: "atrevidas", title: "Preguntas atrevidas", lead: "Citas, flechazos y mensajes con doble intención. Picantes solo de vergüenza, sin nada explícito, y mejor con confianza.", lists: [{ items: byTone("atrevido") }] },
+      { id: "tranquilas", title: "Preguntas tranquilas para empezar", lead: "Hábitos, aficiones y pequeñas costumbres que se pueden votar aunque el grupo se conozca desde hace una hora.", lists: [{ items: byTone("tranquilo") }] },
+      { id: "risas", title: "Preguntas graciosas de ¿Quién es más probable?", lead: "Despistes y escenas absurdas: aquí se vota pensando en quién protagonizaría el vídeo más gracioso.", lists: [{ items: byTone("risas") }] },
+      { id: "atrevidas", title: "Preguntas atrevidas de citas y confianza", lead: "Citas, flechazos y mensajes con doble intención. Picantes solo de vergüenza, sin nada explícito, y mejor con confianza.", lists: [{ items: byTone("atrevido") }] },
     ]}
     faqs={FAQS} />;
 }

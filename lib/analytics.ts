@@ -5,7 +5,8 @@ import { readStored, removeStored, writeStored } from "./storage";
 
 export const ANALYTICS_SESSION_KEY = "peaje.analytics-session.v1";
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
-export const EVENT_NAMES = ["game_start", "game_end", "game_abandon", "game_repeat", "game_share"] as const;
+/** game_next_click: a game suggested at the end of a match was opened. */
+export const EVENT_NAMES = ["game_start", "game_end", "game_abandon", "game_repeat", "game_share", "game_next_click"] as const;
 export type EventName = typeof EVENT_NAMES[number];
 export type EventProperties = {
   game_id?: string; previous_game_id?: string;
@@ -15,6 +16,8 @@ export type EventProperties = {
   end_reason?: string; reason?: "new_game" | "navigation" | "page_exit";
   source?: "setup" | "repeat"; method?: "native" | "clipboard";
   result?: "shared" | "copied"; session_game_number?: number;
+  /** Catalog slugs: the game that ended and the suggested one that was opened. */
+  game_slug?: string; target_slug?: string;
 };
 export type AnalyticsEvent = {
   name: EventName; schema_version: 1; occurred_at: string;
@@ -28,6 +31,7 @@ let memorySession: Session | null = null;
 const PROPERTY_KEYS = [
   "game_id", "previous_game_id", "mode_id", "player_mode_id", "difficulty_id", "question_id", "category_id",
   "route_index", "duration_ms", "failures", "tolls", "score", "end_reason", "reason", "source", "method", "result", "session_game_number",
+  "game_slug", "target_slug",
 ] as const;
 function isSession(value: unknown): value is Session {
   if (!value || typeof value !== "object") return false;

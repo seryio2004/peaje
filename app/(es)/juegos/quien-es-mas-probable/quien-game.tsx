@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
+import GameEnd from "../../../games-shared/game-end";
 import { QUIEN_ES_MAS_PROBABLE } from "@/lib/games/quien-es-mas-probable/data/preguntas";
-import type { GameTone } from "@/lib/games/types";
 import { joinNames, leaders, rankTally } from "@/lib/games/yo-nunca/engine/tally";
 import { DeckNav, PhraseCard, PlayerScoreButtons, Ranking, Toggle, ToneChooser, ToneSwitcher, useCardDeck } from "../yo-nunca/deck-ui";
+import { ListNotice, useToneSelection } from "../yo-nunca/tone-selection";
 import styles from "../yo-nunca/deck.module.css";
 
 const STEPS = ["3", "2", "1", "¡Señalad!"] as const;
@@ -35,7 +36,7 @@ function Countdown({ onEnd }: { onEnd: () => void }) {
 export default function QuienGame() {
   const deck = useCardDeck("quien-es-mas-probable", QUIEN_ES_MAS_PROBABLE);
   const { players, setPlayers, ready } = usePlayerList();
-  const [tones, setTones] = useState<GameTone[]>(["tranquilo", "risas"]);
+  const { tones, setTones, notice, ready: toneReady } = useToneSelection(QUIEN_ES_MAS_PROBABLE);
   const [record, setRecord] = useState(true);
   // The phase belongs to one card: skipping or going back starts that card from «pregunta».
   const [phaseOf, setPhaseOf] = useState<{ key: string; phase: Phase }>({ key: "", phase: "pregunta" });
@@ -53,26 +54,28 @@ export default function QuienGame() {
 
   if (!deck.deck || !deck.card) {
     return <div className={styles.setup}>
-      <p className={styles.lead}>Sale una situación, el móvil cuenta hasta tres y todos señaláis a la vez. Si apuntáis los nombres, la web lleva el ranking de quién sale más señalado.</p>
+      <p className="gs-lead">Sale una situación, el móvil cuenta hasta tres y todos señaláis a la vez. Si apuntáis los nombres, la web lleva el ranking de quién sale más señalado.</p>
+      <ListNotice name={notice} />
       <ToneChooser pool={QUIEN_ES_MAS_PROBABLE} value={tones} onChange={setTones} />
       <Toggle checked={record} onChange={setRecord}>Apuntar quién sale más señalado (opcional)</Toggle>
       {record && ready && <PlayerListEditor players={players} onChange={setPlayers} min={3} label="Quién juega" />}
-      <button type="button" className="primary-button" onClick={() => { setWins({}); setShowRanking(false); deck.start(tones); }}>Sacar la primera pregunta</button>
+      <button type="button" className="primary-button" disabled={!toneReady} onClick={() => { setWins({}); setShowRanking(false); deck.start(tones); }}>Sacar la primera pregunta</button>
     </div>;
   }
 
   if (showRanking) {
     const top = leaders(tally, players);
     return <div className={styles.game}>
-      <section className={styles.panel} aria-labelledby="qmp-final">
+      <section className="gs-panel" aria-labelledby="qmp-final">
         <h3 id="qmp-final">Ranking de la noche</h3>
-        <p className={styles.lead} role="status">{top.length ? `${joinNames(top)} ${top.length > 1 ? "comparten" : "se lleva"} el título de persona más señalada. Derecho a réplica: un minuto.` : "Todavía no habéis apuntado ninguna votación."}</p>
+        <p className="gs-lead" role="status">{top.length ? `${joinNames(top)} ${top.length > 1 ? "comparten" : "se lleva"} el título de persona más señalada. Derecho a réplica: un minuto.` : "Todavía no habéis apuntado ninguna votación."}</p>
         <Ranking ranked={ranked} unit={votesLabel} detail={name => wins[name]?.length ? "Por ejemplo: " + wins[name][wins[name].length - 1].replace(/^¿Quién es más probable que /, "…").replace(/\?$/, "") : null} />
       </section>
       <div className={styles.row}>
         <button type="button" className="primary-button" onClick={() => setShowRanking(false)}>Seguir jugando</button>
         <button type="button" className="secondary-button" onClick={() => { setWins({}); setShowRanking(false); deck.stop(); }}>Nueva partida</button>
       </div>
+      <GameEnd game="quien-es-mas-probable" players={players.length} tones={deck.deck.tones} />
     </div>;
   }
 
@@ -91,17 +94,17 @@ export default function QuienGame() {
     {phase === "pregunta" && <button type="button" className="primary-button" onClick={() => setPhase("cuenta")}>3, 2, 1… ¡a señalar!</button>}
     {phase === "cuenta" && <>
       <Countdown onEnd={() => setPhase("recuento")} />
-      <button type="button" className={`secondary-button ${styles.small}`} onClick={() => setPhase("recuento")}>Saltar la cuenta</button>
+      <button type="button" className="secondary-button gs-small" onClick={() => setPhase("recuento")}>Saltar la cuenta</button>
     </>}
     {phase === "recuento" && (recording
-      ? <section className={styles.panel} aria-labelledby="qmp-vote">
+      ? <section className="gs-panel" aria-labelledby="qmp-vote">
           <h3 id="qmp-vote">¿Quién ha recibido más dedos?</h3>
           <PlayerScoreButtons players={players} label="Elegir a la persona más señalada" points={name => tally[name] ?? 0} onToggle={pick} unit="rondas ganadas" />
-          <button type="button" className={`secondary-button ${styles.small}`} onClick={() => pick(null)}>Empate o nadie claro</button>
+          <button type="button" className="secondary-button gs-small" onClick={() => pick(null)}>Empate o nadie claro</button>
         </section>
-      : <p className={styles.lead} role="status">¡Señalad! Quien tenga más dedos encima, que se defienda.</p>)}
+      : <p className="gs-lead" role="status">¡Señalad! Quien tenga más dedos encima, que se defienda.</p>)}
     <DeckNav deck={deck} onNext={goNext} nextLabel={phase === "recuento" && recording ? "Siguiente sin apuntar" : "Siguiente"} />
-    {recording && <button type="button" className={`secondary-button ${styles.small}`} onClick={() => setShowRanking(true)}>Ver el ranking</button>}
+    {recording && <button type="button" className="secondary-button gs-small" onClick={() => setShowRanking(true)}>Ver el ranking</button>}
     <ToneSwitcher pool={QUIEN_ES_MAS_PROBABLE} deck={deck} />
   </div>;
 }

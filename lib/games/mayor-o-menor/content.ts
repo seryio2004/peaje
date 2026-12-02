@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "Mayor o menor exprés es el juego de cartas más rápido de aprender: ves una carta y adivinas si la siguiente será mayor o menor. Cada acierto alarga tu racha y el primer fallo la corta. Aquí la baraja de 52 cartas se mezcla sola y vuelve a mezclarse cuando se acaba, así que la racha no tiene techo.",
+  intro: "Mayor o menor exprés es un juego de cartas online gratis con baraja francesa: ves una carta de referencia y adivinas si la siguiente será mayor o menor. Cada acierto alarga tu racha y el primer fallo la corta; la baraja de 52 cartas se mezcla sola y vuelve a mezclarse al agotarse, para jugar solo con tu récord o por turnos con un solo móvil.",
   setup: [
     "Elige «Jugar solo» para perseguir tu récord, que se guarda en este móvil, o «Por turnos» para competir con el grupo.",
     "Por turnos, escribid los nombres (de 2 a 8) y elegid cuántas vueltas jugáis: en cada vuelta cada persona juega una racha.",
@@ -26,10 +26,9 @@ export const content: GameContent = {
     { title: "As bajo", text: "Para cambiar las cuentas, jugad con el as como carta más baja. Hay que hacerlo en una baraja de verdad: la web lo trata siempre como alto." },
   ],
   faqs: [
-    { question: "¿El as es alto o bajo en Mayor o menor?", answer: "Aquí el as es la carta más alta (vale 14), igual que en El Peaje. Algunas mesas lo juegan como bajo; si usáis una baraja física, acordadlo antes de empezar." },
-    { question: "¿Qué pasa si sale la misma carta?", answer: "Un valor igual cuenta como fallo, tanto si dijiste mayor como menor. Con la baraja entera, quedan tres cartas de cada valor que te pueden cortar la racha." },
-    { question: "¿Dónde se guarda mi récord?", answer: "Solo en este navegador, con almacenamiento local. No hay cuentas ni se envía a ningún sitio; si borras los datos del sitio, el récord vuelve a cero." },
-    { question: "¿Cuántos pueden jugar por turnos?", answer: "De 2 a 8 personas con un solo móvil. Cada una juega su racha y pasa el teléfono; el ranking final ordena las mejores rachas." },
-    { question: "¿En qué se diferencia de El Peaje?", answer: "Mayor o menor exprés es solo la racha de predicciones, sin final. El Peaje añade preguntas de color y palo, una ruta con retrocesos y peajes que cumple el grupo." },
+    { question: "¿Cómo se juega a Mayor o menor con baraja francesa?", answer: "Empiezas con una carta visible y predices si la siguiente tendrá valor mayor o menor. El 2 es la carta más baja y el as la más alta (vale 14); el palo no importa y el juego es gratis y sin registro." },
+    { question: "¿Qué pasa si sale la misma carta al adivinar?", answer: "Un empate cuenta como fallo, dijeras mayor o menor. Con la baraja francesa entera, quedan tres cartas del mismo valor que pueden cortar la racha." },
+    { question: "¿Dónde se guarda mi récord de Mayor o menor online?", answer: "Solo en tu navegador mediante almacenamiento local, sin cuentas ni servidores. Si borras los datos del sitio, el récord vuelve a cero." },
+    { question: "¿Cuántos pueden jugar por turnos y en qué se diferencia de El Peaje?", answer: "De 2 a 8 personas con un solo móvil, con ranking de mejores rachas. Mayor o menor exprés es una racha sin final; El Peaje añade preguntas de color y palo, retrocesos y peajes." },
   ],
 };

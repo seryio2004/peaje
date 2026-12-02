@@ -11,12 +11,12 @@ export default function LocalizedContent({ lang, page }: { lang: ForeignLocale; 
   return <main className="content-page localized-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(localizedPageStructuredData(lang, page, content.title, content.description, copy.homeLabel)) }} />
     <div className="content-shell">
-      <header className="content-page-hero">
+      <header className="content-page-hero hero-card">
         <div className="guide-wayfinding"><Link prefetch={false} href={localPath(lang, "home")}>← {copy.homeLabel}</Link><span>EP-52 / {copy.guideLabel}</span></div>
+        <span className="guide-stamp" aria-hidden="true">♠</span>
         <p className="content-kicker">{content.kicker}</p>
         <h1>{content.title}</h1>
         <div className="content-page-intro"><p>{content.intro}</p><Link prefetch={false} className="primary-button" href={localPath(lang, ctaPage)}>{content.cta}</Link></div>
-        <span className="guide-stamp" aria-hidden="true">♠</span>
       </header>
       {content.sections.map((section, index) => <section className="content-section" key={section.heading} aria-labelledby={"section-" + index}>
         <div className="content-heading"><h2 id={"section-" + index}>{section.heading}</h2>{section.body && <p>{section.body}</p>}</div>

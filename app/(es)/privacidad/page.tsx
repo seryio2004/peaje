@@ -9,19 +9,20 @@ export default function PrivacyPage() {
   return (
     <main className="content-page legal-page">
       <div className="content-shell narrow-content">
-        <PageHero path="/privacidad" kicker="Información legal" title="Política de privacidad">
-          <p>Última actualización: 17 de noviembre de 2026.</p>
+        <PageHero path="/privacidad" kicker="Política de privacidad · Información legal" title="Privacidad">
+          <p>Última actualización: 2 de diciembre de 2026.</p>
         </PageHero>
         <div className="content-ad-layout">
           <div className="legal-copy">
           <section>
-            <h2>Contacto</h2>
-            <p>Para consultas sobre el tratamiento de datos personales o para ejercer tus derechos, escribe a <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>. También puedes consultar el <Link prefetch={false} href="/aviso-legal">aviso legal</Link>.</p>
+            <h2>Responsable del tratamiento</h2>
+            <p>El responsable del tratamiento de los datos en este sitio web es <strong>Sergio Rodríguez Martínez</strong> (persona física). Para consultas sobre privacidad o para ejercer tus derechos, escribe a <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>. También puedes consultar el <Link prefetch={false} href="/aviso-legal">aviso legal</Link>.</p>
           </section>
           <section>
             <h2>Datos tratados y finalidades</h2>
             <p>El juego no exige registro ni formulario. Las cartas y el estado de la partida se mantienen en la memoria del navegador; no enviamos los resultados a un servidor propio. Guardamos localmente tu elección de privacidad para recordarla y respetarla. Si escribes nombres de jugadores en un juego, se guardan solo en tu navegador para la siguiente partida y puedes borrarlos desde el propio juego. Algunos juegos guardan también en tu navegador tu mejor racha, la partida en curso (para recuperarla si recargas) o las cartas ya vistas en la sesión; el detalle está en la <Link prefetch={false} href="/cookies">página de cookies</Link>. Nada de eso sale de tu dispositivo.</p>
-            <p>En la frente puede leer la inclinación del móvil para detectar los aciertos y los pases. Solo lo hace durante un turno en pantalla y si tienes activada la opción de inclinación; en iPhone, además, el navegador te pide permiso. Las lecturas se procesan en el propio dispositivo y se descartan al momento: no se guardan ni se envían a ningún servidor ni a la analítica.</p>
+            <p>Para poder jugar sin conexión, el navegador registra un programa técnico (service worker) y guarda copias de las páginas y los recursos de los juegos en su caché (Cache Storage). Este almacenamiento es necesario para el modo sin conexión. Contiene archivos del sitio, funciona aunque rechaces la analítica y no rastrea tu actividad. Puedes borrarlo desde los ajustes de datos del sitio en el navegador.</p>
+            <p>En la frente puede usar el sensor de movimiento y orientación del móvil para detectar los giros de acierto y pase y mantener la palabra derecha cuando la pantalla tiene el giro bloqueado. Solo accede a estas lecturas en el navegador mientras hay un turno activo en pantalla y si tienes activada la opción de inclinación; en iOS (iPhone e iPad), el navegador te pide permiso antes de empezar el turno, y si lo rechazas o tu dispositivo no tiene sensor puedes jugar igualmente con los botones en pantalla. Las lecturas se procesan solo en la memoria del dispositivo y se descartan al instante: no se guardan ni se envían a ningún servidor ni a la analítica.</p>
             <p>Cloudflare, proveedor de alojamiento de este sitio mediante Workers y recursos estáticos, recibe los datos técnicos necesarios para atender las solicitudes y proteger el servicio, como la dirección IP y los datos de la petición. La base de este tratamiento es el interés legítimo en mantener la web disponible y segura.</p>
             <p>La analítica {siteConfig.analyticsEnabled ? "es opcional en esta versión" : "está desactivada en esta versión"}. Si se habilita y la aceptas, Cloudflare Web Analytics podrá medir visitas y rendimiento; los eventos internos de partidas no tienen actualmente un receptor remoto. La base para activar esa medición opcional es tu consentimiento.</p>
           </section>

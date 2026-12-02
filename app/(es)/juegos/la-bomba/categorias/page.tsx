@@ -9,24 +9,24 @@ export const metadata = pageMetadata("/juegos/la-bomba/categorias");
 const TONE_HEADINGS: Record<GameTone, string> = { tranquilo: "Categorías tranquilas", risas: "Categorías de risas", atrevido: "Categorías atrevidas" };
 
 const TONE_INTROS: Record<GameTone, string> = {
-  tranquilo: "Categorías de toda la vida, con decenas de respuestas cada una. Son las mejores para empezar, para grupos que se acaban de conocer y para la primera vuelta de la noche.",
-  risas: "Aquí no hay respuestas correctas: hay que inventar. Valen todas mientras el grupo se ría y nadie repita. Funcionan mejor cuando el grupo ya ha entrado en calor.",
-  atrevido: "Citas, cumplidos y planes de dos, con un punto de vergüenza ligera y nada que incomode. Si alguien prefiere no responder, que diga «paso» y pase el móvil: la mecha sigue corriendo.",
+  tranquilo: "Cosas de casa, del móvil, del súper y de la familia, con respuestas de sobra en cualquier mesa. Son las mejores para empezar, para grupos que se acaban de conocer y para la primera vuelta.",
+  risas: "Torpezas, despistes y escenas cotidianas («Cosas que has contestado al camarero cuando te dice “que aproveche”», letras cantadas mal). Valen todas mientras el grupo se ría y nadie repita.",
+  atrevido: "Citas, ligoteo, ex y mensajes de madrugada, con vergüenza ligera y nada explícito. Si alguien prefiere no responder, que diga «paso» y pase el móvil: la mecha sigue corriendo.",
 };
 
 export default function CategoriasPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/la-bomba/categorias" kicker="La bomba · lista completa" title="Categorías para jugar a La bomba">
-        <p>Estas son las {CATEGORIAS_BOMBA.length} categorías que usa La bomba, ordenadas por tono. Todas tienen muchas respuestas posibles, que es lo que necesita un juego en el que cada persona dice una palabra y pasa el móvil antes de que explote. Podéis jugar con la versión del móvil, que las reparte sin repetir, o leerlas de esta lista y usar cualquier temporizador que no muestre el tiempo.</p>
+      <PageHero path="/juegos/la-bomba/categorias" kicker={`${CATEGORIAS_BOMBA.length} categorías · Tranquilas, de risas y atrevidas`} title="Categorías y ejemplos para jugar a La bomba">
+        <p>Aquí tienes {CATEGORIAS_BOMBA.length} categorías para jugar a La bomba, separadas en tranquilas, de risas y atrevidas. Todos los temas tienen muchas respuestas posibles para pasar la bomba de mano en mano sin que el grupo se atasque, tanto con nuestro temporizador oculto online como con papelitos.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/la-bomba">Jugar a La bomba</Link>
       </PageHero>
 
       <section className="content-section" aria-labelledby="elegir">
         <h2 id="elegir">Cómo elegir una buena categoría</h2>
         <div className="content-prose">
-          <p>Una categoría funciona si cualquiera del grupo puede sacar al menos cinco respuestas sin pensar mucho. «Animales» da para varias vueltas; «capitales de Oceanía» se acaba en dos turnos y deja al grupo en silencio esperando la explosión. Si dudáis, decid tres respuestas en voz alta antes de encender la mecha: si cuesta, cambiadla.</p>
-          <p>Las categorías de inventar, como las de la sección de risas, cambian el juego: ya no se trata de recordar sino de improvisar, y el grupo decide si una respuesta cuela. Alternadlas con las clásicas para que la partida no se vuelva un examen.</p>
+          <p>Una categoría funciona si cualquiera del grupo puede sacar al menos cinco respuestas sin pensar mucho. «Cosas que hay siempre en el cajón de los cables» da para varias vueltas; «capitales de Oceanía» se acaba en dos turnos y deja al grupo en silencio esperando la explosión. Si dudáis, decid tres respuestas en voz alta antes de encender la mecha: si cuesta, cambiadla.</p>
+          <p>Las categorías de torpezas y anécdotas, como las de la sección de risas, cambian el juego: ya no se trata de enumerar objetos, sino de improvisar rápido mientras el grupo decide si la respuesta cuela. Alternadlas con las tranquilas para que la partida no se vuelva un examen.</p>
           <p>Si jugáis sin la web, apuntad varias categorías en papelitos, sacadlas de una bolsa y usad un temporizador que no enseñe los segundos. Lo importante es que nadie sepa cuándo va a sonar.</p>
         </div>
       </section>

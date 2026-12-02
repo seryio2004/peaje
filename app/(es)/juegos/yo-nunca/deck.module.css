@@ -1,83 +1,72 @@
 /*
  * Phrase games (Yo nunca, ¿Quién es más probable?, ¿Qué prefieres?, Verdad o
- * reto). Same palette as games.css: dark green, gold, Courier headings.
+ * reto). Shared pieces (gs-cardface, gs-panel, gs-answers…) live in games.css.
  */
-.game { display: grid; gap: 18px; }
-.setup { display: grid; gap: 18px; }
-.lead { margin: 0; color: #e0ddd6; line-height: 1.6; }
-.toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; color: #ece7db; font-weight: 800; cursor: pointer; }
-.toggle input { width: 22px; height: 22px; accent-color: #ebcc7e; }
-.toggle input:focus-visible { outline: 3px solid #ebcc7e; outline-offset: 2px; }
+.game, .setup { display: grid; gap: 18px; }
+.setup > *, .game > * { min-width: 0; }
 
-.card { position: relative; display: grid; align-content: center; gap: 12px; min-height: 230px; padding: 30px 22px 26px; border: 2px solid #ebcc7e; border-radius: 10px; background: linear-gradient(160deg, #f6f2e8, #e7ddc5); box-shadow: 0 6px 0 #0e1310; color: #181f1b; text-align: center; }
-.card:focus-visible { outline: 3px solid #f6f2e8; outline-offset: 3px; }
-.cardTop { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; gap: 10px; color: #6b592b; font: 700 .7rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-.cardText { margin: 0; font: 900 clamp(1.35rem, 5.2vw, 2rem)/1.25 var(--font-mono); overflow-wrap: anywhere; }
-.cardHint { margin: 0; color: #3e4a44; font-size: .9rem; }
+/* The phrase card */
+.card { position: relative; align-content: center; min-height: 240px; padding: 44px 22px 26px; }
+.cardTop { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 10px; }
+.card p.cardText { margin: 0; color: var(--card-ink); font: 800 clamp(1.45rem, 6vw, 2.1rem)/1.2 var(--font-display); letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.card p.cardHint { margin: 0; color: var(--card-muted); font-size: .95rem; line-height: 1.45; }
 
 .nav { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; }
 .nav button { width: 100%; }
-.counter { margin: 0; color: #c4cbc6; font: 700 .8rem var(--font-mono); text-align: center; }
+.game p.counter { margin: 0; color: var(--muted); font: 600 .85rem/1.45 var(--font-body); text-align: center; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .row > * { flex: 1 1 150px; }
-.small { min-height: 40px !important; padding: 6px 12px !important; font-size: .8rem !important; }
+.drawer { margin-top: 10px; }
+/* One red button per screen: while the card has its own main action (count down, see the split), «Siguiente» goes quiet */
+.game:has(> :global(.primary-button), > .row > :global(.primary-button:not(:disabled))) .nav :global(.primary-button) { border-color: rgba(243, 238, 226, .2); background: var(--surface-2); color: var(--ink); }
 
-.panel { display: grid; gap: 12px; padding: 16px; border: 2px solid #82928755; border-radius: 8px; background: #1d2521; }
-.panel h3 { margin: 0; color: #f6f2e8; font: 900 1rem var(--font-mono); }
-.panel p { margin: 0; }
-
-.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.playerButton { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 1px solid #82928788; border-radius: 8px; background: #141a17; color: #f6f2e8; cursor: pointer; font-size: .95rem; font-weight: 800; text-align: left; }
-.playerButton[aria-pressed="true"] { border-color: #ebcc7e; background: #ebcc7e; color: #181f1b; }
-.playerButton:focus-visible { outline: 3px solid #ebcc7e; outline-offset: 2px; }
-.playerButton span:last-child { font: 900 1rem var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Player buttons with a counter */
+.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.playerButton { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border: 1px solid rgba(243, 238, 226, .2); border-radius: 14px; background: var(--surface); color: var(--ink); cursor: pointer; font: 600 1rem var(--font-body); text-align: left; overflow-wrap: anywhere; }
+.playerButton[aria-pressed="true"] { border-color: var(--card); background: var(--card); color: var(--card-ink); }
+.playerButton span:last-child { font: 800 1.1rem var(--font-display); font-variant-numeric: tabular-nums; }
 
 .ranking { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.ranking li { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: baseline; gap: 8px; padding: 8px 10px; border-radius: 6px; background: #141a17; color: #e9e5dc; }
-.ranking li[data-top="true"] { outline: 2px solid #ebcc7e; }
-.rank { color: #ebcc7e; font: 900 .95rem var(--font-mono); }
-.rankPoints { font: 900 1rem var(--font-mono); font-variant-numeric: tabular-nums; }
-.rankDetail { grid-column: 2 / -1; color: #c4cbc6; font-size: .82rem; }
+.ranking li { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; gap: 4px 8px; padding: 10px 12px; border-radius: 14px; background: var(--surface); color: var(--ink); overflow-wrap: anywhere; }
+.ranking li[data-top="true"] { box-shadow: inset 0 0 0 2px var(--tone-risas); }
+.rank { color: var(--tone-risas); font: 700 .9rem var(--font-mono); }
+.rankPoints { font: 800 1.05rem var(--font-display); font-variant-numeric: tabular-nums; }
+.rankDetail { grid-column: 2 / -1; color: var(--muted); font-size: .85rem; }
 
-.countdown { display: grid; place-items: center; min-height: 120px; color: #ebcc7e; font: 900 clamp(3rem, 16vw, 5rem)/1 var(--font-mono); }
-.countdown[data-final="true"] { font-size: clamp(2rem, 10vw, 3.2rem); color: #f6f2e8; }
+/* ¿Quién es más probable?: 3, 2, 1 */
+.countdown { display: grid; place-items: center; min-height: 140px; color: var(--tone-risas); font: 800 clamp(4rem, 22vw, 6.5rem)/1 var(--font-display); letter-spacing: -.04em; }
+.countdown[data-final="true"] { color: var(--ink); font-size: clamp(2.4rem, 12vw, 3.6rem); }
 
-.options { display: grid; grid-template-columns: 1fr; gap: 12px; }
-.or { margin: -4px 0; color: #ebcc7e; font: 900 .9rem var(--font-mono); text-align: center; text-transform: uppercase; }
-.option { display: grid; gap: 8px; width: 100%; min-height: 120px; align-content: center; padding: 18px; border: 2px solid #c7ac68; border-radius: 10px; background: #f6f2e8; box-shadow: 0 5px 0 #0e1310; color: #181f1b; cursor: pointer; font: 900 clamp(1.1rem, 4.6vw, 1.5rem)/1.3 var(--font-mono); text-align: center; }
-.option[data-side="b"] { background: #f2ecde; border-color: #2d6087; }
-.option:focus-visible { outline: 3px solid #ebcc7e; outline-offset: 3px; }
-.option:active { transform: translateY(3px); box-shadow: 0 2px 0 #0e1310; }
-.optionVotes { font-size: .8rem; font-weight: 700; color: #3e4a44; }
-.bars { display: grid; gap: 10px; }
-.bar { display: grid; gap: 4px; }
-.barLabel { display: flex; justify-content: space-between; gap: 10px; color: #e9e5dc; font-size: .9rem; }
-.barTrack { height: 16px; border-radius: 8px; background: #141a17; overflow: hidden; }
-.barFill { height: 100%; border-radius: 8px; background: #ebcc7e; }
-.bar[data-side="b"] .barFill { background: #8db8d9; }
+/* ¿Qué prefieres?: two big options */
+.options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.game p.or { margin: -4px 0; color: var(--muted); font: 800 1.15rem/1.2 var(--font-display); font-style: italic; text-align: center; }
+.option { display: grid; gap: 8px; width: 100%; min-height: 128px; align-content: center; padding: 20px 18px; border: 0; border-radius: 24px; background: var(--card); color: var(--card-ink); cursor: pointer; font: 800 clamp(1.2rem, 5vw, 1.6rem)/1.25 var(--font-display); letter-spacing: -.015em; text-align: center; overflow-wrap: anywhere; }
+.option[data-side="b"] { background: var(--card-alt); }
+.option:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 3px; }
+.optionVotes { color: var(--card-muted); font: 600 .9rem var(--font-body); letter-spacing: 0; }
+.bars { display: grid; gap: 12px; }
+.bar { display: grid; gap: 6px; }
+.barLabel { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-soft); font-size: .92rem; overflow-wrap: anywhere; }
+.barLabel strong { color: var(--ink); font: 800 1rem var(--font-display); white-space: nowrap; }
+.barTrack { height: 12px; overflow: hidden; border-radius: 999px; background: var(--bg); }
+.barFill { height: 100%; border-radius: inherit; background: var(--card); }
+.bar[data-side="b"] .barFill { background: var(--tone-tranquilo); }
 
-.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.choice button { min-height: 96px !important; font-size: 1.3rem !important; }
-.turnName { margin: 0; color: #f6f2e8; font: 900 clamp(1.8rem, 8vw, 2.6rem)/1.1 var(--font-mono); text-align: center; overflow-wrap: anywhere; }
-.turnKicker { margin: 0; color: #ebcc7e; font: 700 .75rem var(--font-mono); letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+/* Verdad o reto: whose turn */
+.game p.turnKicker { margin: 0; color: var(--muted); font: 700 .74rem/1.35 var(--font-mono); letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.game p.turnName { margin: 4px 0 0; color: var(--ink); font: 800 clamp(2.4rem, 12vw, 3.6rem)/1 var(--font-display); letter-spacing: -.035em; text-align: center; overflow-wrap: anywhere; }
+.game p.turnKicker:focus, .game div:focus { outline: none; }
 
 @media (min-width: 700px) {
   .options { grid-template-columns: 1fr auto 1fr; align-items: stretch; }
-  .or { align-self: center; margin: 0; }
-  .card { min-height: 260px; }
+  .game p.or { align-self: center; margin: 0; }
+  .card { min-height: 270px; }
 }
 @media (max-width: 420px) {
   .nav { grid-template-columns: 1fr 1fr; }
   .nav button:last-child { grid-column: 1 / -1; grid-row: 1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .option:active { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .option { transition: transform 120ms ease; }
+  .option:active { transform: scale(.98); }
 }
-
-/* games.css styles every `.gs-stage p`; these win over it inside the play zone. */
-.card p.cardText { color: #181f1b; line-height: 1.25; }
-.card p.cardHint { color: #3e4a44; line-height: 1.45; }
-.game p.turnName { color: #f6f2e8; line-height: 1.1; }
-.game p.turnKicker, .game p.or { color: #ebcc7e; line-height: 1.3; }
-.game p.counter { color: #c4cbc6; line-height: 1.4; }
-.countdown { line-height: 1; }

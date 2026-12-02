@@ -20,10 +20,11 @@ export default function ModesPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/modos-de-juego" kicker="Configura la partida" title="Modos de juego, dificultades y variantes">
+        <PageHero path="/modos-de-juego" kicker="Modos y variantes · De 1 a 8 jugadores" title="Qué modo de El Peaje elegir según el grupo">
           <p>
-            Combina una variante con la dificultad que mejor encaje con el tiempo,
-            la experiencia y el número de jugadores.
+            Compara los seis modos de juego de El Peaje y sus variantes de mesa
+            (como Turnos rápidos para dos personas o La patata para grupos de 3 a
+            8) junto con la dificultad que encaje con vuestro tiempo.
           </p>
           <Link prefetch={false} className="primary-button" href="/jugar">Elegir configuración</Link>
         </PageHero>

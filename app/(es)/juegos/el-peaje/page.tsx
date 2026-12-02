@@ -57,7 +57,7 @@ export default function ElPeajePage() {
       {GAME_MODES.map(mode => <li key={mode.number}><strong>{mode.title}</strong> · {mode.summary}</li>)}
     </ul>
     <div className="gs-button-row">
-      <Link prefetch={false} className="primary-button" href="/jugar">Venga, reparte <span aria-hidden="true">↗</span></Link>
+      <Link prefetch={false} className="secondary-button" href="/jugar">Venga, reparte <span aria-hidden="true">↗</span></Link>
       <Link prefetch={false} className="secondary-button" href="/como-jugar">Pero cómo se juega</Link>
     </div>
   </GamePage>;

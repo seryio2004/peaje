@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createRng } from "../shared/random";
 import {
-  addPoints, assignImpostors, CATEGORY_IDS, clueOrder, createRound, DEFAULT_SETTINGS, IMPOSTOR_CATEGORIES, impostorCount, maxImpostors,
+  addPoints, assignImpostors, CHRISTMAS_CATEGORY_ID, clueOrder, createRound, DEFAULT_SETTINGS, IMPOSTOR_CATEGORIES, impostorCount, maxImpostors,
   normalizeCategories, pickWord, roundOutcome, roundPoints, standings, tallyVotes, totalVotes, wordPool,
 } from "./logic";
 import { currentSpeaker, impostorReducer, initialState, isImpostorState, startError, type ImpostorAction, type ImpostorState } from "./game-state";
@@ -10,8 +10,10 @@ import { currentSpeaker, impostorReducer, initialState, isImpostorState, startEr
 const BANNED = /alcohol|beber|bebid|trago|chupito|cerveza|borrach|resaca|\bvinos?\b|cubata|\bcopas?\b|brindis|sacacorchos|droga|fumar|tabaco|apuesta|sexo/i;
 
 test("word data: twelve categories, unique words and hints that never give the word away", () => {
-  assert.equal(IMPOSTOR_CATEGORIES.length, 12);
-  const all = IMPOSTOR_CATEGORIES.flatMap(category => [...category.words]);
+  assert.equal(IMPOSTOR_CATEGORIES.length, 13);
+  assert.equal(DEFAULT_SETTINGS.categories.length, 12);
+  assert.ok(!DEFAULT_SETTINGS.categories.includes(CHRISTMAS_CATEGORY_ID));
+  const all = wordPool(DEFAULT_SETTINGS.categories);
   assert.equal(all.length, 360);
   assert.equal(new Set(all.map(word => word.word.toLocaleLowerCase("es"))).size, all.length, "a word appears in two categories");
   for (const word of all) {
@@ -21,12 +23,28 @@ test("word data: twelve categories, unique words and hints that never give the w
   }
 });
 
-test("categories normalise to known ids and fall back to all", () => {
+test("categories normalise to known ids and fall back to the regular selection", () => {
   assert.deepEqual(normalizeCategories(["animales", "nope", "comida"]), ["comida", "animales"]);
-  assert.deepEqual(normalizeCategories([]), [...CATEGORY_IDS]);
+  assert.deepEqual(normalizeCategories([]), DEFAULT_SETTINGS.categories);
   assert.equal(wordPool(["comida"]).length, 30);
   assert.ok(wordPool(["comida"]).every(word => word.category === "comida"));
   assert.equal(wordPool(["zzz"]).length, 360);
+});
+
+test("Christmas words can be played alone or mixed with other categories without repeats", () => {
+  const christmas = wordPool([CHRISTMAS_CATEGORY_ID]);
+  assert.equal(christmas.length, 30);
+  assert.ok(christmas.every(word => word.category === CHRISTMAS_CATEGORY_ID));
+  const categories = ["comida", CHRISTMAS_CATEGORY_ID];
+  const mixed = wordPool(categories);
+  assert.deepEqual(mixed, [...wordPool(["comida"]), ...christmas]);
+  let used: string[] = [];
+  for (let roundIndex = 0; roundIndex < mixed.length; roundIndex++) {
+    const result = createRound({ playerCount: 3, settings: { ...DEFAULT_SETTINGS, categories }, roundIndex, used, seed: roundIndex });
+    assert.ok(!used.includes(result.round.word.key));
+    used = result.used;
+  }
+  assert.deepEqual(new Set(used), new Set(mixed.map(word => word.key)));
 });
 
 test("pickWord never repeats until the pool is exhausted, then starts over without an immediate repeat", () => {

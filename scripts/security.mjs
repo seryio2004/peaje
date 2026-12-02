@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeServiceWorker } from "./pwa.mjs";
 
 export function inlineScriptHashes(html) {
   const hashes = new Set();
@@ -19,6 +20,8 @@ export function documentPolicy(html, cloudflare = false) {
     "img-src 'self' data:",
     "font-src 'self'",
     "media-src 'self'",
+    "manifest-src 'self'",
+    "worker-src 'self'",
     "connect-src 'self'" + (cloudflare ? " https://cloudflareinsights.com" : ""),
     "frame-src 'none'",
     "object-src 'none'",
@@ -35,7 +38,8 @@ export function securityHeaders(profile) {
     "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "Strict-Transport-Security: max-age=86400",
     ...(profile !== "production" ? ["X-Robots-Tag: noindex, nofollow", "Cache-Control: no-store"] : []),
-  ].map(line => "  " + line + "\n").join("");
+  ].map(line => "  " + line + "\n").join("") +
+    (profile === "production" ? "\n/sw.js\n  Cache-Control: no-store\n" : "");
 }
 export function hardenExport(directory, profile, cloudflare = false) {
   let pages = 0;
@@ -59,5 +63,7 @@ export function hardenExport(directory, profile, cloudflare = false) {
   // CSP meta supports per-document hashes without Pages' 2,000-character header limit.
   // frame-ancestors only works in an HTTP header, so it lives in _headers above.
   writeFileSync(join(directory, "_headers"), securityHeaders(profile));
+  // Version the worker from the final HTML and its precached files.
+  writeServiceWorker(directory);
   return pages;
 }

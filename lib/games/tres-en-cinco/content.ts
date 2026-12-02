@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "3 en 5 es el reto de decir tres cosas de una categoría en cinco segundos. Suena facilísimo hasta que sale «Di 3 sabores de helado», tienes a todo el grupo mirándote y tu cabeza solo encuentra «chocolate». El móvil enseña la categoría, lleva una cuenta atrás enorme y apunta los puntos; el grupo hace de jurado. Hay 150 categorías en tres tonos: tranquilo para empezar, risas para cuando el grupo ya está suelto y atrevido para hablar de citas, crushes y ex sin pasarse.",
+  intro: "3 en 5 es un juego de 5 segundos online gratis y sin registro para jugar con un solo móvil: sale una categoría y tienes cinco segundos para decir tres cosas que encajen. Parece fácil hasta que toca «Di 3 sabores de helado» con todo el grupo mirando y solo te sale «chocolate». Incluye 150 categorías en tres tonos, cuenta atrás grande, rebotes y marcador.",
   setup: [
     "Abrid esta página en un solo móvil y apuntad los nombres en el orden en que estáis sentados. La lista se guarda para la próxima partida.",
     "Elegid el tono de las categorías (podéis mezclar varios), el tiempo por turno y qué pasa cuando alguien falla: rebote a la siguiente persona o categoría nueva.",
@@ -26,17 +26,16 @@ export const content: GameContent = {
     { title: "Mezclad tonos", text: "Tranquilo y risas juntos funcionan con casi cualquier grupo. Dejad el atrevido para cuando todo el mundo esté cómodo y quitadlo si alguien lo prefiere." },
   ],
   variants: [
-    { title: "Modo novato", text: "Elegid 10 segundos y el modo «Sale otra categoría». Es perfecto para gente que no se conoce o para quien juega en un idioma que no es el suyo." },
+    { title: "Modo novato", text: "Elegid 10 segundos y el modo «Sale otra categoría». Va bien con gente que no se conoce o para quien juega en un idioma que no es el suyo." },
     { title: "Duelo a dos", text: "Con dos jugadores y el rebote activado, cada fallo pasa la pelota al rival. Jugad a 10 puntos y la partida dura lo que tarda en hacerse la cena." },
     { title: "Por parejas", text: "Juntaos de dos en dos y apuntad cada pareja como un jugador. La pareja se reparte las respuestas: una dice dos y la otra completa la tercera." },
     { title: "Categoría inventada", text: "Cuando alguien gane un punto, puede inventar en voz alta la categoría de la siguiente persona en lugar de usar la del móvil. Solo vale si tiene muchas respuestas fáciles." },
   ],
   faqs: [
-    { question: "¿Cuántas personas hacen falta para jugar a 3 en 5?", answer: "Desde dos. Con dos se juega en duelo con rebote; de tres a diez es lo ideal porque el resto del grupo hace de jurado. Con más gente, jugad por parejas para que los turnos lleguen antes." },
-    { question: "¿Quién decide si una respuesta vale?", answer: "El grupo, por mayoría, en cuanto acaba el tiempo. Una respuesta vale si encaja en la categoría, no repite otra y se ha dicho antes del cero. Si hay dudas, mejor darla por buena y seguir." },
-    { question: "¿Y si cinco segundos son muy pocos?", answer: "Elegid 7 o 10 segundos al preparar la partida. Los cinco segundos son el reto clásico, pero con gente nueva o categorías difíciles es mejor empezar con más margen." },
-    { question: "¿Qué pasa si alguien falla?", answer: "Depende de lo que elijáis. Con el rebote, la misma categoría pasa a la siguiente persona, que no puede repetir lo ya dicho; si nadie la consigue, sale otra. Sin rebote, sale una categoría nueva directamente." },
-    { question: "¿Las categorías atrevidas son subidas de tono?", answer: "No. Hablan de primeras citas, apps para ligar, crushes, ex y mensajes que no debiste mandar, siempre en plan vergüenza ligera. Si alguien prefiere no jugarlas, desmarcad ese tono." },
-    { question: "¿Hace falta algo además del móvil?", answer: "No. El móvil enseña la categoría, lleva la cuenta atrás con sonido y vibración opcionales y apunta los puntos. No hay registro ni descargas, y la lista de jugadores solo se guarda en tu navegador." },
+    { question: "¿Cómo se juega al juego de 5 segundos online con un solo móvil?", answer: "Apuntáis los nombres, elegís tono y tiempo y, en cada turno, quien juega pulsa para ver la categoría y arrancar el reloj. Tiene que decir 3 respuestas en 5 segundos y el grupo pulsa «Vale» o «No vale». Gratis y sin registro." },
+    { question: "¿Cuántas personas hacen falta para jugar a 3 en 5?", answer: "Desde dos. Con dos se juega en duelo con rebote; de tres a diez es lo más ágil porque el resto hace de jurado. Con grupos grandes, jugad por parejas para que los turnos vuelvan antes." },
+    { question: "¿Y si cinco segundos se quedan cortos para el grupo?", answer: "Antes de empezar podéis elegir 7 o 10 segundos. Cinco segundos es el reto clásico, pero con gente nueva o categorías más abiertas conviene dar algo más de margen." },
+    { question: "¿Qué pasa si alguien falla en el reto de 5 segundos?", answer: "Con el rebote activado, la misma categoría pasa a la siguiente persona, que no puede repetir respuestas ya dichas. Si nadie la saca o el rebote está desactivado, sale una categoría nueva." },
+    { question: "¿Las categorías atrevidas son explícitas?", answer: "No. Tratan de primeras citas, apps para ligar, crushes, ex y mensajes de madrugada en clave de vergüenza ligera. Si alguien prefiere no jugarlas, basta desmarcar ese tono." },
   ],
 };

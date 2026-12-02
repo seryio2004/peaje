@@ -3,8 +3,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { FOREIGN_LOCALES, LOCAL_PAGES, OG_LOCALES, localPath, languageAlternates } from "../lib/i18n";
 import { SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
 import { GAMES, gamePath } from "../lib/games";
-import { breadcrumbTrail } from "../lib/seo";
+import { breadcrumbTrail, gameShareImagePath, shareImage } from "../lib/seo";
 import { inlineScriptHashes } from "./security.mjs";
+import { createPrecache, renderServiceWorker } from "./pwa.mjs";
 
 const decode = (text: string) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
 const read = (path: string) => readFileSync(path, "utf8");
@@ -17,6 +18,14 @@ const attribute = (html: string, tag: string, selector: string, field: string) =
  return decode(value[1]);
 };
 const canonicalRoot = attribute(home, "link", 'rel="canonical"', "href");
+const manifestPath = "/manifest.webmanifest";
+function verifyInstallMetadata(html: string, policy: string) {
+ const directives = policy.split("; ");
+ assert.ok(directives.includes("manifest-src 'self'"));
+ assert.ok(directives.includes("worker-src 'self'"));
+ assert.equal(attribute(html, "link", 'rel="manifest"', "href"), manifestPath);
+ assert.equal(attribute(html, "link", 'rel="apple-touch-icon"', "href"), "/peaje-192.png");
+}
 if (process.env.NEXT_PUBLIC_SITE_URL) assert.equal(canonicalRoot, process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "") + "/");
 const production = !/<meta name="robots" content="[^"]*noindex/.test(home);
 if (production) assert.equal(canonicalRoot, "https://elpejae.com/");
@@ -43,11 +52,13 @@ for (const path of pages) {
  const expected = canonicalRoot + (path === "/" ? "" : path.slice(1) + "/");
  assert.equal(attribute(html, "link", 'rel="canonical"', "href"), expected);
  assert.equal(attribute(html, "meta", 'property="og:url"', "content"), expected);
- assert.equal(attribute(html, "meta", 'property="og:image"', "content"), canonicalRoot + "share-image.png");
- assert.equal(attribute(html, "meta", 'name="twitter:image"', "content"), canonicalRoot + "share-image.png");
+ const shareImageUrl = canonicalRoot + new URL(shareImage(path).url).pathname.slice(1);
+ assert.equal(attribute(html, "meta", 'property="og:image"', "content"), shareImageUrl, path + " og:image");
+ assert.equal(attribute(html, "meta", 'name="twitter:image"', "content"), shareImageUrl, path + " twitter:image");
  assert.equal(attribute(html, "meta", 'name="twitter:card"', "content"), "summary_large_image");
  if (production) assert.ok(!/https?:\/\/(?:www\.)?(?:elpeaje\.com|seryio2004\.github\.io)/i.test(html), path + " contains a legacy domain");
  const policy = attribute(html, "meta", 'data-peaje-csp="true"', "content");
+ verifyInstallMetadata(html, policy);
  for (const hash of inlineScriptHashes(html)) assert.ok(policy.includes(hash), "Inline script hash missing on " + path);
  assert.ok(!/script-src [^;]*'unsafe-(inline|eval)'/.test(policy));
  assert.ok(html.indexOf('data-peaje-csp="true"') < html.indexOf("<script"));
@@ -113,6 +124,7 @@ for (const lang of FOREIGN_LOCALES) for (const page of LOCAL_PAGES) {
    assert.ok(html.includes(url), path + " missing alternate URL " + url);
  }
  const policy = attribute(html, "meta", 'data-peaje-csp="true"', "content");
+ verifyInstallMetadata(html, policy);
  for (const hash of inlineScriptHashes(html)) assert.ok(policy.includes(hash), "Inline script hash missing on " + path);
  for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
    const href = decode(match[1]);
@@ -124,7 +136,7 @@ for (const lang of FOREIGN_LOCALES) for (const page of LOCAL_PAGES) {
 // Banned topic: no mention anywhere in the published export. public/_redirects is the one
 // exception: its source paths are retired URLs that must keep redirecting.
 const BANNED = /alcohol|\bbeber\b|bebida|\btragos?\b|chupito|cerveza|borrach|drink|trinkspiel|getränk|\bboire\b|boisson|álcool|alkohol|\balcool\b|\balcol\b|bevand/i;
-const exportFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? exportFiles(dir + "/" + entry.name) : /\.(html|txt|xml|json)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+const exportFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? exportFiles(dir + "/" + entry.name) : /\.(html|txt|xml|json|webmanifest)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
 for (const file of exportFiles("out")) {
  const match = read(file).match(BANNED);
  assert.ok(!match, file + " mentions a banned topic: " + match?.[0]);
@@ -140,9 +152,49 @@ if (production) {
 const headers = read("out/_headers");
 assert.ok(headers.includes("frame-ancestors 'none'"));
 assert.equal(headers.includes("X-Robots-Tag: noindex"), !production);
+assert.ok(production ? /\n\/sw\.js\n  Cache-Control: no-store\n/.test(headers) : headers.includes("Cache-Control: no-store"));
+const manifest = JSON.parse(read("out" + manifestPath));
+assert.equal(manifest.id, "/");
+assert.equal(manifest.name, "El Peaje");
+assert.equal(manifest.start_url, "/");
+assert.equal(manifest.scope, "/");
+assert.equal(manifest.display, "standalone");
+const precache = createPrecache("out");
+assert.ok(precache[manifestPath], "Missing offline manifest");
+for (const [size, purpose] of [[192, "any"], [512, "any"], [512, "maskable"]] as const) {
+ const icon = (manifest.icons as { src: string; sizes: string; purpose: string; type: string }[])
+   .find(entry => entry.sizes === `${size}x${size}` && entry.purpose === purpose);
+ assert.ok(icon && icon.type === "image/png" && precache[icon.src], "Missing install icon: " + size + " " + purpose);
+ const png = readFileSync("out" + icon.src);
+ assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a");
+ assert.equal(png.readUInt32BE(16), size);
+ assert.equal(png.readUInt32BE(20), size);
+}
+for (const path of ["/", "/juegos/", "/jugar/", ...GAMES.map(game => gamePath(game.slug) + "/")]) {
+ assert.ok(precache[path], "Missing offline HTML for " + path);
+ for (const payload of ["index.txt", "__next._full.txt"]) {
+   assert.ok(precache[path + payload], "Missing offline Flight payload: " + path + payload);
+ }
+}
+for (const [url, file] of Object.entries(precache)) {
+ if (!url.endsWith("/")) continue;
+ for (const [, asset] of read("out/" + file).matchAll(/(?:src|href)="(\/_next\/static\/[^"?#]+)/g)) {
+   assert.ok(precache[new URL(asset, canonicalRoot).pathname], url + " references a Next asset missing from the offline cache: " + asset);
+ }
+}
+assert.equal(read("out/sw.js"), renderServiceWorker("out"), "Service worker must match the final export");
 assert.ok(read("out/404.html").includes("noindex"));
 const robots = read("out/robots.txt");
 assert.ok(robots.includes("User-Agent: *\nAllow: /"));
 assert.ok(robots.includes("User-Agent: OAI-SearchBot\nAllow: /"));
 assert.ok(existsSync("out/share-image.png"));
+// One share image per game (app/og/[image]/route.tsx): a real 1200×630 PNG under 80 KB.
+for (const game of GAMES) {
+ const file = "out" + gameShareImagePath(game.slug);
+ assert.ok(existsSync(file), "Missing share image " + file);
+ const png = readFileSync(file);
+ assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a", file + " is not a PNG");
+ assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], file + " must be 1200×630");
+ assert.ok(png.length < 80 * 1024, file + " weighs " + Math.round(png.length / 1024) + " KB (max 80)");
+}
 console.log("SEO/security: " + (pages.length + FOREIGN_LOCALES.length * LOCAL_PAGES.length) + " routes, canonical URLs, links, sitemap, metadata and CSP verified.");

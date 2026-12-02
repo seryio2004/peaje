@@ -25,8 +25,8 @@ export default function ChallengesPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/castigos-para-previas" kicker="Ideas para cualquier juego" title="Castigos y retos para previas">
-          <p>Retos y pruebas cortas para previas y quedadas: una tabla del 2 al as para sortearlos con cartas, ideas según el ambiente y una regla para quien siempre llega tarde. Todos se cumplen en la mesa, en menos de un minuto, y sirven como peajes en El Peaje o como penalización en cualquier otro juego.</p>
+        <PageHero path="/castigos-para-previas" kicker="Castigos y retos · Sin preparar nada" title="Retos y pruebas para previas">
+          <p>Ideas de castigos y retos para previas en casa: una tabla del 2 al as para sortear pruebas graciosas con cartas, opciones según el ambiente y una regla para quien llega tarde. Todas se cumplen en la mesa, en menos de un minuto, y sirven como peajes en El Peaje o en cualquier juego de grupo.</p>
           <Link prefetch={false} className="primary-button" href="/juegos">Elegir un juego</Link>
         </PageHero>
 
@@ -69,7 +69,7 @@ export default function ChallengesPage() {
           <div className="content-heading"><p className="content-kicker">Más ideas</p><h2 id="retos-title">Retos para previas según el ambiente</h2></div>
           <div className="content-prose">
             <article><h3>Para romper el hielo</h3><p>Cuenta la anécdota más rara de tu semana, di tu plan ideal para esta noche o recomienda una serie en diez segundos. Funcionan bien cuando no todo el grupo se conoce.</p></article>
-            <article><h3>Para reírse</h3><p>Lee el último mensaje que enviaste con voz de narrador de documentales, haz de presentador de la siguiente carta o cuenta un chiste malo. Si nadie se ríe, se repite al próximo peaje.</p></article>
+            <article><h3>Para reírse</h3><p>Narra en diez segundos lo último que desayunaste con voz de narrador de documentales, haz de presentador de la siguiente carta o cuenta un chiste malo. Si nadie se ríe, se repite al próximo peaje.</p></article>
             <article><h3>Para grupos grandes</h3><p>En La patata, quien cruza el peaje elige a otra persona para que lo cumpla con él. También podéis jugar por equipos y que el reto lo decida el equipo rival.</p></article>
           </div>
         </section>

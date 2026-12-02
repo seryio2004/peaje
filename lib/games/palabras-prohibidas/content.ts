@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "Palabras prohibidas es un juego por equipos de describir contrarreloj. Tienes que conseguir que tu equipo adivine una palabra sin decir ninguna de las cinco que aparecen vetadas en la tarjeta. Parece fácil hasta que te prohíben justo las palabras que ibas a usar. Aquí el móvil lleva la cuenta atrás, reparte las tarjetas sin repetir y apunta los puntos.",
+  intro: "Palabras prohibidas es un juego de palabras prohibidas online por equipos para jugar gratis, sin registro y con un solo móvil. Tienes que describir una palabra a tu equipo antes de que acabe el tiempo sin decir ninguna de las cinco palabras vetadas de la tarjeta. El móvil lleva la cuenta atrás, reparte las 150 tarjetas sin repetir y apunta el marcador.",
   setup: [
     "Formad de 2 a 4 equipos con nombre y sentaos alternando: así quien describe siempre tiene al lado a alguien del otro equipo.",
     "Elegid el tiempo por turno (45, 60 o 90 segundos), cuántos pases hay y cómo termina: a un número de puntos o tras unas rondas.",
@@ -27,10 +27,10 @@ export const content: GameContent = {
     { title: "Con tarjetas en papel", text: "Si no queréis usar el móvil, tenéis las 150 tarjetas en una lista para leerlas o copiarlas, y un reloj de cocina hace de cuenta atrás." },
   ],
   faqs: [
-    { question: "¿Cuántos jugadores hacen falta para Palabras prohibidas?", answer: "Cuatro como mínimo, en dos equipos de dos. Funciona con doce o más; con muchos, haced tres o cuatro equipos para que los turnos lleguen antes." },
+    { question: "¿Cuántos jugadores hacen falta para jugar a Palabras prohibidas por equipos?", answer: "Cuatro como mínimo, en dos equipos de dos. Funciona con doce o más usando un solo móvil, gratis y sin registro; con muchos, haced tres o cuatro equipos para que los turnos lleguen antes." },
     { question: "¿Qué cuenta como decir una palabra prohibida?", answer: "Decirla entera, una parte reconocible o un derivado: si «cocina» está prohibida, «cocinero» también. Lo decide el rival que vigila, y se pulsa «Prohibida dicha»." },
-    { question: "¿Se pierden puntos al pasar?", answer: "No. Pasar no suma ni resta, pero está limitado: elegís de cero a tres pases por turno al preparar la partida." },
+    { question: "¿Se pierden puntos al pasar una tarjeta?", answer: "No. Pasar no suma ni resta, pero tiene límite: elegís de cero a tres pases por turno al preparar la partida." },
     { question: "¿Qué pasa si se acaba el tiempo a mitad de una tarjeta?", answer: "Esa tarjeta no cuenta para nadie y no vuelve a salir hasta que se hayan usado todas. El turno termina y el móvil pasa al siguiente equipo." },
-    { question: "¿Cuándo termina la partida?", answer: "Al cerrar la ronda en la que un equipo llega a los puntos acordados (10, 20 o 30) o tras el número de rondas elegido. También podéis terminarla a mano entre turnos." },
+    { question: "¿Cuándo termina la partida de Palabras prohibidas online?", answer: "Al cerrar la ronda en la que un equipo llega a los puntos acordados (10, 20 o 30) o tras el número de rondas elegido. También podéis terminarla a mano entre turnos." },
   ],
 };

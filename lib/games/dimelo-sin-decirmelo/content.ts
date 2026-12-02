@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "Dímelo sin decírmelo es mímica con trampa. En cada turno, una persona tiene que hacer adivinar a su equipo todas las palabras que pueda antes de que acabe el tiempo, pero cada palabra llega con una restricción al azar: solo gestos, solo sonidos, palabras de una sílaba, de espaldas, cantando o narrando como en un documental de animales. Hay 240 palabras y expresiones en tres tonos y doce restricciones que se cumplen en cualquier salón, sin tocar a nadie y sin material.",
+  intro: "Dímelo sin decírmelo es un juego de mímica por equipos con restricciones para jugar gratis, sin registro y con un solo móvil. En cada turno haces adivinar palabras a tu equipo antes de que acabe el reloj, pero cada palabra llega con una condición al azar: solo gestos, solo sonidos, palabras de una sílaba, de espaldas, cantando o narrando como un documental. Incluye 240 palabras en tres tonos y 12 restricciones para el salón.",
   setup: [
     "Abrid esta página en un solo móvil y apuntad a todos los jugadores, mínimo cuatro. Los equipos se forman alternando la lista; si preferís equipos al azar, pulsad «Mezclar equipos».",
     "Sentaos alternando equipos, para que quien actúe tenga a un rival cerca que vigile la restricción.",
@@ -28,15 +28,15 @@ export const content: GameContent = {
   variants: [
     { title: "Restricción fija", text: "Elegid «La misma todo el turno» para que cada persona juegue con una sola restricción. Es la mejor forma de aprender el juego antes de pasar al caos de una restricción por palabra." },
     { title: "Todos adivinan", text: "Para grupos pequeños o muy desiguales, olvidad los equipos: quien actúa sigue rotando y cualquier persona puede adivinar. Lleváis la cuenta de quién acierta más a mano o en voz alta." },
-    { title: "Ronda relámpago", text: "Última ronda a 45 segundos y sin pases. Ideal para cerrar la partida cuando el marcador está apretado." },
+    { title: "Ronda relámpago", text: "Última ronda a 45 segundos y sin pases. Sirve para cerrar la partida cuando el marcador está apretado." },
     { title: "Elige la restricción del rival", text: "Antes de cada turno, el equipo rival puede pedir que se vuelva a sacar la restricción una vez. Si sale una peor, mala suerte." },
   ],
   faqs: [
-    { question: "¿Cuántos jugadores hacen falta para jugar a Dímelo sin decírmelo?", answer: "Cuatro como mínimo, para formar dos equipos de dos. Funciona mejor de seis a doce; con más gente los equipos son grandes, adivinan más rápido y los turnos tardan más en llegar, así que bajad a 45 segundos." },
-    { question: "¿Qué restricciones hay?", answer: "Doce: solo gestos, solo sonidos, palabras de una sílaba, sin manos, de espaldas, cantando, como un anuncio, solo preguntas, palabras sueltas, a cámara lenta, solo con la cara y narrado como un documental de animales. Todas se hacen sin moverse del sitio y sin tocar a nadie." },
-    { question: "¿En qué se diferencia de la mímica de toda la vida?", answer: "En la mímica clásica siempre se actúa en silencio. Aquí la forma de comunicar cambia con cada palabra: a veces puedes hablar con condiciones, a veces solo hacer ruidos, y el otro equipo vigila que la cumplas." },
-    { question: "¿Qué pasa si alguien se salta la restricción?", answer: "La palabra no cuenta: se pulsa «Pasar» y sale la siguiente. Si ya no quedan pases, quien actúa sigue con la misma palabra cumpliendo la restricción." },
-    { question: "¿Las palabras atrevidas son subidas de tono?", answer: "No. Son cosas de citas y ligoteo, como primera cita, ghosting, hacer ojitos o encontrarte a tu ex en el súper, pensadas para actuarse sin contacto y sin nada explícito. Si alguien no quiere, desmarcad ese tono." },
-    { question: "¿Hace falta algo además del móvil?", answer: "No. El móvil reparte palabras y restricciones sin repetir, lleva el tiempo con aviso de sonido y vibración y apunta el marcador. No hay registro ni descargas." },
+    { question: "¿Cuántos jugadores hacen falta para jugar a Dímelo sin decírmelo por equipos?", answer: "Cuatro como mínimo para formar dos equipos de dos. Entre seis y doce es donde mejor rinde; con grupos muy grandes conviene bajar los turnos a 45 segundos." },
+    { question: "¿Qué restricciones de mímica, gestos y sonidos incluye?", answer: "Doce: solo gestos, solo sonidos, palabras de una sílaba, sin manos, de espaldas, cantando, como un anuncio, solo preguntas, palabras sueltas, a cámara lenta, solo con la cara y narrado como un documental. Todas se cumplen en el sitio y sin contacto físico." },
+    { question: "¿En qué se diferencia de la mímica clásica?", answer: "En la mímica habitual siempre se actúa en silencio. Aquí la regla cambia con cada palabra (gestos, sonidos, preguntas o sílabas) mientras el equipo rival vigila que no la rompas." },
+    { question: "¿Qué pasa si alguien incumple la restricción?", answer: "Esa palabra no cuenta: se pulsa «Pasar» y sale otra. Si ya no quedan pases disponibles en el turno, quien actúa sigue intentando la misma palabra cumpliendo la condición." },
+    { question: "¿Las palabras atrevidas son explícitas?", answer: "No. Son escenas de citas y ligoteo (como primera cita, ghosting o encontrarte a tu ex en el súper) pensadas para actuarse sin contacto. Si alguien no quiere, basta desmarcar ese tono." },
+    { question: "¿Hace falta algo además de un solo móvil?", answer: "No. El móvil reparte las 240 palabras y restricciones sin repetir, controla la cuenta atrás y lleva el marcador de equipos, gratis y sin registro." },
   ],
 };
