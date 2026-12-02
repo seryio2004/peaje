@@ -10,6 +10,8 @@ import {
 import { calibrate, createTiltState, pitchFromOrientation, updateTilt, uprightRotation, type TiltState } from "@/lib/games/en-la-frente/tilt";
 import { enterImmersive, exitImmersive, keepScreenOn, motionNeedsPrompt, requestMotionAccess, type MotionAccess } from "./device";
 import { foreheadSounds, unlockAudio, vibrate } from "../../../games-shared/sound";
+import { FinishButton, MatchEnd } from "../../../games-shared/game-end";
+import { joinNames } from "@/lib/games/yo-nunca/engine/tally";
 import styles from "./en-la-frente.module.css";
 
 /** How long the green/amber flash stays after each answer. */
@@ -44,6 +46,8 @@ export default function EnLaFrenteGame() {
   const [sensorSeen, setSensorSeen] = useState(false);
   const [rotation, setRotation] = useState<0 | 90 | -90>(0);
   const [count, setCount] = useState(COUNTDOWN_SECONDS);
+  // «Terminar partida» between turns: a view over the "ready" phase, so going back loses nothing.
+  const [finished, setFinished] = useState(false);
   const portrait = useSyncExternalStore(subscribePortrait, isPortrait, () => false);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -187,7 +191,7 @@ export default function EnLaFrenteGame() {
     if (sound && phase === "playing" && running && secondsLeft <= 5 && secondsLeft > 0) foreheadSounds.tick();
   }, [secondsLeft, phase, running, sound]);
 
-  useEffect(() => { if (!onStage) focusRef.current?.focus(); }, [phase, onStage]);
+  useEffect(() => { if (!onStage) focusRef.current?.focus(); }, [phase, onStage, finished]);
 
   const startTurn = async () => {
     if (sound) unlockAudio();
@@ -251,6 +255,24 @@ export default function EnLaFrenteGame() {
     </div>;
   }
 
+  if (phase === "ready" && finished) {
+    const best = Math.max(0, ...state.scores);
+    const winners = best ? state.players.filter((_, index) => state.scores[index] === best) : [];
+    const turns = state.round * state.players.length + state.turn;
+    const guessed = state.scores.reduce((total, score) => total + score, 0);
+    const pending = state.turn > 0 ? state.players.slice(state.turn) : [];
+    return <div className={styles.game} ref={rootRef}>
+      <MatchEnd game="en-la-frente" players={state.players.length}
+        title={winners.length === 1 ? `Gana ${winners[0]} con ${plural(best, "acierto", "aciertos")}` : winners.length ? `Empate a ${plural(best, "acierto", "aciertos")}: ${joinNames(winners)}` : "Nadie ha acertado todavía"}
+        summary={`${plural(turns, "turno", "turnos")} de ${state.settings.seconds} s y ${plural(guessed, "palabra acertada", "palabras acertadas")} en total.${pending.length ? ` ${pending.length === 1 ? "Se queda" : "Se quedan"} sin turno en esta ronda: ${joinNames(pending)}.` : ""}`}
+        onAgain={() => { setFinished(false); dispatch({ type: "start", players: state.players, settings: state.settings, seed: randomSeed() }); }}
+        onBack={() => setFinished(false)}
+        onSettings={() => { setFinished(false); dispatch({ type: "setup" }); }}>
+        {turns > 0 && <Scoreboard players={state.players} scores={state.scores} />}
+      </MatchEnd>
+    </div>;
+  }
+
   if (phase === "ready") return <div className={styles.game} ref={rootRef}>
     <div className={`gs-pass ${styles.handoff}`}>
       <p className="gs-pass-to">Ronda {state.round + 1} · {state.settings.seconds} s</p>
@@ -264,7 +286,10 @@ export default function EnLaFrenteGame() {
       <button type="button" className="primary-button" onClick={() => void startTurn()}>Empezar turno</button>
     </div>
     <Scoreboard players={state.players} scores={state.scores} active={player} />
-    <button type="button" className="secondary-button" onClick={() => dispatch({ type: "setup" })}>Cambiar ajustes o nueva partida</button>
+    <div className="gs-game-foot">
+      <button type="button" className="secondary-button gs-small" onClick={() => dispatch({ type: "setup" })}>Cambiar ajustes</button>
+      <FinishButton onClick={() => setFinished(true)} />
+    </div>
   </div>;
 
   if (phase === "summary") {

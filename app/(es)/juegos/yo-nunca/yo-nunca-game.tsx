@@ -1,16 +1,17 @@
 "use client";
 import { useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
-import GameEnd from "../../../games-shared/game-end";
+import { FinishButton, MatchEnd } from "../../../games-shared/game-end";
 import { YO_NUNCA_PACKS } from "@/lib/games/yo-nunca/packs";
-import { rankTally } from "@/lib/games/yo-nunca/engine/tally";
-import { DeckNav, PhraseCard, PlayerScoreButtons, Ranking, Toggle, ToneChooser, ToneSwitcher, useCardDeck } from "./deck-ui";
+import { joinNames, leaders, rankTally } from "@/lib/games/yo-nunca/engine/tally";
+import { DeckNav, freshCardsNote, PhraseCard, PlayerScoreButtons, Ranking, Toggle, ToneChooser, ToneSwitcher, useCardDeck } from "./deck-ui";
 import { PackSelector, useContentPack } from "./pack-selector";
 import { ListNotice, useToneSelection } from "./tone-selection";
 import styles from "./deck.module.css";
 
 type Marks = Record<string, readonly string[]>;
 const yesCount = (points: number) => points === 1 ? "1 «yo sí»" : `${points} «yo sí»`;
+const phrases = (n: number) => n === 1 ? "1 frase" : `${n} frases`;
 
 /** Yo nunca: one big card at a time; optional «yo sí» counter per player. */
 export default function YoNuncaGame() {
@@ -21,7 +22,7 @@ export default function YoNuncaGame() {
   const { tones, setTones, notice, ready: toneReady } = useToneSelection(YO_NUNCA_PACKS.habitual);
   const [scoring, setScoring] = useState(false);
   const [marks, setMarks] = useState<Marks>({});
-  const [showRanking, setShowRanking] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   const scoringOn = scoring && players.length >= 2;
   const tally: Record<string, number> = {};
@@ -36,22 +37,26 @@ export default function YoNuncaGame() {
       <ToneChooser pool={pool} value={tones} onChange={setTones} />
       <Toggle checked={scoring} onChange={setScoring}>Llevar marcador de «yo sí» (opcional)</Toggle>
       {scoring && ready && <PlayerListEditor players={players} onChange={setPlayers} min={2} label="Quién juega" />}
-      <button type="button" className="primary-button" disabled={!packReady || !toneReady} onClick={() => { setMarks({}); setShowRanking(false); deck.start(tones); }}>Sacar la primera frase</button>
+      <button type="button" className="primary-button" disabled={!packReady || !toneReady} onClick={() => { setMarks({}); setFinished(false); deck.start(tones); }}>Sacar la primera frase</button>
     </div>;
   }
 
-  if (showRanking) {
+  if (finished) {
+    const played = deck.played;
+    const deckTones = deck.deck.tones;
+    const total = Object.values(tally).reduce((sum, points) => sum + points, 0);
+    const top = leaders(tally, players);
     return <div className={styles.game}>
-      <section className="gs-panel" aria-labelledby="yn-final">
-        <h3 id="yn-final">Marcador de «yo sí»</h3>
-        <p className="gs-lead" role="status">Más «yo sí» significa más historias que contar, no perder. Quien lleve menos, que explique su vida tan tranquila.</p>
-        <Ranking ranked={ranked} unit={yesCount} />
-      </section>
-      <div className={styles.row}>
-        <button type="button" className="primary-button" onClick={() => setShowRanking(false)}>Seguir jugando</button>
-        <button type="button" className="secondary-button" onClick={() => { setMarks({}); setShowRanking(false); deck.stop(); }}>Nueva partida</button>
-      </div>
-      <GameEnd game="yo-nunca" players={players.length} tones={deck.deck.tones} />
+      <MatchEnd game="yo-nunca" players={scoringOn ? players.length : null} tones={deckTones}
+        title={scoringOn ? `${phrases(played)} y ${yesCount(total)}` : played === 1 ? "1 frase jugada" : `${played} frases jugadas`}
+        summary={scoringOn && top.length
+          ? `${joinNames(top)} ${top.length > 1 ? "llevan" : "lleva"} más «yo sí»: más historias que contar, no perder. Quien lleve menos, que explique su vida tan tranquila.`
+          : freshCardsNote(deck, "frase", "frases")}
+        onAgain={() => { setMarks({}); setFinished(false); deck.start(deckTones); }}
+        onBack={() => setFinished(false)}
+        onSettings={() => { setMarks({}); setFinished(false); deck.stop(); }}>
+        {scoringOn && <Ranking ranked={ranked} unit={yesCount} />}
+      </MatchEnd>
     </div>;
   }
 
@@ -71,8 +76,7 @@ export default function YoNuncaGame() {
       <h3 id="yn-score">¿Quién lo ha hecho?</h3>
       <p className="gs-lead">Tocad vuestro nombre para sumar un «yo sí» en esta frase. Otro toque lo quita.</p>
       <PlayerScoreButtons players={players} label="Jugadores: marcar «yo sí»" points={name => tally[name] ?? 0} pressed={name => marked.includes(name)} onToggle={toggle} unit="«yo sí» en total" />
-      <button type="button" className="secondary-button gs-small" onClick={() => setShowRanking(true)}>Ver el marcador</button>
     </section>}
-    <ToneSwitcher pool={pool} deck={deck} />
+    <ToneSwitcher pool={pool} deck={deck} aside={<FinishButton onClick={() => setFinished(true)} />} />
   </div>;
 }

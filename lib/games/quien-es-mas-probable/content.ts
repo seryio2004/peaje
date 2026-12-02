@@ -12,7 +12,7 @@ export const content: GameContent = {
     { title: "Cuenta atrás", text: "Pulsad el botón de cuenta atrás y, cuando salga el aviso de señalar, todos apuntan a la vez a una persona. No vale cambiar de dedo ni señalarse a uno mismo." },
     { title: "Recuento", text: "Quien recibe más dedos se lleva la ronda. Si lleváis ranking, tocad su nombre; si hay empate, pulsad «Empate o nadie claro»." },
     { title: "Derecho a réplica", text: "La persona elegida tiene unos segundos para defenderse o, si el grupo ha acertado, para contar la prueba." },
-    { title: "Siguiente pregunta", text: "Sale otra situación. Al final, «Ver el ranking» ordena a todos por rondas ganadas, con un ejemplo de cada uno." },
+    { title: "Siguiente pregunta", text: "Sale otra situación. Cuando queráis parar, «Terminar partida» ordena a todos por rondas ganadas, con un ejemplo de cada uno." },
   ],
   tips: [
     { title: "Votad situaciones, no defectos", text: "Las preguntas de la web hablan de despistes, manías y costumbres. Si improvisáis alguna, que no apunte a algo que a alguien le duela." },

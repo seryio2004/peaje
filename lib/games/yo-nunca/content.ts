@@ -12,7 +12,7 @@ export const content: GameContent = {
     { title: "Quien lo haya hecho, lo reconoce", text: "Baja un dedo o toca su nombre en el marcador. Si nadie se da por aludido, la frase pasa sin más." },
     { title: "La historia es voluntaria", text: "Quien reconoce algo puede contar qué pasó, pero no está obligado. Decir «sí, y no pienso explicarlo» también vale." },
     { title: "Siguiente frase", text: "Con «Siguiente» sale otra; «Saltar» descarta una que no encaja con el grupo y «Anterior» vuelve atrás si alguien no la oyó." },
-    { title: "Fin de la ronda", text: "Jugando con dedos, termina cuando alguien se queda sin ninguno. Con el marcador, cuando queráis: «Ver el marcador» enseña quién acumula más «yo sí»." },
+    { title: "Fin de la ronda", text: "Jugando con dedos, termina cuando alguien se queda sin ninguno. Si no, cuando queráis: «Terminar partida» cuenta las frases que han salido y, con marcador, quién acumula más «yo sí»." },
   ],
   tips: [
     { title: "Saltad sin culpa", text: "Si una frase solo puede referirse a una persona de la mesa, saltadla. El juego va de reconocer cosas, no de señalar a nadie." },
@@ -21,7 +21,7 @@ export const content: GameContent = {
     { title: "Las que mejor funcionan", text: "Las frases que han hecho la mitad del grupo, más o menos. Si nadie baja el dedo o lo bajan todos, no hay conversación." },
   ],
   variants: [
-    { title: "Quien menos, explica", text: "Al ver el marcador, quien tenga menos «yo sí» cuenta una anécdota que no haya salido. Así el que ha confesado menos también participa." },
+    { title: "Quien menos, explica", text: "Al terminar la partida, quien tenga menos «yo sí» cuenta una anécdota que no haya salido. Así el que ha confesado menos también participa." },
     { title: "Frase propia cada cinco", text: "Cada cinco tarjetas, la persona de turno inventa una frase propia. Vale cualquier cosa que no haya hecho ella misma." },
     { title: "Por parejas", text: "En grupos grandes, jugad por parejas: la pareja suma un «yo sí» si cualquiera de los dos lo ha hecho, y deben ponerse de acuerdo en quién lo cuenta." },
   ],

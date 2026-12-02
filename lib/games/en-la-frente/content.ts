@@ -16,7 +16,7 @@ export const content: GameContent = {
     { title: "Arriba es pasar", text: "Si te atascas, inclínalo hacia arriba, mirando al techo: la pantalla se pone naranja y salta a otra palabra. Pasar no resta, pero esa palabra ya no cuenta." },
     { title: "Vuelve al centro entre palabra y palabra", text: "Después de cada gesto hay que devolver el móvil a la posición recta para que el siguiente cuente. Así un movimiento brusco no marca dos veces." },
     { title: "Fin del turno y repaso", text: "Al acabar el tiempo se ve la lista de aciertos y pases. Si el sensor se equivocó, tocad la palabra para corregirla antes de sumar los puntos." },
-    { title: "Turnos y marcador", text: "El móvil pasa al siguiente jugador de la lista y el marcador acumula los aciertos de cada uno. Jugad las rondas que queráis: gana quien más palabras haya sacado." },
+    { title: "Turnos y marcador", text: "El móvil pasa al siguiente jugador de la lista y el marcador acumula los aciertos de cada uno. Jugad las rondas que queráis: gana quien más palabras haya sacado. Entre dos turnos, «Terminar partida» enseña el marcador final." },
   ],
   tips: [
     { title: "Pistas cortas y muchas", text: "Funciona mejor una lluvia de pistas de dos palabras que una explicación larga. Si una no entra, cambiad de enfoque: dónde se usa, cómo suena, quién lo diría." },

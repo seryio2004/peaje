@@ -203,6 +203,14 @@
 .gs-end-facts { grid-column: 2; color: var(--muted); font: 600 .8rem/1.35 var(--font-mono); }
 .gs-end-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 4px; }
 
+/* ---------- Terminar partida (UI-06): games without a natural end ----------
+ * «Terminar partida» sits at the foot of the game next to the quiet tools
+ * («Cambiar el tono»), pushed to the right so it reads as leaving, not playing.
+ * The closing screen (MatchEnd) uses the same row under «Otra ronda» for
+ * «Seguir jugando» and «Cambiar ajustes».
+ */
+.gs-game-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
 /* ---------- Footer groups ---------- */
 .site-footer-groups { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 18px 42px; }
 .site-footer-groups nav { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }

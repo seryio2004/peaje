@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
-import GameEnd from "../../../games-shared/game-end";
+import { FinishButton, MatchEnd } from "../../../games-shared/game-end";
 import { QUIEN_ES_MAS_PROBABLE } from "@/lib/games/quien-es-mas-probable/data/preguntas";
 import { joinNames, leaders, rankTally } from "@/lib/games/yo-nunca/engine/tally";
-import { DeckNav, PhraseCard, PlayerScoreButtons, Ranking, Toggle, ToneChooser, ToneSwitcher, useCardDeck } from "../yo-nunca/deck-ui";
+import { DeckNav, freshCardsNote, PhraseCard, PlayerScoreButtons, Ranking, Toggle, ToneChooser, ToneSwitcher, useCardDeck } from "../yo-nunca/deck-ui";
 import { ListNotice, useToneSelection } from "../yo-nunca/tone-selection";
 import styles from "../yo-nunca/deck.module.css";
 
@@ -42,7 +42,7 @@ export default function QuienGame() {
   const [phaseOf, setPhaseOf] = useState<{ key: string; phase: Phase }>({ key: "", phase: "pregunta" });
   const [wins, setWins] = useState<Wins>({});
   const [lastResult, setLastResult] = useState<string | null>(null);
-  const [showRanking, setShowRanking] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   const recording = record && players.length >= 3;
   const tally: Record<string, number> = Object.fromEntries(Object.entries(wins).map(([name, list]) => [name, list.length]));
@@ -59,23 +59,27 @@ export default function QuienGame() {
       <ToneChooser pool={QUIEN_ES_MAS_PROBABLE} value={tones} onChange={setTones} />
       <Toggle checked={record} onChange={setRecord}>Apuntar quién sale más señalado (opcional)</Toggle>
       {record && ready && <PlayerListEditor players={players} onChange={setPlayers} min={3} label="Quién juega" />}
-      <button type="button" className="primary-button" disabled={!toneReady} onClick={() => { setWins({}); setShowRanking(false); deck.start(tones); }}>Sacar la primera pregunta</button>
+      <button type="button" className="primary-button" disabled={!toneReady} onClick={() => { setWins({}); setFinished(false); deck.start(tones); }}>Sacar la primera pregunta</button>
     </div>;
   }
 
-  if (showRanking) {
-    const top = leaders(tally, players);
+  if (finished) {
+    const played = deck.played;
+    const deckTones = deck.deck.tones;
+    const top = recording ? leaders(tally, players) : [];
+    const best = ranked[0]?.points ?? 0;
+    const playedLabel = played === 1 ? "1 pregunta" : `${played} preguntas`;
     return <div className={styles.game}>
-      <section className="gs-panel" aria-labelledby="qmp-final">
-        <h3 id="qmp-final">Ranking de la noche</h3>
-        <p className="gs-lead" role="status">{top.length ? `${joinNames(top)} ${top.length > 1 ? "comparten" : "se lleva"} el título de persona más señalada. Derecho a réplica: un minuto.` : "Todavía no habéis apuntado ninguna votación."}</p>
-        <Ranking ranked={ranked} unit={votesLabel} detail={name => wins[name]?.length ? "Por ejemplo: " + wins[name][wins[name].length - 1].replace(/^¿Quién es más probable que /, "…").replace(/\?$/, "") : null} />
-      </section>
-      <div className={styles.row}>
-        <button type="button" className="primary-button" onClick={() => setShowRanking(false)}>Seguir jugando</button>
-        <button type="button" className="secondary-button" onClick={() => { setWins({}); setShowRanking(false); deck.stop(); }}>Nueva partida</button>
-      </div>
-      <GameEnd game="quien-es-mas-probable" players={players.length} tones={deck.deck.tones} />
+      <MatchEnd game="quien-es-mas-probable" players={recording ? players.length : null} tones={deckTones}
+        title={top.length ? `Persona más señalada: ${joinNames(top)}` : `${playedLabel} ${played === 1 ? "jugada" : "jugadas"}`}
+        summary={top.length
+          ? `${joinNames(top)} ${top.length > 1 ? "empatan a" : "gana"} ${votesLabel(best)} de ${played}. Derecho a réplica: un minuto.`
+          : (recording ? "No habéis apuntado ninguna votación. " : "") + freshCardsNote(deck, "pregunta", "preguntas")}
+        onAgain={() => { setWins({}); setLastResult(null); setFinished(false); deck.start(deckTones); }}
+        onBack={() => setFinished(false)}
+        onSettings={() => { setWins({}); setLastResult(null); setFinished(false); deck.stop(); }}>
+        {top.length > 0 && <Ranking ranked={ranked} unit={votesLabel} detail={name => wins[name]?.length ? "Por ejemplo: " + wins[name][wins[name].length - 1].replace(/^¿Quién es más probable que /, "…").replace(/\?$/, "") : null} />}
+      </MatchEnd>
     </div>;
   }
 
@@ -104,7 +108,6 @@ export default function QuienGame() {
         </section>
       : <p className="gs-lead" role="status">¡Señalad! Quien tenga más dedos encima, que se defienda.</p>)}
     <DeckNav deck={deck} onNext={goNext} nextLabel={phase === "recuento" && recording ? "Siguiente sin apuntar" : "Siguiente"} />
-    {recording && <button type="button" className="secondary-button gs-small" onClick={() => setShowRanking(true)}>Ver el ranking</button>}
-    <ToneSwitcher pool={QUIEN_ES_MAS_PROBABLE} deck={deck} />
+    <ToneSwitcher pool={QUIEN_ES_MAS_PROBABLE} deck={deck} aside={<FinishButton onClick={() => setFinished(true)} />} />
   </div>;
 }

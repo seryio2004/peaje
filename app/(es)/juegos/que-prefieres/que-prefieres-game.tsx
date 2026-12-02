@@ -7,6 +7,7 @@ import { addVote, NO_VOTES, removeVote, sessionSummary, splitSummary, totalVotes
 import { DeckNav, ToneChooser, ToneSwitcher, useCardDeck, useFocusOnMount } from "../yo-nunca/deck-ui";
 import { PackSelector, useContentPack } from "../yo-nunca/pack-selector";
 import { ListNotice, useToneSelection } from "../yo-nunca/tone-selection";
+import { FinishButton, MatchEnd } from "../../../games-shared/game-end";
 import styles from "../yo-nunca/deck.module.css";
 
 type Round = { votes: Votes; history: readonly Side[]; revealed: boolean };
@@ -32,6 +33,7 @@ export default function QuePrefieresGame() {
   const deck = useCardDeck(memoryKey, pool);
   const [rounds, setRounds] = useState<Record<string, Round>>({});
   const [announce, setAnnounce] = useState("");
+  const [finished, setFinished] = useState(false);
 
   if (!deck.deck || !deck.card) {
     return <div className={styles.setup}>
@@ -59,12 +61,47 @@ export default function QuePrefieresGame() {
       <button type="button" className="primary-button" disabled={!packReady || !toneReady} onClick={() => {
         setRounds({});
         setAnnounce("");
+        setFinished(false);
         deck.start(list ? GAME_TONES : tones);
       }}>Sacar el primer dilema</button>
     </div>;
   }
 
+  if (finished) {
+    const deckTones = deck.deck.tones;
+    const results = Object.entries(rounds).flatMap(([card, value]) => {
+      const dilemma = pool[Number(card.split(":")[1])];
+      return value.revealed && dilemma && totalVotes(value.votes) > 0 ? [{ dilemma, votes: value.votes, split: voteSplit(value.votes) }] : [];
+    });
+    const { unanimous, divided } = sessionSummary(results.map((result, card) => ({ card, votes: result.votes })));
+    // The closest split with at least two votes; with equal gaps, the one more people voted.
+    const closest = results.filter(result => result.split.total > 1)
+      .sort((x, y) => Math.abs(x.split.percentA - x.split.percentB) - Math.abs(y.split.percentA - y.split.percentB) || y.split.total - x.split.total)[0];
+    const parts = [unanimous && `${unanimous} por unanimidad`, divided && `${plural(divided, "muy reñido", "muy reñidos")}, a un voto o en empate`].filter(Boolean);
+    return <div className={styles.game}>
+      <MatchEnd game="que-prefieres" tones={deckTones}
+        title={results.length ? plural(results.length, "dilema votado", "dilemas votados") : plural(deck.played, "dilema visto", "dilemas vistos")}
+        summary={results.length
+          ? (parts.length ? `${parts.join(" y ")}.` : "Sin unanimidades ni empates: en todos ha ganado una mayoría clara.")
+          : "No habéis mirado el reparto de ninguno. El resumen cuenta los dilemas en los que tocáis «Ver el reparto»."}
+        onAgain={() => { setRounds({}); setAnnounce(""); setFinished(false); deck.start(deckTones); }}
+        onBack={() => setFinished(false)}
+        onSettings={() => { setFinished(false); deck.stop(); }}>
+        {closest && results.length > 1 && <>
+          <h4>El que más os ha partido</h4>
+          <div className={styles.bars}>
+            {(["a", "b"] as const).map(side => <div className={styles.bar} data-side={side} key={side}>
+              <div className={styles.barLabel}><span>{closest.dilemma[side]}</span><strong>{side === "a" ? closest.split.percentA : closest.split.percentB} %</strong></div>
+              <div className={styles.barTrack} aria-hidden="true"><div className={styles.barFill} style={{ width: `${side === "a" ? closest.split.percentA : closest.split.percentB}%` }} /></div>
+            </div>)}
+          </div>
+        </>}
+      </MatchEnd>
+    </div>;
+  }
+
   const { a, b, tono } = deck.card;
+  const finish = <FinishButton onClick={() => setFinished(true)} />;
   const key = `${deck.deck.round}:${deck.index}`;
   const round = rounds[key] ?? EMPTY_ROUND;
   const update = (change: (round: Round) => Round) => setRounds(current => ({ ...current, [key]: change(current[key] ?? EMPTY_ROUND) }));
@@ -112,10 +149,13 @@ export default function QuePrefieresGame() {
     <DeckNav deck={deck} nextLabel="Siguiente dilema" onNext={() => { setAnnounce(""); deck.next(); }}
       extraHint={summary.played ? `${plural(summary.played, "votado", "votados")}, ${plural(summary.divided, "muy reñido", "muy reñidos")}` : undefined} />
     {list
-      ? <button type="button" className="secondary-button gs-small" onClick={() => {
-          focusListOnReturn.current = true;
-          deck.stop();
-        }}>Cambiar de lista</button>
-      : <ToneSwitcher pool={pool} deck={deck} />}
+      ? <div className="gs-game-foot">
+          <button type="button" className="secondary-button gs-small" onClick={() => {
+            focusListOnReturn.current = true;
+            deck.stop();
+          }}>Cambiar de lista</button>
+          {finish}
+        </div>
+      : <ToneSwitcher pool={pool} deck={deck} aside={finish} />}
   </div>;
 }

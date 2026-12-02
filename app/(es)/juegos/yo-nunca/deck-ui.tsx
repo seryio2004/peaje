@@ -35,13 +35,17 @@ function readMemory() {
  */
 export function useCardDeck<T extends TonedCard>(memoryKey: string, pool: readonly T[]) {
   const [deck, setDeck] = useState<Deck | null>(null);
+  // Cards shown since the last start(), for the end-of-match summary (deck.seen also holds earlier sessions).
+  const [played, setPlayed] = useState<readonly number[]>([]);
   const rng = useRng();
-  const commit = useCallback((next: Deck) => {
+  const commit = useCallback((next: Deck, fresh = false) => {
     setDeck(next);
+    const shown = currentCard(next);
+    setPlayed(list => fresh ? [shown] : list.includes(shown) ? list : [...list, shown]);
     writeStored(DECK_MEMORY_KEY, rememberDeck(readMemory(), memoryKey, next), "session");
   }, [memoryKey]);
   const start = useCallback((tones: readonly GameTone[]) => {
-    commit(createDeck(pool, tones, rng(), readMemory()?.[memoryKey] ?? {}));
+    commit(createDeck(pool, tones, rng(), readMemory()?.[memoryKey] ?? {}), true);
   }, [commit, memoryKey, pool, rng]);
   const index = deck ? currentCard(deck) : null;
   return {
@@ -49,6 +53,8 @@ export function useCardDeck<T extends TonedCard>(memoryKey: string, pool: readon
     index,
     card: index === null ? null : pool[index],
     progress: deck ? deckProgress(deck, pool) : null,
+    /** Different cards shown since start(), without the ones the group skipped. */
+    played: deck ? played.filter(index => !deck.skipped.includes(index)).length : 0,
     canGoBack: deck ? canGoBack(deck) : false,
     start,
     next: () => { if (deck) commit(nextCard(deck, pool, rng())); },
@@ -57,6 +63,17 @@ export function useCardDeck<T extends TonedCard>(memoryKey: string, pool: readon
     setTones: (tones: readonly GameTone[]) => { if (deck) commit(changeTones(deck, pool, tones, rng())); },
     stop: () => setDeck(null),
   };
+}
+
+/**
+ * End-of-match line about what is left in the deck. Both nouns used are
+ * feminine (frase, pregunta), hence «esas».
+ */
+export function freshCardsNote(deck: ReturnType<typeof useCardDeck>, one: string, many: string): string {
+  const unseen = deck.progress ? deck.progress.totalOfTones - deck.progress.seenOfTones : 0;
+  return unseen > 0
+    ? `${unseen === 1 ? `Queda 1 ${one}` : `Quedan ${unseen} ${many}`} de estos tonos sin salir. La próxima ronda empieza por esas.`
+    : `Ya han salido todas las ${many} de estos tonos. La próxima ronda las vuelve a barajar.`;
 }
 
 /** Multi-select of tones with the number of cards of each. At least one stays checked. */
@@ -139,15 +156,18 @@ export function Toggle({ checked, onChange, children }: { checked: boolean; onCh
   return <label className="gs-toggle"><input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} />{children}</label>;
 }
 
-/** «Cambiar el tono» during the game, without losing the session memory. */
-export function ToneSwitcher({ pool, deck }: { pool: readonly TonedCard[]; deck: ReturnType<typeof useCardDeck> }) {
+/** «Cambiar el tono» during the game, without losing the session memory. `aside` shares its row (for «Terminar partida»). */
+export function ToneSwitcher({ pool, deck, aside }: { pool: readonly TonedCard[]; deck: ReturnType<typeof useCardDeck>; aside?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   if (!deck.deck) return null;
   return <div>
-    <button type="button" className="secondary-button gs-small" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-      {open ? "Cerrar" : "Cambiar el tono"}
-    </button>
+    <div className="gs-game-foot">
+      <button type="button" className="secondary-button gs-small" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        {open ? "Cerrar" : "Cambiar el tono"}
+      </button>
+      {aside}
+    </div>
     {open && <div id={id} className={`gs-panel ${styles.drawer}`}>
       <ToneChooser pool={pool} value={deck.deck.tones} onChange={deck.setTones} legend="Tono de las próximas tarjetas" />
     </div>}

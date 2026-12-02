@@ -12,7 +12,7 @@ export const content: GameContent = {
     { title: "Verdad o reto", text: "Esa persona elige antes de ver la tarjeta. Una verdad cumplida vale 1 punto y un reto, 2, porque cuesta un poco más lanzarse." },
     { title: "Sale la tarjeta", text: "Las verdades se contestan con sinceridad (por ejemplo, cuál es la captura de pantalla más random que guardas). Los retos duran menos de un minuto y se hacen en el sitio: vender un cojín como en la teletienda, narrar la mesa como un documental o hacer un unboxing imaginario." },
     { title: "Hecho o paso", text: "Si se cumple, «Hecho» suma los puntos. Si no apetece, «Paso»: no suma, no resta y nadie pregunta. «Otra tarjeta» cambia una que no encaja con el grupo." },
-    { title: "Turno siguiente", text: "El sorteo pasa a otra persona. En «Marcador» veis los puntos, los cumplidos y los pases de cada uno." },
+    { title: "Turno siguiente", text: "El sorteo pasa a otra persona. En «Marcador» veis los puntos, los cumplidos y los pases de cada uno, y «Terminar partida» cierra con el ranking final." },
   ],
   tips: [
     { title: "Pasar no es perder", text: "El marcador cuenta los pases para que se vean, no para castigarlos. Si alguien pasa mucho, quizá toca bajar el tono, no presionar." },

@@ -12,7 +12,7 @@ export const content: GameContent = {
     { title: "Votad con un toque", text: "Cada persona toca la opción que prefiere, una sola vez. Si alguien se equivoca, «Quitar el último voto» lo deshace." },
     { title: "Mirad el reparto", text: "«Ver el reparto» enseña los votos y el porcentaje de cada opción, y si ha habido unanimidad, empate o un grupo partido en dos." },
     { title: "La minoría se explica", text: "Quien haya quedado en el lado pequeño tiene una frase para defenderse. En empate, habla primero quien leyó el dilema." },
-    { title: "Siguiente dilema", text: "Pasad al siguiente. El contador de abajo lleva la cuenta de los dilemas votados y de cuántos han estado muy reñidos." },
+    { title: "Siguiente dilema", text: "Pasad al siguiente. El contador de abajo lleva la cuenta de los dilemas votados y de cuántos han estado muy reñidos. «Terminar partida» enseña el resumen y el dilema que más os ha partido." },
   ],
   tips: [
     { title: "Votad antes de hablar", text: "Si alguien dice lo que va a elegir antes de votar, arrastra a los demás. Primero se toca, luego se discute." },

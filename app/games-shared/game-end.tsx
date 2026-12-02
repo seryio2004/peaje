@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { formatMinutes, formatPlayers, getGame, playHref, type GameTone } from "@/lib/games";
 import { nextGames } from "@/lib/games/shared/next-games";
 import { trackEvent } from "@/lib/analytics";
@@ -43,6 +43,65 @@ export default function GameEnd({ game, players, tones, share = true }: {
     </ul>
     {share && <ShareWithGroup game={game} />}
   </section>;
+}
+
+/**
+ * «Terminar partida» for games without a natural end (endless decks, turns).
+ * Quiet on purpose: the red button of the turn stays the only primary action.
+ * Goes at the foot of the game, usually inside a .gs-game-foot row.
+ */
+export function FinishButton({ onClick }: { onClick: () => void }) {
+  return <button type="button" className="secondary-button gs-small" onClick={onClick}>Terminar partida</button>;
+}
+
+/**
+ * Closing screen reached with «Terminar partida». Nothing is lost on the way in:
+ * «Seguir jugando» restores the match as it was, and only «Otra ronda»
+ * (the one red button) starts again. The heading takes the focus because the
+ * button that opened this screen is gone, and the result scrolls into view.
+ *
+ * @example
+ * if (finished) return <div className={styles.game}><MatchEnd game="yo-nunca" title="12 frases" … /></div>;
+ */
+export function MatchEnd({ game, players, tones, title, summary, children, onAgain, onBack, onSettings, againLabel = "Otra ronda" }: {
+  game: string;
+  players?: number | null;
+  tones?: GameTone | readonly GameTone[] | null;
+  /** The result in a few words: «Gana Ana con 7 puntos», «14 dilemas votados». */
+  title: string;
+  /** One or two sentences under the title, announced to screen readers. */
+  summary?: string;
+  /** Ranking, highlights… */
+  children?: ReactNode;
+  onAgain: () => void;
+  onBack: () => void;
+  /** Back to the set-up screen (players, tones, packs), when the game has one. */
+  onSettings?: () => void;
+  againLabel?: string;
+}) {
+  const id = useId();
+  const panel = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    // «Terminar partida» sits at the bottom of a longer screen: bring the result to the top
+    // (under the sticky header, thanks to scroll-padding-top) instead of leaving the page scrolled past it.
+    heading.current?.focus({ preventScroll: true });
+    panel.current?.scrollIntoView({ block: "start" });
+  }, []);
+  return <>
+    <section className="gs-panel" ref={panel} aria-labelledby={id}>
+      <p className="gs-label">Fin de la partida</p>
+      <h3 id={id} ref={heading} tabIndex={-1}>{title}</h3>
+      {summary && <p className="gs-lead" role="status">{summary}</p>}
+      {children}
+    </section>
+    <button type="button" className="primary-button" onClick={onAgain}>{againLabel}</button>
+    <div className="gs-game-foot">
+      <button type="button" className="secondary-button gs-small" onClick={onBack}>Seguir jugando</button>
+      {onSettings && <button type="button" className="secondary-button gs-small" onClick={onSettings}>Cambiar ajustes</button>}
+    </div>
+    <GameEnd game={game} players={players} tones={tones} />
+  </>;
 }
 
 /** Web Share API with the game link; copies the link where sharing is not available. */
