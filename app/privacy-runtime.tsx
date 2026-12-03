@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { clearAnalyticsSession } from "@/lib/analytics";
 import { CONSENT_CHANGED, CONSENT_MAX_AGE_MS } from "@/lib/consent";
-import { canLoadCloudflareAnalytics, siteConfig } from "@/lib/config";
+import { hasOptionalAnalytics } from "@/lib/config";
+import { loadCloudflareBeacon } from "@/lib/cloudflare-analytics";
 import ConsentControls, { useConsent } from "./consent-controls";
 import { OPEN_PRIVACY_SETTINGS } from "./privacy-settings-button";
 
@@ -19,7 +20,7 @@ export default function PrivacyRuntime({ locale = "es" }: { locale?: Locale }) {
   const [dismissed, setDismissed] = useState(false);
   const allowed = consent?.analytics === true;
   const isCookiesPage = pathname.replace(/\/$/, "").endsWith("/cookies");
-  const open = manuallyOpened || (siteConfig.analyticsEnabled && !isCookiesPage && !consent && !dismissed);
+  const open = manuallyOpened || (hasOptionalAnalytics() && !isCookiesPage && !consent && !dismissed);
   function showDialog() {
     setDismissed(false);
     setManuallyOpened(true);
@@ -56,17 +57,9 @@ export default function PrivacyRuntime({ locale = "es" }: { locale?: Locale }) {
       if (loaded.current) window.location.reload();
       return;
     }
-    if (!canLoadCloudflareAnalytics(allowed) || loaded.current) return;
-    const existing = document.getElementById("peaje-cloudflare-analytics");
-    if (existing) { loaded.current = true; return; }
-    const script = document.createElement("script");
-    script.id = "peaje-cloudflare-analytics";
-    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    script.defer = true;
-    script.dataset.cfBeacon = JSON.stringify({ token: siteConfig.cloudflareToken, spa: true });
-    script.onerror = () => { script.remove(); loaded.current = false; };
-    loaded.current = true;
-    document.body.appendChild(script);
+    if (!loaded.current) {
+      loaded.current = loadCloudflareBeacon(document, allowed, () => { loaded.current = false; });
+    }
   }, [allowed]);
   return <>
     <dialog className="privacy-dialog" ref={dialog} aria-labelledby="privacy-dialog-title" onClose={closeDialog}>

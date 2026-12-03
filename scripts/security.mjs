@@ -13,7 +13,7 @@ export function inlineScriptHashes(html) {
 export function documentPolicy(html, cloudflare = false) {
   return [
     "default-src 'self'",
-    "script-src 'self' " + inlineScriptHashes(html).join(" ") + (cloudflare ? " https://static.cloudflareinsights.com" : ""),
+    "script-src 'self' " + inlineScriptHashes(html).join(" ") + (cloudflare ? " https://static.cloudflareinsights.com/beacon.min.js" : ""),
     "script-src-attr 'none'",
     // The board uses React style attributes for movement and CSS variables.
     "style-src 'self' 'unsafe-inline'",
@@ -22,7 +22,7 @@ export function documentPolicy(html, cloudflare = false) {
     "media-src 'self'",
     "manifest-src 'self'",
     "worker-src 'self'",
-    "connect-src 'self'" + (cloudflare ? " https://cloudflareinsights.com" : ""),
+    "connect-src 'self'" + (cloudflare ? " https://cloudflareinsights.com/cdn-cgi/rum" : ""),
     "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",

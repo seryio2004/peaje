@@ -40,9 +40,9 @@ Las variables NEXT_PUBLIC se incorporan al JavaScript durante el build: cambiar 
 | Variable | Finalidad |
 | --- | --- |
 | NEXT_PUBLIC_SITE_URL | URL canónica sin barra final; afecta enlaces compartidos, metadata y sitemap |
-| NEXT_PUBLIC_ANALYTICS_ENABLED | Interruptor maestro de eventos y Web Analytics |
+| NEXT_PUBLIC_ANALYTICS_ENABLED | Habilita la medición local de partidas con consentimiento |
 | NEXT_PUBLIC_ANALYTICS_DEBUG | Consola local; forzado a false en build de production |
-| NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_ENABLED | Habilita el beacon, junto con el maestro y consentimiento |
+| NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_ENABLED | Habilita el beacon con token válido y consentimiento |
 | NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN | Token público del fragmento Web Analytics; 32 caracteres hexadecimales |
 | NEXT_PUBLIC_ADS_ENABLED | Reservada; no muestra anuncios ni placeholders |
 | PAGES_BASE_PATH | Vacío en Cloudflare; /peaje para el alojamiento actual de GitHub |
@@ -105,16 +105,17 @@ Los pushes a main usan production; los de staging usan staging. También puedes 
 
 ## 4. Cloudflare Web Analytics para el MVP
 
-1. Publica primero en pages.dev.
-2. En Cloudflare Web Analytics añade el hostname público siguiendo el asistente y copia el token del fragmento JavaScript.
-3. Usa una propiedad/token separado para staging si quieres medirlo; evita mezclar pruebas con producción.
-4. Configura el token, ANALYTICS_ENABLED=true y CLOUDFLARE_ANALYTICS_ENABLED=true. Recompila/despliega.
-5. **Desactiva la inyección automática de Web Analytics de Pages** (y cualquier beacon añadido por otra vía). La aplicación ya lo inserta tras aceptar analítica. La inyección automática duplicaría visitas y eludiría este control.
-6. En incógnito, antes de decidir o al rechazar, verifica que no se solicita `static.cloudflareinsights.com/beacon.min.js`.
-7. Acepta solo analítica: debe cargar una única vez, incluso al navegar entre páginas. Rechazar desde Cookies recarga el documento para retirar el beacon; la partida en memoria se pierde.
-8. Comprueba visitas y rendimiento en el panel. Bloqueadores y denegaciones reducen la cobertura.
+1. Añade `elpejae.com` en Cloudflare Web Analytics en modo manual y copia el token público del fragmento JavaScript.
+2. En `config/environments/production.json`, sustituye la línea del beacon por esta con el token real. Recompila y despliega.
 
-Esta decisión de producto exige consentimiento también para el beacon sin cookies. No pretende afirmar que todos los usos de esta herramienta tengan la misma obligación legal.
+   ```json
+   "NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_ENABLED": "true", "NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN": "TOKEN_PUBLICO",
+   ```
+
+3. Desactiva la inyección automática en Cloudflare. El sitio inserta el beacon después de que aceptes la analítica.
+4. En incógnito, verifica que el navegador solo solicita `static.cloudflareinsights.com/beacon.min.js` tras aceptar la analítica. Comprueba en el panel que Cloudflare recibe visitas y tiempos de carga.
+
+El beacon funciona sin cookies y lee métricas del navegador para enviarlas a Cloudflare. Mantenemos el consentimiento previo porque la ausencia de cookies por sí sola no acredita la exención de medición de audiencia. [Artículo 22.2 LSSI](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a22) y [guía de la AEPD](https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf).
 
 **Web Analytics no es el receptor de los eventos personalizados de partida.** En este MVP estos pasan por la capa local y pueden verse en consola de development/staging con debug habilitado; no se almacenan en un backend ni aparecerán como game_start en el panel de Cloudflare.
 

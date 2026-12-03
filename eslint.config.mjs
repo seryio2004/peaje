@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
     ".wrangler/**",
     "build/**",
     "next-env.d.ts",
+    // Separate projects with their own tooling (TikTok videos, growth scripts).
+    "tiktok/**",
+    "growth-automation/**",
   ]),
 ]);
 

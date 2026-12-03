@@ -18,7 +18,11 @@ test("CSP permits only exact inline contents and configured analytics origins", 
  const policy = documentPolicy(html);
  assert.ok(policy.includes(expected)); assert.ok(!policy.includes("cloudflareinsights"));
  assert.ok(!/script-src [^;]*unsafe-inline/.test(policy)); assert.ok(!policy.includes("unsafe-eval"));
- assert.ok(documentPolicy(html, true).includes("connect-src 'self' https://cloudflareinsights.com"));
+ const enabledPolicy = documentPolicy(html, true);
+ assert.equal(enabledPolicy.replace(" https://static.cloudflareinsights.com/beacon.min.js", "")
+   .replace(" https://cloudflareinsights.com/cdn-cgi/rum", ""), policy);
+ assert.ok(enabledPolicy.includes("https://static.cloudflareinsights.com/beacon.min.js;"));
+ assert.ok(enabledPolicy.includes("connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum;"));
  assert.ok(securityHeaders("staging").includes("noindex")); assert.ok(!securityHeaders("production").includes("noindex"));
 });
 test("production URLs use the one canonical domain", () => {

@@ -8,6 +8,10 @@
  */
 export type SituationPick = { slug: string; why: string; pack?: "navidad" };
 export type SituationBlock = { title: string; text: string };
+type SeasonalSection = SituationBlock & {
+  id: string;
+  links: readonly { game: string; contentPage?: string }[];
+};
 export type Situation = {
   /** URL segment at the root: `/<slug>/`. Never change once published. */
   slug: string;
@@ -25,6 +29,7 @@ export type Situation = {
   picks: readonly SituationPick[];
   giftDrawLinkText?: string;
   blocks: readonly SituationBlock[];
+  seasonal?: readonly SeasonalSection[];
   /** Rendered visibly and mirrored in FAQPage JSON-LD. 3–4. */
   faqs: readonly { question: string; answer: string }[];
 };
@@ -282,6 +287,13 @@ export const SITUATIONS = [
       { title: "De tres o cuatro personas a un salón lleno", text: "En una reunión pequeña de tres o cuatro amigos en casa rinden mejor El impostor, La bomba o dos parejas en Palabras prohibidas. Si pasáis de diez, jugad por equipos o montad dos corros con dos móviles." },
       { title: "Cero preparación y sin mover muebles", text: "Todos los juegos se abren en el navegador sin cartas, sin papel y sin tener que despejar el salón. Las pruebas se resuelven hablando o con gestos en el sitio, para no molestar a los vecinos ni tener que recoger nada al acabar." },
     ],
+    seasonal: [
+      { id: "carnaval", title: "Juegos para una fiesta de Carnaval en casa", text: "En una fiesta de disfraces en casa nadie quiere estropearse el maquillaje ni quitarse la máscara para leer tarjetas largas. Para jugar en Carnaval entre adultos, lo más práctico son las rondas de gestos y turnos rápidos con un solo móvil. En la frente funciona desde tres personas con packs como Profesiones o Animales («Payaso», «Mago», «Astronauta» o «Flamenco») y deja dar pistas metidos en el personaje. Si sois cuatro o más, pasad a Dímelo sin decírmelo con restricciones como «Solo gestos» o «A cámara lenta», y rematad con 3 en 5 en categorías como «Di 3 profesiones que llevan uniforme» antes de salir.", links: [
+        { game: "en-la-frente" },
+        { game: "dimelo-sin-decirmelo" },
+        { game: "tres-en-cinco" },
+      ] },
+    ],
     faqs: [
       { question: "¿Qué juegos funcionan mejor en una fiesta en casa con ruido?", answer: "En la frente, Dímelo sin decírmelo y ¿Quién es más probable?: se basan en gestos, pistas rápidas o señalar a la vez, así que no obligan a bajar la música ni a leer párrafos largos." },
       { question: "¿Qué jugamos si en la fiesta somos solo tres o cuatro personas?", answer: "Con tres personas funcionan muy bien El impostor, La bomba y Yo nunca; al llegar a cuatro ya podéis formar dos equipos en Palabras prohibidas o Dímelo sin decírmelo." },
@@ -311,6 +323,13 @@ export const SITUATIONS = [
       { title: "Cómo incorporar a quien llega tarde", text: "En un cumpleaños la gente llega escalonada. Empezad con juegos de rondas cortas como 3 en 5, En la frente o Yo nunca: quien llega media hora después se sienta y entra en la siguiente tarjeta sin cortar la partida ni tener que aprender diez reglas." },
       { title: "Implicar al anfitrión sin agobiarlo", text: "Ceded el primer turno a quien cumple años (por ejemplo, saliendo primero en En la frente o eligiendo el tono de la ronda), pero rotad enseguida el protagonismo para que el anfitrión también juegue y no haga de animador toda la noche." },
       { title: "Mezclar grupos de amigos distintos", text: "Si coinciden compañeros de oficina, amigos del colegio y parejas, evitad empezar por preguntas muy privadas. Arrancad con Palabras prohibidas por equipos mezclados o con El impostor, y dejad ¿Quién es más probable? o Paranoia para después de la tarta." },
+    ],
+    seasonal: [
+      { id: "cumpleanos-de-18", title: "A qué jugar en un cumpleaños de 18 años", text: "En una fiesta de 18 años suelen juntarse amigos del instituto, gente del barrio y algún familiar, así que encajan mejor los juegos para un cumpleaños de 18 años con marcador y sin penalizaciones incómodas. Para empezar mientras llega el grupo, 3 en 5 funciona desde dos personas con cinco segundos en categorías como «Di 3 nombres absurdos para un grupo de WhatsApp de amigos» o «Di 3 cosas que te dice tu madre cuando sales de casa». Al llegar a cuatro o más, formad equipos mezclados en Palabras prohibidas para describir tarjetas como «Pasaporte» sin decir «viajar», «país» ni «frontera» contra el reloj. Cuando ya estéis todos sentados alrededor de quien cumple 18, sacad ¿Quién es más probable? con preguntas como «¿Quién es más probable que tenga 14.000 fotos en el móvil y ninguna impresa?» o «¿Quién es más probable que se choque con una farola mientras graba un trend?».", links: [
+        { game: "tres-en-cinco" },
+        { game: "palabras-prohibidas" },
+        { game: "quien-es-mas-probable" },
+      ] },
     ],
     faqs: [
       { question: "¿Qué juegos funcionan cuando los invitados del cumpleaños no se conocen entre sí?", answer: "El impostor, Palabras prohibidas, En la frente y 3 en 5: ninguno exige conocer la historia de los demás y permiten mezclar equipos desde el primer minuto." },
@@ -342,11 +361,48 @@ export const SITUATIONS = [
       { title: "Sin material y con un solo móvil en medio", text: "No hace falta comprar barajas ni abrir la web en dos teléfonos. Dejad un único móvil apoyado entre los dos en la mesa o el sofá y alternad quién lee en voz alta cada tarjeta." },
       { title: "Si se suma otra pareja (plan de cuatro)", text: "Cuando una cena en pareja se convierte en quedada de cuatro, tenéis el salto hecho: Palabras prohibidas y Dímelo sin decírmelo permiten jugar pareja contra pareja, y El impostor abre la partida desde tres personas." },
     ],
+    seasonal: [
+      { id: "san-valentin", title: "Juegos para San Valentín en pareja en casa", text: "Si montáis un plan para dos el 14 de febrero sin salir del piso, estos tres juegos de San Valentín en pareja funcionan con un solo móvil sobre la mesa. Empezad con ¿Qué prefieres? y su lista de preguntas para parejas, con dilemas de citas y convivencia como elegir entre «una sorpresa pequeña un martes cualquiera» o «un detallazo pensado durante meses», probando a acertar qué votará el otro. Seguid en cooperativo con En la onda en escalas como de «Romántico» a «Cursi» o de «Detalle tierno» a «Detalle agobiante» para comprobar cuánta sintonía tenéis. Para cerrar, abrid Verdad o reto con pruebas cortas de salón como «Describe tu cita perfecta en tres frases y con música de película de fondo», siempre con el botón de pasar a mano.", links: [
+        { game: "que-prefieres" },
+        { game: "que-prefieres", contentPage: "preguntas-para-parejas" },
+        { game: "en-la-onda" },
+        { game: "verdad-o-reto" },
+      ] },
+    ],
     faqs: [
       { question: "¿Qué juego elegir para una primera cita en casa?", answer: "¿Qué prefieres? en tono tranquilo o de risas y En la onda: generan conversación enseguida sin obligar a contestar preguntas demasiado personales, y os dejan ver si pensáis parecido." },
       { question: "¿Qué incluye el tono atrevido en los juegos para parejas?", answer: "Preguntas de ligoteo, primeras impresiones, citas y pequeñas anécdotas comprometidas, siempre aptas y sin contenido explícito. Además, pasar turno está permitido en cualquier momento sin dar explicaciones." },
       { question: "¿Sirve esta selección para una noche de San Valentín en casa?", answer: "Sí. Combinar ¿Qué prefieres?, En la onda y Verdad o reto en una misma noche da para más de una hora de plan sin preparar nada, y si queréis un duelo rápido podéis cerrar con El Peaje." },
       { question: "¿Podemos jugar también si nos juntamos dos parejas?", answer: "Sí. Todos los juegos de esta página admiten cuatro personas, y al ser cuatro también podéis abrir Palabras prohibidas o Dímelo sin decírmelo para enfrentaros pareja contra pareja." },
+    ],
+  },
+  {
+    slug: "juegos-para-despedidas-de-soltera-y-soltero",
+    label: "Para despedidas",
+    title: "Juegos para despedidas de soltera y soltero",
+    description: "Juegos para despedida de soltera, soltero o mixta con un solo móvil: preguntas, retos ligeros y partidas por equipos para sobremesa o casa rural, gratis.",
+    h1: "Juegos para despedidas de soltera y soltero con un móvil",
+    kicker: "Por situación · Despedidas en casa o casa rural",
+    intro: "En una despedida de soltera, de soltero o mixta suelen coincidir amigos del colegio, de la universidad, del trabajo y familia que se ven por primera vez en la sobremesa o en una casa rural. Esta selección reúne juegos gratis y con un solo móvil para poner a quien se casa en el centro con preguntas, mímica y retos de vergüenza ligera, sin imprimir tarjetas ni incomodar a nadie.",
+    players: 8,
+    picks: [
+      { slug: "quien-es-mas-probable", why: "180 preguntas con cuenta atrás para señalar a la vez. Preguntas como «¿Quién es más probable que vaya a una boda y vuelva con un número nuevo?» arrancan anécdotas de quien se casa y ponen de acuerdo a amigos de distintas etapas." },
+      { slug: "paranoia", why: "Una persona lee la pregunta en secreto, dice en voz alta un nombre del grupo y una moneda decide si se desvela. Trae 150 preguntas, entre ellas «¿Quién de aquí daría el discurso de boda que haría llorar a todo el mundo?» o «¿Quién de aquí saldría de una boda con cinco amigos nuevos?»." },
+      { slug: "verdad-o-reto", why: "150 verdades y 150 retos de menos de un minuto que se cumplen en el salón, como dar un discurso de despedida a un ex imaginario o hacer un desfile desde la puerta. Funciona de 2 a 12 personas, da vergüenza ligera sin pasarse y siempre permite pasar turno." },
+      { slug: "palabras-prohibidas", why: "Por equipos y sin preguntas personales: mezclad amigos del trabajo, del pueblo y de la universidad para describir 150 tarjetas como «Maleta» o «Pasaporte» sin decir las cinco palabras vetadas mientras el equipo rival vigila." },
+      { slug: "dimelo-sin-decirmelo", why: "240 palabras y 12 restricciones («Solo gestos», «Cantando», «Como un anuncio») para partir el salón de la casa rural en dos equipos. Quien se casa puede estrenar la primera ronda y el resto grita respuestas a la vez." },
+      { slug: "yo-nunca", why: "240 frases en tres tonos para que responda toda la mesa al mismo tiempo. En tono de risas o atrevido sirve para sacar historias que solo conocía una parte del grupo, con marcador opcional de «yo sí»." },
+    ],
+    blocks: [
+      { title: "Una ronda dedicada a quien se casa", text: "Antes de empezar con el móvil, pactad una regla sencilla: cada vez que salga el nombre de quien se casa en ¿Quién es más probable? o Paranoia, el grupo cuenta en diez segundos la anécdota que justifica el voto. También podéis darle el primer turno en Verdad o reto o en Dímelo sin decírmelo para abrir la noche sin montar un cuestionario aparte." },
+      { title: "Mezclar grupos que no se conocen en la casa rural", text: "El primer rato suele haber dos o tres corrillos separados. Empezad por Palabras prohibidas o Dímelo sin decírmelo mezclando amigos de distintas etapas en cada equipo: competir contra el reloj une al grupo en dos rondas. Dejad Paranoia y el tono atrevido de Verdad o reto para la sobremesa o la noche, cuando ya hay confianza." },
+      { title: "Retos y vergüenza ligera, sin pasarse de la raya", text: "Todo el catálogo se juega con puntos, marcador y pruebas cortas de salón, sin penalizaciones ni retos callejeros que incomoden a quien se casa. Recordad antes de empezar que cualquiera puede pulsar «Paso» en Verdad o reto o saltarse una frase en Yo nunca sin dar explicaciones." },
+    ],
+    faqs: [
+      { question: "¿Qué juegos funcionan si en la despedida no nos conocemos todos?", answer: "Palabras prohibidas y Dímelo sin decírmelo por equipos mezclados: se basan en describir palabras y hacer mímica, no en conocer la vida privada de los demás. En cuanto el grupo entra en calor, pasad a Yo nunca en tono de risas o a ¿Quién es más probable?" },
+      { question: "¿Sirven para una despedida de soltera, de soltero o mixta?", answer: "Sí. Ningún juego depende del tipo de grupo ni asume roles cerrados: funcionan igual en una despedida de soltera, de soltero o conjunta, tanto en un piso como en la sobremesa de una casa rural." },
+      { question: "¿Qué jugamos si somos más de diez o doce personas?", answer: "Palabras prohibidas y Dímelo sin decírmelo se juegan por equipos sin límite práctico, y ¿Quién es más probable?, Paranoia y Yo nunca admiten grupos grandes con un solo móvil. Si pasáis de doce, dejad Verdad o reto (que admite hasta doce) o dividid la mesa en dos corros." },
+      { question: "¿Se puede jugar solo con retos ligeros y puntos, sin penalizaciones incómodas?", answer: "Sí. Todos los juegos llevan marcador o rondas libres y los retos de Verdad o reto se cumplen en menos de un minuto dentro del salón, con la opción de pasar turno en cualquier momento. Si queréis sortear pruebas extra entre rondas, tenéis también la tabla de retos para previas." },
     ],
   },
 ] as const satisfies readonly Situation[];

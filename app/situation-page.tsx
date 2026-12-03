@@ -54,6 +54,17 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
         <div className="variants-grid mode-detail-grid">{situation.blocks.map(block => <article key={block.title}><h3>{block.title}</h3><p>{block.text}</p></article>)}</div>
       </section>
 
+      {situation.seasonal?.map(section => <section key={section.id} className="content-section" id={section.id} aria-labelledby={section.id + "-title"}>
+        <div className="content-heading"><h2 id={section.id + "-title"}>{section.title}</h2></div>
+        <p>{section.text}</p>
+        <ul className="gs-links">{section.links.map(({ game: gameSlug, contentPage }) => {
+          const game = getGame(gameSlug);
+          const list = game.contentPages?.find(page => page.slug === contentPage);
+          const href = list ? contentPagePath(game.slug, list.slug) : gamePath(game.slug);
+          return <li key={href}><Link prefetch={false} href={href}>{list?.label ?? game.name}</Link></li>;
+        })}</ul>
+      </section>)}
+
       {lists.length > 0 && <section className="content-section" aria-labelledby="listas-title">
         <div className="content-heading"><p className="content-kicker">Para leer en voz alta</p><h2 id="listas-title">Listas completas</h2></div>
         <ul className="gs-links">{lists.map(list => <li key={list.href}><Link prefetch={false} href={list.href}>{list.label}</Link></li>)}</ul>

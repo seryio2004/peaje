@@ -17,7 +17,11 @@ export const siteConfig = {
   adsEnabled: process.env.NEXT_PUBLIC_ADS_ENABLED === "true",
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
 } as const;
+export function hasOptionalAnalytics(): boolean {
+  return siteConfig.analyticsEnabled || siteConfig.cloudflareEnabled;
+}
+
 export function canLoadCloudflareAnalytics(analyticsConsent: boolean): boolean {
-  return siteConfig.analyticsEnabled && siteConfig.cloudflareEnabled && analyticsConsent &&
+  return siteConfig.cloudflareEnabled && analyticsConsent &&
     /^[a-f0-9]{32}$/i.test(siteConfig.cloudflareToken);
 }

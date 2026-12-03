@@ -1,4 +1,4 @@
-import { siteConfig } from "./config";
+import { hasOptionalAnalytics, siteConfig } from "./config";
 import { readStored, writeStored, removeStored } from "./storage";
 
 export const CONSENT_KEY = "peaje.consent.v2";
@@ -14,7 +14,7 @@ export type Consent = {
   updatedAt: number;
 };
 export function getConsentPolicy(): string {
-  return "2026-09-08:" + (siteConfig.analyticsEnabled ? siteConfig.cloudflareEnabled ? "events-cloudflare" : "events" : "essential");
+  return "2026-09-08:" + (siteConfig.analyticsEnabled ? siteConfig.cloudflareEnabled ? "events-cloudflare" : "events" : siteConfig.cloudflareEnabled ? "cloudflare" : "essential");
 }
 export function isConsent(value: unknown): value is Consent {
   if (!value || typeof value !== "object") return false;
@@ -40,7 +40,7 @@ export function hasConsent(purpose: "analytics" | "advertising"): boolean {
   return getConsent()?.[purpose] === true;
 }
 export function saveConsent(choices: Pick<Consent, "analytics" | "advertising">): Consent {
-  const consent: Consent = { version: 2, policy: getConsentPolicy(), necessary: true, analytics: siteConfig.analyticsEnabled && choices.analytics === true,
+  const consent: Consent = { version: 2, policy: getConsentPolicy(), necessary: true, analytics: hasOptionalAnalytics() && choices.analytics === true,
     advertising: false, updatedAt: Date.now() };
   memoryConsent = consent;
   writeStored(CONSENT_KEY, consent);

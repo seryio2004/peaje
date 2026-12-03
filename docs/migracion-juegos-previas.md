@@ -525,3 +525,17 @@ npx eslint "lib/games/<slug>" "app/(es)/juegos/<slug>"
 - Resultado: build de producción y `check:site` correctos (93 rutas y 96 HTML protegidos en el build), `audit:site` con 1315 PASS, 0 FAIL y el aviso de titularidad de ads.txt, 243 tests aprobados, TypeScript sin errores y ESLint con los 7 avisos conocidos de tiktok/. El comprobador de redacción solo marca «En resumen» en 3 en 5, donde es un ejemplo de frase del audio ficticio de la tarjeta.
 - Pendiente en móvil real: instalación en Android y Safari iOS, apertura desde el icono en modo avión, giro y orientación de En la frente, animación de la moneda de Paranoia en Safari, pulsación larga de Amigo invisible y hoja nativa de compartir.
 - Lighthouse móvil sobre el export final: rendimiento 91 en portada, 92 en catálogo, 90 en El impostor, 92 en /jugar/ y 91 en La bomba. Accesibilidad, prácticas recomendadas y SEO obtuvieron 100 en las cinco rutas.
+
+### [Medición · MED-01] 2026-12-03 (en curso)
+
+- Cloudflare Web Analytics tiene su propio interruptor. El panel de preferencias pide permiso para las finalidades habilitadas. La CSP solo añade la URL del script y la ruta de recogida de métricas cuando se activa el beacon.
+- Actualizadas las políticas de cookies y privacidad. Se mantiene el consentimiento porque el beacon lee métricas del navegador y la documentación consultada no acredita todas las condiciones de la exención de la AEPD.
+- Comprobaciones con 247 pruebas, ESLint de los archivos modificados, TypeScript y el comprobador de redacción. Capturas de cookies, privacidad y el panel de preferencias a 390 y 1280 px en Kanvas.
+- Pendiente el token público de Cloudflare y la comprobación de visitas en el panel tras desplegar. La línea de activación está en [la guía de Cloudflare](cloudflare-analitica-anuncios.md#4-cloudflare-web-analytics-para-el-mvp).
+
+### [CC-01 · gpt-temporadas] 2026-12-03 — implementación lista para revisión
+
+- Despedidas de soltera y soltero tiene una página propia con enlaces desde la portada, fiestas en casa y cumpleaños de adultos. Reutiliza el registro de rutas, el sitemap y la imagen social de las situaciones. Carnaval, San Valentín y cumpleaños de 18 tienen ahora H2, anclas y enlaces a los juegos con el texto de Neon.
+- Archivos clave: `lib/situations.ts`, `app/situation-page.tsx`, la ruta de despedidas, `config/seo-refreshes.json` y `tests/situations.test.ts`.
+- Verificación: 249 pruebas aprobadas, TypeScript sin errores y redacción sin avisos. ESLint pasó para el sitio. El comando global dio seis errores y siete avisos en `tiktok/`. Chromium verificó la ruta, las anclas, los metadatos y los enlaces a 390 y 1280 px. Capturas en Kanvas.
+- Pendiente de publicación: comprobar el sitemap desplegado y avisar por IndexNow.
