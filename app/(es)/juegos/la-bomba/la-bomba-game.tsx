@@ -141,7 +141,7 @@ export default function LaBombaGame() {
       </div>
       <label className="gs-toggle"><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} /> Sonido (tic-tac y explosión)</label>
       <p className="gs-note">{option?.mode === "vidas" ? "Quien explota pierde una vida; con cero, sale. Gana la última persona en pie." : "Cada explosión suma un punto negativo. Tras las rondas, gana quien tenga menos."} El tiempo real de la mecha no se muestra en ningún sitio.</p>
-      <button type="button" className="primary-button" disabled={!ready || !packReady || players.length < 3} onClick={start}>Empezar partida</button>
+      <button type="button" className="primary-button gs-start" disabled={!ready || !packReady || players.length < 3} onClick={start}>Empezar partida</button>
     </div>;
   }
 

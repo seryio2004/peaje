@@ -2,11 +2,12 @@
 .game { display: grid; gap: 18px; }
 .game > * { min-width: 0; }
 .game:fullscreen { background: var(--bg); }
-.packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; }
-.pack { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; font-size: .95rem; }
+/* Packs wrap like the category chips of El impostor: ten one-per-row boxes pushed «Empezar partida» a screen down on phones */
+.packs { display: flex; flex-wrap: wrap; gap: 8px; }
+.pack { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 12px; border: 1px solid var(--line-strong); border-radius: 14px; background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; font-size: .95rem; }
 .pack:has(input:checked) { border-color: var(--tone-risas); background: rgba(232, 196, 104, .1); }
 .pack:has(input:focus-visible) { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
-.pack input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--tone-risas); }
+.pack input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--tone-risas); }
 .pack input:focus-visible { outline: none; }
 .game .warning { margin: 0; padding: 12px 14px; border: 1px solid var(--tone-risas); border-radius: 14px; background: rgba(232, 196, 104, .08); color: var(--ink); font-size: .9rem; line-height: 1.45; }
 

@@ -193,7 +193,7 @@ function Setup({ state, dispatch, players, setPlayers, heading }: { state: Impos
 
     {board.length > 0 && <Scoreboard rows={board} caption="Marcador acumulado" />}
 
-    <div className="gs-button-row">
+    <div className="gs-button-row gs-start">
       <button type="button" className="primary-button" disabled={!!error} onClick={() => dispatch({ type: "start", players, seed: randomSeed() })}>
         {state.rounds ? "Empezar otra ronda" : "Repartir papeles"}
       </button>

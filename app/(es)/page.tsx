@@ -59,7 +59,7 @@ export default function Home() {
             </article>
             <article>
               <h3>Si no os conocéis todos</h3>
-              <p>Evitad al principio los juegos que se basan en conoceros, como {link("quien-es-mas-probable", "¿Quién es más probable?")} {link("el-impostor", "El impostor")} y las cartas rompen el hielo sin preguntar nada personal, y después ya habrá historias que contar.</p>
+              <p>Al principio, mejor {link("el-impostor", "El impostor")} o las cartas: rompen el hielo sin preguntar nada personal. Dejad para más tarde los juegos que se basan en conoceros, como {link("quien-es-mas-probable", "¿Quién es más probable?")}, cuando ya haya historias que contar.</p>
             </article>
           </div>
         </section>

@@ -23,6 +23,7 @@ export type Situation = {
   /** Representative group size: every pick must admit it. */
   players: number;
   picks: readonly SituationPick[];
+  giftDrawLinkText?: string;
   blocks: readonly SituationBlock[];
   /** Rendered visibly and mirrored in FAQPage JSON-LD. 3–4. */
   faqs: readonly { question: string; answer: string }[];
@@ -170,6 +171,7 @@ export const SITUATIONS = [
   },
   {
     slug: "juegos-para-navidad",
+    giftDrawLinkText: "Antes de jugar en familia, haced el sorteo de amigo invisible →",
     label: "Para Navidad",
     title: "Juegos para Navidad en casa",
     description: "Juegos divertidos para Navidad y Nochebuena en casa con un solo móvil, gratis y sin registro: sobremesa en familia para todas las edades adultas.",
@@ -179,7 +181,6 @@ export const SITUATIONS = [
     players: 8,
     picks: [
       { slug: "en-la-frente", why: "Una persona se pone el móvil en la frente y el resto de la mesa da pistas a la vez. Se entiende en dos segundos y funciona igual de bien entre abuelos y nietos adultos." },
-      { slug: "amigo-invisible", why: "Si hacéis sorteo en persona para Reyes o para la próxima comida familiar, permite añadir a todos, marcar exclusiones entre parejas y ver el resultado en secreto pasando un solo móvil." },
       { slug: "el-impostor", pack: "navidad", why: "Solo hay que decir una palabra por turno y votar quién disimula. No pide preguntas incómodas e incluye un pack de Navidad con vocabulario de estas fechas." },
       { slug: "palabras-prohibidas", why: "Mezclad generaciones en dos equipos para describir sin decir las palabras vetadas. Quien no quiera pasar el móvil puede vigilar las tarjetas del equipo rival." },
       { slug: "la-bomba", pack: "navidad", why: "El móvil corre alrededor de la mesa diciendo cosas de una categoría antes de que explote la mecha. En tono tranquilo o con las categorías navideñas todo el mundo tiene respuestas." },
@@ -200,6 +201,7 @@ export const SITUATIONS = [
   },
   {
     slug: "juegos-para-nochevieja",
+    giftDrawLinkText: "Antes de las uvas y de jugar, haced el sorteo de amigo invisible →",
     label: "Para Nochevieja",
     title: "Juegos para Nochevieja con amigos",
     description: "Juegos para Nochevieja con amigos en casa, gratis y con un solo móvil: rondas cortas antes de las campanadas y juegos de grupo para después de las uvas.",
@@ -229,6 +231,7 @@ export const SITUATIONS = [
   },
   {
     slug: "juegos-para-cena-de-empresa",
+    giftDrawLinkText: "Antes de jugar en la cena, haced el amigo invisible sin email →",
     label: "Para cena de empresa",
     title: "Juegos para la cena de empresa",
     description: "Juegos divertidos para la cena de empresa con un solo móvil, gratis y sin registro: dinámicas de palabras, equipos y dilemas ligeros sin incomodar.",
@@ -238,7 +241,6 @@ export const SITUATIONS = [
     players: 10,
     picks: [
       { slug: "palabras-prohibidas", why: "Juego por equipos que mezcla departamentos en un minuto. Nadie habla de su vida privada: todo gira en torno a explicar palabras sin decir las cinco vetadas." },
-      { slug: "amigo-invisible", why: "Organiza el sorteo del intercambio de oficina con un solo móvil, sin correos ni papeles perdidos: añadís los nombres, marcáis exclusiones si hace falta y cada persona ve su resultado en secreto." },
       { slug: "el-impostor", pack: "navidad", why: "Cada persona solo dice una pista breve por turno, sin preguntas personales ni protagonismo forzado. Incluye palabras de Navidad para cenas de diciembre." },
       { slug: "que-prefieres", pack: "navidad", why: "En tono tranquilo o con los dilemas navideños plantea debates cotidianos para votar y comentar sin comprometer a nadie, tanto para cuatro como para una mesa larga." },
       { slug: "en-la-frente", why: "Quien quiera sale voluntario con el móvil en la frente y el resto da pistas a la vez. Genera risas rápidas sin señalar ni exponer a ningún compañero." },

@@ -59,7 +59,7 @@ export default function QuienGame() {
       <ToneChooser pool={QUIEN_ES_MAS_PROBABLE} value={tones} onChange={setTones} />
       <Toggle checked={record} onChange={setRecord}>Apuntar quién sale más señalado (opcional)</Toggle>
       {record && ready && <PlayerListEditor players={players} onChange={setPlayers} min={3} label="Quién juega" />}
-      <button type="button" className="primary-button" disabled={!toneReady} onClick={() => { setWins({}); setFinished(false); deck.start(tones); }}>Sacar la primera pregunta</button>
+      <button type="button" className="primary-button gs-start" disabled={!toneReady} onClick={() => { setWins({}); setFinished(false); deck.start(tones); }}>Sacar la primera pregunta</button>
     </div>;
   }
 

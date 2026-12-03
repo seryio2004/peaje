@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { drawAssignments, MIN_PARTICIPANTS, type Assignment, type DrawResult, type Exclusion } from "@/lib/games/amigo-invisible/logic";
 import { normalizePlayers, PLAYER_LIST_MAX } from "@/lib/games/shared/players";
@@ -428,6 +429,9 @@ export default function AmigoInvisibleGame() {
             <button type="button" className={styles.big} onClick={() => setStage({ phase: "setup", returning: true })}>
               Preparar otro sorteo
             </button>
+            <Link prefetch={false} className="secondary-button" href="/juegos-para-navidad/#seleccion">
+              Ver juegos para Navidad
+            </Link>
           </div>
         </div>
       </div>

@@ -37,7 +37,7 @@ export default function YoNuncaGame() {
       <ToneChooser pool={pool} value={tones} onChange={setTones} />
       <Toggle checked={scoring} onChange={setScoring}>Llevar marcador de «yo sí» (opcional)</Toggle>
       {scoring && ready && <PlayerListEditor players={players} onChange={setPlayers} min={2} label="Quién juega" />}
-      <button type="button" className="primary-button" disabled={!packReady || !toneReady} onClick={() => { setMarks({}); setFinished(false); deck.start(tones); }}>Sacar la primera frase</button>
+      <button type="button" className="primary-button gs-start" disabled={!packReady || !toneReady} onClick={() => { setMarks({}); setFinished(false); deck.start(tones); }}>Sacar la primera frase</button>
     </div>;
   }
 

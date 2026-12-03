@@ -1,4 +1,4 @@
-import { GAMES, contentPagePath, gamePath } from "./games";
+import { GAMES, giftDraw, contentPagePath, gamePath } from "./games";
 import { SITUATIONS, situationPath, type SituationPath } from "./situations";
 
 /**
@@ -36,7 +36,7 @@ const STATIC_PAGES = {
 export type StaticPath = keyof typeof STATIC_PAGES;
 export type SitePath = StaticPath | GamePath | SituationPath;
 
-const GAME_PAGES: Record<GamePath, SitePage> = Object.fromEntries(GAMES.flatMap(game => [
+const GAME_PAGES: Record<GamePath, SitePage> = Object.fromEntries([...GAMES, giftDraw].flatMap(game => [
   [gamePath(game.slug), { title: game.seo.title, description: game.seo.description, label: game.name, parent: "/juegos" }],
   ...(game.contentPages ?? []).map(page => [contentPagePath(game.slug, page.slug), { title: page.title, description: page.description, label: page.label, parent: gamePath(game.slug) }]),
 ]));

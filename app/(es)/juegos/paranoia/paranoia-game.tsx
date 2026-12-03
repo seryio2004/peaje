@@ -92,7 +92,7 @@ export default function ParanoiaGame() {
         <div className="rec-options">{WILDCARD_OPTIONS.map(option => <label key={option} className="rec-chip"><input type="radio" name="paranoia-wildcards" checked={wildcardsEach === option} onChange={() => setWildcardsEach(option)} /><span>{option === 0 ? "Ninguno" : option}</span></label>)}</div>
         <p className="gs-note">Si sale cruz, la persona nombrada puede gastar un comodín para obligar a revelar la pregunta.</p>
       </fieldset>
-      <button type="button" className="primary-button" disabled={!toneReady || players.length < PARANOIA_MIN_PLAYERS} onClick={start}>Empezar la partida</button>
+      <button type="button" className="primary-button gs-start" disabled={!toneReady || players.length < PARANOIA_MIN_PLAYERS} onClick={start}>Empezar la partida</button>
     </div>;
   }
 

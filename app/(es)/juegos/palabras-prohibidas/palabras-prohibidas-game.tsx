@@ -134,7 +134,7 @@ export default function PalabrasProhibidasGame() {
     </div>
     <label className="gs-toggle"><input type="checkbox" checked={alerts} onChange={event => setAlerts(event.target.checked)} /> Avisar con sonido y vibración al acabar el tiempo</label>
     {error && <p className="gs-error" role="status">{error}</p>}
-    <button type="button" className="primary-button" disabled={!!error} onClick={start}>Empezar partida</button>
+    <button type="button" className="primary-button gs-start" disabled={!!error} onClick={start}>Empezar partida</button>
   </div>;
 
   if (!match) return null;

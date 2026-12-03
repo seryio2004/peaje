@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PageBreadcrumb from "./page-breadcrumb";
 import { GameFacts } from "./games-shared/game-card";
-import { contentPagePath, gamePath, getGame, playHref } from "@/lib/games";
+import { contentPagePath, gamePath, getGame, giftDraw, playHref } from "@/lib/games";
 import { faqStructuredData, pageMetadata, pageStructuredData, serializeJsonLd, siteUrl } from "@/lib/seo";
 import { SITUATIONS, getSituation, situationPath, type SituationSlug } from "@/lib/situations";
 
@@ -34,6 +34,10 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
         </div>
         <span className="guide-stamp" aria-hidden="true">♣</span>
       </header>
+
+      {situation.giftDrawLinkText && <p className="content-section">
+        <Link prefetch={false} className="secondary-button" href={gamePath(giftDraw.slug)}>{situation.giftDrawLinkText}</Link>
+      </p>}
 
       <section className="content-section" id="seleccion" aria-labelledby="seleccion-title">
         <div className="content-heading"><p className="content-kicker">La selección</p><h2 id="seleccion-title">Los juegos que mejor funcionan</h2></div>

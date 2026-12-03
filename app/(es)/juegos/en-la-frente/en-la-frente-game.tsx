@@ -251,7 +251,7 @@ export default function EnLaFrenteGame() {
         {motion === "denied" && <p className={styles.warning} role="status">El permiso de movimiento está denegado: se juega con los botones. Para activarlo, recarga la página y acepta el aviso.</p>}
       </fieldset>
       {error && <p className="gs-error" role="status">{error}</p>}
-      <button type="button" className="primary-button" disabled={!!error} onClick={startMatch}>Empezar partida</button>
+      <button type="button" className="primary-button gs-start" disabled={!!error} onClick={startMatch}>Empezar partida</button>
     </div>;
   }
 

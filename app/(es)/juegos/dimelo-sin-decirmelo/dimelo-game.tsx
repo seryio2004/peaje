@@ -184,7 +184,7 @@ export default function DimeloGame() {
       </div>
       <label className="gs-toggle"><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} /> Sonido y vibración al acabar el tiempo</label>
       {error && <p className="gs-error" role="status">{error}</p>}
-      <button type="button" className="primary-button" disabled={!!error} onClick={start}>Empezar partida</button>
+      <button type="button" className="primary-button gs-start" disabled={!!error} onClick={start}>Empezar partida</button>
     </div>;
   }
 

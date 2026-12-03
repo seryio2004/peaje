@@ -1,4 +1,4 @@
 .words { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; list-style: none; }
-.words li { padding: 6px 10px; border: 1px solid #82928766; border-radius: 6px; background: #1d2521; color: #ece7db; font-size: .92rem; }
+.words li { padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: .92rem; }
 .rules li { margin-block: 12px; }
-.rules strong { color: #f6f2e8; }
+.rules strong { color: var(--ink); }

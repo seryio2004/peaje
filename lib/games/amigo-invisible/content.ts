@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "Aquí hacéis el sorteo del amigo invisible en persona con un solo móvil, sin papeles que se pierden, sin correos y sin instalar ninguna app. Apuntáis de 3 a 20 nombres, marcáis qué parejas no pueden regalarse tocando dos nombres y pasáis el teléfono para que cada uno mantenga pulsado y vea en secreto a quién le regala. Todo ocurre en la memoria de la pestaña: nada sale del móvil y cada asignación se borra al pasar el turno.",
+  intro: "Si ya estáis todos en la misma mesa antes de la cena o de la quedada, no hace falta recoger ningún email ni instalar apps para repartir los regalos. Esta herramienta hace el sorteo de amigo invisible en persona con un solo móvil: apuntáis de 3 a 20 nombres, marcáis qué parejas no pueden regalarse y os pasáis el teléfono. Cada persona mantiene pulsado el botón para ver en secreto a quién regala y, al pasar el turno, su resultado se borra de la memoria de la pestaña.",
   setup: [
     "En «Quién participa», apuntad entre 3 y 20 personas en el orden en que os vais a pasar el móvil (podéis reordenarlas con la flecha ↑ o corregir cada nombre). Si dos personas se llaman igual, añadid una inicial o un apodo.",
     "En «Parejas que no se regalan», tocad un nombre y luego otro para evitar que se toquen entre sí (parejas, convivientes o quienes ya se regalaron el año pasado). Cada exclusión funciona en ambos sentidos, se quita pulsando la × de su fila y desaparece sola si borráis o renombráis a una de las dos personas.",
@@ -27,7 +27,7 @@ export const content: GameContent = {
     },
     {
       title: "Si alguien no puede venir",
-      text: "Como este sorteo se hace pasando un solo móvil en persona, si alguien falta el día del sorteo decidid antes si queda fuera o si una persona de confianza que no participe en el juego consulta su turno y se lo comunica en privado. Si quien falta lo hace el día de la entrega, puede dejar su regalo encargado a otra persona y recoger el suyo más tarde sin romper el secreto.",
+      text: "Como este sorteo se hace pasando un solo móvil en persona, si alguien falta el día del sorteo decidid antes si queda fuera o si una persona de confianza que no participe en el sorteo consulta su turno y se lo comunica en privado. Si quien falta lo hace el día de la entrega, puede dejar su regalo encargado a otra persona y recoger el suyo más tarde sin romper el secreto.",
     },
     {
       title: "Cómo desvelar los regalos",
@@ -75,33 +75,33 @@ export const content: GameContent = {
     },
     {
       title: "Amigo invisible malvado (versión amable)",
-      text: "En lugar de comprar para una persona concreta, cada participante lleva un regalo unisex envuelto sin nombre. Sorteáis el orden de turnos y cada persona puede abrir un paquete nuevo o cambiarlo por uno que ya haya abierto otro jugador (con un límite de dos o tres cambios por regalo). Queda en clave de risas, sin humillar ni llevar trastos inservibles.",
+      text: "En lugar de comprar para una persona concreta, cada participante lleva un regalo unisex envuelto sin nombre. Sorteáis el orden de turnos y cada persona puede abrir un paquete nuevo o cambiarlo por uno que ya haya abierto otra persona (con un límite de dos o tres cambios por regalo). Queda en clave de risas, sin humillar ni llevar trastos inservibles.",
     },
   ],
   faqs: [
     {
-      question: "¿Hace falta registrarse, dar correos o descargar una app?",
-      answer: "No. El sorteo funciona directamente en el navegador con un solo móvil, gratis y sin cuenta. Solo escribís los nombres y vais pasando el teléfono para que cada persona vea su resultado en privado; no se envían correos ni enlaces y ningún dato sale del dispositivo.",
+      question: "¿Se puede hacer un sorteo de amigo invisible sin email ni apps?",
+      answer: "Sí. Esta herramienta funciona en el navegador con un solo móvil, gratis y sin registro. Escribís de 3 a 20 nombres antes de la cena o la quedada y os pasáis el teléfono en persona para ver a quién regala cada uno. No se envía ningún correo ni enlace y ningún dato sale del dispositivo.",
     },
     {
-      question: "¿Cómo funcionan las exclusiones para parejas?",
-      answer: "En «Parejas que no se regalan» tocas un nombre y luego otro. La pareja aparece debajo con una × por si quieres quitarla. Cada exclusión se aplica en los dos sentidos: si excluyes a Ana y Luis, ni Ana puede regalar a Luis ni Luis a Ana. Si las restricciones impiden repartir a todos, el aviso indica qué personas se quedan sin opciones.",
+      question: "¿Cómo evitáis que alguien vea el resultado al pasar el móvil en persona?",
+      answer: "Cada turno empieza con la pantalla cerrada indicando solo «Pasa el móvil a…». Quien recibe el teléfono tiene que mantener pulsado el botón para ver a quién regala, así un toque sin querer no destapa nada. Si bloqueas el móvil o cambias de app se tapa solo, y al pulsar «Listo: pasar a…» ese resultado se borra.",
     },
     {
-      question: "¿Y si me toca alguien con quien no quiero o que ya me tocó el año pasado?",
-      answer: "Para evitarlo antes de empezar, marcad esa pareja en «Parejas que no se regalan». Una vez lanzado el sorteo no se puede reasignar solo un turno: si queréis añadir una exclusión a mitad, usad «Cancelar sorteo» en la pantalla de pase (pide confirmación y conserva los nombres y parejas) o, al terminar, pulsad «Preparar otro sorteo» y repetid el reparto con todos.",
+      question: "¿Cómo funcionan las exclusiones para parejas o para no repetir del año pasado?",
+      answer: "En «Parejas que no se regalan» tocas un nombre y luego otro; la exclusión vale en los dos sentidos y se quita pulsando la × de su fila. Si las restricciones dejan a alguien sin opciones posibles, el aviso indica qué personas bloquean el reparto para que quitéis una pareja o añadáis participantes.",
     },
     {
-      question: "¿Se puede repetir el sorteo?",
-      answer: "Sí. Al acabar todos los turnos aparece el botón «Preparar otro sorteo», que vuelve al formulario conservando la lista de participantes, las parejas excluidas, el presupuesto y la fecha para generar un reparto distinto.",
+      question: "¿Qué pasa si falta alguien a la quedada o se apunta a última hora?",
+      answer: "Si alguien no está presente, decidid antes si entra al sorteo con una persona de confianza que no participe mirando su turno en privado. Si alguien se suma después, no se puede añadir a un sorteo ya cerrado: usad «Cancelar sorteo» si vais a mitad o «Preparar otro sorteo» al terminar para sumar el nombre (hasta 20 personas) y repetir el reparto.",
     },
     {
-      question: "¿Qué pasa si se apunta alguien a última hora?",
-      answer: "Como las asignaciones se borran al pasar cada turno, no se puede sumar una persona nueva a un sorteo ya cerrado. Si seguís a mitad, pulsad «Cancelar sorteo»; si ya habéis terminado y la pestaña sigue abierta, pulsad «Preparar otro sorteo», añadid el nombre nuevo (admite hasta 20 personas) y repetid el reparto. Si cerrasteis o recargasteis la página, tendréis que volver a escribir los nombres.",
+      question: "¿Se puede repetir el sorteo sin volver a escribir los nombres?",
+      answer: "Sí. Al cerrar el último turno aparece «Preparar otro sorteo», que vuelve al formulario conservando la lista de participantes, las parejas excluidas, el presupuesto y la fecha. Lo mismo ocurre si pulsas «Cancelar sorteo» durante los pases.",
     },
     {
-      question: "¿Se guardan los resultados o puedo ver a quién me tocó después?",
-      answer: "No. Todo el sorteo vive solo en la memoria de la pestaña y no guarda nada en el navegador. Durante tu turno puedes tapar la tarjeta con «Ocultar resultado» y mantener pulsado «Volver a verlo» (también se tapa sola si cambias de app o bloqueas el móvil), pero al pulsar «Listo: pasar a…» o «Listo: terminar el sorteo» tu asignación desaparece y no se puede recuperar. Al recargar o salir de la página también se pierde todo.",
+      question: "¿Se guardan los resultados o puedo ver después a quién me tocó?",
+      answer: "No. El sorteo vive solo en la memoria de la pestaña y no guarda nada en el móvil. Mientras sigas en tu turno puedes tapar la tarjeta con «Ocultar resultado» y mantener pulsado «Volver a verlo», pero al pasar el turno tu asignación desaparece para siempre. Si alguien la olvida o recargáis la página, hay que repetir el sorteo.",
     },
   ],
 };

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import PageBreadcrumb from "../page-breadcrumb";
 import GameCard, { GameFacts } from "./game-card";
+import PlayZoneFollow from "./play-zone-follow";
 import { contentPagePath, gamePath, playHref, relatedGames, type GameContent, type GameMeta } from "@/lib/games";
 import { faqStructuredData, gamePageStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
 import { situationPath, situationsForGame } from "@/lib/situations";
@@ -59,6 +60,7 @@ export default function GamePage({ game, content, children, extra, playZoneTitle
 
       <section className="gs-stage" id="jugar" aria-labelledby="jugar-title">
         <h2 id="jugar-title">{playZoneTitle ?? (playable ? "Juega ahora" : "Qué necesitáis")}</h2>
+        {playable && <PlayZoneFollow zoneId="jugar" />}
         {playable ? children : <>
           <ol className="gs-steps">{content.setup.map(step => <li key={step}>{step}</li>)}</ol>
           {game.materials && <p><strong>Material:</strong> {game.materials}.</p>}

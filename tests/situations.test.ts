@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GAMES, getGame } from "../lib/games";
+import { GAMES, getGame, giftDraw } from "../lib/games";
 import { fitsPlayers } from "../lib/recommender";
-import { SITUATIONS, situationPath, situationsForGame } from "../lib/situations";
+import { SITUATIONS, getSituation, situationPath, situationsForGame } from "../lib/situations";
 import { SITE_PAGES, FOOTER_GROUPS } from "../lib/site-routes";
 import { breadcrumbTrail } from "../lib/seo";
 
@@ -44,4 +44,12 @@ test("every pick exists, is unique and admits the situation's group size", () =>
     }
   }
   assert.ok(GAMES.every(game => situationsForGame(game.slug).length > 0), "every game appears in at least one situation");
+});
+
+test("the three holiday situations link to the gift draw outside their game picks", () => {
+  assert.deepEqual(
+    SITUATIONS.filter(situation => getSituation(situation.slug).giftDrawLinkText).map(situation => situation.slug),
+    ["juegos-para-navidad", "juegos-para-nochevieja", "juegos-para-cena-de-empresa"],
+  );
+  assert.equal(situationsForGame(giftDraw.slug).length, 0);
 });

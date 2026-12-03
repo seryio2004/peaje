@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { GAMES, gamePath, playHref, relatedGames, formatPlayers } from "../lib/games";
+import { GAMES, giftDraw, gamePath, playHref, relatedGames, formatPlayers } from "../lib/games";
+import { gameListStructuredData, gamePageStructuredData, shareImage, siteUrl } from "../lib/seo";
 import { SITE_PAGES } from "../lib/site-routes";
 
 const BANNED = /alcohol|beber|bebid|trago|chupito|cerveza|borrach|drink|trink|boire|boisson|álcool|alkohol|alcool|\bcopas?\b|sorbo|brindis/i;
 const titleOf = (title: string) => title.includes("El Peaje") ? title : title + " | El Peaje";
 
 test("the catalog has the planned games with valid, unique metadata", () => {
-  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo", "amigo-invisible"]);
+  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo"]);
   assert.equal(GAMES.find(game => game.slug === "el-peaje")?.status, "playable");
   const titles = new Set<string>(), descriptions = new Set<string>(), h1s = new Set<string>();
   for (const game of GAMES) {
@@ -42,8 +43,18 @@ test("every game and content page is registered as a route with its own metadata
   }
 });
 
+test("the gift draw keeps its public route and application schema outside the game lists", () => {
+  const path = gamePath(giftDraw.slug);
+  assert.equal(SITE_PAGES[path]?.title, giftDraw.seo.title);
+  assert.ok(shareImage(path).url.endsWith("/og/amigo-invisible.png"));
+  assert.equal(gamePageStructuredData(giftDraw)["@graph"].at(-1)?.["@type"], "WebApplication");
+  for (const listPath of ["/", "/juegos"] as const) {
+    assert.ok(gameListStructuredData(listPath).itemListElement.every(item => item.url !== siteUrl(path)));
+  }
+});
+
 test("the content of every game is free of banned topics", async () => {
-  for (const game of GAMES) {
+  for (const game of [...GAMES, giftDraw]) {
     const { content } = await import(`../lib/games/${game.slug}/content`);
     assert.ok(content.rules.length >= 3 && content.faqs.length >= 3, game.slug);
     assert.ok(!BANNED.test(JSON.stringify(content)), game.slug + " content mentions a banned topic");

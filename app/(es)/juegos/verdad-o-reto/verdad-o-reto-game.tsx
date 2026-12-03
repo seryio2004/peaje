@@ -51,7 +51,7 @@ export default function VerdadORetoGame() {
         truths.stop();
         dares.stop();
       }} />
-      <button type="button" className="primary-button" disabled={!ready || !toneReady || !canStart} onClick={() => {
+      <button type="button" className="primary-button gs-start" disabled={!ready || !toneReady || !canStart} onClick={() => {
         setStats(current => ({ points: keepPlayers(current.points, players), passes: keepPlayers(current.passes, players), done: keepPlayers(current.done, players) }));
         setChoice(null);
         setTurn(firstPlayer(players, rng()));

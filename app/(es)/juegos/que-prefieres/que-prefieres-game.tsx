@@ -58,7 +58,7 @@ export default function QuePrefieresGame() {
         {pack === "habitual" && <ListNotice name={notice} />}
         <ToneChooser pool={pool} value={tones} onChange={setTones} />
       </>}
-      <button type="button" className="primary-button" disabled={!packReady || !toneReady} onClick={() => {
+      <button type="button" className="primary-button gs-start" disabled={!packReady || !toneReady} onClick={() => {
         setRounds({});
         setAnnounce("");
         setFinished(false);

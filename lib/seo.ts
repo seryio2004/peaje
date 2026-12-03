@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LANGUAGES, LOCAL_PAGES, OG_LOCALES, type ForeignLocale, type LocalPage, languageAlternates, localPath, ogAlternateLocales } from "./i18n";
 import { siteConfig } from "./config";
 import { SITE_PAGES, sitePage, type SitePath } from "./site-routes";
-import { GAMES, formatPlayers, gamePath, type GameMeta } from "./games";
+import { GAMES, giftDraw, formatPlayers, gamePath, type GameMeta } from "./games";
 
 /** All public routes share one canonical origin and use trailing slashes. */
 export function siteUrl(path = "/"): string {
@@ -14,7 +14,7 @@ export function gameShareImagePath(slug: string): `/og/${string}.png` {
 }
 /** The game a page belongs to: its own page `/juegos/<slug>` or one of its lists `/juegos/<slug>/<list>`. */
 export function gameForPath(path: string): GameMeta | undefined {
-  return GAMES.find(game => path === gamePath(game.slug) || path.startsWith(gamePath(game.slug) + "/"));
+  return [...GAMES, giftDraw].find(game => path === gamePath(game.slug) || path.startsWith(gamePath(game.slug) + "/"));
 }
 /**
  * og:image / twitter:image of a page: the game's own card for a game page and
@@ -90,6 +90,13 @@ export function pageStructuredData(path: Exclude<SitePath, "/">, title: string, 
 export function gameNode(game: GameMeta): Record<string, unknown> {
   if (game.slug === "el-peaje") return { "@id": siteUrl() + "#game" };
   const url = siteUrl(gamePath(game.slug));
+  if (game.slug === giftDraw.slug) {
+    return { "@type": "WebApplication", "@id": url + "#application", name: game.name, url,
+      description: game.summary, image: siteConfig.siteUrl + gameShareImagePath(game.slug), inLanguage: "es",
+      applicationCategory: "UtilitiesApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+      isPartOf: { "@id": siteUrl() + "#website" } };
+  }
   const playable = game.status === "playable";
   return { "@type": playable ? ["Game", "WebApplication"] : "Game", "@id": url + "#game", name: game.name, url,
     description: game.summary, image: siteConfig.siteUrl + gameShareImagePath(game.slug), inLanguage: "es", isAccessibleForFree: true, genre: "Juego de grupo",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { GAMES } from "../index";
+import { GAMES, giftDraw } from "../index";
 import { fitsPlayers } from "../../recommender";
 import { nextGames } from "./next-games";
 
@@ -9,10 +9,14 @@ test("never suggests the current game nor the gift draw, and returns the request
     for (const players of [2, 4, 8, 12]) {
       const picks = nextGames({ current: game.slug, players });
       assert.equal(picks.length, 2);
-      assert.ok(picks.every(pick => pick.slug !== game.slug && pick.slug !== "amigo-invisible"));
+      assert.ok(picks.every(pick => pick.slug !== game.slug && pick.slug !== giftDraw.slug));
       assert.equal(new Set(picks.map(pick => pick.slug)).size, 2);
     }
   }
+});
+
+test("excludes the gift draw even when passed as a candidate", () => {
+  assert.deepEqual(nextGames({ current: "la-bomba", players: 5 }, 2, [giftDraw]), []);
 });
 
 test("picks fit the group size when the catalog has games for it", () => {

@@ -4,7 +4,9 @@
 .prose h3 { margin: 26px 0 8px; color: var(--ink); font: 800 1.15rem/1.25 var(--font-display); letter-spacing: -.01em; }
 .prose a { color: var(--ink); text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 24px 0 0; padding: 0; list-style: none; }
-.jump a { color: var(--ink); font: 700 .85rem var(--font-mono); text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
+.jump { row-gap: 0; }
+.jump a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); font: 700 .85rem var(--font-mono); text-decoration: none; text-underline-offset: 4px; }
+.jump a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .groupLead { max-width: 760px; color: var(--ink-soft); line-height: 1.7; }
 .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px 26px; margin: 18px 0 0; padding-left: 2.6rem; }
 .list li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); line-height: 1.5; }

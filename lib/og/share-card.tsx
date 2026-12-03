@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { SYMBOL_SHAPES } from "./symbols";
 
 /**
- * Share image of one game (1200×630, «Neón de previa»): dark table, cream card
+ * Share image of one game (1200×630, «Neón de previa», paleta «Verbena»): petrol table, saffron card
  * in the middle with the game's symbol, name, players and «Se juega con un
  * solo móvil», and the El Peaje brand on the left. Everything that matters sits
  * in the central 640 px so the square crop of WhatsApp's small preview still
@@ -42,8 +42,8 @@ export function shareCardTexts(data: ShareCardData): string[] {
  * the game's symbol. No mood colours, gradients or glows (interfaz-sin-slop).
  */
 const C = {
-  bg: "#0e1311", surface: "#171d1a", surface2: "#1f2723", lineStrong: "#2c3631", ink: "#f3eee2", muted: "#a9b3ac",
-  card: "#f3eee2", cardInk: "#121614", cardSoft: "#2b312d", redDeep: "#c9423a",
+  bg: "#0b2a30", surface: "#113942", surface2: "#184a54", lineStrong: "#2a5c66", ink: "#fcebc8", muted: "#a8c6c1",
+  card: "#f6bd2f", cardInk: "#1c1400", cardSoft: "#3a2a04", redDeep: "#b3200f",
 } as const;
 
 const fontFiles = [
@@ -102,7 +102,7 @@ export function ShareCard({ name, symbol, players }: ShareCardData) {
     </div>
     <div style={{ position: "absolute", right: 44, bottom: 40, display: "flex", color: C.muted, fontFamily: "JetBrains Mono", fontSize: 24, fontWeight: 700, letterSpacing: 1 }}>{SHARE_DOMAIN}</div>
 
-    {/* Main cream card, centred */}
+    {/* Main saffron card, centred */}
     <div style={{ position: "absolute", left: 280, top: 34, width: 640, height: 562, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between", padding: "40px 40px 38px", borderRadius: 40, background: C.card, color: C.cardInk }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flexGrow: 1, justifyContent: "center", gap: 22 }}>
         <GameSymbol symbol={symbol} size={layout.symbolSize} />

@@ -102,7 +102,7 @@ export default function EnLaOndaGame() {
         <div className="rec-options">{GAME_TONES.map(tone => <label key={tone} className="rec-chip"><input type="checkbox" checked={tones.includes(tone)} onChange={() => toggleTone(tone)} /><span>{TONE_LABELS[tone]} ({ESCALAS.filter(escala => escala.tono === tone).length})</span></label>)}</div>
         {tones.length === 0 && <p className="gs-note">Sin ninguna marcada, salen escalas de todos los tonos.</p>}
       </fieldset>
-      <button type="button" className="primary-button" disabled={!!error} onClick={start}>Empezar la partida</button>
+      <button type="button" className="primary-button gs-start" disabled={!!error} onClick={start}>Empezar la partida</button>
     </div>;
   }
 

@@ -2,7 +2,7 @@
  * «Neón de previa»: the component layer of the visual identity.
  * Loaded last in every root layout, so it wins over globals/editorial/games.
  * Tokens live in :root (globals.css). Rules: one strong color (--red) for the
- * main action; moods (--tone-*) only as details; cards in cream (--card).
+ * main action; moods (--tone-*) only as details; cards in saffron (--card).
  */
 
 /* ---------- Base type ---------- */
@@ -115,7 +115,7 @@ body { font-family: var(--font-body); }
   color: var(--ink-soft);
   font: 700 0.72rem/1 var(--font-mono);
 }
-.language-switcher a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: var(--card-ink); }
+.language-switcher a[aria-current="page"] { border-color: var(--card); background: var(--card); color: var(--card-ink); }
 
 /* ---------- Surfaces shared by content pages ---------- */
 .content-page-hero,
@@ -130,7 +130,7 @@ body { font-family: var(--font-body); }
 }
 .guide-wayfinding { border-bottom: 1px solid var(--line); color: var(--muted); }
 .guide-wayfinding a { color: var(--ink-soft); }
-.guide-stamp { color: rgba(243, 238, 226, 0.04); }
+.guide-stamp { color: var(--ink-faint); }
 .variants-grid article > span, .rules-grid li > span { font-family: var(--font-mono); }
 
 /* FAQ rows */
@@ -141,7 +141,7 @@ body { font-family: var(--font-body); }
 }
 .faq-list summary { min-height: 56px; font-weight: 600; }
 
-/* ---------- Game page: the hero is a cream card ---------- */
+/* ---------- Game page: the hero is a saffron card ---------- */
 .hero-card {
   border: 0;
   background: var(--card);
@@ -149,8 +149,8 @@ body { font-family: var(--font-body); }
 }
 .hero-card :is(h1, p, li) { color: var(--card-ink); }
 .hero-card .content-kicker { color: var(--card-muted); }
-.hero-card .content-page-intro p { color: #2b312d; }
-.hero-card .guide-wayfinding { border-bottom-color: rgba(18, 22, 20, 0.14); color: var(--card-muted); }
+.hero-card .content-page-intro p { color: var(--cream-ink-soft); }
+.hero-card .guide-wayfinding { border-bottom-color: var(--card-line); color: var(--card-muted); }
 .hero-card .guide-wayfinding a,
 .hero-card .article-breadcrumb a { color: var(--card-ink); }
 .hero-card .article-breadcrumb [aria-current] { color: var(--card-muted); }
@@ -171,7 +171,7 @@ body { font-family: var(--font-body); }
   border-radius: 999px;
   padding: 6px 12px;
 }
-.hero-card .secondary-button { border-color: rgba(18, 22, 20, 0.2); background: transparent; color: var(--card-ink); }
+.hero-card .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
 
 /* Play zone, rules, steps */
 .gs-stage > h2 { font: 800 1.45rem/1.15 var(--font-display); letter-spacing: -0.02em; }
@@ -211,6 +211,8 @@ body { font-family: var(--font-body); }
 }
 .gs-card[data-tone="tranquilo"] { --gs-tone: var(--tone-tranquilo); }
 .gs-card[data-tone="atrevido"] { --gs-tone: var(--tone-atrevido); }
+/* UI-07: a 6 px stripe in the game's mood colour on top of every catalogue card */
+.gs-card { border-top: 6px solid var(--gs-tone); }
 .gs-card:hover { border-color: var(--gs-tone); transform: translateY(-2px); }
 .gs-card-link::after { border-radius: 20px; }
 .gs-card:has(.gs-card-link:focus-visible) { outline: 3px solid var(--tone-risas); outline-offset: 3px; }
@@ -255,7 +257,7 @@ body { font-family: var(--font-body); }
   color: var(--ink);
   font-weight: 600;
 }
-.rec-chip input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--card-ink); font-weight: 700; }
+.rec-chip input:checked + span { border-color: var(--card); background: var(--card); color: var(--card-ink); font-weight: 700; }
 .rec-chip[data-value="tranquilo"] input:checked + span { border-color: var(--tone-tranquilo); background: var(--tone-tranquilo); }
 .rec-chip[data-value="risas"] input:checked + span { border-color: var(--tone-risas); background: var(--tone-risas); }
 .rec-chip[data-value="atrevido"] input:checked + span { border-color: var(--tone-atrevido); background: var(--tone-atrevido); }
@@ -268,7 +270,7 @@ body { font-family: var(--font-body); }
 }
 .rec-players select { border-radius: 12px; font: 800 1.15rem var(--font-display); }
 
-/* The first result is a cream card with a stripe; the rest stay quiet */
+/* The first result is a saffron card with a stripe; the rest stay quiet */
 .rec-result {
   border: 1px solid var(--line-strong);
   border-radius: 20px;
@@ -287,7 +289,7 @@ body { font-family: var(--font-body); }
 .rec-result:first-child :is(h3, .rec-reason) { color: var(--card-ink); }
 .rec-result:first-child .rec-rank { color: var(--card-muted); }
 .rec-result:first-child .gs-facts li { border: 0; background: var(--card-ink); color: var(--ink); }
-.rec-result:first-child .secondary-button { border-color: rgba(18, 22, 20, 0.2); background: transparent; color: var(--card-ink); }
+.rec-result:first-child .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
 .rec-rank { color: var(--muted); font-family: var(--font-mono); }
 .rec-result h3 { font: 800 1.45rem/1.05 var(--font-display); letter-spacing: -0.02em; }
 .rec-reason { color: var(--ink-soft); }
@@ -365,7 +367,7 @@ body { font-family: var(--font-body); }
 /* Red is for the main action only: alternatives get the quiet button */
 .rec-result:not(:first-child) .primary-button { border-color: var(--line-strong); background: transparent; color: var(--ink); }
 .hero-card .secondary-button,
-.rec-result:first-child .secondary-button { border-color: rgba(18, 22, 20, 0.2); background: transparent; color: var(--card-ink); }
+.rec-result:first-child .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
 
 /* Fieldsets default to min-width: min-content and push rows off-screen on phones */
 fieldset { min-width: 0; }
@@ -381,7 +383,7 @@ fieldset { min-width: 0; }
 .probability-table caption { color: var(--muted); font-family: var(--font-mono); font-size: 0.8rem; }
 .probability-table th, .probability-table td { border-top-color: var(--line); }
 .probability-table thead { background: var(--surface-2); }
-.probability-table tbody tr:nth-child(even) { background: rgba(243, 238, 226, 0.03); }
+.probability-table tbody tr:nth-child(even) { background: var(--ink-faint); }
 
 /* Road sign label: a quiet outlined plate instead of the blue sign */
 .road-label > span { border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; color: var(--ink); }
@@ -463,7 +465,7 @@ fieldset { min-width: 0; }
 
 /* Juegos (UI-02): the play zone of every game page */
 /* Secondary buttons need an edge against the play-zone surface */
-.gs-stage .secondary-button { border-color: rgba(243, 238, 226, 0.2); background: var(--surface-2); color: var(--ink); }
+.gs-stage .secondary-button { border-color: var(--edge); background: var(--surface-2); color: var(--ink); }
 .gs-stage .gs-pass .secondary-button { background: var(--surface); }
 /* Wide screens: the game keeps a phone-like reading width; the zone itself stays full width */
 @media (min-width: 900px) {
@@ -477,7 +479,7 @@ fieldset { min-width: 0; }
 .gs-pass .gs-pass-secret .gs-cardface-word { color: var(--card-ink); }
 .gs-pass .gs-pass-secret .gs-note { color: var(--card-muted); }
 .gs-pass .gs-pass-secret .gs-label { color: var(--card-muted); }
-.gs-stage .gs-pass-secret .secondary-button { border-color: rgba(18, 22, 20, 0.2); background: transparent; color: var(--card-ink); }
+.gs-stage .gs-pass-secret .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
 .gs-pass-to { margin: 0; }
 .gs-pass:focus, .gs-pass-secret:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -519,7 +521,7 @@ fieldset { min-width: 0; }
 .site-menu .site-menu-panel .language-switcher a { display: inline-grid; min-width: 44px; min-height: 44px; padding: 0 6px; place-items: center; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); box-shadow: none; font: 700 0.72rem/1 var(--font-mono); }
 /* editorial.css paints every header link to /jugar/ red; «ES» on the translated play pages points there */
 .site-header .language-switcher a:is([href="/jugar"], [href="/jugar/"]):not([aria-current]) { padding: 0 6px; border-radius: 10px; background: transparent; color: var(--ink-soft); box-shadow: none; }
-.site-menu .site-menu-panel .language-switcher a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: var(--card-ink); }
+.site-menu .site-menu-panel .language-switcher a[aria-current="page"] { border-color: var(--card); background: var(--card); color: var(--card-ink); }
 
 /* Anchors: the sticky header is handled by scroll-padding-top; no second offset */
 .content-section { scroll-margin-top: 0; }
@@ -552,7 +554,7 @@ fieldset { min-width: 0; }
 }
 
 .content-page :is(.editorial-article, .legal-copy, .content-prose) h3 + p { margin-top: 8px; }
-/* Articles start like the game sheets' first section: close to the cream header, no rule on top */
+/* Articles start like the game sheets' first section: close to the saffron header, no rule on top */
 .content-page .editorial-article { padding-top: 28px; }
 .content-page .editorial-article > section:first-child { border-top: 0; }
 
@@ -560,7 +562,7 @@ fieldset { min-width: 0; }
 .content-page :is(.choice-guide, .difficulty-guide, .responsible-section) strong { color: var(--tone-risas); }
 .difficulty-guide-heading, .difficulty-guide h3 { color: var(--ink); font-family: var(--font-display); }
 
-/* /compartir: the QR ticket is a plain cream card, like the game cards */
+/* /compartir: the QR ticket is a plain saffron card, like the game sheets */
 .qr-ticket { border: 0; border-radius: 20px; background: var(--card); color: var(--card-ink); box-shadow: none; }
 .qr-ticket .road-label { color: var(--card-muted); }
 .share-canonical, .qr-share-copy > a:not([class]) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
@@ -587,5 +589,80 @@ fieldset { min-width: 0; }
   .gs-page .hero-card .guide-stamp { position: static; float: right; margin: -4px 0 6px 14px; font-size: 52px; line-height: 1; }
   .gs-page .hero-card .content-page-intro { margin-top: 18px; }
 }
-/* /jugar: the answers to a question are a set of equal choices, in cream like the other games' pairs (UI-02); red stays for single actions */
+/* /jugar: the answers to a question are a set of equal choices, in saffron like the other games' pairs (UI-02); red stays for single actions */
 .play-page .answer-grid .primary-button { border-color: var(--card); background: var(--card); color: var(--card-ink); font-family: var(--font-display); font-weight: 800; }
+
+/* ---------- Enlaces (UI-08) ---------- */
+/* Inside running text a link keeps an underline (it is the non-colour cue),
+   but a thin, half-tone one; it firms up on hover and focus. */
+:where(main, .site-footer) :is(p, dd) > a:not([class]),
+:where(main) :is(.content-prose, .editorial-article, .legal-copy, .home-prose) li > a:not([class]) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+  text-underline-offset: 3px;
+}
+:where(main, .site-footer) :is(p, dd) > a:not([class]):is(:hover, :focus-visible),
+:where(main) :is(.content-prose, .editorial-article, .legal-copy, .home-prose) li > a:not([class]):is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+/* Lists of links already say «these are links»: no underline, an arrow and a thumb-sized row */
+.gs-links { gap: 0 22px; }
+.gs-links a {
+  display: inline-block;
+  padding: 11px 0;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.gs-links a::after { content: "\00a0→"; content: "\00a0→" / ""; color: var(--tone-risas); font-weight: 700; }
+.gs-links a:hover,
+.share-canonical:hover,
+.qr-share-copy > a:not([class]):hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* /compartir: the address and «Seguir jugando en la web →» stand on their own lines */
+.share-canonical, .qr-share-copy > a:not([class]) { text-decoration: none; font-weight: 600; }
+/* On the saffron header the half-tone line needs more ink to stay at 3:1 */
+.hero-card :is(p, dd) > a:not([class]):not(:hover, :focus-visible) { text-decoration-color: color-mix(in srgb, currentColor 62%, transparent); }
+
+/* ---------- Móvil (UI-09) ---------- */
+/* Breadcrumbs: readable size and a thumb-sized hit area without moving the layout */
+.guide-wayfinding .article-breadcrumb a { display: inline-block; padding: 12px 2px; margin: -12px -2px; }
+@media (max-width: 640px) {
+  /* The saffron header of game sheets and guides used the whole first screen: tighter rhythm, same content */
+  .content-page .content-shell { padding-top: 20px; }
+  .content-page .hero-card { padding: 18px 18px 22px; }
+  .hero-card .guide-wayfinding { margin-bottom: 18px; padding-bottom: 12px; font-size: 0.72rem; }
+  .hero-card .guide-wayfinding > span:last-child { display: none; }
+  .hero-card .content-page-intro { gap: 16px; }
+  .hero-card .content-page-intro p { line-height: 1.55; }
+  .gs-page .hero-card .content-page-intro { margin-top: 12px; }
+  .gs-page .gs-stage { margin-top: 20px; }
+  /* Footer: two columns of 44 px rows instead of one long list of 29 px lines */
+  .site-footer-groups nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; column-gap: 16px; row-gap: 0; }
+  .site-footer-groups nav > :not(a) { grid-column: 1 / -1; }
+  .site-footer-groups nav a { display: flex; min-height: 44px; align-items: center; white-space: normal; line-height: 1.25; }
+  .site-footer .language-switcher a { min-height: 44px; }
+}
+/* Start button of a setup screen (.gs-start, and «Reparte ya» on /jugar/): once it can be pressed
+   it waits at the bottom edge while the settings scroll by, then docks in its place. The ring is
+   the panel colour: it masks the chips passing underneath, it is not a glow. Disabled, it stays put. */
+.gs-stage button.gs-start:not(:disabled),
+.gs-stage .gs-start:has(> .primary-button:not(:disabled)),
+.play-page .setup-panel .start-game-button {
+  position: sticky;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 3;
+  box-shadow: 0 0 0 10px var(--surface);
+}
+.gs-stage .gs-start:has(> .primary-button:not(:disabled)) { background: var(--surface); }
+/* Footer groups start at the top (globals.css pushes each column to the bottom with justify-content: flex-end) */
+.site-footer-groups nav { justify-content: flex-start; }
+
+/* ---------- Paleta «Verbena» (UI-07) ---------- */
+/* The focus ring is saffron (--tone-risas); on a saffron card it would vanish, so it turns to the card ink there */
+:is(.hero-card, .gs-pass-secret, .qr-ticket) :is(a, button, summary, input, select):focus-visible { outline-color: var(--card-ink); }
+/* Red on saffron is only 2:1: the main button on a card gets an ink edge so its shape still reads (3:1+) */
+:is(.landing-page, .content-page, .play-page) :is(.hero-card, .gs-pass-secret) .primary-button { border: 2px solid var(--card-ink); }

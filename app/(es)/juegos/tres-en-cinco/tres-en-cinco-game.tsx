@@ -128,7 +128,7 @@ export default function TresEnCincoGame() {
     </div>
     <label className="gs-toggle"><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} /> Sonido y vibración al acabar el tiempo</label>
     {error && <p className="gs-error" role="status">{error}</p>}
-    <button type="button" className="primary-button" disabled={!packReady || !!error} onClick={start}>Empezar partida</button>
+    <button type="button" className="primary-button gs-start" disabled={!packReady || !!error} onClick={start}>Empezar partida</button>
   </div>;
 
   if (phase === "final" || match.finished) {

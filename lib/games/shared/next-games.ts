@@ -1,14 +1,11 @@
 /**
  * Games to suggest when a match ends: the recommender's best picks for the
  * same group (players and tone of the match that just ended), without the
- * current game and without the gift-exchange draw, which is not a game.
+ * current game.
  * Pure and stable: same input → same output.
  */
-import { GAMES, relatedGames, type GameMeta, type GameTone } from "../index";
+import { GAMES, giftDraw, relatedGames, type GameMeta, type GameTone } from "../index";
 import { MAX_PLAYERS, MIN_PLAYERS, recommend } from "../../recommender";
-
-/** Not a party game: it is a draw that people do once a year. */
-const NEVER_SUGGESTED = new Set(["amigo-invisible"]);
 
 export type NextGamesInput = {
   /** Slug of the game that just ended. */
@@ -24,7 +21,7 @@ export function nextGames({ current, players, tones }: NextGamesInput, count = 2
   const ideal = self ? Math.round((self.players.ideal[0] + Math.min(self.players.ideal[1], MAX_PLAYERS)) / 2) : 6;
   const people = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, players && players > 0 ? players : ideal));
   const toneList = tones == null ? [] : typeof tones === "string" ? [tones] : [...tones];
-  const candidates = games.filter(game => game.slug !== current && !NEVER_SUGGESTED.has(game.slug) && game.status === "playable");
+  const candidates = games.filter(game => game.slug !== current && game.slug !== giftDraw.slug && game.status === "playable");
   // Ties of the recommender (many games fit a group of 5 equally) go to the games
   // related to the one that ended, so each game suggests its own neighbours.
   const closeness = self ? relatedGames(self, games.length) : [];

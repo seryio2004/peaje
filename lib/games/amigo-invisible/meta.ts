@@ -3,7 +3,7 @@ import type { GameMeta } from "../types";
 export const meta: GameMeta = {
   slug: "amigo-invisible",
   name: "Amigo invisible",
-  summary: "Haced el sorteo de amigo invisible en un solo móvil, sin registro, correos ni apps. Marcad exclusiones para parejas y pasadlo para ver en secreto a quién regaláis.",
+  summary: "Herramienta para hacer el sorteo de amigo invisible en persona con un solo móvil, sin email ni apps. Apuntáis los nombres, marcáis exclusiones de parejas y pasáis el teléfono antes de la cena.",
   players: { min: 3, max: 20, ideal: [4, 12] },
   tones: ["tranquilo"],
   durations: ["rapido"],
@@ -13,9 +13,9 @@ export const meta: GameMeta = {
   symbol: "⊞",
   related: ["el-impostor", "que-prefieres", "en-la-frente"],
   seo: {
-    title: "Amigo invisible online: sorteo con un solo móvil",
-    description: "Haz el sorteo de amigo invisible online con un solo móvil, sin registro, correos ni apps. Añade exclusiones de parejas, pasa el móvil y saca ideas de regalo.",
-    h1: "Sorteo de amigo invisible online con un solo móvil",
-    kicker: "De 3 a 20 personas · Sin registro ni correos · Gratis",
+    title: "Sorteo de amigo invisible en persona sin email",
+    description: "Sorteo de amigo invisible en persona con un solo móvil, gratis y sin email ni apps. Apuntad de 3 a 20 nombres, marcad exclusiones y pasadlo antes de cenar.",
+    h1: "Sorteo de amigo invisible en persona con un solo móvil",
+    kicker: "Herramienta de quedada · De 3 a 20 personas · Sin email ni app",
   },
 };

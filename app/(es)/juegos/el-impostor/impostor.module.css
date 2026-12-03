@@ -11,7 +11,8 @@
 .head h3:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 4px; }
 
 .notice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; padding: 12px 16px; border: 1px solid var(--tone-risas); border-radius: 16px; background: rgba(232, 196, 104, .08); color: var(--ink); font-size: .92rem; line-height: 1.45; }
-.linkButton { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--tone-risas); text-underline-offset: 4px; justify-self: start; }
+.linkButton { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tone-risas); cursor: pointer; font: inherit; font-weight: 700; text-decoration: none; text-underline-offset: 4px; justify-self: start; }
+.linkButton:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .exit { margin: 0; font-size: .9rem; }
 
 .fieldset { display: grid; gap: 8px; }
@@ -61,4 +62,5 @@
 .wordList strong { display: block; color: var(--ink); }
 .wordList span { color: var(--muted); font-size: .9rem; }
 .backToTop { margin-top: 12px; font-size: .9rem; }
-.backToTop a { color: var(--ink); text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
+.backToTop a:not([class]) { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); font-weight: 600; text-decoration: none; text-underline-offset: 4px; }
+.backToTop a:not([class]):hover { text-decoration: underline; text-decoration-thickness: 1px; }
