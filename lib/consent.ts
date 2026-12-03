@@ -14,7 +14,7 @@ export type Consent = {
   updatedAt: number;
 };
 export function getConsentPolicy(): string {
-  return "2026-09-08:" + (siteConfig.analyticsEnabled ? siteConfig.cloudflareEnabled ? "events-cloudflare" : "events" : siteConfig.cloudflareEnabled ? "cloudflare" : "essential");
+  return "2026-09-08:" + (siteConfig.analyticsEnabled ? "events" : "essential");
 }
 export function isConsent(value: unknown): value is Consent {
   if (!value || typeof value !== "object") return false;

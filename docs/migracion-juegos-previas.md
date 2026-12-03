@@ -539,3 +539,16 @@ npx eslint "lib/games/<slug>" "app/(es)/juegos/<slug>"
 - Archivos clave: `lib/situations.ts`, `app/situation-page.tsx`, la ruta de despedidas, `config/seo-refreshes.json` y `tests/situations.test.ts`.
 - Verificación: 249 pruebas aprobadas, TypeScript sin errores y redacción sin avisos. ESLint pasó para el sitio. El comando global dio seis errores y siete avisos en `tiktok/`. Chromium verificó la ruta, las anclas, los metadatos y los enlaces a 390 y 1280 px. Capturas en Kanvas.
 - Pendiente de publicación: comprobar el sitemap desplegado y avisar por IndexNow.
+
+### [CC-02 · gpt-conversaciones] 2026-12-03 · implementación con contenido provisional
+
+- Conversaciones a dos tiene ficha jugable y lista de preguntas. Usa el mazo compartido de Yo nunca y el cierre de UI-06. De dos a seis personas responden a la misma carta. Pasar cede el turno y saltar cambia la carta. Quien empieza cambia en cada carta.
+- Archivos clave en `app/(es)/juegos/conversaciones-a-dos/` y `lib/games/conversaciones-a-dos/`. El catálogo incorpora las rutas al sitemap, al recomendador y a las sugerencias del cierre. La ficha y la lista comparten la imagen OG. Hay enlaces desde el apartado de San Valentín y la guía de preguntas para conocer a tus amigos.
+- Verificación: 252 pruebas, ESLint, TypeScript y comprobador de redacción sin avisos. Chromium verificó el flujo de juego, la lista sin JavaScript, los enlaces y la imagen OG. Capturas a 390 y 1280 px en Kanvas.
+- Pendiente: sustituir los textos y las 15 preguntas marcadas como provisionales antes de publicar.
+### [MED-01 · gpt-metricas] 2026-12-03 · listo para revisión
+
+- Las visitas y las acciones de juego llegan al Worker propio. El Durable Object con SQLite conserva los recuentos hasta 90 días. La estimación de únicos deduplica dentro del día UTC con una huella temporal que rota a medianoche. La medición funciona sin cookies y respeta GPC y DNT.
+- Consulta local con `npm run metricas -- --dias 7`. El informe compara con los siete días anteriores y marca el día actual como incompleto. Opción `--json` para guardar una copia local excluida de Git. Se retiró el beacon de Cloudflare Web Analytics y se actualizaron Cookies y Privacidad.
+- Verificado con 257 pruebas, ESLint, TypeScript, revisión de textos y Chromium a 390 y 1280 px. Wrangler local confirmó la recogida, la consulta protegida, las 18 redirecciones y la página 404. Se usó el export disponible.
+- Tras publicar, comprobar el informe con una visita de prueba y una partida de El Peaje, además de la CSP del export nuevo y el estado del dominio.

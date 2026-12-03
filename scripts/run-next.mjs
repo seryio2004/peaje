@@ -20,16 +20,14 @@ env.NODE_ENV = command === "dev" ? "development" : "production";
 if (profile === "production") env.NEXT_PUBLIC_ANALYTICS_DEBUG = "false";
 const basePath = env.PAGES_BASE_PATH || "";
 env.NEXT_PUBLIC_SITE_URL = validateSiteUrl(env.NEXT_PUBLIC_SITE_URL || (profile === "development" ? "http://localhost:3000" : "https://elpejae.com"), profile, basePath);
-for (const key of ["NEXT_PUBLIC_ANALYTICS_ENABLED", "NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_ENABLED", "NEXT_PUBLIC_ADS_ENABLED", "NEXT_PUBLIC_ANALYTICS_DEBUG"]) {
+for (const key of ["NEXT_PUBLIC_ANALYTICS_ENABLED", "NEXT_PUBLIC_ADS_ENABLED", "NEXT_PUBLIC_ANALYTICS_DEBUG"]) {
   if (!["true", "false"].includes(env[key])) throw new Error(key + " debe ser true o false");
 }
-const cloudflareEnabled = env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_ENABLED === "true";
-if (cloudflareEnabled && !/^[a-f0-9]{32}$/i.test(env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN || "")) throw new Error("Falta un token válido de Cloudflare Web Analytics");
 const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", command, ...(command === "build" ? ["--webpack"] : [])], { env, stdio: "inherit" });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
 if (command === "build") {
-  const pages = hardenExport("out", profile, cloudflareEnabled);
+  const pages = hardenExport("out", profile);
   console.log("Security: protected " + pages + " static HTML files.");
   const check = spawnSync(process.execPath, ["--import", "tsx", "scripts/verify-export.ts"], { env, stdio: "inherit" });
   if (check.status !== 0) process.exit(check.status || 1);

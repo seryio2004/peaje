@@ -25,11 +25,11 @@ test("consent never preauthorizes ads or disabled metrics and expires when provi
   Object.assign(siteConfig, { analyticsEnabled: false });
   const disabled = saveConsent({analytics:true,advertising:true});
   assert.equal(disabled.analytics,false); assert.equal(disabled.advertising,false);
-  Object.assign(siteConfig, { analyticsEnabled: true }); Object.assign(siteConfig, { cloudflareEnabled: false });
+  Object.assign(siteConfig, { analyticsEnabled: true });
   assert.equal(isConsent(disabled),false);
   const events = saveConsent({analytics:true,advertising:true});
   assert.equal(events.analytics,true); assert.equal(events.advertising,false);
-  Object.assign(siteConfig, { cloudflareEnabled: true });
+  Object.assign(siteConfig, { analyticsEnabled: false });
   assert.equal(isConsent(events),false);
  } finally { Object.assign(siteConfig,original); }
 });

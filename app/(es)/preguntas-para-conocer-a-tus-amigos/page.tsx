@@ -409,6 +409,8 @@ export default function PreguntasConocerAmigosPage() {
           </div>
         </section>
 
+        <p>Si sois pocos, abrid <Link prefetch={false} href="/juegos/conversaciones-a-dos">Conversaciones a dos</Link>. Contestad a la misma pregunta por turnos y pasad el móvil a quien vaya a hablar.</p>
+
         <nav className="article-related" aria-label="Seguir leyendo">
           <Link prefetch={false} href="/juegos-de-preguntas-para-amigos">Juegos de preguntas para amigos</Link>
           <Link prefetch={false} href="/juegos/quien-es-mas-probable">¿Quién es más probable?</Link>

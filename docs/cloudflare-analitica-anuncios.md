@@ -2,6 +2,8 @@
 
 > **Despliegue actual (Workers):** `wrangler.jsonc` sirve `out/` como Workers Static Assets y asocia el Worker a `elpejae.com`. Las instrucciones de Cloudflare Pages y GitHub Actions más abajo describen una configuración anterior y no deben usarse para publicar esta versión. Para el dominio y el SEO sigue [SEO y seguridad](seo-y-seguridad.md).
 
+> **Medición actual (MED-01):** el Worker recibe las métricas propias en `/api/v` y guarda recuentos en SQLite. Tras el despliegue, `npm run metricas -- --dias 7` consulta el informe con la clave de `.env.local`. Las instrucciones de Web Analytics y sus variables de entorno que siguen son históricas.
+
 Actualizado: 5 de octubre de 2026.
 
 ## Estado de la implementación

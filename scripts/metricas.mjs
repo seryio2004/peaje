@@ -1,0 +1,147 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { parseArgs, parseEnv } from "node:util";
+
+const DAY_MS = 86_400_000;
+const formatDay = time => new Date(time).toISOString().slice(0, 10);
+const number = new Intl.NumberFormat("es-ES");
+const percent = new Intl.NumberFormat("es-ES", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
+const devices = { mobile: "Móvil", desktop: "Escritorio" };
+const countries = new Intl.DisplayNames(["es"], { type: "region" });
+
+function dateRange(lastDay, days) {
+  return { from: formatDay(lastDay - (days - 1) * DAY_MS), to: formatDay(lastDay) };
+}
+
+async function readStats(base, key, range) {
+  const url = new URL("/api/s", base);
+  url.search = new URLSearchParams({ desde: range.from, hasta: range.to });
+  const result = await fetch(url, {
+    headers: { Authorization: "Bearer " + key },
+    redirect: "error",
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!result.ok) throw new Error("La consulta del " + range.from + " al " + range.to + " devolvió HTTP " + result.status);
+  const stats = await result.json();
+  if (stats.from !== range.from || stats.to !== range.to || !Array.isArray(stats.days) || !Array.isArray(stats.counts)) {
+    throw new Error("La respuesta del servidor no tiene el formato esperado");
+  }
+  const byDay = new Map(stats.days.map(row => [row.day, row]));
+  const firstDay = Date.parse(range.from);
+  const length = 1 + (Date.parse(range.to) - firstDay) / DAY_MS;
+  stats.days = Array.from({ length }, (_, index) => {
+    const day = formatDay(firstDay + index * DAY_MS);
+    return byDay.get(day) ?? { day, views: 0, visitors: 0 };
+  });
+  return stats;
+}
+
+function totals(stats) {
+  return {
+    views: stats.days.reduce((total, row) => total + row.views, 0),
+    visitors: stats.days.reduce((total, row) => total + row.visitors, 0),
+    starts: stats.counts.filter(row => row.dimension === "game_start").reduce((total, row) => total + row.count, 0),
+    ends: stats.counts.filter(row => row.dimension === "game_end").reduce((total, row) => total + row.count, 0),
+  };
+}
+
+function printRanking(stats, dimension, title, display = value => value) {
+  console.log("\n" + title);
+  const rows = stats.counts.filter(row => row.dimension === dimension).slice(0, 10);
+  if (!rows.length) console.log("  Sin datos");
+  for (const row of rows) console.log("  " + number.format(row.count) + "  " + display(row.value));
+}
+
+function printReport(current, previous) {
+  console.log("El Peaje · " + current.from + " a " + current.to + " (UTC)");
+  console.log("El día de hoy está en curso.");
+  console.log("\nFecha       Vistas  Visitantes únicos estimados");
+  for (const { day, views, visitors } of current.days) {
+    console.log(day + "  " + number.format(views).padStart(6) + "  " + number.format(visitors).padStart(7));
+  }
+
+  printRanking(current, "page", "Páginas más vistas");
+  printRanking(current, "referrer", "Dominios de procedencia");
+  printRanking(current, "utm_source", "UTM · fuente");
+  printRanking(current, "utm_medium", "UTM · medio");
+  printRanking(current, "utm_campaign", "UTM · campaña");
+  printRanking(current, "device", "Dispositivo por ancho", value => devices[value] ?? value);
+  printRanking(current, "country", "País", value => value === "--" ? "Desconocido" : countries.of(value));
+  printRanking(current, "language", "Idioma del navegador");
+
+  console.log("\nPartidas por juego");
+  const games = new Map();
+  for (const { dimension, value, count } of current.counts) {
+    if (!dimension.startsWith("game_")) continue;
+    if (!games.has(value)) games.set(value, {});
+    games.get(value)[dimension] = count;
+  }
+  if (!games.size) console.log("  Sin datos");
+  else {
+    console.log("  Juego | Empezadas | Terminadas | Compartidas | Siguiente juego");
+    const ordered = [...games].sort(([slugA, a], [slugB, b]) =>
+      (b.game_start ?? 0) - (a.game_start ?? 0) || slugA.localeCompare(slugB, "es"));
+    for (const [slug, events] of ordered) {
+      const counts = ["game_start", "game_end", "game_share", "game_next_click"]
+        .map(event => number.format(events[event] ?? 0));
+      console.log("  " + [slug, ...counts].join(" | "));
+    }
+  }
+
+  console.log("\nComparación con el periodo anterior (" + previous.from + " a " + previous.to + ")");
+  const currentTotal = totals(current);
+  const previousTotal = totals(previous);
+  for (const [key, label] of Object.entries({
+    views: "Vistas", visitors: "Suma de únicos diarios", starts: "Partidas empezadas", ends: "Partidas terminadas",
+  })) {
+    const before = previousTotal[key];
+    const after = currentTotal[key];
+    const change = before ? percent.format((after - before) / before) : "sin base de comparación";
+    console.log("  " + label + " · " + number.format(before) + " → " + number.format(after) + " (" + change + ")");
+  }
+}
+
+async function main() {
+  const { values } = parseArgs({ options: {
+    dias: { type: "string", default: "7" },
+    json: { type: "boolean" },
+    base: { type: "string", default: "https://elpejae.com" },
+    help: { type: "boolean", short: "h" },
+  } });
+  if (values.help) {
+    console.log("npm run metricas -- [--dias 7] [--json] [--base http://127.0.0.1:8790]");
+    return;
+  }
+  const days = Number(values.dias);
+  if (!/^\d+$/.test(values.dias) || days < 1 || days > 45) throw new Error("--dias debe ser un entero entre 1 y 45");
+  const base = new URL(values.base);
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname);
+  if ((base.protocol !== "https:" && !(local && base.protocol === "http:")) ||
+    base.username || base.password || base.pathname !== "/" || base.search || base.hash) {
+    throw new Error("--base debe ser un origen HTTPS o HTTP local");
+  }
+  const env = await readFile(new URL("../.env.local", import.meta.url), "utf8").catch(error => {
+    if (error.code === "ENOENT") throw new Error("Falta .env.local");
+    throw error;
+  });
+  const key = parseEnv(env).PEAJE_STATS_KEY ?? "";
+  if (!/^[a-f0-9]{64}$/.test(key)) throw new Error("Falta una PEAJE_STATS_KEY válida en .env.local");
+
+  const today = Date.parse(formatDay(Date.now()));
+  const [current, previous] = await Promise.all([
+    readStats(base, key, dateRange(today, days)),
+    readStats(base, key, dateRange(today - days * DAY_MS, days)),
+  ]);
+  printReport(current, previous);
+  if (values.json) {
+    const directory = new URL("../docs/metricas/", import.meta.url);
+    await mkdir(directory, { recursive: true, mode: 0o700 });
+    const name = current.from + "_a_" + current.to + ".json";
+    await writeFile(new URL(name, directory), JSON.stringify({ current, previous }, null, 2) + "\n", { mode: 0o600 });
+    console.log("\nInforme JSON guardado en docs/metricas/" + name);
+  }
+}
+
+main().catch(error => {
+  console.error("Métricas · " + error.message);
+  process.exitCode = 1;
+});

@@ -11,7 +11,7 @@ export const meta: GameMeta = {
   needsAcquaintance: false,
   status: "playable",
   symbol: "⇄",
-  related: ["yo-nunca", "quien-es-mas-probable", "el-impostor"],
+  related: ["conversaciones-a-dos", "yo-nunca", "quien-es-mas-probable", "el-impostor"],
   seo: {
     title: "¿Qué prefieres? Juego online de dilemas",
     description: "Juega gratis a ¿Qué prefieres? online con un solo móvil: 150 dilemas en tres tonos, votación anónima con un toque y porcentajes para pareja o amigos.",

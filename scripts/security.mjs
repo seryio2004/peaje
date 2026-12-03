@@ -10,10 +10,10 @@ export function inlineScriptHashes(html) {
   }
   return [...hashes];
 }
-export function documentPolicy(html, cloudflare = false) {
+export function documentPolicy(html) {
   return [
     "default-src 'self'",
-    "script-src 'self' " + inlineScriptHashes(html).join(" ") + (cloudflare ? " https://static.cloudflareinsights.com/beacon.min.js" : ""),
+    "script-src 'self' " + inlineScriptHashes(html).join(" "),
     "script-src-attr 'none'",
     // The board uses React style attributes for movement and CSS variables.
     "style-src 'self' 'unsafe-inline'",
@@ -22,7 +22,7 @@ export function documentPolicy(html, cloudflare = false) {
     "media-src 'self'",
     "manifest-src 'self'",
     "worker-src 'self'",
-    "connect-src 'self'" + (cloudflare ? " https://cloudflareinsights.com/cdn-cgi/rum" : ""),
+    "connect-src 'self'",
     "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -41,7 +41,7 @@ export function securityHeaders(profile) {
   ].map(line => "  " + line + "\n").join("") +
     (profile === "production" ? "\n/sw.js\n  Cache-Control: no-store\n" : "");
 }
-export function hardenExport(directory, profile, cloudflare = false) {
+export function hardenExport(directory, profile) {
   let pages = 0;
   function visit(dir) {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -51,7 +51,7 @@ export function hardenExport(directory, profile, cloudflare = false) {
       let html = readFileSync(path, "utf8");
       // Idempotent; hashes are computed from final inline script bytes.
       html = html.replace(/<meta data-peaje-csp="true"[^>]*>/g, "");
-      const policy = documentPolicy(html, cloudflare).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+      const policy = documentPolicy(html).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
       if (!html.includes("<head>")) throw new Error("Missing head in " + path);
       html = html.replace("<head>", '<head><meta data-peaje-csp="true" http-equiv="Content-Security-Policy" content="' + policy + '"/>');
       writeFileSync(path, html);

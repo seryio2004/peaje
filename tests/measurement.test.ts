@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createGameAnalytics } from "../lib/game-analytics";
 import { startGame } from "../lib/game";
-import { siteConfig, canLoadCloudflareAnalytics } from "../lib/config";
+import { siteConfig } from "../lib/config";
 import { EVENT_NAMES, trackEvent, registerAnalyticsAdapter, clearAnalyticsSession, ANALYTICS_SESSION_KEY, type AnalyticsEvent, type EventProperties } from "../lib/analytics";
 import { saveConsent, isConsent, getConsentPolicy, CONSENT_MAX_AGE_MS } from "../lib/consent";
 import { readStored, writeStored, removeStored } from "../lib/storage";
@@ -141,14 +141,40 @@ test("storage failure, consent gates, session counts and adapter isolation", () 
   Object.defineProperty(globalThis,"crypto",{configurable:true,value:undefined});
   assert.equal(trackEvent("game_start"),false);
   assert.equal(received.length,3);
-  Object.assign(siteConfig, { cloudflareEnabled: true }); Object.assign(siteConfig, { cloudflareToken: "invalid" });
-  assert.equal(canLoadCloudflareAnalytics(true),false);
-  Object.assign(siteConfig, { cloudflareToken: "a".repeat(32) });
-  assert.equal(canLoadCloudflareAnalytics(false),false);
-  assert.equal(canLoadCloudflareAnalytics(true),true);
  } finally {
   off();offBroken();clearAnalyticsSession();Object.assign(siteConfig,originalConfig);
   if (originalWindow) Object.defineProperty(globalThis,"window",originalWindow); else Reflect.deleteProperty(globalThis,"window");
   if (originalCrypto) Object.defineProperty(globalThis,"crypto",originalCrypto); else Reflect.deleteProperty(globalThis,"crypto");
+ }
+});
+
+test("aggregate game events survive optional consent withdrawal and carry no local session", () => {
+ const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+ const originalConfig = { ...siteConfig };
+ const requests: unknown[] = [];
+ const storageCalls: string[] = [];
+ const fakeWindow = Object.assign(new EventTarget(), {
+  peajeMetrics: { send(body: unknown) { requests.push(body); return true; } },
+  localStorage: { getItem() { storageCalls.push("read"); return null; } },
+  sessionStorage: { setItem() { storageCalls.push("write"); } },
+ });
+ Object.defineProperty(globalThis, "window", { configurable: true, value: fakeWindow });
+ Object.assign(siteConfig, { analyticsEnabled: false });
+ try {
+  const match = startGame("one-player");
+  const tracker = createGameAnalytics();
+  tracker.start(match);
+  tracker.forgetLocal();
+  tracker.update({ ...match, phase: "complete", endReason: "route-completed" });
+  tracker.update({ ...match, phase: "complete", endReason: "route-completed" });
+  tracker.share("native");
+  trackEvent("game_next_click", { game_slug: "el-peaje", target_slug: "la-bomba", game_id: "private" });
+  assert.deepEqual(requests, ["game_start", "game_end", "game_share", "game_next_click"]
+   .map(event => ({ event, game_slug: "el-peaje" })));
+  assert.deepEqual(storageCalls, []);
+ } finally {
+  Object.assign(siteConfig, originalConfig);
+  if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
+  else Reflect.deleteProperty(globalThis, "window");
  }
 });

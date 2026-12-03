@@ -7,14 +7,12 @@ import { useEffect, useRef, useState } from "react";
 import { clearAnalyticsSession } from "@/lib/analytics";
 import { CONSENT_CHANGED, CONSENT_MAX_AGE_MS } from "@/lib/consent";
 import { hasOptionalAnalytics } from "@/lib/config";
-import { loadCloudflareBeacon } from "@/lib/cloudflare-analytics";
 import ConsentControls, { useConsent } from "./consent-controls";
 import { OPEN_PRIVACY_SETTINGS } from "./privacy-settings-button";
 
 export default function PrivacyRuntime({ locale = "es" }: { locale?: Locale }) {
   const consent = useConsent();
   const pathname = usePathname();
-  const loaded = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const [manuallyOpened, setManuallyOpened] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -51,15 +49,7 @@ export default function PrivacyRuntime({ locale = "es" }: { locale?: Locale }) {
     return () => clearTimeout(timer);
   }, [consent]);
   useEffect(() => {
-    if (!allowed) {
-      clearAnalyticsSession();
-      // The beacon has no supported teardown API; discard the document and its listeners.
-      if (loaded.current) window.location.reload();
-      return;
-    }
-    if (!loaded.current) {
-      loaded.current = loadCloudflareBeacon(document, allowed, () => { loaded.current = false; });
-    }
+    if (!allowed) clearAnalyticsSession();
   }, [allowed]);
   return <>
     <dialog className="privacy-dialog" ref={dialog} aria-labelledby="privacy-dialog-title" onClose={closeDialog}>

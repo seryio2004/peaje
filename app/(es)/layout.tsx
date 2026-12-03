@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { serializeJsonLd, siteStructuredData } from "@/lib/seo";
 import PrivacyRuntime from "../privacy-runtime";
+import Metrics from "../metrics";
 import ServiceWorkerRegistration from "../service-worker-registration";
 import { siteConfig } from "@/lib/config";
 import SiteFooter from "../site-footer";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
           <PrivacyRuntime />
+          <Metrics />
           <ServiceWorkerRegistration />
         </div>
       </body>

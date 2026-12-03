@@ -8,7 +8,7 @@ const BANNED = /alcohol|beber|bebid|trago|chupito|cerveza|borrach|drink|trink|bo
 const titleOf = (title: string) => title.includes("El Peaje") ? title : title + " | El Peaje";
 
 test("the catalog has the planned games with valid, unique metadata", () => {
-  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo"]);
+  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo", "conversaciones-a-dos"]);
   assert.equal(GAMES.find(game => game.slug === "el-peaje")?.status, "playable");
   const titles = new Set<string>(), descriptions = new Set<string>(), h1s = new Set<string>();
   for (const game of GAMES) {
@@ -58,5 +58,26 @@ test("the content of every game is free of banned topics", async () => {
     const { content } = await import(`../lib/games/${game.slug}/content`);
     assert.ok(content.rules.length >= 3 && content.faqs.length >= 3, game.slug);
     assert.ok(!BANNED.test(JSON.stringify(content)), game.slug + " content mentions a banned topic");
+  }
+});
+
+test("Conversaciones a dos appears in recommendations, the sitemap in production and related games", async () => {
+  const { recommend } = await import("../lib/recommender");
+  const { nextGames } = await import("../lib/games/shared/next-games");
+  const { siteConfig } = await import("../lib/config");
+  const { default: sitemap } = await import("../app/sitemap");
+  const slug = "conversaciones-a-dos";
+  const path = gamePath(slug);
+  const listPath = `${path}/preguntas` as const;
+  const criteria = { players: 2, tone: "tranquilo", time: "rapido" } as const;
+
+  assert.ok(recommend(criteria).find(entry => entry.game.slug === slug)?.exact);
+  assert.ok(nextGames({ current: "que-prefieres", players: 2, tones: "tranquilo" }).some(game => game.slug === slug));
+  assert.ok(nextGames({ current: slug, players: 2, tones: "tranquilo" }).every(game => game.slug !== slug));
+  assert.equal(shareImage(listPath).url, shareImage(path).url);
+  if (siteConfig.environment === "production") {
+    const urls = sitemap().map(entry => entry.url);
+    assert.ok(urls.includes(siteUrl(path)));
+    assert.ok(urls.includes(siteUrl(listPath)));
   }
 });

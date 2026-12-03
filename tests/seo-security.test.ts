@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
+import { METRICS_SCRIPT } from "../lib/metrics-client";
 import { documentPolicy, inlineScriptHashes, securityHeaders } from "../scripts/security.mjs";
 import { validateSiteUrl } from "../scripts/site-environment.mjs";
 import { serializeJsonLd, pageMetadata, pageStructuredData, siteStructuredData, localizedPageStructuredData, faqStructuredData, breadcrumbTrail, gamePageStructuredData, gameListStructuredData } from "../lib/seo";
@@ -9,20 +10,16 @@ import { localizedMetadata } from "../lib/i18n";
 import { FAQS } from "../lib/site-content";
 import { SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
 
-test("CSP permits only exact inline contents and configured analytics origins", () => {
- const script = 'self.__next_f.push([1,"test"]);';
+test("CSP permits only the exact inline metrics script and same-origin requests", () => {
+ const script = METRICS_SCRIPT;
  const html = '<head><script src="/app.js"></script><script>' + script + '</script></head>';
  const expected = "'sha256-" + createHash("sha256").update(script).digest("base64") + "'";
  assert.deepEqual(inlineScriptHashes(html), [expected]);
- assert.notDeepEqual(inlineScriptHashes(html.replace("test", "tampered")), [expected]);
+ assert.notDeepEqual(inlineScriptHashes(html.replace("/api/v", "/tampered")), [expected]);
  const policy = documentPolicy(html);
  assert.ok(policy.includes(expected)); assert.ok(!policy.includes("cloudflareinsights"));
  assert.ok(!/script-src [^;]*unsafe-inline/.test(policy)); assert.ok(!policy.includes("unsafe-eval"));
- const enabledPolicy = documentPolicy(html, true);
- assert.equal(enabledPolicy.replace(" https://static.cloudflareinsights.com/beacon.min.js", "")
-   .replace(" https://cloudflareinsights.com/cdn-cgi/rum", ""), policy);
- assert.ok(enabledPolicy.includes("https://static.cloudflareinsights.com/beacon.min.js;"));
- assert.ok(enabledPolicy.includes("connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum;"));
+ assert.ok(policy.includes("connect-src 'self';"));
  assert.ok(securityHeaders("staging").includes("noindex")); assert.ok(!securityHeaders("production").includes("noindex"));
 });
 test("production URLs use the one canonical domain", () => {

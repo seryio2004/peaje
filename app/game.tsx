@@ -648,7 +648,7 @@ export default function Game({ locale = "es", onCompleted, onStart }: {
     };
     window.addEventListener("pagehide", onPageHide);
     const unsubscribe = subscribeConsent(() => {
-      if (!hasConsent("analytics")) gameAnalytics.forget();
+      if (!hasConsent("analytics")) gameAnalytics.forgetLocal();
     });
     return () => {
       unsubscribe();

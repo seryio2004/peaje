@@ -345,9 +345,10 @@ export const SITUATIONS = [
     description: "Juegos divertidos para parejas en casa con un solo móvil: dilemas, retos, cartas y escalas para una cita, un fin de semana o San Valentín, sin material.",
     h1: "Juegos para parejas en casa",
     kicker: "Por situación · Citas y noches en casa",
-    intro: "Para una cita en casa, una noche tranquila de sofá o un plan distinto en San Valentín no hace falta comprar cartas ni descargar aplicaciones. Estos son los seis juegos del catálogo que funcionan entre dos con un solo móvil, ordenados para empezar conversando y subir el ritmo o el pique según os apetezca.",
+    intro: "Para una cita en casa, una noche tranquila de sofá o un plan distinto en San Valentín no hace falta comprar cartas ni descargar aplicaciones. Estos son los siete juegos del catálogo que funcionan entre dos con un solo móvil, ordenados para empezar conversando y subir el ritmo o el pique según os apetezca.",
     players: 2,
     picks: [
+      { slug: "conversaciones-a-dos", why: "Sacad una pregunta sobre recuerdos o planes y responded los dos a la misma carta." },
       { slug: "que-prefieres", why: "Buen punto de partida para una cita o una noche en casa: 150 dilemas en tres tonos. En pareja, jugad a acertar qué elegirá el otro antes de votar y sumad un punto por cada acierto." },
       { slug: "verdad-o-reto", why: "150 verdades y 150 retos que se cumplen sin salir del salón. Empezad en tranquilo o risas y pasad al atrevido solo si os apetece: es de ligoteo y vergüenza ligera, nunca explícito, y siempre se puede pasar." },
       { slug: "en-la-onda", why: "Un juego cooperativo para comprobar cuánta sintonía tenéis: uno ve el punto exacto en una escala y da una pista, y el otro mueve la aguja para acercarse lo máximo posible." },
@@ -362,7 +363,9 @@ export const SITUATIONS = [
       { title: "Si se suma otra pareja (plan de cuatro)", text: "Cuando una cena en pareja se convierte en quedada de cuatro, tenéis el salto hecho: Palabras prohibidas y Dímelo sin decírmelo permiten jugar pareja contra pareja, y El impostor abre la partida desde tres personas." },
     ],
     seasonal: [
-      { id: "san-valentin", title: "Juegos para San Valentín en pareja en casa", text: "Si montáis un plan para dos el 14 de febrero sin salir del piso, estos tres juegos de San Valentín en pareja funcionan con un solo móvil sobre la mesa. Empezad con ¿Qué prefieres? y su lista de preguntas para parejas, con dilemas de citas y convivencia como elegir entre «una sorpresa pequeña un martes cualquiera» o «un detallazo pensado durante meses», probando a acertar qué votará el otro. Seguid en cooperativo con En la onda en escalas como de «Romántico» a «Cursi» o de «Detalle tierno» a «Detalle agobiante» para comprobar cuánta sintonía tenéis. Para cerrar, abrid Verdad o reto con pruebas cortas de salón como «Describe tu cita perfecta en tres frases y con música de película de fondo», siempre con el botón de pasar a mano.", links: [
+      { id: "san-valentin", title: "Juegos para San Valentín en pareja en casa", text: "Si montáis un plan para dos el 14 de febrero sin salir del piso, podéis empezar con Conversaciones a dos. Sacad una carta del nivel «En pareja» y responded por turnos. Si os apetece adivinar qué elegiría la otra persona, abrid la lista de ¿Qué prefieres? para parejas y probad el dilema de la sorpresa pequeña un martes cualquiera frente al detallazo pensado durante meses. Seguid en cooperativo con En la onda en escalas como de «Romántico» a «Cursi» o de «Detalle tierno» a «Detalle agobiante» para comprobar cuánta sintonía tenéis. Para cerrar, abrid Verdad o reto con pruebas cortas de salón como «Describe tu cita perfecta en tres frases y con música de película de fondo», siempre con el botón de pasar a mano.", links: [
+        { game: "conversaciones-a-dos" },
+        { game: "conversaciones-a-dos", contentPage: "preguntas" },
         { game: "que-prefieres" },
         { game: "que-prefieres", contentPage: "preguntas-para-parejas" },
         { game: "en-la-onda" },

@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # Clave de ElevenLabs (nunca subir)
 /tiktok/apielevenlaps
+
+# Exportaciones locales de métricas
+/docs/metricas/

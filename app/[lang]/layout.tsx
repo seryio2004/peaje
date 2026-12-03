@@ -9,6 +9,7 @@ import LanguageSwitcher from "../language-switcher";
 import PrivacySettingsButton from "../privacy-settings-button";
 import { gameText as t } from "@/lib/game-i18n";
 import PrivacyRuntime from "../privacy-runtime";
+import Metrics from "../metrics";
 import ServiceWorkerRegistration from "../service-worker-registration";
 import { fontVariables } from "../fonts";
 import "../globals.css";
@@ -54,6 +55,7 @@ export default async function LanguageLayout({ children, params }: LayoutProps<"
       <nav aria-label={t(lang, "Más páginas")}>{LOCAL_PAGES.filter(page => page === "party" || page === "faq").map(page => <Link prefetch={false} key={page} href={localPath(lang, page)}>{copy.nav[page]}</Link>)}<Link prefetch={false} href="/sobre-el-juego/">{lang === "en" ? "About (Spanish)" : lang === "it" ? "Progetto (spagnolo)" : lang === "de" ? "Projekt (Spanisch)" : lang === "fr" ? "Projet (espagnol)" : "Projeto (espanhol)"}</Link><Link prefetch={false} href="/contacto/">{lang === "en" ? "Contact (Spanish)" : lang === "it" ? "Contatto (spagnolo)" : lang === "de" ? "Kontakt (Spanisch)" : lang === "fr" ? "Contact (espagnol)" : "Contacto (espanhol)"}</Link><Link prefetch={false} href="/privacidad/">{lang === "en" ? "Privacy (Spanish)" : lang === "it" ? "Privacy (spagnolo)" : lang === "de" ? "Datenschutz (Spanisch)" : lang === "fr" ? "Confidentialité (espagnol)" : "Privacidade (espanhol)"}</Link><Link prefetch={false} href="/cookies/">Cookies ({lang === "en" ? "Spanish" : lang === "it" ? "spagnolo" : lang === "de" ? "Spanisch" : lang === "fr" ? "espagnol" : "espanhol"})</Link><Link prefetch={false} href="/aviso-legal/">{copy.legalLabel}</Link><PrivacySettingsButton locale={lang} /></nav>
     </footer>
     <PrivacyRuntime locale={lang} />
+    <Metrics />
     <ServiceWorkerRegistration />
   </div></body></html>;
 }

@@ -11,17 +11,10 @@ export const siteConfig = {
   contactEmail: "help@elpejae.com",
   analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true",
   analyticsDebug: appEnvironment !== "production" && process.env.NEXT_PUBLIC_ANALYTICS_DEBUG === "true",
-  cloudflareEnabled: process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_ENABLED === "true",
-  cloudflareToken: process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN || "",
   // Reserved for a future editorial integration. Does not load an SDK or render placeholders.
   adsEnabled: process.env.NEXT_PUBLIC_ADS_ENABLED === "true",
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
 } as const;
 export function hasOptionalAnalytics(): boolean {
-  return siteConfig.analyticsEnabled || siteConfig.cloudflareEnabled;
-}
-
-export function canLoadCloudflareAnalytics(analyticsConsent: boolean): boolean {
-  return siteConfig.cloudflareEnabled && analyticsConsent &&
-    /^[a-f0-9]{32}$/i.test(siteConfig.cloudflareToken);
+  return siteConfig.analyticsEnabled;
 }

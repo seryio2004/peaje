@@ -1,3 +1,4 @@
+import { recordGameMetric } from "./metrics-client";
 import { siteConfig } from "./config";
 import { createAnalyticsId } from "./analytics-id";
 import { hasConsent } from "./consent";
@@ -49,8 +50,14 @@ export function registerAnalyticsAdapter(adapter: AnalyticsAdapter): () => void 
   adapters.add(adapter);
   return () => { adapters.delete(adapter); };
 }
-export function trackEvent(name: EventName, properties: EventProperties = {}): boolean {
-  if (typeof window === "undefined" || !siteConfig.analyticsEnabled || !hasConsent("analytics")) return false;
+export function canTrackLocally(): boolean {
+  return typeof window !== "undefined" && siteConfig.analyticsEnabled && hasConsent("analytics");
+}
+
+/** Returns whether the optional local event was accepted. Network delivery is independent. */
+export function trackEvent(name: EventName, properties: EventProperties = {}, allowLocal = true): boolean {
+  recordGameMetric(name, properties.game_slug);
+  if (!allowLocal || !canTrackLocally()) return false;
   if (!(EVENT_NAMES as readonly string[]).includes(name)) return false;
   const now = Date.now();
   const stored = memorySession ?? readStored(ANALYTICS_SESSION_KEY, isSession, "session");
