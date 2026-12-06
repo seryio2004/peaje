@@ -14,7 +14,7 @@ export default function ConversationGame() {
   const [players, setPlayers] = useState(meta.players.min);
   const [level, setLevel] = useState<(typeof LEVELS)[number]>(LEVELS[0]);
   const pool = useMemo(() => conversationDeck(level.id), [level.id]);
-  const deck = useCardDeck(`${meta.slug}.${level.id}.v1`, pool);
+  const deck = useCardDeck(`${meta.slug}.${level.id}.v2`, pool);
   const [turn, setTurn] = useState(FIRST_TURN);
   const [finished, setFinished] = useState(false);
 
