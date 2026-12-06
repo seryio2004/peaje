@@ -4,11 +4,12 @@ import { createHash } from "node:crypto";
 import { METRICS_SCRIPT } from "../lib/metrics-client";
 import { documentPolicy, inlineScriptHashes, securityHeaders } from "../scripts/security.mjs";
 import { validateSiteUrl } from "../scripts/site-environment.mjs";
-import { serializeJsonLd, pageMetadata, pageStructuredData, siteStructuredData, localizedPageStructuredData, faqStructuredData, breadcrumbTrail, gamePageStructuredData, gameListStructuredData } from "../lib/seo";
+import { serializeJsonLd, englishCatalogMetadata, siteUrl, pageMetadata, pageStructuredData, siteStructuredData, localizedPageStructuredData, faqStructuredData, breadcrumbTrail, gamePageStructuredData, gameListStructuredData } from "../lib/seo";
 import { GAMES, getGame } from "../lib/games";
 import { localizedMetadata } from "../lib/i18n";
 import { FAQS } from "../lib/site-content";
-import { SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
+import { ENGLISH_CATALOG_PAGES } from "../lib/english-catalog-routes";
+import { ENGLISH_CATALOG_PATHS, SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
 
 test("CSP permits only the exact inline metrics script and same-origin requests", () => {
  const script = METRICS_SCRIPT;
@@ -57,8 +58,8 @@ test("game pages and El Peaje guides build nested breadcrumbs from the route reg
  assert.equal(peaje[0].about?.["@id"], "https://elpejae.com/#game");
  assert.equal(gameListStructuredData("/").itemListElement.length, GAMES.length);
  const meta = pageMetadata("/juegos/el-peaje");
- assert.equal(meta.alternates?.languages && (meta.alternates.languages as Record<string, string>).en, "https://elpejae.com/en/");
- assert.equal(pageMetadata("/").alternates?.languages, undefined, "The new home has no translated alternates");
+ assert.equal(meta.alternates?.languages && (meta.alternates.languages as Record<string, string>).en, "https://elpejae.com/en/games/el-peaje/");
+
 });
 test("translated pages describe themselves in their language and link to the shared site", () => {
  const [page, breadcrumb] = localizedPageStructuredData("de", "rules", "Spielregeln", "Beschreibung", "Start")["@graph"] as unknown as [{ url: string; inLanguage: string; isPartOf: { "@id": string } }, { itemListElement: { item: string }[] }];
@@ -70,4 +71,20 @@ test("translated pages describe themselves in their language and link to the sha
  const og = localizedMetadata("pt", "home", "t", "d").openGraph as { locale: string; alternateLocale: string[] };
  assert.equal(og.locale, "pt_PT"); assert.ok(og.alternateLocale.includes("es_ES")); assert.ok(!og.alternateLocale.includes("pt_PT"));
  assert.equal(faqStructuredData("/preguntas-frecuentes", FAQS).mainEntity.length, FAQS.length);
+});
+
+test("English catalog pages pair only with their exact Spanish equivalents", async () => {
+ const sitemap = (await import("../app/sitemap")).default();
+ assert.equal(ENGLISH_CATALOG_PATHS.length, 12);
+ for (const { es, en } of ENGLISH_CATALOG_PAGES) {
+   assert.ok(es in SITE_PAGES, es);
+   const languages = { es: siteUrl(es), en: siteUrl(en) };
+   assert.deepEqual(pageMetadata(es as (typeof SITE_PATHS)[number]).alternates, { canonical: languages.es, languages });
+   assert.deepEqual(englishCatalogMetadata(en).alternates, { canonical: languages.en, languages });
+   for (const url of Object.values(languages)) {
+     const entry = sitemap.find(page => page.url === url);
+     assert.deepEqual(entry?.alternates?.languages, languages);
+   }
+ }
+ assert.equal(pageMetadata("/juegos/que-prefieres/preguntas-dificiles").alternates?.languages, undefined);
 });

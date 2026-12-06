@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { FOREIGN_LOCALES, LOCAL_PAGES, OG_LOCALES, localPath, languageAlternates } from "../lib/i18n";
+import { ENGLISH_CATALOG_PAGES, ENGLISH_GAME_SLUGS, englishGamePath } from "../lib/english-catalog-routes";
 import { SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
 import { GAMES, gamePath } from "../lib/games";
 import { breadcrumbTrail, gameShareImagePath, shareImage } from "../lib/seo";
@@ -133,6 +134,24 @@ for (const lang of FOREIGN_LOCALES) for (const page of LOCAL_PAGES) {
    assert.ok(target in SITE_PAGES || existsSync("out" + target), path + " broken link: " + href);
  }
 }
+for (const { es, en } of ENGLISH_CATALOG_PAGES) {
+ const enHtml = read("out" + en + "index.html");
+ assert.ok(enHtml.includes('<html lang="en"'));
+ assert.equal((enHtml.match(/<h1\b/g) || []).length, 1, en);
+ assert.equal(attribute(enHtml, "link", 'rel="canonical"', "href"), pathUrl(en.slice(0, -1)));
+ verifyInstallMetadata(enHtml, attribute(enHtml, "meta", 'data-peaje-csp="true"', "content"));
+ for (const [html, path] of [[enHtml, en], [read("out" + (es === "/" ? "" : es) + "/index.html"), es]]) {
+   const alternate = [...html.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/g)].map(match => match[0]);
+   assert.equal(alternate.length, 2, path);
+   for (const [lang, url] of [["es", pathUrl(es)], ["en", pathUrl(en.slice(0, -1))]]) {
+     assert.ok(alternate.some(link => link.includes(`hrefLang="${lang}"`) && link.includes(`href="${url}"`)), path + " missing " + url);
+   }
+ }
+ if (en === "/en/" || en === "/en/games/") {
+   const main = enHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
+   for (const slug of ENGLISH_GAME_SLUGS) assert.ok(main.includes(`href="${englishGamePath(slug)}"`), en + " missing link to " + slug);
+ }
+}
 // Banned topic: no mention anywhere in the published export. public/_redirects is the one
 // exception: its source paths are retired URLs that must keep redirecting.
 const BANNED = /alcohol|\bbeber\b|bebida|\btragos?\b|chupito|cerveza|borrach|drink|trinkspiel|getränk|\bboire\b|boisson|álcool|alkohol|\balcool\b|\balcol\b|bevand/i;
@@ -142,7 +161,7 @@ for (const file of exportFiles("out")) {
  assert.ok(!match, file + " mentions a banned topic: " + match?.[0]);
 }
 const sitemap = read("out/sitemap.xml");
-assert.equal((sitemap.match(/<loc>/g) || []).length, production ? pages.length + FOREIGN_LOCALES.length * LOCAL_PAGES.length : 0);
+assert.equal((sitemap.match(/<loc>/g) || []).length, production ? pages.length + FOREIGN_LOCALES.length * LOCAL_PAGES.length + ENGLISH_CATALOG_PAGES.length : 0);
 for (const path of pages) if (production) assert.ok(sitemap.includes(canonicalRoot + (path === "/" ? "" : path.slice(1) + "/")));
 if (production) {
  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) assert.equal(new URL(url).origin, "https://elpejae.com");
@@ -197,4 +216,4 @@ for (const game of GAMES) {
  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], file + " must be 1200×630");
  assert.ok(png.length < 80 * 1024, file + " weighs " + Math.round(png.length / 1024) + " KB (max 80)");
 }
-console.log("SEO/security: " + (pages.length + FOREIGN_LOCALES.length * LOCAL_PAGES.length) + " routes, canonical URLs, links, sitemap, metadata and CSP verified.");
+console.log("SEO/security: " + (pages.length + FOREIGN_LOCALES.length * LOCAL_PAGES.length + ENGLISH_CATALOG_PAGES.length) + " routes, canonical URLs, links, sitemap, metadata and CSP verified.");

@@ -1,0 +1,40 @@
+import { gamePath, contentPagePath } from "./games";
+import { catalogCopy, gameCopy, type EnglishGameSlug } from "./translations/catalog-en/content";
+
+/** Exact Spanish counterparts. Extra Spanish lists have no English alternate. */
+const gameRoutes = {
+  "would-you-rather": { spanish: "que-prefieres", spanishList: "preguntas", list: "questions" },
+  "never-have-i-ever": { spanish: "yo-nunca", spanishList: "frases", list: "questions" },
+  "truth-or-dare": { spanish: "verdad-o-reto", spanishList: "preguntas-y-retos", list: "questions-and-dares" },
+  imposter: { spanish: "el-impostor", spanishList: "palabras", list: "words" },
+  "most-likely-to": { spanish: "quien-es-mas-probable", spanishList: "preguntas", list: "questions" },
+} as const satisfies Record<EnglishGameSlug, { spanish: string; spanishList: string; list: string }>;
+
+export const ENGLISH_GAME_SLUGS = Object.keys(gameRoutes) as EnglishGameSlug[];
+export const ENGLISH_GAME_INDEX = "/en/games/";
+export const englishGamePath = (slug: EnglishGameSlug) => `/en/games/${slug}/`;
+
+export function englishGameRoute(slug: string) {
+  if (!Object.hasOwn(gameRoutes, slug)) return undefined;
+  const key = slug as EnglishGameSlug;
+  const route = gameRoutes[key];
+  return { ...route, slug: key, path: englishGamePath(key), listPath: englishGamePath(key) + route.list + "/" };
+}
+
+export const ENGLISH_CATALOG_PAGES = [
+  { es: "/", en: "/en/", ...catalogCopy["/en/"] },
+  { es: "/juegos", en: ENGLISH_GAME_INDEX, ...catalogCopy[ENGLISH_GAME_INDEX] },
+  ...ENGLISH_GAME_SLUGS.flatMap(slug => {
+    const { spanish, spanishList, path, listPath } = englishGameRoute(slug)!;
+    const copy = gameCopy[slug];
+    return [
+      { es: gamePath(spanish), en: path, title: copy.name + " online", description: copy.summary },
+      { es: contentPagePath(spanish, spanishList), en: listPath, title: copy.listTitle, description: copy.listDescription },
+    ];
+  }),
+];
+
+export function catalogEquivalent(path: string) {
+  const normalized = (url: string) => url.replace(/\/$/, "") || "/";
+  return ENGLISH_CATALOG_PAGES.find(page => page.es === normalized(path) || normalized(page.en) === normalized(path));
+}

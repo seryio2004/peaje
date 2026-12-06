@@ -1,3 +1,4 @@
+import { catalogEquivalent } from "./english-catalog-routes";
 import type { Metadata } from "next";
 import { LANGUAGES, LOCAL_PAGES, OG_LOCALES, type ForeignLocale, type LocalPage, languageAlternates, localPath, ogAlternateLocales } from "./i18n";
 import { siteConfig } from "./config";
@@ -26,16 +27,36 @@ export function shareImage(path: string): { url: string; width: 1200; height: 63
   return { url: siteConfig.siteUrl + gameShareImagePath(game.slug), width: 1200, height: 630,
     alt: `${game.name}, ${formatPlayers(game).replace(/^(\d+)–/, "de $1 a ")}: se juega con un solo móvil en El Peaje` };
 }
+export function catalogAlternates(path: string) {
+  const pair = catalogEquivalent(path);
+  return pair ? { es: siteUrl(pair.es), en: siteUrl(pair.en) } : undefined;
+}
+export function englishCatalogMetadata(path: string): Metadata {
+  const page = catalogEquivalent(path);
+  if (!page) throw new Error("Unregistered English catalog route: " + path);
+  const title = page.title + " | El Peaje";
+  const { description } = page;
+  const url = siteUrl(page.en);
+  const images = [{ url: siteConfig.siteUrl + "/share-image.png", width: 1200, height: 630, alt: title }];
+  return {
+    title: { absolute: title }, description,
+    alternates: { canonical: url, languages: catalogAlternates(path) },
+    openGraph: { type: "website", locale: OG_LOCALES.en, alternateLocale: [OG_LOCALES.es], siteName: "El Peaje", title, description, url, images },
+    twitter: { card: "summary_large_image", title, description, images: images.map(image => image.url) },
+  };
+}
+
 export function pageMetadata(path: SitePath): Metadata {
   const page = sitePage(path);
   const title = page.title.includes("El Peaje") ? page.title : page.title + " | El Peaje";
   const images = [shareImage(path)];
   const translatedPage = LOCAL_PAGES.find(page => localPath("es", page) === siteUrl(path).replace(siteConfig.siteUrl, ""));
+  const languages = translatedPage ? languageAlternates(translatedPage) : catalogAlternates(path);
   return {
     title: { absolute: title },
     description: page.description,
-    alternates: { canonical: siteUrl(path), ...(translatedPage ? { languages: languageAlternates(translatedPage) } : {}) },
-    openGraph: { type: "website", locale: OG_LOCALES.es, ...(translatedPage ? { alternateLocale: ogAlternateLocales("es") } : {}), siteName: "El Peaje", title, description: page.description, url: siteUrl(path), images },
+    alternates: { canonical: siteUrl(path), ...(languages ? { languages } : {}) },
+    openGraph: { type: "website", locale: OG_LOCALES.es, ...(languages ? { alternateLocale: translatedPage ? ogAlternateLocales("es") : [OG_LOCALES.en] } : {}), siteName: "El Peaje", title, description: page.description, url: siteUrl(path), images },
     twitter: { card: "summary_large_image", title, description: page.description, images: images.map(image => image.url) },
   };
 }

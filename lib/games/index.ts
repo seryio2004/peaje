@@ -41,11 +41,12 @@ export function contentPagePath(slug: string, page: string): `/juegos/${string}`
 export function playHref(game: GameMeta): string {
   return game.playPath ?? gamePath(game.slug);
 }
-export function formatPlayers(game: GameMeta): string {
+export function formatPlayers(game: GameMeta, locale: "es" | "en" = "es"): string {
   const { min, max } = game.players;
-  if (max === null) return `${min}–12+ jugadores`;
-  if (min === max) return `${min} ${min === 1 ? "jugador" : "jugadores"}`;
-  return `${min}–${max} jugadores`;
+  const [one, many] = locale === "en" ? ["player", "players"] : ["jugador", "jugadores"];
+  if (max === null) return `${min}–12+ ${many}`;
+  if (min === max) return `${min} ${min === 1 ? one : many}`;
+  return `${min}–${max} ${many}`;
 }
 export function formatMinutes(game: GameMeta): string {
   return `${game.minutes[0]}–${game.minutes[1]} min`;

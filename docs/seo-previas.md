@@ -158,6 +158,14 @@ Las cinco primeras se eligen por demanda probable y encaje en un móvil comparti
 
 **Hreflang y catálogo.** Emparejar `/` con `/en/` y `/juegos/` con `/en/games/` cuando sean equivalentes. Emparejar cada ficha y cada lista solo con su equivalente funcional en el otro idioma, con canónico propio y referencias recíprocas. Las guías inglesas existentes de El Peaje deben seguir enlazadas desde su ficha para que el nuevo uso de `/en/` conserve el acceso a la página de marca. CR-03 debe resolver la URL de destino de la antigua landing y su asignación a la ficha española. Si solo se traducen estas cinco mecánicas, el catálogo inglés describe lo que esté disponible al lanzarse. [Directrices de Google para versiones localizadas](https://developers.google.com/search/docs/specialty/international/localized-versions?hl=es).
 
+### Relevo de CR-03 a CR-04
+
+- `lib/translations/catalog-en/content.ts` contiene los textos de portada y catálogo, resúmenes, reglas y metadatos de fichas y listas. Sustituye las muestras al preparar la edición inglesa.
+- `lib/translations/catalog-en/decks.ts` contiene los mazos de muestra que comparten las partidas y las listas. Amplía cada mazo con ejemplos adaptados al público anglófono y conserva su estructura. Verdad o reto tiene dos pilas independientes.
+- `lib/translations/catalog-en/ui.ts` contiene las etiquetas y explicaciones del recomendador. Revisa también los rótulos de las fichas y listas en `app/[lang]/english-catalog.tsx` y los mensajes durante la partida en `app/[lang]/english-game.tsx`.
+- Las partidas inglesas cubren la mecánica básica de cada juego. Ajusta las instrucciones a los modos que efectivamente ofrezca la página. La asignación de parejas de idioma está en `lib/english-catalog-routes.ts`.
+- La ficha de marca vive en `/en/games/el-peaje/` y conserva su contenido de `lib/translations/en.ts`. Desde ella se accede a las guías inglesas existentes.
+
 ## Calendario de diciembre de 2026 a febrero de 2027
 
 Las ventanas siguientes son pronósticos editoriales basados en semanas de Google Trends, sugerencias y calendario. Cada serie tiene su propia normalización y una semana sin señal puede reflejar baja muestra.

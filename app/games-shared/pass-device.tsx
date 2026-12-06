@@ -13,19 +13,21 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  *   <p>Tu palabra es <strong>{word}</strong></p>
  * </PassDevice>
  */
-export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo: ver", doneLabel = "Ocultar y pasar el móvil", hint = "Que nadie más mire la pantalla." }: {
+export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo: ver", doneLabel = "Ocultar y pasar el móvil", hint = "Que nadie más mire la pantalla.", passLabel = "Pasa el móvil a", privateLabel = "Solo para" }: {
   to: string;
   children: ReactNode;
   onDone: () => void;
   revealLabel?: string;
   doneLabel?: string;
   hint?: string;
+  passLabel?: string;
+  privateLabel?: string;
 }) {
   const [revealed, setRevealed] = useState(false);
   const secretRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (revealed) secretRef.current?.focus(); }, [revealed]);
   return <div className="gs-pass" aria-live="polite">
-    <p className="gs-pass-to">{revealed ? "Solo para" : "Pasa el móvil a"}</p>
+    <p className="gs-pass-to">{revealed ? privateLabel : passLabel}</p>
     <p className="gs-pass-name">{to}</p>
     {revealed
       ? <>

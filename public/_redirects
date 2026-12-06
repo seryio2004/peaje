@@ -8,8 +8,8 @@
 # Las rutas de origen son URLs antiguas que ya no existen en el sitio.
 /juegos-de-beber / 301
 /juegos-de-beber/ / 301
-/en/drinking-games /en/ 301
-/en/drinking-games/ /en/ 301
+/en/drinking-games /en/games/el-peaje/ 301
+/en/drinking-games/ /en/games/el-peaje/ 301
 /it/giochi-da-bere /it/ 301
 /it/giochi-da-bere/ /it/ 301
 /de/trinkspiele /de/ 301

@@ -9,12 +9,11 @@ export type LocalPage = "home" | "play" | "rules" | "modes" | "party" | "faq";
 export const LOCAL_PAGES: LocalPage[] = ["home", "play", "rules", "modes", "party", "faq"];
 
 /**
- * Translated pages exist only for El Peaje. Their home pages are alternates of
- * the Spanish game page `/juegos/el-peaje/`, not of the Spanish site home `/`.
+ * Routes for El Peaje and its guides. The English catalog has its own registry.
  */
 const slugs: Record<Locale, Record<LocalPage, string>> = {
   es: { home: "juegos/el-peaje", play: "jugar", rules: "como-jugar", modes: "modos-de-juego", party: "previa", faq: "preguntas-frecuentes" },
-  en: { home: "", play: "play", rules: "how-to-play", modes: "game-modes", party: "party-card-game", faq: "faq" },
+  en: { home: "games/el-peaje", play: "play", rules: "how-to-play", modes: "game-modes", party: "party-card-game", faq: "faq" },
   it: { home: "", play: "gioca", rules: "come-si-gioca", modes: "modalita-di-gioco", party: "gioco-per-feste", faq: "domande-frequenti" },
   de: { home: "", play: "spielen", rules: "spielregeln", modes: "spielmodi", party: "party-kartenspiel", faq: "haeufige-fragen" },
   fr: { home: "", play: "jouer", rules: "regles-du-jeu", modes: "modes-de-jeu", party: "jeu-de-soiree", faq: "questions-frequentes" },

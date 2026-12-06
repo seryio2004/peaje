@@ -1,7 +1,7 @@
 import type { Translation } from "./types";
 export const en: Translation = {
-  nav: { home: "Home", play: "Play", rules: "How to play", modes: "Game modes", party: "Party game", faq: "FAQ" },
-  homeLabel: "Back to home", guideLabel: "GAME GUIDE", footer: "A free online card game for one player, couples or groups.", legalLabel: "Legal and privacy information (Spanish)",
+  nav: { home: "Card game", play: "Play", rules: "How to play", modes: "Game modes", party: "Party game", faq: "FAQ" },
+  homeLabel: "El Peaje card game", guideLabel: "GAME GUIDE", footer: "A free online card game for one player, couples or groups.", legalLabel: "Legal and privacy information (Spanish)",
   pages: {
     home: { title: "El Peaje: free online card game for parties", description: "Play El Peaje online for free. Predict cards, cross tolls and choose from six modes for 1 to 8 players. No download or sign-up required.", kicker: "52 cards · 1 to 8 players", intro: "El Peaje is a free online card game for friends, couples and solo players. Guess the next card to move forward. A wrong guess sends you back; crossing a toll means completing a challenge chosen by your group.", cta: "Play free now", sections: [
       { heading: "How does El Peaje work?", body: "The site shuffles a standard 52-card deck. Start with a visible card, predict whether the next one is higher or lower, then answer questions about its suit and colour. Each correct answer moves you along the route.", link: "rules", linkLabel: "Read the rules" },

@@ -81,3 +81,19 @@ test("Conversaciones a dos appears in recommendations, the sitemap in production
     assert.ok(urls.includes(siteUrl(listPath)));
   }
 });
+
+test("the English recommender ranks the five English games and their registered lists", async () => {
+  const { ENGLISH_GAME_SLUGS, englishGameRoute } = await import("../lib/english-catalog-routes");
+  const { englishGame } = await import("../lib/translations/catalog-en/content");
+  const { getGame } = await import("../lib/games");
+  const { recommend, DEFAULT_CRITERIA } = await import("../lib/recommender");
+  const games = ENGLISH_GAME_SLUGS.map(slug => {
+    const route = englishGameRoute(slug)!;
+    assert.ok(SITE_PAGES[`/juegos/${route.spanish}/${route.spanishList}`]);
+    return englishGame(slug, getGame(route.spanish), route.path);
+  });
+  assert.deepEqual(ENGLISH_GAME_SLUGS, ["would-you-rather", "never-have-i-ever", "truth-or-dare", "imposter", "most-likely-to"]);
+  for (const entry of recommend(DEFAULT_CRITERIA, games)) {
+    assert.equal(playHref(entry.game), `/en/games/${entry.game.slug}/`);
+  }
+});

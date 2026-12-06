@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/lib/config";
-import { FOREIGN_LOCALES, isForeignLocale, LOCAL_PAGES, localPath } from "@/lib/i18n";
+import { isForeignLocale, LOCAL_PAGES, localPath } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
 import { serializeJsonLd, siteStructuredData } from "@/lib/seo";
 import LanguageSwitcher from "../language-switcher";
@@ -27,19 +27,18 @@ export const metadata: Metadata = {
   applicationName: "El Peaje", category: "games",
   icons: { apple: "/peaje-192.png" },
 };
-export function generateStaticParams() { return FOREIGN_LOCALES.map(lang => ({ lang })); }
-export const dynamicParams = false;
 
 export default async function LanguageLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isForeignLocale(lang)) notFound();
   const copy = translations[lang];
-  const headerLinks = LOCAL_PAGES.filter(page => page !== "party" && page !== "faq").map(page => <Link prefetch={false} href={localPath(lang, page)} key={page}>{copy.nav[page]}</Link>);
+  const peajeLinks = LOCAL_PAGES.filter(page => page !== "party" && page !== "faq").map(page => <Link prefetch={false} href={localPath(lang, page)} key={page}>{copy.nav[page]}</Link>);
+  const headerLinks = lang === "en" ? [<Link prefetch={false} href="/en/games/" key="games">Games</Link>, ...peajeLinks] : peajeLinks;
   return <html lang={lang} className={fontVariables}><body>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteStructuredData()) }} />
     <div className="site-page">
     <header className="site-header site-header-localized">
-      <Link prefetch={false} className="site-brand" href={localPath(lang, "home")} ><span aria-hidden="true">P</span>El Peaje</Link>
+      <Link prefetch={false} className="site-brand" href={lang === "en" ? "/en/" : localPath(lang, "home")} ><span aria-hidden="true">P</span>El Peaje</Link>
       <nav className="site-nav-wide" aria-label={t(lang, "Navegación principal")}>{headerLinks}</nav>
       <div className="site-nav-wide site-lang-wide"><LanguageSwitcher /></div>
       {/* Phones: the same compact <details> menu as the Spanish header, with the languages inside. */}

@@ -1,3 +1,4 @@
+import { ENGLISH_CATALOG_PAGES } from "./english-catalog-routes";
 import { GAMES, giftDraw, contentPagePath, gamePath } from "./games";
 import { SITUATIONS, situationPath, type SituationPath } from "./situations";
 
@@ -46,6 +47,8 @@ const SITUATION_PAGES: Record<string, SitePage> = Object.fromEntries(SITUATIONS.
 
 export const SITE_PAGES: Readonly<Record<string, SitePage>> & typeof STATIC_PAGES = { ...STATIC_PAGES, ...GAME_PAGES, ...SITUATION_PAGES };
 export const SITE_PATHS = Object.keys(SITE_PAGES) as SitePath[];
+
+export const ENGLISH_CATALOG_PATHS = ENGLISH_CATALOG_PAGES.map(page => page.en);
 
 export function sitePage(path: SitePath): SitePage {
   const page = SITE_PAGES[path];

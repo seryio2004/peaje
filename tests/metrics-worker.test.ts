@@ -172,6 +172,8 @@ test("rejects malformed, oversized, foreign, prerender and bot traffic", async t
   for (const headers of ignored) assert.equal((await post(view, headers)).status, 204);
   assert.deepEqual((await (await get(query(), bearer)).json()).days, []);
   assert.equal((await post({ ...view, path: "/en/play/" }, { origin: "null" })).status, 204);
+  assert.equal((await post({ ...view, path: "/en/games/imposter/words/" })).status, 204);
+  assert.equal((await post({ ...view, path: "/fr/games/imposter/words/" })).status, 400);
 });
 
 test("limits IP traffic and high-cardinality referrers per day", async t => {

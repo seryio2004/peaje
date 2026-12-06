@@ -1,6 +1,6 @@
 import { GAMES } from "../lib/games";
 import { FOREIGN_LOCALES, LOCAL_PAGES, localPath } from "../lib/i18n";
-import { SITE_PATHS } from "../lib/site-routes";
+import { ENGLISH_CATALOG_PATHS, SITE_PATHS } from "../lib/site-routes";
 
 export const DAY_MS = 86_400_000;
 export const RETENTION_DAYS = 90;
@@ -14,6 +14,7 @@ const GAME_SLUGS = new Set<string>(GAMES.map(game => game.slug));
 const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
 const PATHS = new Set<string>([
   ...SITE_PATHS,
+  ...ENGLISH_CATALOG_PATHS.map(normalizePath),
   ...FOREIGN_LOCALES.flatMap(lang => LOCAL_PAGES.map(page => normalizePath(localPath(lang, page)))),
 ]);
 const HOST = /^(?=.{1,160}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
