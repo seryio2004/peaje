@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import PlayingCard from "../../../playing-card";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
@@ -34,6 +35,7 @@ export default function MayorOMenorGame() {
   const [vibration, setVibration] = useState(true);
   const [laps, setLaps] = useState<number>(1);
   const [match, setMatch] = useState<TurnMatch | null>(null);
+  const { start: startMetrics } = useMatchMetrics("mayor-o-menor", (mode === "solo" && !!state?.failed) || (mode === "turns" && !!match?.finished));
   const [shareNote, setShareNote] = useState("");
   const { players, setPlayers, ready } = usePlayerList();
   const tableRef = useRef<HTMLDivElement>(null);
@@ -53,7 +55,7 @@ export default function MayorOMenorGame() {
     try { navigator.vibrate?.(pattern); } catch { /* Not supported: the game works without it. */ }
   };
 
-  const startSolo = () => { setState(startStreak(rng())); setNewRecord(false); setShareNote(""); setMode("solo"); };
+  const startSolo = () => { startMetrics(); setState(startStreak(rng())); setNewRecord(false); setShareNote(""); setMode("solo"); };
 
   const guess = (choice: Guess) => {
     if (!state || state.failed) return;
@@ -67,7 +69,13 @@ export default function MayorOMenorGame() {
     setState(next);
   };
 
-  const keepPlaying = () => { if (state) setState(continueAfterMiss(state)); setNewRecord(false); setShareNote(""); };
+  const keepPlaying = () => {
+    if (!state) return;
+    startMetrics();
+    setState(continueAfterMiss(state));
+    setNewRecord(false);
+    setShareNote("");
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!state || state.failed || (event.target as HTMLElement).closest("input, select, textarea")) return;
@@ -87,6 +95,7 @@ export default function MayorOMenorGame() {
   };
 
   const startTurns = () => {
+    startMetrics();
     setMatch(startTurnMatch(players, laps));
     setState(startStreak(rng()));
     setMode("turns");

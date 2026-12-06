@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState } from "react";
 import { CountdownDisplay, useCountdown } from "../../../games-shared/countdown";
 import PassDevice from "../../../games-shared/pass-device";
@@ -43,6 +44,7 @@ export default function DimeloGame() {
   const [sound, setSound] = useState(true);
   const [phase, setPhase] = useState<Phase>("setup");
   const [match, setMatch] = useState<Match | null>(null);
+  const { start: startMetrics } = useMatchMetrics("dimelo-sin-decirmelo", phase !== "setup" && (phase === "final" || !!match?.finished));
   const [piles, setPiles] = useState<Piles | null>(null);
   const [word, setWord] = useState<DimeloWord | null>(null);
   const [rule, setRule] = useState<Restriction | null>(null);
@@ -95,6 +97,7 @@ export default function DimeloGame() {
 
   const start = () => {
     if (error) return;
+    startMetrics();
     const fresh: Piles = {
       words: createDrawPile<DimeloWord>(wordPool(PALABRAS_DIMELO, settings.tones), rng()),
       rules: createDrawPile<Restriction>(RESTRICCIONES_DIMELO, rng()),

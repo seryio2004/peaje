@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useId, useRef, useState } from "react";
 import { QUE_PREFIERES_PACKS } from "@/lib/games/que-prefieres/packs";
 import { DILEMMA_LIST_IDS, DILEMMA_LISTS, type DilemmaList } from "@/lib/games/que-prefieres/lists";
@@ -34,6 +35,7 @@ export default function QuePrefieresGame() {
   const [rounds, setRounds] = useState<Record<string, Round>>({});
   const [announce, setAnnounce] = useState("");
   const [finished, setFinished] = useState(false);
+  const { start: startMetrics } = useMatchMetrics("que-prefieres", finished);
 
   if (!deck.deck || !deck.card) {
     return <div className={styles.setup}>
@@ -62,6 +64,7 @@ export default function QuePrefieresGame() {
         setRounds({});
         setAnnounce("");
         setFinished(false);
+        startMetrics();
         deck.start(list ? GAME_TONES : tones);
       }}>Sacar el primer dilema</button>
     </div>;
@@ -84,7 +87,7 @@ export default function QuePrefieresGame() {
         summary={results.length
           ? (parts.length ? `${parts.join(" y ")}.` : "Sin unanimidades ni empates: en todos ha ganado una mayoría clara.")
           : "No habéis mirado el reparto de ninguno. El resumen cuenta los dilemas en los que tocáis «Ver el reparto»."}
-        onAgain={() => { setRounds({}); setAnnounce(""); setFinished(false); deck.start(deckTones); }}
+        onAgain={() => { setRounds({}); setAnnounce(""); setFinished(false); startMetrics(); deck.start(deckTones); }}
         onBack={() => setFinished(false)}
         onSettings={() => { setFinished(false); deck.stop(); }}>
         {closest && results.length > 1 && <>

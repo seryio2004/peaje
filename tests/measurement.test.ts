@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createGameAnalytics } from "../lib/game-analytics";
+import { createMatchMetrics } from "../lib/match-metrics";
+import { GAMES } from "../lib/games";
 import { startGame } from "../lib/game";
 import { siteConfig } from "../lib/config";
 import { EVENT_NAMES, trackEvent, registerAnalyticsAdapter, clearAnalyticsSession, ANALYTICS_SESSION_KEY, type AnalyticsEvent, type EventProperties } from "../lib/analytics";
@@ -177,4 +179,39 @@ test("aggregate game events survive optional consent withdrawal and carry no loc
   if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
   else Reflect.deleteProperty(globalThis, "window");
  }
+});
+
+test("catalog match metrics send only the slug and event, once per finish", t => {
+ const requests: unknown[] = [];
+ const fakeWindow = {
+  peajeMetrics: { send(body: unknown) { requests.push(body); return true; } },
+  get localStorage(): never { return assert.fail("Match metrics read localStorage"); },
+  get sessionStorage(): never { return assert.fail("Match metrics read sessionStorage"); },
+  get document(): never { return assert.fail("Match metrics accessed the document"); },
+ };
+ const storageAccess = t.mock.getter(fakeWindow, "localStorage");
+ const sessionAccess = t.mock.getter(fakeWindow, "sessionStorage");
+ const documentAccess = t.mock.getter(fakeWindow, "document");
+ Object.defineProperty(globalThis, "window", { configurable: true, value: fakeWindow });
+ t.after(() => Reflect.deleteProperty(globalThis, "window"));
+
+ for (const { slug } of GAMES) {
+  if (slug === "el-peaje") continue; // Covered by the aggregate test above.
+  const metrics = createMatchMetrics(slug);
+  metrics.finish(); // A mounted results screen alone cannot record another finish.
+  metrics.start();
+  metrics.finish();
+  metrics.finish(); // Strict Mode effect replay, or continuing and opening results again.
+  metrics.start();
+  metrics.finish();
+  assert.deepEqual(requests.splice(0), ["game_start", "game_end", "game_start", "game_end"]
+   .map(event => ({ event, game_slug: slug })));
+ }
+ const resumed = createMatchMetrics("el-impostor");
+ resumed.resume();
+ resumed.resume();
+ resumed.finish();
+ resumed.finish();
+ assert.deepEqual(requests, [{ event: "game_end", game_slug: "el-impostor" }]);
+ for (const access of [storageAccess, sessionAccess, documentAccess]) assert.equal(access.mock.callCount(), 0);
 });

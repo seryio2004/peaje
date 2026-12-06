@@ -1,5 +1,6 @@
 "use client";
 
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useId, useMemo, useState } from "react";
 import { conversationDeck, LEVELS } from "@/lib/games/conversaciones-a-dos/data/preguntas";
 import { meta } from "@/lib/games/conversaciones-a-dos/meta";
@@ -17,8 +18,10 @@ export default function ConversationGame() {
   const deck = useCardDeck(`${meta.slug}.${level.id}.v2`, pool);
   const [turn, setTurn] = useState(FIRST_TURN);
   const [finished, setFinished] = useState(false);
+  const { start: startMetrics } = useMatchMetrics("conversaciones-a-dos", finished);
 
   function start() {
+    startMetrics();
     deck.start(meta.tones);
     setTurn(FIRST_TURN);
     setFinished(false);

@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { METRICS_SCRIPT } from "../lib/metrics-client";
+import { GAMES, giftDraw } from "../lib/games";
 import { DAY_MS, createMetricsWorker, utcDay } from "../worker/metrics";
 import { Metrics } from "../worker/metrics-store";
 
@@ -129,6 +130,25 @@ test("groups views and games by day, deduplicates concurrent hits and rotates th
   await store.alarm();
   assert.equal(db.prepare("SELECT * FROM totals").all().length, 1);
   assert.equal(db.prepare("SELECT * FROM counts WHERE day = ?").all(first).length, 0);
+});
+
+test("stats aggregate starts and ends for every catalog game", async t => {
+  const { db, post, get } = fixture();
+  t.after(() => db.close());
+  const events = ["game_start", "game_end"];
+  const expected = new Map<string, number>();
+  for (const { slug } of GAMES) {
+    for (const event of events) {
+      assert.equal((await post({ event, game_slug: slug })).status, 204, slug);
+      expected.set(event + ":" + slug, 1);
+    }
+  }
+  assert.equal((await post({ event: "game_start", game_slug: giftDraw.slug })).status, 400);
+  const stats = await (await get(query(), bearer)).json() as {
+    counts: { dimension: string; value: string; count: number }[];
+  };
+  assert.deepEqual(new Map(stats.counts.map(({ dimension, value, count }) =>
+    [dimension + ":" + value, count])), expected);
 });
 
 test("rejects malformed, oversized, foreign, prerender and bot traffic", async t => {

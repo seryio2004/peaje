@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import { FinishButton, MatchEnd } from "../../../games-shared/game-end";
@@ -43,6 +44,7 @@ export default function QuienGame() {
   const [wins, setWins] = useState<Wins>({});
   const [lastResult, setLastResult] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
+  const { start: startMetrics } = useMatchMetrics("quien-es-mas-probable", finished);
 
   const recording = record && players.length >= 3;
   const tally: Record<string, number> = Object.fromEntries(Object.entries(wins).map(([name, list]) => [name, list.length]));
@@ -59,7 +61,7 @@ export default function QuienGame() {
       <ToneChooser pool={QUIEN_ES_MAS_PROBABLE} value={tones} onChange={setTones} />
       <Toggle checked={record} onChange={setRecord}>Apuntar quién sale más señalado (opcional)</Toggle>
       {record && ready && <PlayerListEditor players={players} onChange={setPlayers} min={3} label="Quién juega" />}
-      <button type="button" className="primary-button gs-start" disabled={!toneReady} onClick={() => { setWins({}); setFinished(false); deck.start(tones); }}>Sacar la primera pregunta</button>
+      <button type="button" className="primary-button gs-start" disabled={!toneReady} onClick={() => { setWins({}); setFinished(false); startMetrics(); deck.start(tones); }}>Sacar la primera pregunta</button>
     </div>;
   }
 
@@ -75,7 +77,7 @@ export default function QuienGame() {
         summary={top.length
           ? `${joinNames(top)} ${top.length > 1 ? "empatan a" : "gana"} ${votesLabel(best)} de ${played}. Derecho a réplica: un minuto.`
           : (recording ? "No habéis apuntado ninguna votación. " : "") + freshCardsNote(deck, "pregunta", "preguntas")}
-        onAgain={() => { setWins({}); setLastResult(null); setFinished(false); deck.start(deckTones); }}
+        onAgain={() => { setWins({}); setLastResult(null); setFinished(false); startMetrics(); deck.start(deckTones); }}
         onBack={() => setFinished(false)}
         onSettings={() => { setWins({}); setLastResult(null); setFinished(false); deck.stop(); }}>
         {top.length > 0 && <Ranking ranked={ranked} unit={votesLabel} detail={name => wins[name]?.length ? "Por ejemplo: " + wins[name][wins[name].length - 1].replace(/^¿Quién es más probable que /, "…").replace(/\?$/, "") : null} />}

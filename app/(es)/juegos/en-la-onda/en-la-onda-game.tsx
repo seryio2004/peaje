@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState } from "react";
 import PassDevice from "../../../games-shared/pass-device";
 import GameEnd from "../../../games-shared/game-end";
@@ -41,6 +42,7 @@ export default function EnLaOndaGame() {
 
   const [match, setMatch] = useState<OndaMatch | null>(null);
   const [phase, setPhase] = useState<Phase>("clue");
+  const { start: startMetrics } = useMatchMetrics("en-la-onda", phase === "over");
   const [card, setCard] = useState<Card | null>(null);
   const [needle, setNeedle] = useState(50);
   const [result, setResult] = useState<TurnResult | null>(null);
@@ -64,6 +66,7 @@ export default function EnLaOndaGame() {
   const error = ready ? settingsError(settings) : null;
   const start = () => {
     if (settingsError(settings)) return;
+    startMetrics();
     pileRef.current = null;
     setMatch(createOndaMatch(settings));
     setNewRecord(false);

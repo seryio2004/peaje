@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState } from "react";
 import { CountdownDisplay, useCountdown } from "../../../games-shared/countdown";
 import GameEnd from "../../../games-shared/game-end";
@@ -36,6 +37,7 @@ export default function PalabrasProhibidasGame() {
   const [alerts, setAlerts] = useState(true);
   const [phase, setPhase] = useState<Phase>("setup");
   const [match, setMatch] = useState<Match | null>(null);
+  const { start: startMetrics } = useMatchMetrics("palabras-prohibidas", phase !== "setup" && (phase === "final" || !!match?.finished));
   const [pile, setPile] = useState<DrawPile<TabooCard> | null>(null);
   const [card, setCard] = useState<TabooCard | null>(null);
   const [stats, setStats] = useState<TurnStats>(EMPTY_TURN);
@@ -67,6 +69,7 @@ export default function PalabrasProhibidasGame() {
 
   const start = () => {
     if (error) return;
+    startMetrics();
     setMatch(createMatch(teams, settings));
     setLastTurn(null);
     setPhase("handoff");

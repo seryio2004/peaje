@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState } from "react";
 import PassDevice from "../../../games-shared/pass-device";
 import GameEnd from "../../../games-shared/game-end";
@@ -43,6 +44,7 @@ export default function ParanoiaGame() {
 
   const [match, setMatch] = useState<ParanoiaMatch | null>(null);
   const [phase, setPhase] = useState<Phase>("read");
+  const { start: startMetrics } = useMatchMetrics("paranoia", phase === "over");
   const [question, setQuestion] = useState<Question | null>(null);
   const [named, setNamed] = useState<number | null>(null);
   const [coin, setCoin] = useState<Coin | null>(null);
@@ -67,6 +69,7 @@ export default function ParanoiaGame() {
 
   const start = () => {
     if (players.length < PARANOIA_MIN_PLAYERS) return;
+    startMetrics();
     pileRef.current = null;
     setMatch(createParanoiaMatch(players, wildcardsEach));
     setRevealedLog([]);

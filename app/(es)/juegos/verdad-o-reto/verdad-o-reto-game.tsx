@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import { VERDADES } from "@/lib/games/verdad-o-reto/data/verdades";
@@ -38,6 +39,7 @@ export default function VerdadORetoGame() {
   const [lastTurn, setLastTurn] = useState("");
   const [panel, setPanel] = useState<"none" | "marcador" | "tono">("none");
   const [finished, setFinished] = useState(false);
+  const { start: startMetrics } = useMatchMetrics("verdad-o-reto", finished);
 
   const canStart = players.length >= MIN_PLAYERS && players.length <= MAX_PLAYERS;
   const ranked = rankTally(stats.points, players);
@@ -54,6 +56,7 @@ export default function VerdadORetoGame() {
       <button type="button" className="primary-button gs-start" disabled={!ready || !toneReady || !canStart} onClick={() => {
         setStats(current => ({ points: keepPlayers(current.points, players), passes: keepPlayers(current.passes, players), done: keepPlayers(current.done, players) }));
         setChoice(null);
+        if (!turn) startMetrics();
         setTurn(firstPlayer(players, rng()));
       }}>{turn ? "Seguir con esta lista" : "Sortear quién empieza"}</button>
     </div>;
@@ -74,7 +77,7 @@ export default function VerdadORetoGame() {
         summary={done + passes
           ? `${countLabel(done + passes, "turno", "turnos")}: ${countLabel(done, "cumplido", "cumplidos")} y ${countLabel(passes, "pase", "pases")}.${top.length ? "" : " Nadie ha sumado puntos."}`
           : "No ha terminado ningún turno, así que no hay marcador."}
-        onAgain={() => { reset(); setTurn(firstPlayer(players, rng())); }}
+        onAgain={() => { startMetrics(); reset(); setTurn(firstPlayer(players, rng())); }}
         onBack={() => setFinished(false)}
         onSettings={() => { reset(); setTurn(null); }}>
         {done + passes > 0 && <Ranking ranked={ranked} unit={pointsLabel} detail={scoreDetail} />}

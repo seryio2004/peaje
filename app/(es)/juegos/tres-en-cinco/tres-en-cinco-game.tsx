@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState } from "react";
 import { CountdownDisplay, useCountdown } from "../../../games-shared/countdown";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
@@ -34,6 +35,7 @@ export default function TresEnCincoGame() {
   const [sound, setSound] = useState(true);
   const [phase, setPhase] = useState<Phase>("setup");
   const [match, setMatch] = useState<Match | null>(null);
+  const { start: startMetrics } = useMatchMetrics("tres-en-cinco", phase !== "setup" && (phase === "final" || !!match?.finished));
   const [pile, setPile] = useState<DrawPile<TresCategory> | null>(null);
   const [category, setCategory] = useState<TresCategory | null>(null);
   const [last, setLast] = useState<LastResult | null>(null);
@@ -65,6 +67,7 @@ export default function TresEnCincoGame() {
 
   const start = () => {
     if (error) return;
+    startMetrics();
     setMatch(createMatch(players, settings));
     setLast(null);
     nextCategory(null, settings.tones);

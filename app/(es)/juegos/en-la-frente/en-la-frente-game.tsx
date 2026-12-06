@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { CountdownDisplay, useCountdown } from "../../../games-shared/countdown";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
@@ -48,6 +49,7 @@ export default function EnLaFrenteGame() {
   const [count, setCount] = useState(COUNTDOWN_SECONDS);
   // «Terminar partida» between turns: a view over the "ready" phase, so going back loses nothing.
   const [finished, setFinished] = useState(false);
+  const { start: startMetrics } = useMatchMetrics("en-la-frente", finished);
   const portrait = useSyncExternalStore(subscribePortrait, isPortrait, () => false);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -216,6 +218,7 @@ export default function EnLaFrenteGame() {
 
   const startMatch = () => {
     if (error) return;
+    startMetrics();
     dispatch({ type: "start", players, settings, seed: randomSeed() });
   };
 
@@ -265,7 +268,7 @@ export default function EnLaFrenteGame() {
       <MatchEnd game="en-la-frente" players={state.players.length}
         title={winners.length === 1 ? `Gana ${winners[0]} con ${plural(best, "acierto", "aciertos")}` : winners.length ? `Empate a ${plural(best, "acierto", "aciertos")}: ${joinNames(winners)}` : "Nadie ha acertado todavía"}
         summary={`${plural(turns, "turno", "turnos")} de ${state.settings.seconds} s y ${plural(guessed, "palabra acertada", "palabras acertadas")} en total.${pending.length ? ` ${pending.length === 1 ? "Se queda" : "Se quedan"} sin turno en esta ronda: ${joinNames(pending)}.` : ""}`}
-        onAgain={() => { setFinished(false); dispatch({ type: "start", players: state.players, settings: state.settings, seed: randomSeed() }); }}
+        onAgain={() => { setFinished(false); startMetrics(); dispatch({ type: "start", players: state.players, settings: state.settings, seed: randomSeed() }); }}
         onBack={() => setFinished(false)}
         onSettings={() => { setFinished(false); dispatch({ type: "setup" }); }}>
         {turns > 0 && <Scoreboard players={state.players} scores={state.scores} />}

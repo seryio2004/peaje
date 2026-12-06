@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import { FinishButton, MatchEnd } from "../../../games-shared/game-end";
@@ -23,6 +24,7 @@ export default function YoNuncaGame() {
   const [scoring, setScoring] = useState(false);
   const [marks, setMarks] = useState<Marks>({});
   const [finished, setFinished] = useState(false);
+  const { start: startMetrics } = useMatchMetrics("yo-nunca", finished);
 
   const scoringOn = scoring && players.length >= 2;
   const tally: Record<string, number> = {};
@@ -37,7 +39,7 @@ export default function YoNuncaGame() {
       <ToneChooser pool={pool} value={tones} onChange={setTones} />
       <Toggle checked={scoring} onChange={setScoring}>Llevar marcador de «yo sí» (opcional)</Toggle>
       {scoring && ready && <PlayerListEditor players={players} onChange={setPlayers} min={2} label="Quién juega" />}
-      <button type="button" className="primary-button gs-start" disabled={!packReady || !toneReady} onClick={() => { setMarks({}); setFinished(false); deck.start(tones); }}>Sacar la primera frase</button>
+      <button type="button" className="primary-button gs-start" disabled={!packReady || !toneReady} onClick={() => { setMarks({}); setFinished(false); startMetrics(); deck.start(tones); }}>Sacar la primera frase</button>
     </div>;
   }
 
@@ -52,7 +54,7 @@ export default function YoNuncaGame() {
         summary={scoringOn && top.length
           ? `${joinNames(top)} ${top.length > 1 ? "llevan" : "lleva"} más «yo sí»: más historias que contar, no perder. Quien lleve menos, que explique su vida tan tranquila.`
           : freshCardsNote(deck, "frase", "frases")}
-        onAgain={() => { setMarks({}); setFinished(false); deck.start(deckTones); }}
+        onAgain={() => { setMarks({}); setFinished(false); startMetrics(); deck.start(deckTones); }}
         onBack={() => setFinished(false)}
         onSettings={() => { setMarks({}); setFinished(false); deck.stop(); }}>
         {scoringOn && <Ranking ranked={ranked} unit={yesCount} />}

@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import { useEffect, useRef, useState } from "react";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import GameEnd from "../../../games-shared/game-end";
@@ -40,6 +41,7 @@ export default function LaBombaGame() {
   const [sound, setSound] = useState(true);
   const [phase, setPhase] = useState<Phase>("setup");
   const [match, setMatch] = useState<BombMatch | null>(null);
+  const { start: startMetrics } = useMatchMetrics("la-bomba", phase === "final");
   const [pile, setPile] = useState<DrawPile<BombCategory> | null>(null);
   const [category, setCategory] = useState<BombCategory | null>(null);
   const [beat, setBeat] = useState<"a" | "b">("a");
@@ -58,6 +60,7 @@ export default function LaBombaGame() {
   };
 
   const start = () => {
+    startMetrics();
     const option = MODES.find(candidate => candidate.value === modeValue) ?? MODES[1];
     setMatch(createBombMatch(players, option.mode, option.amount));
     setMessage("");

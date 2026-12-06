@@ -1,4 +1,5 @@
 "use client";
+import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
 import Link from "next/link";
 import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { readStored, removeStored, writeStored } from "@/lib/storage";
@@ -32,28 +33,36 @@ function listJoin(items: readonly string[]): string {
  */
 export default function ImpostorGame() {
   const { players, setPlayers, ready: playersReady } = usePlayerList();
-  const [state, dispatch] = useReducer(reducer, undefined, () => initialState());
+  const [state, dispatchAction] = useReducer(reducer, undefined, () => initialState());
+  const { start: startMetrics, resume: resumeMetrics } = useMatchMetrics("el-impostor", state.phase === "summary");
   const [storageKey, setStorageKey] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const focusKey = `${state.phase}-${state.verdictStep}-${state.tieBreak?.join(",") ?? ""}-${state.rounds}-${state.phase === "reveal" ? state.revealIndex : ""}`;
   const lastFocusKey = useRef(focusKey);
 
+  const dispatch: Dispatch = action => {
+    if ((action.type === "start" && state.phase === "setup" && !startError(action.players)) ||
+      (action.type === "nextRound" && state.phase === "summary")) startMetrics();
+    dispatchAction(action);
+  };
+
   useEffect(() => {
     const christmas = new URLSearchParams(window.location.search).get("pack") === "navidad";
     // Keep an ongoing regular game available when opening a Christmas link.
     const key = christmas ? `${IMPOSTOR_STATE_KEY}:${CHRISTMAS_CATEGORY_ID}` : IMPOSTOR_STATE_KEY;
     const saved = readStored(key, isImpostorState, "session");
-    if (saved) dispatch({ type: "restore", state: saved });
+    if (saved) dispatchAction({ type: "restore", state: saved });
     if (saved && saved.phase !== "setup") {
+      if (saved.phase !== "summary") resumeMetrics();
       // Reading browser storage after hydration is an external sync, not derived state.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setRestored(true);
     } else if (christmas) {
-      dispatch({ type: "settings", settings: { categories: [CHRISTMAS_CATEGORY_ID] } });
+      dispatchAction({ type: "settings", settings: { categories: [CHRISTMAS_CATEGORY_ID] } });
     }
     setStorageKey(key);
-  }, []);
+  }, [resumeMetrics]);
   useEffect(() => {
     if (!storageKey) return;
     if (state.phase === "setup" && !state.rounds && !Object.keys(state.scores).length) removeStored(storageKey, "session");
@@ -71,7 +80,7 @@ export default function ImpostorGame() {
   }, [focusKey]);
 
   const leaveRound = useCallback(() => {
-    if (window.confirm("¿Volver a los ajustes? Se pierde la ronda en curso; el marcador se conserva.")) dispatch({ type: "edit" });
+    if (window.confirm("¿Volver a los ajustes? Se pierde la ronda en curso; el marcador se conserva.")) dispatchAction({ type: "edit" });
   }, []);
 
   if (!storageKey || !playersReady) return <div className={styles.game}>
