@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
-import { SITE_PAGES } from "../lib/site-routes";
+import { ENGLISH_CATALOG_PATHS, SITE_PAGES } from "../lib/site-routes";
 import { FOREIGN_LOCALES, LOCAL_PAGES, localPath } from "../lib/i18n";
 import { serveExport } from "./serve-export.mjs";
 
@@ -20,7 +20,7 @@ const tags = (html: string, tag: string) => [...html.matchAll(new RegExp(`<${tag
 const attr = (tag: string, key: string) => decode(tag.match(new RegExp(`\\b${key}="([^"]*)"`, "i"))?.[1] || "");
 const meta = (html: string, key: string, value: string) => tags(html, "meta").filter(tag => attr(tag, key) === value);
 const visible = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
-const paths = [...Object.keys(SITE_PAGES).map(path => path === "/" ? "/" : path + "/"), ...FOREIGN_LOCALES.flatMap(lang => LOCAL_PAGES.map(page => localPath(lang, page)))];
+const paths = [...Object.keys(SITE_PAGES).map(path => path === "/" ? "/" : path + "/"), ...FOREIGN_LOCALES.flatMap(lang => LOCAL_PAGES.map(page => localPath(lang, page))), ...ENGLISH_CATALOG_PATHS];
 const local = argument("--base") ? null : await serveExport();
 const base = new URL(argument("--base") || local!.base);
 const cache = new Map<string, Promise<{ status: number; body: string; url: string; headerRobots: string }>>();
