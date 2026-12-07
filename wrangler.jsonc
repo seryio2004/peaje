@@ -15,7 +15,9 @@
     "not_found_handling": "404-page",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/*"
+      "/api/*",
+      "/pinterest.xml",
+      "/pinterest/images/*"
     ]
   },
   "main": "./worker/index.ts",

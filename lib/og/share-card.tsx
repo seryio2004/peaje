@@ -44,7 +44,10 @@ export function shareCardTexts(data: ShareCardData): string[] {
 const C = {
   bg: "#0b2a30", surface: "#113942", surface2: "#184a54", lineStrong: "#2a5c66", ink: "#fcebc8", muted: "#a8c6c1",
   card: "#f6bd2f", cardInk: "#1c1400", cardSoft: "#3a2a04", redDeep: "#b3200f",
+  cardAlt: "#7fd0ee", toneAtrevido: "#ff8db4",
 } as const;
+
+export { C as SHARE_PALETTE };
 
 const fontFiles = [
   { name: "Bricolage Grotesque", file: "bricolage-800.ttf", weight: 800 },
@@ -53,7 +56,7 @@ const fontFiles = [
   { name: "JetBrains Mono", file: "jetbrains-mono-700.ttf", weight: 700 },
 ] as const;
 let fontsPromise: Promise<{ name: string; data: Buffer; weight: 600 | 700 | 800; style: "normal" }[]> | undefined;
-function loadFonts() {
+export function loadShareFonts() {
   fontsPromise ??= Promise.all(fontFiles.map(async font => ({
     name: font.name, weight: font.weight, style: "normal" as const,
     data: await readFile(join(process.cwd(), "lib/og/fonts", font.file)),
@@ -68,12 +71,12 @@ function nameLayout(name: string): { fontSize: number; symbolSize: number } {
   return { fontSize: 80, symbolSize: 104 };
 }
 
-function GameSymbol({ symbol, size }: { symbol: string; size: number }) {
+export function GameSymbol({ symbol, size, color = C.redDeep }: { symbol: string; size: number; color?: string }) {
   const shape = SYMBOL_SHAPES[symbol];
-  if (!shape) return <div style={{ display: "flex", height: size, alignItems: "center", color: C.redDeep, fontFamily: "Bricolage Grotesque", fontSize: size * 1.12, fontWeight: 800, lineHeight: 1 }}>{symbol}</div>;
+  if (!shape) return <div style={{ display: "flex", height: size, alignItems: "center", color, fontFamily: "Bricolage Grotesque", fontSize: size * 1.12, fontWeight: 800, lineHeight: 1 }}>{symbol}</div>;
   const scale = size / Math.max(shape.width, shape.height);
   return <svg width={Math.round(shape.width * scale)} height={Math.round(shape.height * scale)} viewBox={`0 0 ${shape.width} ${shape.height}`}>
-    {shape.paths.map(path => <path key={path} d={path} fill={C.redDeep} />)}
+    {shape.paths.map(path => <path key={path} d={path} fill={color} />)}
   </svg>;
 }
 
@@ -118,5 +121,5 @@ export function ShareCard({ name, symbol, players }: ShareCardData) {
 
 export async function shareCardResponse(data: ShareCardData): Promise<ImageResponse> {
   for (const text of shareCardTexts(data)) assertCovered(text, `«${data.name}»`);
-  return new ImageResponse(<ShareCard {...data} />, { ...SHARE_IMAGE_SIZE, fonts: await loadFonts() });
+  return new ImageResponse(<ShareCard {...data} />, { ...SHARE_IMAGE_SIZE, fonts: await loadShareFonts() });
 }
