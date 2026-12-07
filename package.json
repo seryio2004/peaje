@@ -12,6 +12,7 @@
     "build:staging": "node scripts/run-next.mjs build staging",
     "preview": "wrangler dev",
     "check:site": "tsx scripts/verify-export.ts",
+    "informe": "node scripts/informe-semanal.mjs",
     "metricas": "node scripts/metricas.mjs",
     "seo:report": "node scripts/search-console.mjs",
     "seo:indexnow": "node --import tsx scripts/indexnow.mjs",

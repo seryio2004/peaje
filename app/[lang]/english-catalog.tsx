@@ -40,7 +40,6 @@ export function EnglishCatalog({ path }: { path: keyof typeof catalogCopy }) {
   </main>;
 }
 
-// PROVISIONAL (CR-04): review the English navigation and section labels.
 function Crumbs({ slug, list }: { slug: EnglishGameSlug; list: boolean }) {
   return <nav className="article-breadcrumb" aria-label="Breadcrumb">
     <Link href="/en/">Home</Link> / <Link href={ENGLISH_GAME_INDEX}>Games</Link> /

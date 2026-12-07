@@ -1,16 +1,15 @@
 import type { GameMeta } from "../../games/types";
 
-// PROVISIONAL (CR-04): replace the catalog copy, rules and metadata here.
 export const catalogCopy = {
   "/en/": {
     title: "Party games for one phone",
-    description: "Pick a party game for your group and play on one phone. Compare five games by group size, mood and how much time you have.",
-    intro: "Pick a game, put one phone on the table and play together.",
+    description: "Play five free party games on one shared phone with friends. Compare Would You Rather, Never Have I Ever, Truth or Dare, Imposter, and Most Likely To.",
+    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter five group games by players, mood, and time, or open any game below.",
   },
   "/en/games/": {
     title: "Party games to play with friends",
-    description: "Browse five party games for a shared phone, from Would You Rather to Imposter. Each game has a list of prompts you can read out loud.",
-    intro: "Compare the games below or use the recommender to find one that fits your group.",
+    description: "Browse five free group games for one phone: Would You Rather, Never Have I Ever, Truth or Dare, Imposter, and Most Likely To, each with 120 prompts.",
+    intro: "Compare all five shared-phone games below, use the quick picker to narrow down a match for your group, or jump straight into each prompt list.",
   },
 };
 
@@ -25,38 +24,63 @@ export type EnglishGameCopy = {
 export const gameCopy = {
   "would-you-rather": {
     name: "Would You Rather",
-    summary: "Read two options, vote on the same phone and see where the group splits. Ask someone on each side to explain their pick.",
-    rules: ["Read both options out loud.", "Pass the phone so everyone can tap their choice.", "Reveal the vote and compare your reasons."],
-    listTitle: "Would You Rather questions",
-    listDescription: "Read a pair of options to the group, then vote for the one you would pick. Use these Would You Rather questions for a round with friends.",
+    summary: "Play the Would You Rather game online on one phone with 120 dilemmas. Pass to vote secretly, reveal the percentage split, and hear the minority explain.",
+    rules: [
+      "Draw a question and read both choices aloud without giving away your pick, such as arriving ten minutes early versus ten minutes late.",
+      "Pass the phone around so each player taps one option. Votes stay hidden until everyone has tapped.",
+      "Tap Show votes to see the percentage split and whether the group agreed, tied, or divided down the middle.",
+      "Ask someone on the smaller side to defend their choice in one sentence before drawing the next question. In a tie, the person who read the card goes first.",
+    ],
+    listTitle: "120 Would You Rather questions",
+    listDescription: "Browse 120 original Would You Rather questions for friends and adults: funny trade-offs and tough everyday dilemmas ready to read aloud or vote on one phone.",
   },
   "never-have-i-ever": {
     name: "Never Have I Ever",
-    summary: "Read a statement out loud. Anyone who has done it puts a finger down and can tell the group what happened.",
-    rules: ["Hold up five fingers each.", "Read the card out loud. Put a finger down if you have done it.", "Draw a new card when everyone is ready."],
-    listTitle: "Never Have I Ever questions",
-    listDescription: "Read these Never Have I Ever statements to your friends. Put a finger down for each thing you have done and share the story if you want.",
+    summary: "Play the Never Have I Ever online game free on one phone with 120 prompts for friends. Hold up five fingers, read a card aloud, and drop one if you did it.",
+    rules: [
+      "Everyone holds up five fingers to keep score before drawing the first card.",
+      "Read the statement aloud, like saying 'you too' when a server tells you to enjoy your meal. Anyone who has done it puts one finger down.",
+      "Give anyone who lowered a finger a chance to share the short story behind it, or skip the explanation and keep moving.",
+      "Draw the next card once the table settles. The deck shuffles all 120 statements without repeating until you finish the pile.",
+    ],
+    listTitle: "120 Never Have I Ever questions",
+    listDescription: "Read 120 Never Have I Ever questions for friends and adults. Hold up five fingers, drop one for each statement you have done, and share the story behind it.",
   },
   "truth-or-dare": {
     name: "Truth or Dare",
-    summary: "Take turns choosing a question to answer or a dare to do in the room. You can pass on any card and move on.",
-    rules: ["Go around the group, one person per turn.", "Choose Truth or Dare and read the card.", "Answer, do the dare or pass, then let the next person choose."],
-    listTitle: "Truth or Dare questions and dares",
-    listDescription: "Find truth questions to answer and short dares you can do in the room. Read the cards aloud and let each person pass on any prompt.",
+    summary: "Play the Truth or Dare game online on one phone with 60 truth questions and 60 living-room dares. Pick a card on your turn, answer or act it out, or pass.",
+    rules: [
+      "Go around the room one player at a time. On your turn, choose Truth for a direct question or Dare for a short challenge you can do right where you are.",
+      "Read the card aloud, whether it asks what small thing makes you oddly competitive or dares you to pitch a cushion like a luxury sports car.",
+      "Answer honestly or complete the dare, then tap Finish turn. Anyone can tap Pass on any card with no penalty and hand the phone to the next player.",
+      "Keep the pace quick: both piles draw without repeating until all 60 truths or all 60 dares have been seen.",
+    ],
+    listTitle: "120 Truth or Dare questions and dares",
+    listDescription: "Browse 60 Truth or Dare truth questions and 60 living-room dares for friends and couples. Every prompt works in person with one phone and lets anyone pass.",
   },
   imposter: {
     name: "Imposter",
-    summary: "Pass the phone so everyone can check their role. One person gets no secret word and has to bluff their way through the clues.",
-    rules: ["Pass the phone in seating order. Hide each role before moving on.", "Give one clue each without saying the word.", "Vote as a group, then reveal the imposter and the secret word."],
-    listTitle: "Words for the Imposter game",
-    listDescription: "Pick a secret word for an in-person Imposter round. Tell everyone except the imposter, then give one clue each before voting.",
+    summary: "Play the Imposter game online on one shared phone with 120 secret words. Everyone sees the word except one impostor, who has to bluff through the clues.",
+    rules: [
+      "Pick your group size from 3 to 12 players and tap Deal roles. Pass the phone in seating order so each player checks their screen in private and hides it before handing it on.",
+      "Everyone sees the same secret word, such as Umbrella or Subway, except one player who is told they are the imposter.",
+      "Go around the circle giving one short clue each without naming the word. Good clues prove you know the word without handing it straight to the impostor.",
+      "After one lap (or two if nobody is sure), vote out loud together and tap Reveal the imposter to see who bluffed and what the secret word was.",
+    ],
+    listTitle: "120 Imposter game words",
+    listDescription: "Pick from 120 Imposter game words for an in-person group round. Tell everyone the secret word except the impostor, give one-word clues, and vote out loud.",
   },
   "most-likely-to": {
     name: "Most Likely To",
-    summary: "Read a scenario, start the countdown and point to the person who fits it best. Everyone votes at the same time.",
-    rules: ["Read the question to the group.", "Start the countdown. Point to your pick when it ends.", "Ask the group why they picked that person before drawing again."],
-    listTitle: "Most Likely To questions",
-    listDescription: "Read a Most Likely To question, count down from three and point to your pick together. Use these prompts for a round with friends.",
+    summary: "Play the Most Likely To game online on one phone with 120 prompts for friends. Read a question aloud, run the three-second countdown, and point together.",
+    rules: [
+      "Draw a card and read the prompt aloud, such as who is most likely to bring a spare charger for everyone.",
+      "Tap Start countdown so everyone thinks quietly for three seconds instead of copying the first person who reacts.",
+      "When the timer shows Point now, everyone points at their pick at the same time. Pointing at yourself counts if the prompt fits you best.",
+      "Let the person with the most fingers pointed at them react or ask the group why, then draw the next card.",
+    ],
+    listTitle: "120 Most Likely To questions",
+    listDescription: "Use 120 funny Most Likely To questions for friends. Read a prompt aloud, count down from three, and point together at the person who fits it best.",
   },
 } satisfies Record<string, EnglishGameCopy>;
 

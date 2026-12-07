@@ -1,18 +1,19 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { parseArgs, parseEnv } from "node:util";
+import { pathToFileURL } from "node:url";
 
-const DAY_MS = 86_400_000;
-const formatDay = time => new Date(time).toISOString().slice(0, 10);
+export const DAY_MS = 86_400_000;
+export const formatDay = time => new Date(time).toISOString().slice(0, 10);
 const number = new Intl.NumberFormat("es-ES");
 const percent = new Intl.NumberFormat("es-ES", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
 const devices = { mobile: "Móvil", desktop: "Escritorio" };
 const countries = new Intl.DisplayNames(["es"], { type: "region" });
 
-function dateRange(lastDay, days) {
+export function dateRange(lastDay, days) {
   return { from: formatDay(lastDay - (days - 1) * DAY_MS), to: formatDay(lastDay) };
 }
 
-async function readStats(base, key, range) {
+export async function readStats(base, key, range) {
   const url = new URL("/api/s", base);
   url.search = new URLSearchParams({ desde: range.from, hasta: range.to });
   const result = await fetch(url, {
@@ -35,7 +36,7 @@ async function readStats(base, key, range) {
   return stats;
 }
 
-function totals(stats) {
+export function totals(stats) {
   return {
     views: stats.days.reduce((total, row) => total + row.views, 0),
     visitors: stats.days.reduce((total, row) => total + row.visitors, 0),
@@ -100,6 +101,20 @@ function printReport(current, previous) {
   }
 }
 
+export async function readLocalEnv() {
+  const env = await readFile(new URL("../.env.local", import.meta.url), "utf8").catch(error => {
+    if (error.code === "ENOENT") throw new Error("Falta .env.local");
+    throw error;
+  });
+  return parseEnv(env);
+}
+
+export function statsKey(env) {
+  const key = env.PEAJE_STATS_KEY ?? "";
+  if (!/^[a-f0-9]{64}$/.test(key)) throw new Error("Falta una PEAJE_STATS_KEY válida en .env.local");
+  return key;
+}
+
 async function main() {
   const { values } = parseArgs({ options: {
     dias: { type: "string", default: "7" },
@@ -119,12 +134,7 @@ async function main() {
     base.username || base.password || base.pathname !== "/" || base.search || base.hash) {
     throw new Error("--base debe ser un origen HTTPS o HTTP local");
   }
-  const env = await readFile(new URL("../.env.local", import.meta.url), "utf8").catch(error => {
-    if (error.code === "ENOENT") throw new Error("Falta .env.local");
-    throw error;
-  });
-  const key = parseEnv(env).PEAJE_STATS_KEY ?? "";
-  if (!/^[a-f0-9]{64}$/.test(key)) throw new Error("Falta una PEAJE_STATS_KEY válida en .env.local");
+  const key = statsKey(await readLocalEnv());
 
   const today = Date.parse(formatDay(Date.now()));
   const [current, previous] = await Promise.all([
@@ -141,7 +151,9 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  console.error("Métricas · " + error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(error => {
+    console.error("Métricas · " + error.message);
+    process.exitCode = 1;
+  });
+}

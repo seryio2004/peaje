@@ -82,6 +82,10 @@ export function analyzeSearchConsole({ chart, queries, pages, devices, refreshed
   };
 }
 
+export function readSearchConsoleCsv(directory, name) {
+  return parseCsv(readFileSync(resolve(directory, name + ".csv"), "utf8"));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const dateIndex = args.indexOf("--as-of");
@@ -91,7 +95,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const exports = readdirSync(".", { withFileTypes: true }).filter(entry => entry.isDirectory() && entry.name.includes("Performance-on-Search"));
   const directory = args[0] || (exports.length === 1 ? exports[0].name : null);
   if (!directory) throw new Error("Indica la carpeta de exportación de Search Console");
-  const read = name => parseCsv(readFileSync(resolve(directory, name + ".csv"), "utf8"));
+  const read = name => readSearchConsoleCsv(directory, name);
   const pages = read("Páginas");
   const refreshed = {};
   for (const row of pages) {

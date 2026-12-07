@@ -552,3 +552,10 @@ npx eslint "lib/games/<slug>" "app/(es)/juegos/<slug>"
 - Consulta local con `npm run metricas -- --dias 7`. El informe compara con los siete días anteriores y marca el día actual como incompleto. Opción `--json` para guardar una copia local excluida de Git. Se retiró el beacon de Cloudflare Web Analytics y se actualizaron Cookies y Privacidad.
 - Verificado con 257 pruebas, ESLint, TypeScript, revisión de textos y Chromium a 390 y 1280 px. Wrangler local confirmó la recogida, la consulta protegida, las 18 redirecciones y la página 404. Se usó el export disponible.
 - Tras publicar, comprobar el informe con una visita de prueba y una partida de El Peaje, además de la CSP del export nuevo y el estado del dominio.
+
+### [DIF-02 · gpt-pinterest] 2026-12-07 · implementación con plantilla provisional
+
+- El Worker sirve `/pinterest.xml` con 46 pines de juegos, listas y situaciones en español. Incorpora dos por día UTC desde `PINTEREST_START_DATE`, con Navidad y Nochevieja primero si aún están a tiempo. Los pines publicados mantienen su fecha e identificador.
+- El catálogo vive en `lib/pins.ts`, la plantilla en `lib/og/pinterest-card.tsx` y la guía de conexión en `docs/pinterest.md`.
+- Verificación local con 270 pruebas, ESLint, TypeScript y revisión de redacción. Wrangler sirvió XML y PNG y confirmó una visita de prueba, una redirección y la 404. Se renderizaron los 46 PNG y se adjuntaron capturas a Kanvas.
+- Pendientes el diseño de Opus, el despliegue, la cuenta de empresa, la verificación DNS y la conexión del feed al tablero público.

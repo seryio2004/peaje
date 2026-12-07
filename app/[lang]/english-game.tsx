@@ -8,7 +8,6 @@ import type { EnglishGameSlug } from "@/lib/translations/catalog-en/content";
 import { CountdownDisplay, useCountdown } from "../games-shared/countdown";
 import PassDevice from "../games-shared/pass-device";
 
-// PROVISIONAL (CR-04): English in-game copy for the sample modes.
 function useSampleDeck<T>(items: readonly T[]) {
   const [state, setState] = useState<{ item: T; pile: DrawPile<T> }>();
   return {
@@ -104,15 +103,15 @@ function Imposter() {
   if (turn <= players) return <PassDevice key={turn} to={`Player ${turn}`} onDone={() => setTurn(turn + 1)}
     passLabel="Pass the phone to" privateLabel="For" hint="Keep the screen to yourself."
     revealLabel="Show my role" doneLabel={turn === players ? "Hide role" : "Hide role and pass"}>
-    <p>{turn === imposter + 1 ? "You are the imposter." : "Your word is"}</p>
+    <p>{turn === imposter + 1 ? "You are the imposter." : "Your secret word is"}</p>
     {turn !== imposter + 1 && <strong>{deck.item}</strong>}
   </PassDevice>;
   return <div className="gs-screen">
     {revealed
-      ? <><p className="gs-cardface gs-big" role="status">Player {imposter + 1} was the imposter. The word was {deck.item}.</p>
+      ? <><p className="gs-cardface gs-big" role="status">Player {imposter + 1} was the imposter. The secret word was {deck.item}.</p>
         <div className="gs-answers"><button className="primary-button" onClick={start}>Deal again</button>
           <button className="secondary-button" onClick={() => setTurn(0)}>Change group size</button></div></>
-      : <><p>Give one clue each, then vote out loud.</p><button className="primary-button" onClick={() => setRevealed(true)}>Reveal the imposter</button></>}
+      : <><p>Give one clue each in turn, then vote out loud.</p><button className="primary-button" onClick={() => setRevealed(true)}>Reveal the imposter</button></>}
   </div>;
 }
 
