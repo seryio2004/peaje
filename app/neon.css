@@ -542,7 +542,7 @@ fieldset { min-width: 0; }
 }
 
 /* Body rhythm: consecutive paragraphs breathe (the reset leaves them at 0) */
-.content-page :is(.content-section, .content-prose, .content-prose article, .responsible-section, .choice-guide, .qr-share-copy, .editorial-grid > div) > p + p { margin-top: 0.9em; }
+.content-page :is(.content-section, .home-section, .home-prose article, .content-prose, .content-prose article, .responsible-section, .choice-guide, .qr-share-copy, .editorial-grid > div) > p + p { margin-top: 0.9em; }
 .content-page .content-section > h2 + p { margin-top: 14px; }
 .content-page .editorial-grid .content-heading { margin-bottom: 8px; }
 

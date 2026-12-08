@@ -9,49 +9,49 @@ const DECISIONES: [escenario: string, mejorOpcion: string, porQue: string, href:
     "2 personas · tranquilo · 10 min",
     "¿Qué prefieres?, Mayor o menor, El Peaje",
     "Turnos alternos sin necesitar corro",
-    "/?j=2&tono=tranquilo&tiempo=rapido",
+    "/recomendador-de-juegos/?j=2&tono=tranquilo&tiempo=rapido",
   ],
   [
     "2 personas · cita o pareja",
     "¿Qué prefieres?, En la onda, Verdad o reto",
     "Debate y complicidad en dos",
-    "/?j=2&tono=atrevido",
+    "/recomendador-de-juegos/?j=2&tono=atrevido",
   ],
   [
     "4–5 personas · risas · 20 min",
     "El impostor, 3 en 5, El Peaje",
     "Rondas ágiles donde todos hablan",
-    "/?j=4&tono=risas&tiempo=normal",
+    "/recomendador-de-juegos/?j=4&tono=risas&tiempo=normal",
   ],
   [
     "6 personas · no se conocen todos",
     "El impostor, ¿Qué prefieres?, La bomba",
     "Cero preguntas personales",
-    "/?j=6&tono=risas&conocen=no",
+    "/recomendador-de-juegos/?j=6&tono=risas&conocen=no",
   ],
   [
     "6 personas · amigos de confianza",
     "¿Quién es más probable?, Paranoia, Yo nunca",
     "Saca partido a conocerse bien",
-    "/?j=6&tono=risas&conocen=si",
+    "/recomendador-de-juegos/?j=6&tono=risas&conocen=si",
   ],
   [
     "6–8 personas · confianza y atrevido",
     "Paranoia, Verdad o reto, Yo nunca",
     "Sube el tono con pase libre",
-    "/?j=6&tono=atrevido&conocen=si",
+    "/recomendador-de-juegos/?j=6&tono=atrevido&conocen=si",
   ],
   [
     "8–10 personas · menos de 10 min",
     "La bomba, 3 en 5, ¿Qué prefieres?",
     "Se corta al instante sin quedar a medias",
-    "/?j=8&tono=risas&tiempo=rapido",
+    "/recomendador-de-juegos/?j=8&tono=risas&tiempo=rapido",
   ],
   [
     "10–12+ personas · grupo grande",
     "Palabras prohibidas, La bomba, En la frente",
     "Por equipos o todos a la vez",
-    "/?j=12&tono=risas&tiempo=normal",
+    "/recomendador-de-juegos/?j=12&tono=risas&tiempo=normal",
   ],
 ];
 
@@ -62,7 +62,7 @@ const FAQS = [
       "El número de personas y si el grupo se conoce entre sí. Un juego para pocos se hace eterno con diez personas, y uno de preguntas de confianza se enfría si la mitad del salón se acaba de presentar.",
   },
   {
-    question: "¿Cómo funciona el recomendador de la portada de El Peaje?",
+    question: "¿Cómo funciona el recomendador de juegos de El Peaje?",
     answer:
       "Marcas cuántos sois (de 1 a 12+), el ambiente (tranquilo, risas o atrevido), el tiempo disponible y si os conocéis. Con esos cuatro filtros ordena el catálogo, propone las tres mejores opciones y explica por qué encaja cada una.",
   },
@@ -103,7 +103,7 @@ export default function ElegirJuegoGrupoPage() {
             siempre se queda frío con conocidos nuevos o se alarga demasiado cuando quedan diez minutos antes de
             salir. Con cuatro datos (cuántos sois, si os conocéis, qué ambiente buscáis y cuánto tiempo tenéis) eliges en un momento.
           </p>
-          <Link prefetch={false} className="primary-button" href="/?j=6&tono=risas">
+          <Link prefetch={false} className="primary-button" href="/recomendador-de-juegos/?j=6&tono=risas">
             Abrir el recomendador
           </Link>
         </PageHero>
@@ -126,8 +126,8 @@ export default function ElegirJuegoGrupoPage() {
             </div>
             <div className="content-prose">
               <p>
-                Busca la fila más parecida a vuestro salón ahora mismo. Cada enlace abre el recomendador de la
-                portada con esos filtros ya marcados para ver las tres mejores opciones y empezar desde un solo
+                Busca la fila más parecida a vuestro salón ahora mismo. Cada enlace abre el{" "}
+                <Link prefetch={false} href="/recomendador-de-juegos">recomendador de juegos</Link> con esos filtros ya marcados para ver las tres mejores opciones y empezar desde un solo
                 móvil.
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function ElegirJuegoGrupoPage() {
                 <Link prefetch={false} href="/juegos/verdad-o-reto">Verdad o reto</Link>. Mira{" "}
                 <Link prefetch={false} href="/juegos-para-2-personas">juegos para dos personas</Link> o abre el
                 recomendador para{" "}
-                <Link prefetch={false} href="/?j=2&tono=tranquilo">2 jugadores en tono tranquilo</Link>.
+                <Link prefetch={false} href="/recomendador-de-juegos/?j=2&tono=tranquilo">2 jugadores en tono tranquilo</Link>.
               </p>
 
               <h3>3 a 5 personas: mesa pequeña con turnos rápidos</h3>
@@ -192,7 +192,7 @@ export default function ElegirJuegoGrupoPage() {
                 <Link prefetch={false} href="/juegos/tres-en-cinco">3 en 5</Link>,{" "}
                 <Link prefetch={false} href="/juegos/el-peaje">El Peaje</Link> (modo La patata) y{" "}
                 <Link prefetch={false} href="/juegos/yo-nunca">Yo nunca</Link>. Ver selección para{" "}
-                <Link prefetch={false} href="/?j=4&tono=risas">4 personas en ambiente de risas</Link>.
+                <Link prefetch={false} href="/recomendador-de-juegos/?j=4&tono=risas">4 personas en ambiente de risas</Link>.
               </p>
 
               <h3>6 a 8 personas: el tamaño donde encaja casi todo</h3>
@@ -202,7 +202,7 @@ export default function ElegirJuegoGrupoPage() {
                 <Link prefetch={false} href="/juegos/quien-es-mas-probable">¿Quién es más probable?</Link>,{" "}
                 <Link prefetch={false} href="/juegos/paranoia">Paranoia</Link> y{" "}
                 <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link>. Prueba{" "}
-                <Link prefetch={false} href="/?j=6&tono=risas&tiempo=normal">6 personas para un rato medio</Link>.
+                <Link prefetch={false} href="/recomendador-de-juegos/?j=6&tono=risas&tiempo=normal">6 personas para un rato medio</Link>.
               </p>
 
               <h3>9 a 12 o más personas: equipos o respuesta simultánea</h3>
@@ -215,7 +215,7 @@ export default function ElegirJuegoGrupoPage() {
                 <Link prefetch={false} href="/juegos/yo-nunca">Yo nunca</Link> o{" "}
                 <Link prefetch={false} href="/juegos/quien-es-mas-probable">¿Quién es más probable?</Link>. Revisa{" "}
                 <Link prefetch={false} href="/juegos-para-grupos-grandes">juegos para grupos grandes</Link> o{" "}
-                <Link prefetch={false} href="/?j=12&tono=risas">12+ jugadores en el recomendador</Link>.
+                <Link prefetch={false} href="/recomendador-de-juegos/?j=12&tono=risas">12+ jugadores en el recomendador</Link>.
               </p>
             </div>
           </section>
@@ -242,7 +242,7 @@ export default function ElegirJuegoGrupoPage() {
                 equipos. Consulta{" "}
                 <Link prefetch={false} href="/juegos-para-romper-el-hielo">juegos para romper el hielo</Link>,{" "}
                 <Link prefetch={false} href="/juegos-para-cena-de-empresa">cena de empresa</Link> o{" "}
-                <Link prefetch={false} href="/?j=6&conocen=no">el recomendador sin necesidad de conocerse</Link>.
+                <Link prefetch={false} href="/recomendador-de-juegos/?j=6&conocen=no">el recomendador sin necesidad de conocerse</Link>.
               </p>
               <h3>Cuando ya hay confianza real</h3>
               <p>
@@ -252,7 +252,7 @@ export default function ElegirJuegoGrupoPage() {
                 <Link prefetch={false} href="/juegos/en-la-onda">En la onda</Link>,{" "}
                 <Link prefetch={false} href="/juegos/verdad-o-reto">Verdad o reto</Link> y{" "}
                 <Link prefetch={false} href="/juegos/yo-nunca">Yo nunca</Link>. Mira{" "}
-                <Link prefetch={false} href="/?j=6&conocen=si&tono=risas">la selección para amigos de confianza</Link>{" "}
+                <Link prefetch={false} href="/recomendador-de-juegos/?j=6&conocen=si&tono=risas">la selección para amigos de confianza</Link>{" "}
                 y <Link prefetch={false} href="/juegos-de-preguntas-para-amigos">juegos de preguntas para amigos</Link>.
               </p>
             </div>
@@ -271,7 +271,7 @@ export default function ElegirJuegoGrupoPage() {
                   <Link prefetch={false} href="/juegos/en-la-onda">En la onda</Link>,{" "}
                   <Link prefetch={false} href="/juegos/el-peaje">El Peaje</Link> o{" "}
                   <Link prefetch={false} href="/juegos/yo-nunca">Yo nunca</Link> suave. Ver{" "}
-                  <Link prefetch={false} href="/?j=6&tono=tranquilo">opciones tranquilas</Link>.
+                  <Link prefetch={false} href="/recomendador-de-juegos/?j=6&tono=tranquilo">opciones tranquilas</Link>.
                 </li>
                 <li>
                   Risas (ritmo alto y piques sanos):{" "}
@@ -281,7 +281,7 @@ export default function ElegirJuegoGrupoPage() {
                   <Link prefetch={false} href="/juegos/en-la-frente">En la frente</Link>,{" "}
                   <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> y{" "}
                   <Link prefetch={false} href="/juegos/dimelo-sin-decirmelo">Dímelo sin decírmelo</Link>. Ver{" "}
-                  <Link prefetch={false} href="/?j=6&tono=risas">ambiente de risas</Link>.
+                  <Link prefetch={false} href="/recomendador-de-juegos/?j=6&tono=risas">ambiente de risas</Link>.
                 </li>
                 <li>
                   Atrevido (ligoteo y vergüenza ligera, acordado entre todos):{" "}
@@ -290,7 +290,7 @@ export default function ElegirJuegoGrupoPage() {
                   <Link prefetch={false} href="/juegos/yo-nunca">Yo nunca</Link> y{" "}
                   <Link prefetch={false} href="/juegos/quien-es-mas-probable">¿Quién es más probable?</Link>,
                   siempre con pase libre. Ver{" "}
-                  <Link prefetch={false} href="/?j=6&tono=atrevido&conocen=si">tono atrevido</Link>.
+                  <Link prefetch={false} href="/recomendador-de-juegos/?j=6&tono=atrevido&conocen=si">tono atrevido</Link>.
                 </li>
               </ul>
             </div>
@@ -314,7 +314,7 @@ export default function ElegirJuegoGrupoPage() {
                   <Link prefetch={false} href="/juegos/mayor-o-menor">Mayor o menor exprés</Link> o{" "}
                   <Link prefetch={false} href="/juegos/que-prefieres">¿Qué prefieres?</Link>. Ver{" "}
                   <Link prefetch={false} href="/juegos-rapidos-para-previas">juegos rápidos</Link> o{" "}
-                  <Link prefetch={false} href="/?j=6&tiempo=rapido">filtro rápido</Link>.
+                  <Link prefetch={false} href="/recomendador-de-juegos/?j=6&tiempo=rapido">filtro rápido</Link>.
                 </li>
                 <li>
                   De 15 a 30 minutos: el bloque central para varias rondas con marcador en{" "}
@@ -323,14 +323,14 @@ export default function ElegirJuegoGrupoPage() {
                   <Link prefetch={false} href="/juegos/quien-es-mas-probable">¿Quién es más probable?</Link>,{" "}
                   <Link prefetch={false} href="/juegos/en-la-onda">En la onda</Link> o{" "}
                   <Link prefetch={false} href="/juegos/paranoia">Paranoia</Link>. Ver{" "}
-                  <Link prefetch={false} href="/?j=6&tiempo=normal">duración media</Link>.
+                  <Link prefetch={false} href="/recomendador-de-juegos/?j=6&tiempo=normal">duración media</Link>.
                 </li>
                 <li>
                   Más de 30 minutos: equipos a varias rondas en{" "}
                   <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> o{" "}
                   <Link prefetch={false} href="/juegos/dimelo-sin-decirmelo">Dímelo sin decírmelo</Link>, o una
                   sesión completa de <Link prefetch={false} href="/juegos/verdad-o-reto">Verdad o reto</Link>. Ver{" "}
-                  <Link prefetch={false} href="/?j=6&tiempo=largo">partidas largas</Link>.
+                  <Link prefetch={false} href="/recomendador-de-juegos/?j=6&tiempo=largo">partidas largas</Link>.
                 </li>
               </ol>
             </div>
@@ -410,7 +410,7 @@ export default function ElegirJuegoGrupoPage() {
           <Link prefetch={false} href="/juegos-sin-material">Juegos sin material</Link>
           <Link prefetch={false} href="/castigos-para-previas">Castigos y retos para previas</Link>
           <Link prefetch={false} href="/juegos">Todos los juegos</Link>
-          <Link prefetch={false} href="/">Probar el recomendador</Link>
+          <Link prefetch={false} href="/recomendador-de-juegos">Recomendador de juegos</Link>
         </nav>
       </div>
     </main>

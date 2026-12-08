@@ -1,5 +1,6 @@
 import { ENGLISH_CATALOG_PAGES } from "./english-catalog-routes";
 import { GAMES, giftDraw, contentPagePath, gamePath } from "./games";
+import { RECOMMENDER_PAGE } from "./recommender-page";
 import { SITUATIONS, situationPath, type SituationPath } from "./situations";
 
 /**
@@ -15,6 +16,7 @@ export type GamePath = `/juegos/${string}`;
 const STATIC_PAGES = {
   "/": { title: "Juegos para previas con un solo móvil", description: "Elige juegos para previas con amigos gratis, sin registro y con un solo móvil: recomendador según cuántos sois y el tono para El impostor, Yo nunca y más.", label: "Inicio" },
   "/juegos": { title: "Juegos para quedadas con amigos", description: "Catálogo de juegos para quedadas con amigos en casa: gratis, sin registro y con un solo móvil. Filtra por número de jugadores, ambiente y duración.", label: "Juegos" },
+  "/recomendador-de-juegos": { title: RECOMMENDER_PAGE.title, description: RECOMMENDER_PAGE.description, label: "Recomendador de juegos" },
   "/compartir": { title: "Compartir El Peaje por QR o enlace", description: "Comparte El Peaje por QR o enlace con tus amigos en segundos: abre el sitio gratis y sin registro en otro móvil para empezar una partida independiente.", label: "Compartir" },
   "/jugar": { title: "Jugar a El Peaje online gratis", description: "Empieza una partida gratis de El Peaje en el navegador. Elige modo y dificultad y juega con 52 cartas, solo, en pareja o en grupo, sin registro.", label: "Jugar a El Peaje", parent: "/juegos/el-peaje" },
   "/como-jugar": { title: "Cómo jugar a El Peaje: reglas de cartas", description: "Cómo jugar a El Peaje: reglas de cartas paso a paso, predicciones de mayor o menor, cómo funcionan los peajes y cuándo termina la partida con un solo móvil.", label: "Reglas de El Peaje", parent: "/juegos/el-peaje" },
@@ -64,5 +66,5 @@ export const FOOTER_GROUPS: { title: string; paths: SitePath[] }[] = [
   { title: "Juegos", paths: GAMES.map(game => gamePath(game.slug)) },
   { title: "Según el plan", paths: SITUATIONS.map(situation => situationPath(situation.slug)) },
   { title: "Guías de El Peaje", paths: ["/jugar", "/como-jugar", "/modos-de-juego", "/probabilidades", "/estrategia", "/preguntas-frecuentes", "/previa"] },
-  { title: "El sitio", paths: ["/castigos-para-previas", "/como-organizar-una-previa-en-casa", "/juegos-sin-material", "/como-elegir-juegos-para-un-grupo", "/preguntas-para-conocer-a-tus-amigos", "/compartir", "/sobre-el-juego", "/contacto", "/privacidad", "/cookies", "/aviso-legal"] },
+  { title: "El sitio", paths: ["/recomendador-de-juegos", "/castigos-para-previas", "/como-organizar-una-previa-en-casa", "/juegos-sin-material", "/como-elegir-juegos-para-un-grupo", "/preguntas-para-conocer-a-tus-amigos", "/compartir", "/sobre-el-juego", "/contacto", "/privacidad", "/cookies", "/aviso-legal"] },
 ];

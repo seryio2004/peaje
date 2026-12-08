@@ -55,7 +55,7 @@ export default function Home() {
             </article>
             <article>
               <h3>Según el tiempo</h3>
-              <p>Si salís en diez minutos, elegid algo rápido: una ronda de La bomba o de Mayor o menor. Si la previa va para largo, un juego por equipos con marcador mantiene a todo el mundo dentro. Empezad por uno corto y alargad si el grupo se anima.</p>
+              <p>Si salís en diez minutos, elegid algo rápido: una ronda de La bomba o de Mayor o menor. Si la previa va para largo, un juego por equipos con marcador mantiene a todo el mundo dentro. Empezad por uno corto y alargad si el grupo se anima. En la página del <Link prefetch={false} href="/recomendador-de-juegos">recomendador de juegos</Link> hay seis grupos de ejemplo con lo que sale en cada uno.</p>
             </article>
             <article>
               <h3>Si no os conocéis todos</h3>
