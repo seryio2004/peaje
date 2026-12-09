@@ -1505,10 +1505,6 @@ h2 {
     font-size: 0.875rem;
   }
 
-  .site-header nav a:first-child {
-    display: none;
-  }
-
   .post-game-guide {
     width: min(100% - 22px, 1120px);
   }

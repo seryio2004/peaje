@@ -61,7 +61,7 @@ export function isSitePath(path: string): path is SitePath {
   return path in SITE_PAGES;
 }
 
-export const HEADER_PATHS: SitePath[] = ["/", "/juegos", "/juegos/el-peaje", "/jugar", "/castigos-para-previas"];
+export const HEADER_PATHS: SitePath[] = ["/juegos", "/castigos-para-previas", "/juegos/el-peaje", "/recomendador-de-juegos"];
 export const FOOTER_GROUPS: { title: string; paths: SitePath[] }[] = [
   { title: "Juegos", paths: GAMES.map(game => gamePath(game.slug)) },
   { title: "Según el plan", paths: SITUATIONS.map(situation => situationPath(situation.slug)) },

@@ -6,7 +6,7 @@
 }
 .site-header nav a { padding-block: 10px; }
 /* UI-05: outlined, not red: each page keeps its own red action */
-.site-header nav a:is([href="/jugar"], [href="/jugar/"]) { padding: 9px 15px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--surface); color: var(--ink); }
+.site-header .site-nav-wide a:is([href="/recomendador-de-juegos"], [href="/recomendador-de-juegos/"]) { padding: 9px 15px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--surface); color: var(--ink); }
 .site-footer { margin-top: 64px; }
 .site-footer strong { font-style: normal; }
 :is(.content-page, .play-page) a:focus-visible, .site-header a:focus-visible, .site-footer a:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 5px; }

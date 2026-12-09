@@ -1,8 +1,12 @@
 import Link from "next/link";
-import { HEADER_PATHS, SITE_PAGES } from "@/lib/site-routes";
+import { HEADER_PATHS, SITE_PAGES, type SitePath } from "@/lib/site-routes";
+
+const HEADER_LABELS: Partial<Record<SitePath, string>> = {
+  "/recomendador-de-juegos": "Recomendador",
+};
 
 const links = (className?: string) => HEADER_PATHS.map(path => (
-  <Link prefetch={false} href={path} key={path} className={className}>{SITE_PAGES[path].label}</Link>
+  <Link prefetch={false} href={path} key={path} className={className}>{HEADER_LABELS[path] ?? SITE_PAGES[path].label}</Link>
 ));
 
 /**
