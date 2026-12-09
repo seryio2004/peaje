@@ -95,7 +95,6 @@ export default function ElegirJuegoGrupoPage() {
       <div className="content-shell">
         <PageHero
           path="/como-elegir-juegos-para-un-grupo"
-          kicker="Criterios prácticos · Tabla de decisión"
           title="Cómo elegir un juego según el grupo y el tiempo"
         >
           <p>
@@ -121,7 +120,6 @@ export default function ElegirJuegoGrupoPage() {
         <article className="editorial-article">
           <section className="content-section" id="tabla-decision" aria-labelledby="tabla-title">
             <div className="content-heading">
-              <p className="content-kicker">Decide en quince segundos</p>
               <h2 id="tabla-title">Tabla de decisión según el grupo y el plan</h2>
             </div>
             <div className="content-prose">
@@ -163,7 +161,6 @@ export default function ElegirJuegoGrupoPage() {
 
           <section className="content-section" id="tamano" aria-labelledby="tamano-title">
             <div className="content-heading">
-              <p className="content-kicker">Primer filtro</p>
               <h2 id="tamano-title">Elegir según el número de jugadores</h2>
             </div>
             <div className="content-prose">
@@ -222,7 +219,6 @@ export default function ElegirJuegoGrupoPage() {
 
           <section className="content-section" id="confianza" aria-labelledby="confianza-title">
             <div className="content-heading">
-              <p className="content-kicker">Segundo filtro</p>
               <h2 id="confianza-title">¿Os conocéis todos o hay gente nueva?</h2>
             </div>
             <div className="content-prose">
@@ -260,7 +256,6 @@ export default function ElegirJuegoGrupoPage() {
 
           <section className="content-section" id="energia" aria-labelledby="energia-title">
             <div className="content-heading">
-              <p className="content-kicker">Tercer filtro</p>
               <h2 id="energia-title">Leer la energía del salón y el tono adecuado</h2>
             </div>
             <div className="content-prose">
@@ -298,7 +293,6 @@ export default function ElegirJuegoGrupoPage() {
 
           <section className="content-section" id="tiempo" aria-labelledby="tiempo-title">
             <div className="content-heading">
-              <p className="content-kicker">Cuarto filtro</p>
               <h2 id="tiempo-title">Ajustar el juego al tiempo real disponible</h2>
             </div>
             <div className="content-prose">
@@ -338,7 +332,6 @@ export default function ElegirJuegoGrupoPage() {
 
           <section className="content-section editorial-grid" id="ejemplos" aria-labelledby="ejemplos-title">
             <div className="content-heading">
-              <p className="content-kicker">Casos reales</p>
               <h2 id="ejemplos-title">Cuatro grupos y qué combinación elegir</h2>
             </div>
             <div className="content-prose">
@@ -379,7 +372,6 @@ export default function ElegirJuegoGrupoPage() {
           </section>
 
           <section className="responsible-section" aria-labelledby="cambiar-title">
-            <p className="content-kicker">Cambio de ritmo</p>
             <h2 id="cambiar-title">Cuándo cambiar de juego antes de que decaiga</h2>
             <p>
               Si la gente tarda en coger el móvil, nacen charlas paralelas o preguntan cuántas rondas quedan, cierra
@@ -392,7 +384,6 @@ export default function ElegirJuegoGrupoPage() {
 
         <section className="content-section faq-section" aria-labelledby="faq-title">
           <div className="content-heading">
-            <p className="content-kicker">Dudas frecuentes</p>
             <h2 id="faq-title">Preguntas frecuentes sobre elegir juego</h2>
           </div>
           <div className="faq-list">

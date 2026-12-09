@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "Conversaciones a dos: preguntas para parejas",
     description: "Juega gratis a Conversaciones a dos online con un solo móvil: 150 preguntas abiertas en tres niveles para conocerse en pareja o entre amigos, sin registro.",
     h1: "Conversaciones a dos, juego de preguntas para parejas",
-    kicker: "De 2 a 6 jugadores · Gratis · Un solo móvil",
   },
   contentPages: [{
     slug: "preguntas",

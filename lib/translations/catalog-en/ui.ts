@@ -10,7 +10,6 @@ export const englishRecommendation = {
   players: "Players", fewer: "One fewer player", more: "One more player", mood: "Mood", time: "Time",
   know: "Do you know each other?", any: "Any", yes: "Yes", no: "Not well",
   alternatives: "No game matches every filter. Here are the closest picks for your group.",
-  rank: (number: number, exact: boolean) => `Pick ${number}${exact ? "" : " · Close match"}`,
   play: "Play",
 };
 export const englishMismatch: Record<Mismatch, string> = {

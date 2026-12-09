@@ -19,7 +19,7 @@ const PACK_TIPS: { title: string; text: string }[] = [
 export default function EnLaFrenteWordsPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/en-la-frente/palabras" kicker={`${TOTAL} palabras · ${PACKS.length} packs · Papelitos o móvil`} title="Palabras para jugar a adivinar en la frente">
+      <PageHero path="/juegos/en-la-frente/palabras" title="Palabras para jugar a adivinar en la frente">
         <p>Lista de {TOTAL} palabras para adivinar en la frente repartidas en {PACKS.length} packs de {PACKS[0].palabras.length}: temas clásicos (comida, animales, deportes) y actuales (lenguaje de TikTok, grupo de WhatsApp, piso compartido o primera cita). Valen para jugar con papelitos en la frente o gratis con un solo móvil.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/en-la-frente">Jugar con el móvil en la frente</Link>
       </PageHero>

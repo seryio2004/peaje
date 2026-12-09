@@ -6,11 +6,11 @@
 
 /* Secret (inside the cream pass-the-phone card) and the revealed question */
 .secret { display: grid; gap: 12px; }
-p.question { margin: 0; color: inherit; font: 800 clamp(1.4rem, 6vw, 1.9rem)/1.2 var(--font-display); letter-spacing: -.015em; overflow-wrap: anywhere; text-wrap: balance; }
+p.question { margin: 0; color: inherit; font: 800 clamp(1.4rem, 6vw, 1.9rem)/1.2 var(--font-display); overflow-wrap: anywhere; text-wrap: balance; }
 .secret p.question { color: var(--card-ink); }
 
 .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.nameButton { width: 100%; min-height: 52px; padding: 8px 14px; border: 1px solid rgba(243, 238, 226, .2); border-radius: 14px; background: var(--surface); color: var(--ink); cursor: pointer; font: 600 1rem var(--font-body); overflow-wrap: anywhere; }
+.nameButton { width: 100%; min-height: 52px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: var(--r-control); background: var(--surface); color: var(--ink); cursor: pointer; font: 600 1rem var(--font-body); overflow-wrap: anywhere; }
 .nameButton[aria-pressed="true"] { border-color: var(--card); background: var(--card); color: var(--card-ink); font-weight: 700; }
 .nameButton:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
 
@@ -36,12 +36,12 @@ p.question { margin: 0; color: inherit; font: 800 clamp(1.4rem, 6vw, 1.9rem)/1.2
 .result { display: grid; gap: 10px; text-align: center; }
 .result p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
 .result p.verdict { color: var(--ink); font: 800 1.25rem/1.25 var(--font-display); }
-.revealed { display: grid; gap: 8px; padding: 18px; border-radius: 20px; background: var(--card); color: var(--card-ink); text-align: left; }
+.revealed { display: grid; gap: 8px; padding: 18px; border-radius: var(--r-card); background: var(--card); color: var(--card-ink); text-align: left; }
 .revealed p:global(.gs-label) { color: var(--card-muted); }
 .revealed p.question { color: var(--card-ink); }
 
 /* Summary */
-.summary { padding: 4px 16px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface-2); color: var(--ink-soft); }
+.summary { padding: 4px 16px; background: var(--surface-2); color: var(--ink-soft); }
 .summary summary { display: flex; align-items: center; min-height: 48px; color: var(--ink); cursor: pointer; font: 600 .95rem var(--font-body); }
 .summary summary:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 3px; }
 .summary p { margin: 4px 0 8px; color: var(--muted); font-size: .88rem; }
@@ -49,7 +49,7 @@ p.question { margin: 0; color: inherit; font: 800 clamp(1.4rem, 6vw, 1.9rem)/1.2
 .summary li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
 .log { display: grid; gap: 6px; margin: 0; padding-left: 1.8rem; }
 .log li { padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); line-height: 1.45; }
-.log li::marker { color: var(--tone-risas); font: 700 .8rem var(--font-mono); }
+.log li::marker { color: var(--tone-risas); font: 700 0.875rem var(--font-body); }
 
 @media (prefers-reduced-motion: reduce) {
   .coin[data-spinning="true"][data-result] { animation: none; }

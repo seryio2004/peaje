@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "Palabras prohibidas online por equipos",
     description: "Juega gratis al juego de palabras prohibidas online por equipos con un solo móvil: 150 tarjetas, cuenta atrás, pases limitados y marcador sin registro.",
     h1: "Juega a Palabras prohibidas por equipos",
-    kicker: "De 4 a 12+ jugadores · Gratis · Por equipos",
   },
   contentPages: [{
     slug: "tarjetas",

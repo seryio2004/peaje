@@ -44,7 +44,9 @@ export type GameMeta = {
   /** True when the game works much better if the group already knows each other. */
   needsAcquaintance: boolean;
   status: GameStatus;
-  /** Decorative glyph for cards (a suit, a symbol). Hidden from screen readers. */
+  /** Name of the drawing in /images/juegos/ when it is not the slug (the English catalogue). */
+  art?: string;
+  /** Decorative glyph (end-of-game list, share images). Hidden from screen readers. */
   symbol: string;
   /** What you need besides the phone, if anything (e.g. «papel y boli»). */
   materials?: string;
@@ -59,8 +61,6 @@ export type GameMeta = {
     description: string;
     /** The page H1 (may differ from the title). */
     h1: string;
-    /** Small text above the H1. */
-    kicker: string;
   };
   /** Content pages registered in the sitemap and route registry automatically. */
   contentPages?: readonly GameContentPage[];

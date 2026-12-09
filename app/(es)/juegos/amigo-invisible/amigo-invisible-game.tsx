@@ -229,7 +229,6 @@ function DrawTurn({ assignment, done, total, nextGiver, exchange, onPass, onCanc
         <Progress done={done} total={total} />
         <div className={styles.tag}>
           <span className={styles.tagHole} aria-hidden="true" />
-          <p className={`gs-label ${styles.tagLabel}`}>Tu amigo invisible</p>
           <h3 ref={heading} tabIndex={-1} className={styles.tagHeading}>
             <span className={styles.tagLead}>{assignment.giver}, te toca regalar a</span>{" "}
             <span className={styles.recipient}>{assignment.recipient}</span>
@@ -417,7 +416,6 @@ export default function AmigoInvisibleGame() {
         <div className={styles.screen} data-view="finished">
           <Gift />
           <div className={styles.copy}>
-            <p className={styles.kicker}>Sorteo terminado</p>
             <h3 ref={stageFocus} tabIndex={-1} className={styles.title}>Cada uno ya sabe a quién regala</h3>
             <p className={styles.lead}>
               Las {players.length} personas han visto su resultado. Este móvil no guarda las asignaciones, así que nadie puede volver a mirarlas.

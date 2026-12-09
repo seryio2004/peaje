@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { GAMES, gamePath } from "@/lib/games";
+import { GAMES, gamePath, getGame } from "@/lib/games";
 import { gameListStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
 import GameCard from "../games-shared/game-card";
 import HomeRecommender from "../home-recommender";
 import { SITUATIONS, situationPath } from "@/lib/situations";
 
 export const metadata = pageMetadata("/");
+
+/** Shown with a big drawing; the recommender above already opens with El Peaje. */
+const FEATURED = ["el-impostor", "verdad-o-reto"];
 
 const link = (slug: string, text: string) => <Link prefetch={false} href={gamePath(slug)}>{text}</Link>;
 
@@ -14,36 +17,34 @@ export default function Home() {
     <main className="content-page home-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(gameListStructuredData("/")) }} />
       <div className="content-shell">
-        <section className="home-hero" aria-labelledby="home-title">
-          <p className="road-label"><span>EP-52</span> SALIDA: LA PREVIA</p>
-          <h1 id="home-title">Juegos para previas <em>con un solo móvil</em></h1>
-          <p>Elige juegos para previas online antes de salir según cuántos sois y el ambiente del grupo, gratis, sin registro y con un solo móvil. En la mesa o pasando el teléfono de mano en mano tenéis {GAMES.length} juegos para la previa con amigos, con El Peaje, El impostor, Yo nunca, Verdad o reto y el resto del catálogo.</p>
-          <HomeRecommender />
-        </section>
+        <header className="home-cover">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG in a static export: nothing to optimise */}
+          <img className="home-cover-art" src="/images/portada.svg" alt="" width={1200} height={900} fetchPriority="high" />
+          <div className="home-cover-text">
+            <h1 id="home-title">Juegos para previas <em>con un solo móvil</em></h1>
+            <p>Elige juegos para previas online antes de salir según cuántos sois y el ambiente del grupo, gratis, sin registro y con un solo móvil. En la mesa o pasando el teléfono de mano en mano tenéis {GAMES.length} juegos para la previa con amigos, con El Peaje, El impostor, Yo nunca, Verdad o reto y el resto del catálogo.</p>
+          </div>
+        </header>
+
+        <HomeRecommender />
 
         <section className="home-section" aria-labelledby="catalogo-title">
           <div className="content-heading">
-            <p className="content-kicker">El catálogo</p>
             <h2 id="catalogo-title">Todos los juegos</h2>
             <p>Cada juego tiene su página con reglas, consejos y dudas frecuentes, y todos se juegan directamente en el navegador con un solo móvil, sin instalar nada.</p>
           </div>
-          <div className="gs-grid">{GAMES.map(game => <GameCard game={game} key={game.slug} />)}</div>
-          <p><Link prefetch={false} className="secondary-button" href="/juegos">Filtrar juegos por jugadores y ambiente →</Link></p>
+          <div className="gs-features">{FEATURED.map(slug => <GameCard game={getGame(slug)} variant="feature" key={slug} />)}</div>
+          <div className="gs-list">{GAMES.filter(game => !FEATURED.includes(game.slug)).map(game => <GameCard game={game} key={game.slug} />)}</div>
+          <p className="gs-list-end"><Link prefetch={false} className="secondary-button" href="/juegos">Filtrar juegos por jugadores y ambiente →</Link></p>
         </section>
 
         <section className="home-section" aria-labelledby="situaciones-title">
-          <div className="content-heading">
-            <p className="content-kicker">Según el plan</p>
-            <h2 id="situaciones-title">Juegos para cada situación</h2>
-          </div>
-          <ul className="gs-links">{SITUATIONS.map(situation => <li key={situation.slug}><Link prefetch={false} href={situationPath(situation.slug)}>{situation.h1}</Link></li>)}</ul>
+          <div className="content-heading"><h2 id="situaciones-title">Juegos para cada situación</h2></div>
+          <ul className="home-plans">{SITUATIONS.map(situation => <li key={situation.slug}><Link prefetch={false} href={situationPath(situation.slug)}>{situation.h1}</Link></li>)}</ul>
         </section>
 
-        <section className="home-section" aria-labelledby="elegir-title">
-          <div className="content-heading">
-            <p className="content-kicker">Antes de proponer nada</p>
-            <h2 id="elegir-title">Cómo elegir juego para la previa</h2>
-          </div>
+        <section className="home-section gs-split" aria-labelledby="elegir-title">
+          <div className="content-heading"><h2 id="elegir-title">Cómo elegir juego para la previa</h2></div>
           <div className="home-prose">
             <article>
               <h3>Según cuántos sois</h3>
@@ -64,12 +65,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-section" aria-labelledby="normas-title">
-          <div className="content-heading">
-            <p className="content-kicker">Tres normas de la casa</p>
-            <h2 id="normas-title">Para que todos quieran repetir</h2>
-          </div>
-          <div className="home-prose">
+        <section className="home-rules" aria-labelledby="normas-title">
+          <div className="content-heading"><h2 id="normas-title">Para que todos quieran repetir</h2></div>
+          <div>
             <article><h3>Cualquiera puede pasar</h3><p>Ninguna pregunta ni reto es obligatorio. «Paso» es una respuesta completa y no necesita explicación.</p></article>
             <article><h3>Penalizaciones cortas</h3><p>Si un juego tiene penalización, que sean puntos o un reto de menos de un minuto que se cumpla en la mesa. Tenéis ideas en la <Link prefetch={false} href="/castigos-para-previas">tabla de retos para previas</Link>.</p></article>
             <article><h3>Un móvil para todos</h3><p>Los juegos están pensados para una sola pantalla. Si alguien quiere abrir la web en su móvil, puede usar el <Link prefetch={false} href="/compartir">QR para compartir</Link>, pero cada dispositivo es una partida independiente.</p></article>
@@ -77,10 +75,7 @@ export default function Home() {
         </section>
 
         <section className="home-section" aria-labelledby="sitio-title">
-          <div className="content-heading">
-            <p className="content-kicker">Qué es esto</p>
-            <h2 id="sitio-title">Un sitio de juegos para previas, hecho alrededor de una baraja</h2>
-          </div>
+          <div className="content-heading"><h2 id="sitio-title">Un sitio de juegos para previas, hecho alrededor de una baraja</h2></div>
           <p>El Peaje empezó como un juego de cartas online: predices la siguiente carta, avanzas o retrocedes y cumples los peajes que cruzas. Sigue siendo el juego principal, con seis modos y guías de <Link prefetch={false} href="/como-jugar">reglas</Link>, <Link prefetch={false} href="/probabilidades">probabilidades</Link> y <Link prefetch={false} href="/estrategia">estrategia</Link>. A su alrededor hemos reunido otros {GAMES.length - 1} juegos de grupo listos para jugar en el navegador, con sus propias listas de palabras, frases y retos. Más sobre el proyecto en <Link prefetch={false} href="/sobre-el-juego">sobre el sitio</Link>.</p>
         </section>
       </div>

@@ -16,10 +16,9 @@ const leads: Record<LevelId, string> = {
 export default function Page() {
   const total = LEVELS.reduce((count, level) => count + QUESTIONS[level.id].length, 0);
   return <PhraseListPage game={meta} page="preguntas" title="Preguntas para conocerse en pareja"
-    kicker={`${total} preguntas abiertas · 3 niveles`}
     intro={<p>Aquí tienes {total} preguntas abiertas para conoceros en pareja o charlar en grupo pequeño, separadas en tres niveles: para romper el hielo, más a fondo y en pareja. Podéis leerlas directamente desde esta lista o abrir Conversaciones a dos para que salgan barajadas por turnos con un solo móvil.</p>}
     editorial={<section className="content-section" aria-labelledby="como-usar">
-      <div className="content-heading"><p className="content-kicker">Antes de empezar</p><h2 id="como-usar">Cómo usar esta lista sin que parezca una entrevista</h2></div>
+      <div className="content-heading"><h2 id="como-usar">Cómo usar esta lista sin que parezca una entrevista</h2></div>
       <div className={styles.prose}>
         <p>Si leéis las preguntas seguidas sin parar, la charla se agota pronto. Funciona mejor elegir un bloque, dejar margen para repreguntar o abrir <Link prefetch={false} href="/juegos/conversaciones-a-dos">Conversaciones a dos</Link> para que el móvil saque las cartas de una en una. Si buscáis más planes tranquilos para dos, mirad también nuestra selección de <Link prefetch={false} href="/juegos-para-parejas-en-casa">juegos para parejas en casa</Link>.</p>
         <h3>Elegid bloque según el momento</h3>

@@ -6,7 +6,7 @@ import { clampPlayers, criteriaFromSearch, criteriaToSearch, DEFAULT_CRITERIA, f
 const fake = (slug: string, overrides: Partial<GameMeta> = {}): GameMeta => ({
   slug, name: slug, summary: slug + ".", players: { min: 2, max: 8, ideal: [3, 6] }, tones: ["risas"], durations: ["normal"],
   minutes: [10, 20], needsAcquaintance: false, status: "guide", symbol: "*",
-  seo: { title: slug, description: slug, h1: slug, kicker: slug }, ...overrides,
+  seo: { title: slug, description: slug, h1: slug }, ...overrides,
 });
 
 test("every game of the catalog is returned once, for every player count", () => {

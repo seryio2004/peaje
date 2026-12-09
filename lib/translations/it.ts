@@ -1,18 +1,18 @@
 import type { Translation } from "./types";
 export const it: Translation = {
   nav: { home: "Home", play: "Gioca", rules: "Come si gioca", modes: "Modalità", party: "Per le feste", faq: "Domande" },
-  homeLabel: "Torna alla home", guideLabel: "GUIDA AL GIOCO", footer: "Gioco di carte online gratuito per una persona, coppie o gruppi.", legalLabel: "Note legali e privacy (in spagnolo)",
+  homeLabel: "Torna alla home", footer: "Gioco di carte online gratuito per una persona, coppie o gruppi.", legalLabel: "Note legali e privacy (in spagnolo)",
   pages: {
-    home: { title: "El Peaje: gioco di carte online gratis per feste", description: "Gioca a El Peaje online gratis: indovina le carte, supera i pedaggi e scegli tra sei modalità da 1 a 8 giocatori. Senza download né registrazione.", kicker: "52 carte · da 1 a 8 giocatori", intro: "El Peaje è un gioco di carte online gratuito per amici, coppie o una partita in solitaria. Indovina la carta successiva per avanzare. Se sbagli torni indietro; quando attraversi un pedaggio affronti una prova scelta dal gruppo.", cta: "Gioca gratis", sections: [
+    home: { title: "El Peaje: gioco di carte online gratis per feste", description: "Gioca a El Peaje online gratis: indovina le carte, supera i pedaggi e scegli tra sei modalità da 1 a 8 giocatori. Senza download né registrazione.", intro: "El Peaje è un gioco di carte online gratuito per amici, coppie o una partita in solitaria. Si gioca con un mazo da 52 carte, da 1 a 8 giocatori. Indovina la carta successiva per avanzare. Se sbagli torni indietro; quando attraversi un pedaggio affronti una prova scelta dal gruppo.", cta: "Gioca gratis", sections: [
       { heading: "Come funziona El Peaje?", body: "Il sito mescola un mazzo di 52 carte. Parti da una carta scoperta, indovina se la prossima sarà più alta o più bassa e rispondi alle domande su seme e colore. Ogni risposta corretta ti fa avanzare.", link: "rules", linkLabel: "Leggi le regole" },
       { heading: "Un gioco di carte per la festa", body: "Gioca da solo, in coppia a turni oppure condividi un telefono in 3–8 persone nella modalità Patata bollente. Scegli un percorso breve o una sfida più difficile.", link: "modes", linkLabel: "Confronta le modalità" },
       { heading: "Idee per i pedaggi", body: "Prima della prima carta il gruppo decide cosa significa ogni pedaggio: un punto, una domanda veloce o una breve prova da fare al tavolo. Chiunque può saltare la prova e confermare il pedaggio.", link: "party", linkLabel: "Guida per le feste" },
     ] },
-    play: { title: "Gioca a El Peaje online gratis", description: "Avvia una partita gratuita a El Peaje nel browser. Scegli modalità e difficoltà e gioca da solo, in coppia o fino a otto persone.", kicker: "Senza download · Senza registrazione", intro: "Scegli giocatori, modalità e difficoltà qui sotto. Le carte vengono mescolate online: puoi iniziare subito.", cta: "Inizia una partita", sections: [
+    play: { title: "Gioca a El Peaje online gratis", description: "Avvia una partita gratuita a El Peaje nel browser. Scegli modalità e difficoltà e gioca da solo, in coppia o fino a otto persone.", intro: "Scegli giocatori, modalità e difficoltà qui sotto. Le carte vengono mescolate online: puoi iniziare subito, senza download né registrazione.", cta: "Inizia una partita", sections: [
       { heading: "Vuoi conoscere le regole?", body: "Scopri come funzionano le previsioni delle carte e i pedaggi prima di iniziare.", link: "rules", linkLabel: "Come si gioca" },
       { heading: "Giochi con amici?", body: "Patata bollente è pensata per 3–8 persone con un telefono. Alcune carte indovinate permettono di passarlo.", link: "modes", linkLabel: "Scopri le modalità" },
     ] },
-    rules: { title: "Come si gioca a El Peaje: regole del gioco", description: "Impara le regole di El Peaje: indovina le carte, avanza nel percorso, affronta i pedaggi e scopri come termina una partita.", kicker: "Regole in un minuto", intro: "L'obiettivo è completare un percorso di previsioni con un mazzo di 52 carte. Le risposte corrette ti fanno avanzare; gli errori ti fanno tornare indietro, a volte attraversando un pedaggio.", cta: "Gioca a El Peaje", sections: [
+    rules: { title: "Come si gioca a El Peaje: regole del gioco", description: "Impara le regole di El Peaje: indovina le carte, avanza nel percorso, affronta i pedaggi e scopri come termina una partita.", intro: "L'obiettivo è completare un percorso di previsioni con un mazzo di 52 carte. Le risposte corrette ti fanno avanzare; gli errori ti fanno tornare indietro, a volte attraversando un pedaggio.", cta: "Gioca a El Peaje", sections: [
       { heading: "Le regole fondamentali", items: [
         { title: "1. Parti da una carta scoperta", body: "È la carta di riferimento. Il mazzo viene mescolato all'inizio e nessuna carta si ripete nella stessa partita." },
         { title: "2. Indovina la carta successiva", body: "Per prima cosa scegli più alta o più bassa. L'asso è la carta più alta e un valore uguale è un errore. Poi rispondi su forma del seme, colore e seme esatto." },
@@ -22,7 +22,7 @@ export const it: Translation = {
     ] },
       { heading: "Che cos'è un pedaggio?", body: "È una tappa tra le domande sulle carte. Prima di giocare concordate una conseguenza breve e sicura: un punto, una domanda o una prova. Chiunque può rinunciare.", link: "party", linkLabel: "Idee di pedaggio per il gruppo" },
     ] },
-    modes: { title: "Modalità e difficoltà di El Peaje", description: "Confronta sei modalità di El Peaje, inclusa Patata bollente per 3–8 giocatori, e scegli la difficoltà più adatta.", kicker: "Scegli il percorso", intro: "El Peaje offre sei modalità e percorsi di lunghezza diversa. Le previsioni restano le stesse; cambiano punteggio, turni o obiettivo.", cta: "Scegli e gioca", sections: [
+    modes: { title: "Modalità e difficoltà di El Peaje", description: "Confronta sei modalità di El Peaje, inclusa Patata bollente per 3–8 giocatori, e scegli la difficoltà più adatta.", intro: "El Peaje offre sei modalità e percorsi di lunghezza diversa. Le previsioni restano le stesse; cambiano punteggio, turni o obiettivo.", cta: "Scegli e gioca", sections: [
       { heading: "Sei modi di giocare", items: [
         { title: "Classico", body: "Arriva all'ultima domanda. Avanzi se indovini e torni indietro se sbagli. Non aggiunge un obiettivo di punteggio né un limite agli errori. Serve per imparare da soli o con una seconda persona che rivela la carta e valuta una risposta detta ad alta voce." },
         { title: "A punti", body: "Ogni errore vale un punto e ogni pedaggio due. Cerca di finire con il punteggio più basso. Tre errori e due passaggi al pedaggio valgono sette punti. Contano anche i passaggi all'indietro; confrontate percorsi completati alla stessa difficoltà, perché ogni partita mescola un nuovo mazzo." },
@@ -33,7 +33,7 @@ export const it: Translation = {
       ] },
       { heading: "Facile, media e difficile", body: "Facile: tre domande e un pedaggio. Media: quattro domande e un pedaggio. Difficile: quattro domande e due pedaggi. Patata bollente ha Normale e Difficile; quest'ultima aggiunge pari o dispari.", link: "play", linkLabel: "Inizia a giocare" },
     ] },
-    party: { title: "El Peaje: gioco di carte online per feste", description: "Prepara El Peaje per una festa: regole rapide, modalità per gruppi e pedaggi flessibili. Gioca online gratis con un telefono.", kicker: "Prima di uscire", intro: "Bastano un telefono e alcuni amici. El Peaje mescola le carte e guida la partita; voi scegliete la modalità e il significato dei pedaggi.", cta: "Inizia la partita", sections: [
+    party: { title: "El Peaje: gioco di carte online per feste", description: "Prepara El Peaje per una festa: regole rapide, modalità per gruppi e pedaggi flessibili. Gioca online gratis con un telefono.", intro: "Bastano un telefono e alcuni amici. El Peaje mescola le carte e guida la partita; voi scegliete la modalità e il significato dei pedaggi.", cta: "Inizia la partita", sections: [
       { heading: "Preparazione veloce", items: [
         { title: "Scegliete il gruppo", body: "Giocate in coppia o selezionate Patata bollente per 3–8 persone." },
         { title: "Decidete il pedaggio", body: "Scegliete punti, domande o prove brevi che vadano bene a tutti. Chiunque può rinunciare." },
@@ -42,7 +42,7 @@ export const it: Translation = {
     ] },
       { heading: "Quale modalità scegliere?", body: "Classico e Facile sono perfetti per iniziare. A punti aggiunge un punteggio. Patata bollente permette passaggi a sorpresa dopo alcune risposte corrette.", link: "modes", linkLabel: "Confronta le sei modalità" },
     ] },
-    faq: { title: "Domande frequenti su El Peaje", description: "Risposte su carte, gioco online gratis, giocatori, pedaggi, prove e fine della partita.", kicker: "Risposte rapide", intro: "Le domande più comuni prima di giocare a El Peaje online.", cta: "Gioca ora", sections: [
+    faq: { title: "Domande frequenti su El Peaje", description: "Risposte su carte, gioco online gratis, giocatori, pedaggi, prove e fine della partita.", intro: "Le domande più comuni prima di giocare a El Peaje online.", cta: "Gioca ora", sections: [
       { heading: "Domande frequenti", items: [
         { title: "El Peaje è gratis online?", body: "Sì. Apri il gioco nel browser: non servono account, download o carte fisiche." },
         { title: "Quante persone possono giocare?", body: "Da soli, in coppia o in 3–8 persone con un telefono nella modalità Patata bollente." },

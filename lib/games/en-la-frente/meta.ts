@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "En la frente, adivina la palabra con el móvil",
     description: "Juego del móvil en la frente gratis y sin registro: 400 palabras en 10 packs para adivinar con pistas, acierta inclinando el móvil o con botones.",
     h1: "En la frente, adivina la palabra con pistas",
-    kicker: "Móvil en la frente · De 3 a 12+ jugadores · Gratis",
   },
   contentPages: [{
     slug: "palabras",

@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "¿Qué prefieres? Juego online de dilemas",
     description: "Juega gratis a ¿Qué prefieres? online con un solo móvil: 150 dilemas en tres tonos, votación anónima con un toque y porcentajes para pareja o amigos.",
     h1: "Juega a ¿Qué prefieres? en pareja o con amigos",
-    kicker: "De 2 a 12+ jugadores · Gratis · Un solo móvil",
   },
   contentPages: [{
     slug: "preguntas",

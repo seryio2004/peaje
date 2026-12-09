@@ -17,7 +17,7 @@ const TONE_INTROS: Record<GameTone, string> = {
 export default function CategoriasPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/la-bomba/categorias" kicker={`${CATEGORIAS_BOMBA.length} categorías · Tranquilas, de risas y atrevidas`} title="Categorías y ejemplos para jugar a La bomba">
+      <PageHero path="/juegos/la-bomba/categorias" title="Categorías y ejemplos para jugar a La bomba">
         <p>Aquí tienes {CATEGORIAS_BOMBA.length} categorías para jugar a La bomba, separadas en tranquilas, de risas y atrevidas. Todos los temas tienen muchas respuestas posibles para pasar la bomba de mano en mano sin que el grupo se atasque, tanto con nuestro temporizador oculto online como con papelitos.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/la-bomba">Jugar a La bomba</Link>
       </PageHero>

@@ -21,7 +21,7 @@ const ALL_CARDS = [...VERDADES, ...RETOS];
 function TurnHeader({ name, lap }: { name: string; lap: number }) {
   const ref = useFocusOnMount<HTMLDivElement>();
   return <div ref={ref} tabIndex={-1} aria-live="polite" aria-atomic="true">
-    <p className={styles.turnKicker}>Le toca a{lap > 1 ? ` · vuelta ${lap}` : ""}</p>
+    <p className={styles.turnLabel}>Le toca a{lap > 1 ? ` · vuelta ${lap}` : ""}</p>
     <p className={styles.turnName}>{name}</p>
   </div>;
 }

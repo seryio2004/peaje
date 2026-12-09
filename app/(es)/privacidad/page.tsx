@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <main className="content-page legal-page">
       <div className="content-shell narrow-content">
-        <PageHero path="/privacidad" kicker="Política de privacidad · Información legal" title="Privacidad">
+        <PageHero path="/privacidad" title="Privacidad">
           <p>Última actualización: 3 de diciembre de 2026.</p>
         </PageHero>
         <div className="content-ad-layout">

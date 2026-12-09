@@ -204,7 +204,7 @@ function CardStyleSelector({
 }) {
   return (
     <fieldset className="card-style-fieldset">
-      <legend>{t(locale, "04 / El aspecto de las cartas")}</legend>
+      <legend>{t(locale, "El aspecto de las cartas")}</legend>
       <div className="card-style-grid">
         {CARD_STYLES.map((style) => (
           <label
@@ -275,14 +275,13 @@ function ModeSelection({
   return (
     <section className="setup-shell" aria-labelledby="setup-title">
       <section className="setup-panel" aria-labelledby="setup-title">
-        <p className="road-label setup-road-label"><span>EP-52</span> {t(locale, "VENTANILLA DE DECISIONES CUESTIONABLES")}</p>
         <h1 id="setup-title">{t(locale, "A ver qué montamos.")}</h1>
         <p className="setup-copy">
           {t(locale, "Elige jugadores, modo, dificultad y baraja. Esto último no ayuda a ganar, pero queda bonito.")}
         </p>
 
         <fieldset className="setup-choice-fieldset">
-          <legend>{t(locale, "01 / ¿Cuántos vais a jugar?")}</legend>
+          <legend>{t(locale, "¿Cuántos vais a jugar?")}</legend>
           <div className="setup-option-grid mode-grid">
             {MODE_OPTIONS.map((option) => (
               <label
@@ -323,7 +322,7 @@ function ModeSelection({
         ) : null}
 
         <fieldset className="setup-choice-fieldset">
-          <legend>{t(locale, "02 / ¿Cómo jugamos?")}</legend>
+          <legend>{t(locale, "¿Cómo jugamos?")}</legend>
           <div className="setup-option-grid variant-grid">
             {VARIANT_OPTIONS.map((option) => {
               const disabled =
@@ -354,7 +353,7 @@ function ModeSelection({
         </fieldset>
 
         <fieldset className="setup-choice-fieldset">
-          <legend>{t(locale, "03 / ¿Lo ponemos difícil?")}</legend>
+          <legend>{t(locale, "¿Lo ponemos difícil?")}</legend>
           <div className="setup-option-grid difficulty-grid">
             {difficulties.map((option) => (
               <label
@@ -426,7 +425,6 @@ function ActionPanel({
           : "Mazo agotado";
     return (
       <div className="action-content">
-        <p className="eyebrow">{t(locale, "Fin de la partida")}</p>
         <h2>{t(locale, title)}</h2>
         <p>{gameMessage(locale, game.message)}</p>
         <button
@@ -460,7 +458,6 @@ function ActionPanel({
   if (game.phase === "toll") {
     return (
       <div className="action-content toll-action">
-        <p className="eyebrow">{t(locale, "Parada obligatoria")}</p>
         <h2>El Peaje</h2>
         <p>{gameMessage(locale, game.message)}</p>
         <button
@@ -480,7 +477,7 @@ function ActionPanel({
   if (game.hotPotato?.passAvailable) {
     return (
       <div className="action-content">
-        <p className="eyebrow">{fmt(locale, "La patata · Jugador {n}", { n: game.activePlayer })}</p>
+        <p className="turn-status">{fmt(locale, "La patata · Jugador {n}", { n: game.activePlayer })}</p>
         <h2>{t(locale, "Esta carta te deja pasar el móvil.")}</h2>
         <p>{t(locale, "Has acertado una carta de pase. Elige quién sigue desde esta posición o quédate el móvil.")}</p>
         <div className="button-row answer-grid">
@@ -500,8 +497,7 @@ function ActionPanel({
   if (game.phase === "failed") {
     return (
       <div className="action-content failure-action">
-        <p className="eyebrow">{t(locale, "Respuesta incorrecta")}</p>
-        <h2>{t(locale, "La carta queda revelada")}</h2>
+        <h2>{t(locale, "Respuesta incorrecta")}</h2>
         <p>{gameMessage(locale, game.message)}</p>
         {game.variant === "hot-potato" ? <p>{fmt(locale, "El móvil sigue con el jugador {n}. Fallar no permite pasarlo.", { n: game.activePlayer })}</p> : null}
         <button
@@ -521,7 +517,7 @@ function ActionPanel({
   if (game.phase === "judging") {
     return (
       <div className="action-content">
-        <p className="eyebrow">
+        <p className="turn-status">
           {game.variant === "quick-turns"
             ? fmt(locale, "Respuesta del jugador {n}", { n: game.activePlayer })
             : t(locale, "Solo el preguntador")}
@@ -556,7 +552,7 @@ function ActionPanel({
 
   return (
     <div className="action-content">
-      <p className="eyebrow">
+      <p className="turn-status">
         {fmt(locale, "Pregunta {n} de {total}", { n: questionNumber, total: getQuestionCount(game.route) })}
         {game.variant === "quick-turns" || game.variant === "hot-potato" ? ` · ${fmt(locale, "Jugador {n}", { n: game.activePlayer })}` : ""}
       </p>
@@ -823,11 +819,11 @@ export default function Game({ locale = "es", onCompleted, onStart }: {
     >
       <header className="game-header">
         <div>
-          <p className="eyebrow">
+          <h1><span className="game-route-badge">EP-52</span> {t(locale, "En ruta.")}</h1>
+          <p className="turn-status">
             {t(locale, VARIANT_LABELS[game.variant])} · {t(locale, DIFFICULTY_LABELS[game.difficulty])} ·{" "}
             {playerCountLabel(game, locale)}
           </p>
-          <h1><span className="game-route-badge">EP-52</span> {t(locale, "En ruta.")}</h1>
         </div>
         <div className="game-header-actions"><PrivacySettingsButton compact locale={locale} /><button className="text-button" onClick={returnToSetup}>
           {t(locale, "Nueva partida")}

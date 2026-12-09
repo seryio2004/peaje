@@ -4,25 +4,25 @@
 .game:fullscreen { background: var(--bg); }
 /* Packs wrap like the category chips of El impostor: ten one-per-row boxes pushed «Empezar partida» a screen down on phones */
 .packs { display: flex; flex-wrap: wrap; gap: 8px; }
-.pack { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 12px; border: 1px solid var(--line-strong); border-radius: 14px; background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; font-size: .95rem; }
-.pack:has(input:checked) { border-color: var(--tone-risas); background: rgba(232, 196, 104, .1); }
+.pack { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; font-size: .95rem; }
+.pack:has(input:checked) { border-color: var(--tone-risas); background: var(--tone-risas-soft); }
 .pack:has(input:focus-visible) { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
 .pack input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--tone-risas); }
 .pack input:focus-visible { outline: none; }
-.game .warning { margin: 0; padding: 12px 14px; border: 1px solid var(--tone-risas); border-radius: 14px; background: rgba(232, 196, 104, .08); color: var(--ink); font-size: .9rem; line-height: 1.45; }
+.game .warning { margin: 0; padding: 12px 14px; background: var(--tone-risas-soft); color: var(--ink); font-size: .9rem; line-height: 1.45; }
 
 /* Whose turn (a gs-pass screen with the steps) */
-.handoff h3 { margin: 0; color: var(--muted); font: 600 1.4rem/1.2 var(--font-display); letter-spacing: 0; }
+.handoff h3 { margin: 0; color: var(--muted); font: 600 1.4rem/1.2 var(--font-body); }
 .handoff h3:focus { outline: none; }
-.playerName { display: block; margin-top: 8px; color: var(--ink); font: 800 clamp(3rem, 15vw, 5.5rem)/.92 var(--font-display); letter-spacing: -.05em; overflow-wrap: anywhere; }
+.playerName { display: block; margin-top: 8px; color: var(--ink); font: 800 clamp(3rem, 15vw, 5.5rem)/1 var(--font-display); overflow-wrap: anywhere; }
 .steps { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: .95rem; line-height: 1.55; text-align: left; }
 .steps li + li { margin-top: 6px; }
 
-section h4.listTitle { margin: 4px 0 8px; font: 700 .78rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+section h4.listTitle { margin: 4px 0 8px; font: 700 0.875rem var(--font-display); }
 section h4.listTitle[data-result="acierto"] { color: var(--green); }
 section h4.listTitle[data-result="paso"] { color: var(--tone-risas); }
 .log { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-.log button { min-height: 44px; padding: 6px 14px; border: 1px solid; border-radius: 999px; background: var(--bg); cursor: pointer; font: 600 .95rem var(--font-body); text-align: left; }
+.log button { min-height: 44px; padding: 6px 14px; border: 1px solid; border-radius: var(--r-control); background: var(--bg); cursor: pointer; font: 600 .95rem var(--font-body); text-align: left; }
 .log button[data-result="acierto"] { border-color: rgba(127, 203, 154, .5); color: var(--green); }
 .log button[data-result="paso"] { border-color: rgba(232, 196, 104, .5); color: var(--tone-risas); }
 .log button:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
@@ -33,12 +33,12 @@ section h4.listTitle[data-result="paso"] { color: var(--tone-risas); }
 .stage[data-result="acierto"] { background: var(--hit-bg); }
 .stage[data-result="paso"] { background: var(--pass-bg); }
 .stageBar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left)); }
-.stageBar > span { color: var(--ink-soft); font: 700 .8rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
-.stop { min-height: 44px; padding: 0 16px; border: 1px solid rgba(243, 238, 226, .35); border-radius: 14px; background: rgba(0, 0, 0, .45); color: var(--ink); cursor: pointer; font: 700 .95rem var(--font-body); }
+.stageBar > span { color: var(--ink-soft); font: 700 0.875rem var(--font-body); }
+.stop { min-height: 44px; padding: 0 16px; border: 1px solid rgba(243, 238, 226, .35); border-radius: var(--r-control); background: rgba(0, 0, 0, .45); color: var(--ink); cursor: pointer; font: 700 .95rem var(--font-body); }
 .stop:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
 
 .zones { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
-.zones button { display: flex; align-items: flex-end; justify-content: center; gap: 8px; min-height: 44px; padding: 0 8px max(20px, env(safe-area-inset-bottom)); border: 0; color: var(--ink); cursor: pointer; font: 800 1.2rem var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+.zones button { display: flex; align-items: flex-end; justify-content: center; gap: 8px; min-height: 44px; padding: 0 8px max(20px, env(safe-area-inset-bottom)); border: 0; color: var(--ink); cursor: pointer; font: 800 1.2rem var(--font-display); }
 .zones button:disabled { cursor: default; }
 .zones button:focus-visible { outline: 4px solid var(--tone-risas); outline-offset: -6px; }
 .zonePass { background: rgba(232, 196, 104, .12); border-right: 1px solid rgba(243, 238, 226, .12) !important; }
@@ -49,13 +49,13 @@ section h4.listTitle[data-result="paso"] { color: var(--tone-risas); }
 .wordBox[data-rotate="90"], .wordBox[data-rotate="-90"] { width: 86vh; width: 86dvh; }
 .wordBox[data-rotate="90"] { transform: translate(-50%, -50%) rotate(90deg); }
 .wordBox[data-rotate="-90"] { transform: translate(-50%, -50%) rotate(-90deg); }
-.stage p.word, .stage p.feedback { margin: 0; color: var(--ink); font: 800 clamp(2.4rem, 13vmin, 7.5rem)/1 var(--font-display); letter-spacing: -.03em; overflow-wrap: anywhere; text-wrap: balance; }
+.stage p.word, .stage p.feedback { margin: 0; color: var(--ink); font: 800 clamp(2.4rem, 13vmin, 7.5rem)/1 var(--font-display); overflow-wrap: anywhere; text-wrap: balance; }
 .stage p.feedback { font-size: clamp(2.8rem, 16vmin, 8.5rem); }
 .sensorNote { flex: 0 0 100%; margin: 0; color: var(--ink-soft); font-size: .875rem; }
 
 .countdown { display: grid; place-content: center; gap: 10px; padding: 16px; text-align: center; }
 .countdown p { margin: 0; color: var(--ink-soft); font: 600 clamp(1rem, 4vmin, 1.6rem) var(--font-body); }
-.countdown p.countNumber { color: var(--tone-risas); font: 800 clamp(4.5rem, 32vmin, 13rem)/1 var(--font-display); letter-spacing: -.04em; }
+.countdown p.countNumber { color: var(--tone-risas); font: 800 clamp(4.5rem, 32vmin, 13rem)/1 var(--font-display); }
 
 @media (prefers-reduced-motion: no-preference) {
   .stage { transition: background-color .12s ease-out; }

@@ -20,12 +20,11 @@ export type PhraseGroup = {
  * FAQPage JSON-LD and links back to the playable game. Works without JavaScript.
  * The editorial text is passed in by each game: it must not be shared.
  */
-export default function PhraseListPage({ game, page, playHref, kicker, title, intro, editorial, groups, faqs }: {
+export default function PhraseListPage({ game, page, playHref, title, intro, editorial, groups, faqs }: {
   game: GameMeta;
   /** Slug of the content page as declared in meta.contentPages. */
   page: string;
   playHref?: string;
-  kicker: string;
   title: string;
   intro: ReactNode;
   /** Sections between the hero and the lists (how to use them, how to write your own…). */
@@ -39,7 +38,7 @@ export default function PhraseListPage({ game, page, playHref, kicker, title, in
   return <main className="content-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData(path, faqs)) }} />
     <div className="content-shell">
-      <PageHero path={path} kicker={kicker} title={title}>
+      <PageHero path={path} title={title}>
         {intro}
         <Link prefetch={false} className="primary-button" href={href}>{playLabel}</Link>
       </PageHero>
@@ -51,8 +50,8 @@ export default function PhraseListPage({ game, page, playHref, kicker, title, in
       {editorial}
 
       {groups.map(group => <section className="content-section" aria-labelledby={group.id} key={group.id}>
-        <div className="content-heading"><p className="content-kicker">{group.lists.reduce((total, list) => total + list.items.length, 0)} tarjetas</p><h2 id={group.id}>{group.title}</h2></div>
-        <p className={styles.groupLead}>{group.lead}</p>
+        <div className="content-heading"><h2 id={group.id}>{group.title}</h2></div>
+        <p className={styles.groupLead}>{group.lead}{groups.length > 1 && ` Son ${group.lists.reduce((total, list) => total + list.items.length, 0)} tarjetas.`}</p>
         {group.lists.map((list, index) => <div key={list.title ?? index}>
           {list.title && <h3 className={styles.subhead}>{list.title}</h3>}
           <ol className={styles.list}>{list.items.map((item, position) => <li key={position}>{item}</li>)}</ol>
@@ -60,12 +59,12 @@ export default function PhraseListPage({ game, page, playHref, kicker, title, in
       </section>)}
 
       <section className="content-section faq-section" aria-labelledby="preguntas-frecuentes">
-        <div className="content-heading"><p className="content-kicker">Antes de copiar la lista</p><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2></div>
+        <div className="content-heading"><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2></div>
         <div className="faq-list">{faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
 
       <section className="content-section" aria-labelledby="jugar-ahora">
-        <div className="content-heading"><p className="content-kicker">Sin copiar nada</p><h2 id="jugar-ahora">Mejor, que las saque el móvil</h2></div>
+        <div className="content-heading"><h2 id="jugar-ahora">Mejor, que las saque el móvil</h2></div>
         <p className={styles.groupLead}>En la página del juego estas mismas tarjetas salen de una en una, barajadas y sin repetir, con el tono que elijáis.</p>
         <div className={styles.cta}>
           <Link prefetch={false} className="primary-button" href={href}>{playLabel}</Link>

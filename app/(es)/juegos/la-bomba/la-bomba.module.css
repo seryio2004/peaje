@@ -3,13 +3,13 @@
 .stage[data-state="running"] { border-color: var(--red); background: var(--alarm-bg); }
 .stage[data-state="boom"] { border-color: var(--red); background: var(--red); color: var(--red-ink); }
 .stage[data-state="boom"] :is(p, strong, :global(.gs-label)) { color: var(--red-ink); }
-.category { margin: 0; color: var(--ink); font: 800 clamp(1.7rem, 7.5vw, 2.6rem)/1.08 var(--font-display); letter-spacing: -.025em; overflow-wrap: anywhere; text-wrap: balance; }
+.category { margin: 0; color: var(--ink); font: 800 clamp(1.7rem, 7.5vw, 2.6rem)/1.08 var(--font-display); overflow-wrap: anywhere; text-wrap: balance; }
 .bomb { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--red); background: var(--bg); color: var(--red); font: 800 2.8rem/1 var(--font-display); }
 .bomb[data-beat="a"] { animation: beatA 160ms ease-out; }
 .bomb[data-beat="b"] { animation: beatB 160ms ease-out; }
 @keyframes beatA { 50% { transform: scale(1.07); } }
 @keyframes beatB { 50% { transform: scale(1.07); } }
-.boomText { margin: 0; color: var(--red-ink); font: 800 clamp(3.6rem, 21vw, 6.5rem)/.95 var(--font-display); letter-spacing: -.04em; }
+.boomText { margin: 0; color: var(--red-ink); font: 800 clamp(3.6rem, 21vw, 6.5rem)/1 var(--font-display); }
 .who { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; width: 100%; }
 .stage .who > :global(.secondary-button) { min-height: 56px; border-color: rgba(26, 8, 6, .25); background: var(--card); color: var(--card-ink); overflow-wrap: anywhere; }
 .standings { justify-self: stretch; text-align: left; }

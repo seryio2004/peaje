@@ -68,7 +68,6 @@ export default function RouteBoard({ locale = "es", game, crossing, direction }:
   return (
     <section className="board-panel journey-board" aria-label={t(locale, "Tablero de juego")}>
       <div className="journey-heading">
-        <p className="road-label"><span>EP-52</span> {t(locale, "DESTINO: LA ÚLTIMA CARTA")}</p>
         <span className="journey-direction">{t(locale, backwards ? "← Sentido regreso" : "Sentido suerte →")}</span>
       </div>
       <div className="journey-layout">

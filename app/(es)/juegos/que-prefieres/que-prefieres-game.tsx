@@ -16,9 +16,9 @@ const EMPTY_ROUND: Round = { votes: NO_VOTES, history: [], revealed: false };
 const LIST_LABELS: Record<DilemmaList, string> = { parejas: "Parejas", dificiles: "Difíciles" };
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-function Kicker({ text }: { text: string }) {
+function DeckLabel({ text }: { text: string }) {
   const ref = useFocusOnMount<HTMLParagraphElement>();
-  return <p className={styles.turnKicker} ref={ref} tabIndex={-1}>{text}</p>;
+  return <p className={styles.turnLabel} ref={ref} tabIndex={-1}>{text}</p>;
 }
 
 /** ¿Qué prefieres?: two big options, one tap per vote, then the split. */
@@ -124,7 +124,7 @@ export default function QuePrefieresGame() {
   const summary = sessionSummary(Object.entries(rounds).filter(([, value]) => value.revealed).map(([card, value]) => ({ card: Number(card.split(":")[1]), votes: value.votes })));
 
   return <div className={styles.game}>
-    <Kicker text={`¿Qué prefieres? · ${TONE_LABELS[tono]}`} />
+    <DeckLabel text={`¿Qué prefieres? · ${TONE_LABELS[tono]}`} />
     <div className={styles.options} role="group" aria-label="Opciones del dilema: toca para votar">
       <button type="button" className={styles.option} data-side="a" onClick={() => vote("a")} aria-label={`Votar: ${a}`}>
         <span>{a}</span>{round.revealed && <span className={styles.optionVotes}>{plural(round.votes.a, "voto", "votos")}</span>}

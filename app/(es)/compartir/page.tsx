@@ -8,12 +8,11 @@ export default function SharePage() {
   const url = siteUrl();
   const qr = createShareQr(url);
   return <main className="content-page"><div className="content-shell">
-    <PageHero path="/compartir" kicker="QR y enlace · Sin registro ni apps" title="Comparte El Peaje por QR o enlace">
-      <p>Escanea el código QR de El Peaje con otra cámara o envía el enlace a un amigo para abrir el juego gratis y sin instalación en su móvil.</p>
+    <PageHero path="/compartir" title="Comparte El Peaje por QR o enlace">
+      <p>Escanea el código QR de El Peaje con otra cámara o envía el enlace a un amigo para abrir el juego gratis en su móvil, sin registro ni instalación.</p>
     </PageHero>
     <section className="qr-share-panel" aria-labelledby="qr-title">
       <div className="qr-ticket">
-        <span className="road-label">BILLETE PARA OTRA PANTALLA</span>
         <svg className="share-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label="Código QR para abrir la página de El Peaje" shapeRendering="crispEdges">
           <rect width={qr.size} height={qr.size} fill="#fff" /><path d={qr.path} fill="#000" />
         </svg>

@@ -17,7 +17,7 @@ const ODDS = Array.from({ length: 13 }, (_, index) => {
 
 function OddsSection() {
   return <section className="content-section" aria-labelledby="cartas-title">
-    <div className="content-heading"><p className="content-kicker">Con la baraja recién mezclada</p><h2 id="cartas-title">Qué conviene decir con cada carta</h2></div>
+    <div className="content-heading"><h2 id="cartas-title">Qué conviene decir con cada carta</h2></div>
     <p>Con una carta boca arriba quedan 51 en el mazo: cuatro de cada valor distinto y tres del mismo valor, que siempre son fallo. La tabla dice cuántas cartas te dan la razón con cada respuesta. A medida que salen cartas los números cambian, y ahí está la ventaja de quien lleva la cuenta.</p>
     <div className={styles.oddsWrap} tabIndex={0} role="region" aria-label="Cartas a favor según la carta de referencia">
       <table className={styles.odds}>

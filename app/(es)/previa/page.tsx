@@ -9,14 +9,13 @@ export default function PreviaPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/previa" kicker="Cartas para previas · Un solo móvil" title="Cómo jugar a El Peaje en una previa">
+        <PageHero path="/previa" title="Cómo jugar a El Peaje en una previa">
           <p>Si buscáis cartas para previas sin llevar baraja encima, El Peaje convierte un solo móvil en un juego de cartas online gratis y sin registro: la web mezcla las 52 cartas y guía la partida en grupo antes de salir.</p>
           <Link prefetch={false} className="primary-button" href="/jugar">Empezar a jugar gratis</Link>
         </PageHero>
 
         <section className="content-section editorial-grid" aria-labelledby="preparar-title">
           <div className="content-heading">
-            <p className="content-kicker">Preparación rápida</p>
             <h2 id="preparar-title">Preparar una mesa que funcione</h2>
           </div>
           <div className="content-prose">
@@ -28,7 +27,6 @@ export default function PreviaPage() {
 
         <section className="content-section" aria-labelledby="grupo-title">
           <div className="content-heading">
-            <p className="content-kicker">Para compartir pantalla</p>
             <h2 id="grupo-title">Qué modo elegir para el grupo</h2>
           </div>
           <div className="content-prose">
@@ -40,7 +38,6 @@ export default function PreviaPage() {
         <AdPlacement position="after-previa" />
 
         <section className="responsible-section" aria-labelledby="grupo-cambia-title">
-          <p className="content-kicker">Grupos que cambian</p>
           <h2 id="grupo-cambia-title">Si alguien entra o sale del grupo</h2>
           <p>La patata fija el número de jugadores al empezar. Si cambia el grupo, terminad o interrumpid esa partida e iniciad otra con la nueva configuración. Para más de ocho personas, dividid la mesa o utilizad un operador por equipo; no existen salas compartidas entre móviles.</p>
           <Link prefetch={false} href="/juegos">Más juegos para la previa con un solo móvil →</Link>

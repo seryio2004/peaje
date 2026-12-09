@@ -4,12 +4,13 @@ export default function NotFound() {
   return (
     <main className="content-page">
       <div className="content-shell narrow-content">
-        <section className="page-hero">
-          <p className="content-kicker">Salida 404</p>
+        <section className="content-page-hero">
           <h1>Esta ruta no existe.</h1>
-          <p>El enlace puede haber cambiado. Puedes volver al inicio o empezar una partida.</p>
-          <Link className="primary-button" href="/">Volver al inicio</Link>{" "}
-          <Link className="secondary-button" href="/juegos">Ver todos los juegos</Link>
+          <div className="content-page-intro">
+            <p>El enlace puede haber cambiado. Puedes volver al inicio o elegir un juego.</p>
+            <Link className="primary-button" href="/">Volver al inicio</Link>
+            <Link className="secondary-button" href="/juegos">Ver todos los juegos</Link>
+          </div>
         </section>
       </div>
     </main>

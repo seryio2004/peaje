@@ -1,9 +1,9 @@
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 12px; padding: 0; margin: 18px 0 0; list-style: none; }
-.card { padding: 14px; border: 2px solid var(--card-line); border-radius: 8px; background: var(--card); color: var(--card-ink); break-inside: avoid; }
-.card h4 { margin: 0 0 8px; font: 900 1.05rem var(--font-mono); color: var(--card-ink); }
-.card p { margin: 0 0 4px; color: var(--cream-red); font: 700 .64rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.card { padding: 14px; border-radius: var(--r-card); background: var(--card); color: var(--card-ink); break-inside: avoid; }
+.card h4 { margin: 0 0 8px; font: 800 1.05rem var(--font-display); color: var(--card-ink); }
+.card p { margin: 0 0 4px; color: var(--cream-red); font: 700 0.875rem var(--font-body); }
 .card ul { padding: 0; margin: 0; list-style: none; }
-.card li { padding: 3px 0; border-top: 1px solid var(--card-line); font-size: .9rem; }
-.letters { display: flex; flex-wrap: wrap; gap: 6px 12px; }
-.letters a { color: var(--tone-risas); font: 900 .95rem var(--font-mono); }
-.letter { margin-top: 28px; font: 900 1.2rem var(--font-mono); color: var(--tone-risas); }
+.card li { padding: 3px 0; border-top: 1px solid var(--card-line); font-size: 1rem; }
+.letters { display: flex; flex-wrap: wrap; gap: 0; margin-left: -12px; }
+.letters a { display: grid; min-width: 40px; min-height: 44px; place-items: center; color: var(--tone-risas); font: 800 1.15rem var(--font-display); }
+.letter { margin-top: 28px; font: 800 1.2rem var(--font-display); color: var(--tone-risas); }

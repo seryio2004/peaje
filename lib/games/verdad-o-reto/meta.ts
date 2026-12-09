@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "Verdad o reto online con un solo móvil",
     description: "Juega a Verdad o reto online gratis con amigos o en pareja en un solo móvil: sorteo sin repetir, 150 verdades, 150 retos para casa y pase libre siempre.",
     h1: "Juega a Verdad o reto online",
-    kicker: "De 2 a 12 jugadores · Gratis · Sin registro",
   },
   contentPages: [{
     slug: "preguntas-y-retos",

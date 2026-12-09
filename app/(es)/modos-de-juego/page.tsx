@@ -20,9 +20,9 @@ export default function ModesPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/modos-de-juego" kicker="Modos y variantes · De 1 a 8 jugadores" title="Qué modo de El Peaje elegir según el grupo">
+        <PageHero path="/modos-de-juego" title="Qué modo de El Peaje elegir según el grupo">
           <p>
-            Compara los seis modos de juego de El Peaje y sus variantes de mesa
+            Compara los seis modos de juego de El Peaje, de 1 a 8 jugadores, y sus variantes de mesa
             (como Turnos rápidos para dos personas o La patata para grupos de 3 a
             8) junto con la dificultad que encaje con vuestro tiempo.
           </p>
@@ -31,14 +31,13 @@ export default function ModesPage() {
 
         <section className="content-section" aria-labelledby="modes-title">
           <div className="content-heading">
-            <p className="content-kicker">Seis formas de jugar</p>
             <h2 id="modes-title">Elige el ritmo y el objetivo</h2>
           </div>
           <div className="variants-grid mode-detail-grid">
             {GAME_MODES.map((mode) => (
               <article key={mode.number}>
-                <span>{mode.number} · {mode.summary}</span>
                 <h3>{mode.title}</h3>
+                <span>{mode.summary}</span>
                 <p>{mode.text}</p>
               </article>
             ))}
@@ -49,7 +48,6 @@ export default function ModesPage() {
 
         <section className="content-section" aria-labelledby="difficulty-title">
           <div className="content-heading">
-            <p className="content-kicker">Longitud de la ruta</p>
             <h2 id="difficulty-title">La dificultad cambia la ruta</h2>
             <p>Los cinco modos originales tienen tres niveles. La patata usa dos: Normal y Difícil.</p>
           </div>
@@ -81,15 +79,14 @@ export default function ModesPage() {
 
         <section className="content-section" aria-labelledby="variantes">
           <div className="content-heading">
-            <p className="content-kicker">Acuerdos de mesa</p>
             <h2 id="variantes">Variantes para organizar una sesión</h2>
             <p>Seis propuestas que usan las opciones actuales de El Peaje. Son acuerdos para vuestra sesión, no botones nuevos: el motor conserva sus reglas y los tiempos son orientativos, no duraciones medidas.</p>
           </div>
           <div className="variants-grid mode-detail-grid">
             {SESSION_VARIANTS.map((variant) => (
               <article key={variant.title}>
-                <span>{variant.players} · {variant.time}</span>
                 <h3>{variant.title}</h3>
+                <span>{variant.players} · {variant.time}</span>
                 <p><strong>Preparación:</strong> {variant.setup}</p>
                 <p><strong>Reglas:</strong> {variant.rules}</p>
                 <p><strong>Qué cambia:</strong> {variant.difference}</p>

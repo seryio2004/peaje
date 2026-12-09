@@ -28,7 +28,7 @@ export default async function LocalizedPage({ params }: PageProps<"/[lang]/[slug
   return <main className="play-page localized-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(localizedPageStructuredData(lang, "play", content.title, content.description, translations[lang].homeLabel)) }} />
     <section className="content-shell" aria-label={content.title}>
-      <p className="content-kicker">{content.kicker}</p><p>{content.intro}</p>
+      <p>{content.intro}</p>
     </section>
     <section className="game-stage" aria-label={content.title}><GameWithAds locale={lang} /></section>
     <section className="post-game-guide"><div><h2>{content.sections[0].heading}</h2><p>{content.sections[0].body} <Link href={localPath(lang, "rules")}>{content.sections[0].linkLabel}</Link></p></div>

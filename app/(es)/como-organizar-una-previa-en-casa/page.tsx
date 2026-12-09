@@ -51,7 +51,6 @@ export default function OrganizarPreviaPage() {
       <div className="content-shell">
         <PageHero
           path="/como-organizar-una-previa-en-casa"
-          kicker="Guía de anfitrión · Quedada antes de salir"
           title="Cómo organizar una previa en casa"
         >
           <p>
@@ -77,7 +76,6 @@ export default function OrganizarPreviaPage() {
         <article className="editorial-article">
           <section className="content-section" id="planificacion" aria-labelledby="planificacion-title">
             <div className="content-heading">
-              <p className="content-kicker">Antes de abrir la puerta</p>
               <h2 id="planificacion-title">Planificación sencilla: horario, aforo y avisos</h2>
             </div>
             <div className="content-prose">
@@ -106,7 +104,6 @@ export default function OrganizarPreviaPage() {
 
           <section className="content-section" id="espacio" aria-labelledby="espacio-title">
             <div className="content-heading">
-              <p className="content-kicker">Poner el salón a punto</p>
               <h2 id="espacio-title">Cómo colocar sillas, mesa y abrigos</h2>
             </div>
             <div className="content-prose">
@@ -143,7 +140,6 @@ export default function OrganizarPreviaPage() {
 
           <section className="content-section" id="picoteo" aria-labelledby="picoteo-title">
             <div className="content-heading">
-              <p className="content-kicker">Sin manchar ni complicarse</p>
               <h2 id="picoteo-title">Picoteo práctico para comer mientras se juega</h2>
             </div>
             <div className="content-prose">
@@ -166,7 +162,6 @@ export default function OrganizarPreviaPage() {
 
           <section className="content-section" id="musica" aria-labelledby="musica-title">
             <div className="content-heading">
-              <p className="content-kicker">Ritmo de la noche</p>
               <h2 id="musica-title">Música, conversación y cronograma orientativo</h2>
             </div>
             <div className="content-prose">
@@ -188,7 +183,6 @@ export default function OrganizarPreviaPage() {
 
           <section className="content-section" id="juegos-por-momento" aria-labelledby="momentos-title">
             <div className="content-heading">
-              <p className="content-kicker">Un solo móvil, cuatro fases</p>
               <h2 id="momentos-title">Qué juego encaja en cada momento de la previa</h2>
             </div>
             <div className="content-prose">
@@ -278,7 +272,6 @@ export default function OrganizarPreviaPage() {
 
           <section className="content-section editorial-grid" id="errores" aria-labelledby="errores-title">
             <div className="content-heading">
-              <p className="content-kicker">Lo que suele fallar</p>
               <h2 id="errores-title">Errores habituales de anfitrión</h2>
             </div>
             <div className="content-prose">
@@ -307,7 +300,6 @@ export default function OrganizarPreviaPage() {
           </section>
 
           <section className="responsible-section" aria-labelledby="resumen-previa-title">
-            <p className="content-kicker">Lista rápida</p>
             <h2 id="resumen-previa-title">Antes de que suene el timbre</h2>
             <p>
               Corro de sillas listo, mesa despejada, sitio para abrigos, picoteo con servilletas, música a volumen
@@ -320,7 +312,6 @@ export default function OrganizarPreviaPage() {
 
         <section className="content-section faq-section" aria-labelledby="faq-title">
           <div className="content-heading">
-            <p className="content-kicker">Dudas frecuentes</p>
             <h2 id="faq-title">Preguntas frecuentes sobre organizar una previa</h2>
           </div>
           <div className="faq-list">

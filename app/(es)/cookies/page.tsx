@@ -6,7 +6,7 @@ import PageHero from "../../page-hero";
 export const metadata = pageMetadata("/cookies");
 export default function CookiesPage() {
   return <main className="content-page legal-page"><div className="content-shell narrow-content">
-    <PageHero path="/cookies" kicker="Información legal · Preferencias" title="Cookies y preferencias de privacidad"><p>Última actualización: 3 de diciembre de 2026.</p></PageHero>
+    <PageHero path="/cookies" title="Cookies y preferencias de privacidad"><p>Última actualización: 3 de diciembre de 2026.</p></PageHero>
     <div className="content-ad-layout">
       <div className="legal-copy">
       <section><h2>Para qué se utilizan</h2><p>El navegador guarda tus preferencias y algunos datos que permiten jugar sin conexión o retomar una partida. El inventario indica qué se guarda y cuándo se borra.</p></section>

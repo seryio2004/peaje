@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { DURATION_LABELS, GAME_DURATIONS, GAME_TONES, TONE_LABELS, GAMES, playHref, type GameMeta } from "@/lib/games";
 import { criteriaFromSearch, criteriaToSearch, DEFAULT_CRITERIA, MAX_PLAYERS, MIN_PLAYERS, recommend, type RecommendCriteria } from "@/lib/recommender";
+import GameArt from "./games-shared/game-art";
 import { GameFacts, playLabel } from "./games-shared/game-card";
-
 import { englishDurations, englishMismatch, englishRecommendation, englishTimeHints, englishTones } from "@/lib/translations/catalog-en/ui";
 
 const spanishRecommendation = {
@@ -13,7 +13,6 @@ const spanishRecommendation = {
   players: "Jugadores", fewer: "Uno menos", more: "Uno más", mood: "Ambiente", time: "Tiempo",
   know: "¿Os conocéis?", any: "Da igual", yes: "Sí", no: "No mucho",
   alternatives: "Ningún juego encaja en todo; estas son las alternativas más cercanas.",
-  rank: (number: number, exact: boolean) => `${number}.ª opción ${exact ? "" : "· alternativa"}`,
   play: "Jugar",
 };
 const TIME_HINTS = { rapido: "menos de 10 min", normal: "10–30 min", largo: "30 min o más" } as const;
@@ -59,38 +58,40 @@ export default function HomeRecommender({ games = GAMES, locale = "es" }: { game
   const anyExact = top.some(entry => entry.exact);
 
   return <section className="rec-panel" aria-labelledby="rec-title">
-    <h2 id="rec-title">{copy.title}</h2>
-    <p>{copy.intro}</p>
-    <div className="rec-controls">
-      <div className="rec-group">
-        <label className="rec-label" htmlFor={playersId}>{copy.players}</label>
-        <div className="rec-players">
-          <button type="button" aria-label={copy.fewer} disabled={criteria.players <= MIN_PLAYERS} onClick={() => update({ players: criteria.players - 1 })}>−</button>
-          <select id={playersId} value={criteria.players} onChange={event => update({ players: Number(event.target.value) })}>
-            {PLAYER_OPTIONS.map(count => <option key={count} value={count}>{count === MAX_PLAYERS ? "12+" : count}</option>)}
-          </select>
-          <button type="button" aria-label={copy.more} disabled={criteria.players >= MAX_PLAYERS} onClick={() => update({ players: criteria.players + 1 })}>+</button>
+    <div className="rec-ask">
+      <h2 id="rec-title">{copy.title}</h2>
+      <p>{copy.intro}</p>
+      <div className="rec-controls">
+        <div className="rec-group">
+          <label className="rec-label" htmlFor={playersId}>{copy.players}</label>
+          <div className="rec-players">
+            <button type="button" aria-label={copy.fewer} disabled={criteria.players <= MIN_PLAYERS} onClick={() => update({ players: criteria.players - 1 })}>−</button>
+            <select id={playersId} value={criteria.players} onChange={event => update({ players: Number(event.target.value) })}>
+              {PLAYER_OPTIONS.map(count => <option key={count} value={count}>{count === MAX_PLAYERS ? "12+" : count}</option>)}
+            </select>
+            <button type="button" aria-label={copy.more} disabled={criteria.players >= MAX_PLAYERS} onClick={() => update({ players: criteria.players + 1 })}>+</button>
+          </div>
         </div>
+        <Choice name="tono" legend={copy.mood} value={criteria.tone ?? null} onChange={tone => update({ tone })}
+          options={[{ value: null, label: copy.any }, ...GAME_TONES.map(tone => ({ value: tone, label: (en ? englishTones : TONE_LABELS)[tone] }))]} />
+        <Choice name="tiempo" legend={copy.time} value={criteria.time ?? null} onChange={time => update({ time })}
+          options={[{ value: null, label: copy.any }, ...GAME_DURATIONS.map(time => ({ value: time, label: (en ? englishDurations : DURATION_LABELS)[time], hint: (en ? englishTimeHints : TIME_HINTS)[time] }))]} />
+        <Choice name="conocen" legend={copy.know} value={criteria.seConocen === true ? "si" : criteria.seConocen === false ? "no" : null}
+          onChange={value => update({ seConocen: value === "si" ? true : value === "no" ? false : null })}
+          options={[{ value: null, label: copy.any }, { value: "si" as const, label: copy.yes }, { value: "no" as const, label: copy.no }]} />
       </div>
-      <Choice name="tono" legend={copy.mood} value={criteria.tone ?? null} onChange={tone => update({ tone })}
-        options={[{ value: null, label: copy.any }, ...GAME_TONES.map(tone => ({ value: tone, label: (en ? englishTones : TONE_LABELS)[tone] }))]} />
-      <Choice name="tiempo" legend={copy.time} value={criteria.time ?? null} onChange={time => update({ time })}
-        options={[{ value: null, label: copy.any }, ...GAME_DURATIONS.map(time => ({ value: time, label: (en ? englishDurations : DURATION_LABELS)[time], hint: (en ? englishTimeHints : TIME_HINTS)[time] }))]} />
-      <Choice name="conocen" legend={copy.know} value={criteria.seConocen === true ? "si" : criteria.seConocen === false ? "no" : null}
-        onChange={value => update({ seConocen: value === "si" ? true : value === "no" ? false : null })}
-        options={[{ value: null, label: copy.any }, { value: "si" as const, label: copy.yes }, { value: "no" as const, label: copy.no }]} />
     </div>
-    <div aria-live="polite">
+    <div className="rec-answer" aria-live="polite">
       {!anyExact && <p className="rec-note">{copy.alternatives}</p>}
       <ol className="rec-results">
         {top.map((entry, index) => <li className="rec-result" key={entry.game.slug} data-exact={entry.exact}>
-          <span className="rec-rank">{copy.rank(index + 1, entry.exact)}</span>
-          <h3>{entry.game.name}</h3>
-          <p className="rec-reason">{en ? (entry.exact ? "Fits your choices." : entry.mismatches.map(key => englishMismatch[key]).join(" ")) : entry.reason}</p>
-          <GameFacts game={entry.game} locale={locale} />
-          <div className="gs-card-actions">
-            <Link prefetch={false} className="primary-button" href={playHref(entry.game)}>{entry.game.status === "playable" ? copy.play : playLabel(entry.game)}</Link>
+          <GameArt slug={entry.game.art ?? entry.game.slug} eager={index === 0} />
+          <div className="rec-result-text">
+            <h3>{entry.game.name}</h3>
+            <p className="rec-reason">{en ? (entry.exact ? "Fits your choices." : entry.mismatches.map(key => englishMismatch[key]).join(" ")) : entry.reason}</p>
+            <GameFacts game={entry.game} locale={locale} />
           </div>
+          <Link prefetch={false} className="primary-button" href={playHref(entry.game)} aria-label={`${entry.game.status === "playable" ? copy.play : playLabel(entry.game)}: ${entry.game.name}`}>{entry.game.status === "playable" ? copy.play : playLabel(entry.game)}</Link>
         </li>)}
       </ol>
     </div>

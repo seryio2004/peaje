@@ -12,7 +12,6 @@ export default function PlayPage() {
       </section>
       <section className="post-game-guide" aria-labelledby="play-help-title">
         <div>
-          <p className="content-kicker">Antes de otra partida</p>
           <h2 id="play-help-title">¿Cambias de modo o de juego?</h2>
         </div>
         <p>

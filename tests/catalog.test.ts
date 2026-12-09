@@ -21,7 +21,7 @@ test("the catalog has the planned games with valid, unique metadata", () => {
     assert.ok(game.minutes[0] > 0 && game.minutes[0] <= game.minutes[1]);
     assert.ok(titleOf(game.seo.title).length <= 60, game.slug + " title too long");
     assert.ok(game.seo.description.length >= 110 && game.seo.description.length <= 165, game.slug + " description length " + game.seo.description.length);
-    for (const text of [game.name, game.summary, game.seo.title, game.seo.description, game.seo.h1, game.seo.kicker]) assert.ok(!BANNED.test(text), game.slug + ": " + text);
+    for (const text of [game.name, game.summary, game.seo.title, game.seo.description, game.seo.h1]) assert.ok(!BANNED.test(text), game.slug + ": " + text);
     assert.ok(!titles.has(game.seo.title) && !descriptions.has(game.seo.description) && !h1s.has(game.seo.h1));
     titles.add(game.seo.title); descriptions.add(game.seo.description); h1s.add(game.seo.h1);
     for (const slug of game.related ?? []) assert.ok(GAMES.some(other => other.slug === slug && other.slug !== game.slug), game.slug + " related " + slug);

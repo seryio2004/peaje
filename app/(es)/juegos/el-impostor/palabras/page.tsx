@@ -19,7 +19,7 @@ const CATEGORY_TIPS: { title: string; text: string }[] = [
 export default function ImpostorWordsPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/el-impostor/palabras" kicker={`${TOTAL} palabras · ${IMPOSTOR_CATEGORIES.length} categorías · Con pista fácil`} title={`${TOTAL} palabras para el impostor por categorías`}>
+      <PageHero path="/juegos/el-impostor/palabras" title={`${TOTAL} palabras para el impostor por categorías`}>
         <p>Aquí tienes {TOTAL} palabras para el impostor repartidas en {IMPOSTOR_CATEGORIES.length} categorías, cada una con la pista que ve el impostor en modo fácil. Sirven como ideas para el impostor con papelitos, para elegir categorías difíciles o fáciles antes de empezar y para jugar gratis con un solo móvil sin preparar nada.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/el-impostor">Jugar con un solo móvil</Link>
       </PageHero>
@@ -42,7 +42,7 @@ export default function ImpostorWordsPage() {
       </section>
 
       <section className="content-section editorial-grid" aria-labelledby="elegir-categoria">
-        <div className="content-heading"><p className="content-kicker">Antes de repartir</p><h2 id="elegir-categoria">Cómo elegir categoría</h2></div>
+        <div className="content-heading"><h2 id="elegir-categoria">Cómo elegir categoría</h2></div>
         <div className="content-prose">
           {CATEGORY_TIPS.map(tip => <article key={tip.title}><h3>{tip.title}</h3><p>{tip.text}</p></article>)}
         </div>

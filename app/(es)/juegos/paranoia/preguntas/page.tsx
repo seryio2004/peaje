@@ -24,7 +24,7 @@ export default function ParanoiaPreguntasPage() {
   return <main className="content-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData(PATH, FAQS)) }} />
     <div className="content-shell">
-      <PageHero path={PATH} kicker={`${PREGUNTAS_PARANOIA.length} preguntas · Risas y atrevidas · Juego de la moneda`} title={`${PREGUNTAS_PARANOIA.length} preguntas para jugar a Paranoia`}>
+      <PageHero path={PATH} title={`${PREGUNTAS_PARANOIA.length} preguntas para jugar a Paranoia`}>
         <p>Aquí tienes {PREGUNTAS_PARANOIA.length} preguntas para jugar a Paranoia con amigos, repartidas en graciosas y atrevidas. Todas empiezan por «¿Quién de aquí…?» y se responden en voz alta con el nombre de alguien del grupo antes de tirar la moneda: sirven para susurrarlas sin móvil o para jugar gratis con un solo teléfono.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/paranoia">Jugar a Paranoia</Link>
       </PageHero>
@@ -35,7 +35,7 @@ export default function ParanoiaPreguntasPage() {
       </ul></nav>
 
       <section className="content-section" aria-labelledby="como-usar">
-        <div className="content-heading"><p className="content-kicker">Antes de leerlas</p><h2 id="como-usar">Cómo usar esta lista</h2></div>
+        <div className="content-heading"><h2 id="como-usar">Cómo usar esta lista</h2></div>
         <div className={styles.prose}>
           <p>Paranoia necesita que solo una persona conozca la pregunta. Si las leéis de aquí, que una sola persona tenga la lista y la susurre; si no, se pierde la intriga. En <Link prefetch={false} href="/juegos/paranoia">la versión del móvil</Link> la pregunta solo aparece para quien la lee, desaparece al taparla y una moneda decide si sale a la luz.</p>
           <h3>Escenas, no etiquetas</h3>
@@ -48,19 +48,19 @@ export default function ParanoiaPreguntasPage() {
       {GROUPS.map(group => {
         const list = PREGUNTAS_PARANOIA.filter(question => question.tono === group.tone);
         return <section className="content-section" aria-labelledby={group.id} key={group.id}>
-          <div className="content-heading"><p className="content-kicker">{list.length} preguntas</p><h2 id={group.id}>{group.title}</h2></div>
-          <p className={styles.groupLead}>{group.lead}</p>
+          <div className="content-heading"><h2 id={group.id}>{group.title}</h2></div>
+          <p className={styles.groupLead}>{group.lead} Son {list.length} preguntas.</p>
           <ol className={styles.list}>{list.map(question => <li key={question.texto}>{question.texto}</li>)}</ol>
         </section>;
       })}
 
       <section className="content-section faq-section" aria-labelledby="preguntas-frecuentes">
-        <div className="content-heading"><p className="content-kicker">Antes de copiar la lista</p><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2></div>
+        <div className="content-heading"><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2></div>
         <div className="faq-list">{FAQS.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
 
       <section className="content-section" aria-labelledby="mas-juegos">
-        <div className="content-heading"><p className="content-kicker">Con el mismo móvil</p><h2 id="mas-juegos">Mejor, que la moneda decida</h2></div>
+        <div className="content-heading"><h2 id="mas-juegos">Mejor, que la moneda decida</h2></div>
         <p className={styles.groupLead}>En la página del juego las preguntas salen barajadas y sin repetir, con moneda y comodines. Si preferís que todo el mundo vote a la vez, probad <Link prefetch={false} href="/juegos/quien-es-mas-probable">¿Quién es más probable?</Link>; para confesiones en primera persona, <Link prefetch={false} href="/juegos/yo-nunca">Yo nunca</Link>.</p>
         <div className={styles.cta}>
           <Link prefetch={false} className="primary-button" href="/juegos/paranoia">Jugar a Paranoia</Link>

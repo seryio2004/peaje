@@ -23,12 +23,11 @@ export default function PreguntasDificilesPage() {
       game={meta}
       page={page}
       playHref="/juegos/que-prefieres/?tono=dificiles"
-      kicker={`${dilemas.length} dilemas`}
       title="Dilemas difíciles para jugar a ¿Qué prefieres?"
       intro={<p>Aquí tenéis {dilemas.length} dilemas difíciles de ¿Qué prefieres? donde elegir cuesta de verdad porque las dos opciones tienen un precio parecido: «perder todas tus fotos de 2019» o tus playlists, o vivir a cinco minutos del trabajo lejos de tus amigos frente a vivir al lado de ellos con una hora de trayecto. Esta lista funciona en sobremesas largas, viajes en coche o grupos de amigos a los que les gusta debatir en serio sobre prioridades. Dad diez segundos de silencio antes de votar o pulsad «Jugar con esta lista» para abrir el mazo «Difíciles» con estos {dilemas.length} dilemas y votar en secreto con un toque.</p>}
       editorial={
         <section className="content-section" aria-labelledby="consejos">
-          <div className="content-heading"><p className="content-kicker">Cuando ninguna opción es fácil</p><h2 id="consejos">Tres consejos para que el debate no se atasque</h2></div>
+          <div className="content-heading"><h2 id="consejos">Tres consejos para que el debate no se atasque</h2></div>
           <div className={styles.prose}>
             <p>Un dilema difícil funciona cuando nadie intenta buscar escapatorias. Si después de discutir un rato queréis aflojar el tono, podéis pasar a las <Link prefetch={false} href="/juegos/que-prefieres/preguntas-graciosas">preguntas graciosas de ¿Qué prefieres?</Link> o abrir el mazo completo en <Link prefetch={false} href="/juegos/que-prefieres">el juego online</Link>.</p>
             <h3>Prohibido buscar letra pequeña</h3>

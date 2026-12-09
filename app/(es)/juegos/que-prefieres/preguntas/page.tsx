@@ -22,10 +22,10 @@ const FAQS = [
 ];
 
 export default function QuePrefieresPreguntasPage() {
-  return <PhraseListPage game={meta} page="preguntas" kicker={`${QUE_PREFIERES.length} dilemas equilibrados · Tranquilos, de risas y atrevidos`} title={`${QUE_PREFIERES.length} preguntas de ¿Qué prefieres?`}
+  return <PhraseListPage game={meta} page="preguntas" title={`${QUE_PREFIERES.length} preguntas de ¿Qué prefieres?`}
     intro={<p>Estas {QUE_PREFIERES.length} preguntas de ¿Qué prefieres? están pensadas para elegir entre dos opciones igual de tentadoras o igual de complicadas. Son dilemas originales para jugar con amigos o en pareja, agrupados por tono y listos para leer en voz alta o votar en porcentajes con un solo móvil.</p>}
     editorial={<section className="content-section" aria-labelledby="dilema-equilibrado">
-      <div className="content-heading"><p className="content-kicker">Ninguna opción es perfecta</p><h2 id="dilema-equilibrado">Qué hace que un dilema funcione</h2></div>
+      <div className="content-heading"><h2 id="dilema-equilibrado">Qué hace que un dilema funcione</h2></div>
       <div className={styles.prose}>
         <p>En cada pareja de opciones hay una ventaja escondida en cada lado y una pega que la compensa. Así es como se consigue un reparto de 60 a 40 en lugar de un 100 a 0. Si preferís que el reparto lo calcule el móvil, en <Link prefetch={false} href="/juegos/que-prefieres">el juego de ¿Qué prefieres?</Link> cada voto es un toque y al final salen los porcentajes.</p>
         <h3>Tres formas de usar la lista</h3>

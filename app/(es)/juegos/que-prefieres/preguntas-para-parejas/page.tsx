@@ -27,12 +27,11 @@ export default function PreguntasParaParejasPage() {
       game={meta}
       page={page}
       playHref="/juegos/que-prefieres/?tono=parejas"
-      kicker={`${total} dilemas para dos`}
       title="Preguntas de ¿Qué prefieres? para jugar en pareja"
       intro={<p>Esta lista reúne {total} dilemas de ¿Qué prefieres? pensados para jugar entre dos, repartidos entre convivencia diaria y citas: elegir entre un quinto con terraza sin ascensor o un bajo interior, o decidir si preferís decir «te quiero» primero o esperar. Sirve igual para una primera cita en la que queréis salir de las preguntas de siempre que para una pareja que ya comparte piso y quiere comprobar cuánto se conoce. Turnaos para leer en voz alta o pulsad «Jugar con esta lista» para abrir ¿Qué prefieres? con estos {total} dilemas de parejas ya cargados.</p>}
       editorial={
         <section className="content-section" aria-labelledby="consejos">
-          <div className="content-heading"><p className="content-kicker">Jugar a dos sin que se quede corto</p><h2 id="consejos">Tres formas de sacarle partido en pareja</h2></div>
+          <div className="content-heading"><h2 id="consejos">Tres formas de sacarle partido en pareja</h2></div>
           <div className={styles.prose}>
             <p>Cuando solo votáis dos personas, un reparto del 50 % no sorprende a nadie; la gracia está en el pronóstico y en el porqué. Si buscáis más planes con un solo móvil, tenéis nuestra selección de <Link prefetch={false} href="/juegos-para-parejas-en-casa">juegos para parejas en casa</Link>.</p>
             <h3>Adivinad primero la respuesta del otro</h3>

@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "La bomba, juego de palabras contrarreloj",
     description: "Juega gratis a La bomba, juego de palabras online con un solo móvil: categorías en tres tonos, temporizador oculto y vidas o puntos sin registro.",
     h1: "La bomba, el juego de pasar el móvil",
-    kicker: "De 3 a 12+ jugadores · Gratis · Temporizador oculto",
   },
   contentPages: [{
     slug: "categorias",

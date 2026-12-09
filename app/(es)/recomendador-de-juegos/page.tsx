@@ -23,14 +23,14 @@ export default function RecommenderPage() {
   return <main className="content-page home-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData(PATH, copy.faqs)) }} />
     <div className="content-shell">
-      <section className="home-hero" aria-labelledby="page-title">
-        <PageBreadcrumb path={PATH} title={copy.h1} />
+      <header className="content-page-hero">
+        <div className="guide-wayfinding"><PageBreadcrumb path={PATH} title={copy.h1} /></div>
         <h1 id="page-title">{copy.h1}</h1>
         <p>{copy.intro}</p>
-        <HomeRecommender />
-      </section>
+      </header>
+      <HomeRecommender />
 
-      <section className="home-section" aria-labelledby="casos-title">
+      <section className="home-section gs-split" aria-labelledby="casos-title">
         <div className="content-heading"><h2 id="casos-title">{copy.cases.heading}</h2><p>{copy.cases.intro}</p></div>
         <div className="home-prose">{copy.cases.items.map(item => <article key={item.title}>
           <h3>{item.title}</h3>

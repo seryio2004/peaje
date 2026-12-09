@@ -57,7 +57,6 @@ export default function JuegosSinMaterialPage() {
       <div className="content-shell">
         <PageHero
           path="/juegos-sin-material"
-          kicker="Sin cartas, sin papel y sin tablero"
           title="Juegos sin material para cualquier quedada"
         >
           <p>
@@ -83,7 +82,6 @@ export default function JuegosSinMaterialPage() {
         <article className="editorial-article">
           <section className="content-section" id="mapa-rapido" aria-labelledby="mapa-title">
             <div className="content-heading">
-              <p className="content-kicker">Vista general</p>
               <h2 id="mapa-title">Qué hace bueno a un juego sin material</h2>
             </div>
             <div className="content-prose">
@@ -122,7 +120,6 @@ export default function JuegosSinMaterialPage() {
 
           <section className="content-section" id="palabras-y-reflejos" aria-labelledby="palabras-title">
             <div className="content-heading">
-              <p className="content-kicker">Cero preguntas personales</p>
               <h2 id="palabras-title">Juegos de palabras, deducción y reflejos</h2>
             </div>
             <div className="content-prose">
@@ -179,7 +176,6 @@ export default function JuegosSinMaterialPage() {
 
           <section className="content-section" id="conversacion-y-votos" aria-labelledby="conversacion-title">
             <div className="content-heading">
-              <p className="content-kicker">Solo voces y conversación</p>
               <h2 id="conversacion-title">Juegos de preguntas, dilemas y complicidad</h2>
             </div>
             <div className="content-prose">
@@ -227,7 +223,6 @@ export default function JuegosSinMaterialPage() {
 
           <section className="content-section" id="cartas-sin-baraja" aria-labelledby="cartas-title">
             <div className="content-heading">
-              <p className="content-kicker">Sin baraja física</p>
               <h2 id="cartas-title">Juegos de cartas con un solo móvil</h2>
             </div>
             <div className="content-prose">
@@ -244,7 +239,6 @@ export default function JuegosSinMaterialPage() {
 
           <section className="content-section" id="memoria-o-movil" aria-labelledby="memoria-title">
             <div className="content-heading">
-              <p className="content-kicker">Sin pantalla o con móvil</p>
               <h2 id="memoria-title">Cuándo jugar de memoria y cuándo sacar un móvil</h2>
             </div>
             <div className="content-prose">
@@ -278,7 +272,6 @@ export default function JuegosSinMaterialPage() {
 
           <section className="content-section editorial-grid" id="segun-el-sitio" aria-labelledby="sitio-title">
             <div className="content-heading">
-              <p className="content-kicker">Según el contexto</p>
               <h2 id="sitio-title">Qué juego sin material va mejor en cada sitio</h2>
             </div>
             <div className="content-prose">
@@ -313,7 +306,6 @@ export default function JuegosSinMaterialPage() {
 
         <section className="content-section faq-section" aria-labelledby="faq-title">
           <div className="content-heading">
-            <p className="content-kicker">Dudas frecuentes</p>
             <h2 id="faq-title">Preguntas frecuentes sobre juegos sin material</h2>
           </div>
           <div className="faq-list">

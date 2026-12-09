@@ -10,7 +10,7 @@ export default function RulesPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/como-jugar" kicker="Reglas de cartas · Guía completa" title="Cómo jugar a El Peaje paso a paso">
+        <PageHero path="/como-jugar" title="Cómo jugar a El Peaje paso a paso">
           <p>
             Aprende cómo jugar a El Peaje con las reglas de cartas paso a paso:
             predice sobre una baraja francesa de 52 cartas, avanza por la ruta al
@@ -22,7 +22,6 @@ export default function RulesPage() {
 
         <section className="content-section" aria-labelledby="rules-title">
           <div className="content-heading">
-            <p className="content-kicker">Paso a paso</p>
             <h2 id="rules-title">Las reglas esenciales</h2>
           </div>
           <ol className="rules-grid">
@@ -44,7 +43,6 @@ export default function RulesPage() {
 
         <section className="content-section editorial-grid" aria-labelledby="round-title">
           <div className="content-heading">
-            <p className="content-kicker">Ejemplo de turno</p>
             <h2 id="round-title">Qué ocurre al responder</h2>
           </div>
           <div className="content-prose">
@@ -56,7 +54,6 @@ export default function RulesPage() {
 
         <section className="content-section" aria-labelledby="quick-turns-title">
           <div className="content-heading">
-            <p className="content-kicker">Dos rutas, un turno</p>
             <h2 id="quick-turns-title">Turnos rápidos</h2>
           </div>
           <div className="content-prose">
@@ -76,7 +73,6 @@ export default function RulesPage() {
         <section className="content-section" aria-labelledby="setup-title"><h2 id="setup-title">De la preparación al resultado</h2><p>Elige jugadores, variante, dificultad y estilo de cartas; acuerda qué significa el peaje antes de empezar. En dos jugadores con validación verbal, una persona responde antes de que la otra revele y marque acierto o fallo. En La patata, asignad los números del 1 al número de participantes.</p><p>Al aparecer un fallo, continúa con el control correspondiente; al llegar a un peaje, resuélvelo y confírmalo. La partida acaba al acertar la última pregunta, al intentar robar de un mazo vacío o al sexto fallo en cooperativo. Para repetir, inicia una partida nueva: las cartas se mezclan de nuevo.</p><p>Consulta <Link prefetch={false} href="/modos-de-juego">las diferencias entre modos</Link>, <Link prefetch={false} href="/preguntas-frecuentes">las dudas de funcionamiento</Link> y <Link prefetch={false} href="/probabilidades">los cálculos de mayor o menor</Link>.</p></section>
 
         <section className="responsible-section">
-          <p className="content-kicker">Juego responsable</p>
           <h2>Define un peaje seguro antes de empezar.</h2>
           <p>
             El peaje lo decide el grupo: puntos, preguntas o retos breves

@@ -73,7 +73,6 @@ export default function ImpostorQueDecirPage() {
       <div className="content-shell">
         <PageHero
           path={PATH}
-          kicker="Guía práctica de El impostor · Pistas y estrategia"
           title="Qué decir si eres el impostor en el juego de palabras"
         >
           <p>
@@ -99,7 +98,6 @@ export default function ImpostorQueDecirPage() {
         <article className="editorial-article">
           <section className="content-section" id="por-turno" aria-labelledby="por-turno-title">
             <div className="content-heading">
-              <p className="content-kicker">Estrategia por fase</p>
               <h2 id="por-turno-title">Cómo dar una pista sin saber la palabra según tu turno</h2>
             </div>
             <div className="content-prose">
@@ -179,7 +177,6 @@ export default function ImpostorQueDecirPage() {
 
           <section className="content-section" id="escuchar" aria-labelledby="escuchar-title">
             <div className="content-heading">
-              <p className="content-kicker">Lectura de mesa</p>
               <h2 id="escuchar-title">Cómo escuchar las pistas de los demás sin delatarte</h2>
             </div>
             <div className="content-prose">
@@ -219,7 +216,6 @@ export default function ImpostorQueDecirPage() {
 
           <section className="content-section" id="comodines" aria-labelledby="comodines-title">
             <div className="content-heading">
-              <p className="content-kicker">Palabras comodín</p>
               <h2 id="comodines-title">Palabras comodín por categoría (y trampas que evitar)</h2>
             </div>
             <div className="content-prose">
@@ -289,7 +285,6 @@ export default function ImpostorQueDecirPage() {
 
           <section className="content-section editorial-grid" id="detectar" aria-labelledby="detectar-title">
             <div className="content-heading">
-              <p className="content-kicker">Cuando eres civil</p>
               <h2 id="detectar-title">Cómo detectar al impostor (y dar buenas pistas sin regalar nada)</h2>
             </div>
             <div className="content-prose">
@@ -330,7 +325,6 @@ export default function ImpostorQueDecirPage() {
 
           <section className="content-section" id="defenderse" aria-labelledby="defenderse-title">
             <div className="content-heading">
-              <p className="content-kicker">Hora de señalar</p>
               <h2 id="defenderse-title">Cómo defenderte en la votación (y aprovechar la última oportunidad)</h2>
             </div>
             <div className="content-prose">
@@ -367,7 +361,6 @@ export default function ImpostorQueDecirPage() {
           </section>
 
           <section className="responsible-section" aria-labelledby="practica-title">
-            <p className="content-kicker">A la mesa</p>
             <h2 id="practica-title">Pruébalo en la siguiente ronda con un solo móvil</h2>
             <p>
               La mejor manera de coger soltura como impostor es rotar el primer turno y probar categorías distintas, de
@@ -382,7 +375,6 @@ export default function ImpostorQueDecirPage() {
 
         <section className="content-section faq-section" aria-labelledby="faq-title">
           <div className="content-heading">
-            <p className="content-kicker">Dudas frecuentes</p>
             <h2 id="faq-title">Preguntas frecuentes sobre jugar de impostor</h2>
           </div>
           <div className="faq-list">

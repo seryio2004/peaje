@@ -21,10 +21,13 @@ elpejae.com se usa de noche, en un salón, con el móvil en una mano y a veces p
   - Los `--tone-tranquilo|risas|atrevido`, solo en detalles pequeños (símbolo, etiqueta) para identificar el tono, nunca como fondo de bloques grandes.
 - **Carta crema** (`--card` + `--card-ink`): para lo que es el centro de la pantalla (la cabecera de ficha `.hero-card`, la palabra secreta, el primer resultado del recomendador). Si todo es carta, nada destaca.
 - **Tipografía.**
-  - Bricolage Grotesque (`--font-display`) para títulos y la palabra en juego.
-  - Inter (`--font-body`) para el texto.
-  - JetBrains Mono (`--font-mono`) solo para marcadores, contadores y etiquetas cortas.
+  - Sansita ExtraBold (`--font-display`) para títulos y la palabra en juego, sin tracking negativo.
+  - Overpass (`--font-body`), de la familia de los carteles de autopista, para todo lo demás. No hay letra monoespaciada ni etiquetas en mayúsculas espaciadas.
   - Las cartas de El Peaje conservan su letra clásica.
+- **Contraste.** El texto corrido es crema, casi `--ink`. La jerarquía la dan el tamaño y el peso, no el gris. `--muted` no baja de 8:1.
+- **Esquinas.** Según el objeto: `--r-card` solo en lo que es una carta, `--r-control` en botones y campos, `--r-panel` (recto) en paneles, filas y tablas. Círculos, solo en cosas redondas.
+- **Dibujos.** Cada juego tiene el suyo en `public/images/juegos/<slug>.svg` (800×600, tintas planas, sin texto ni alcohol) y se pone con `GameArt`. Un juego nuevo no se publica sin dibujo.
+- **Composición.** Vive en `app/composicion.css`. Un destacado con imagen grande y el resto en filas; reglas en lista numerada, consejos en prosa, variantes como nombre y definición.
 - **Botones.** Planos, grandes (mínimo 44 px de alto y pulsables con el pulgar), texto con verbo. Primario rojo, secundario con borde visible. En juego, las parejas de decisión (Acierto/Fallo, Verdad/Reto) son dos botones del mismo tamaño en la parte baja.
 
 ## Prohibido (marca de interfaz genérica)
@@ -32,6 +35,9 @@ elpejae.com se usa de noche, en un salón, con el móvil en una mano y a veces p
 - Degradados morado-azul, texto con degradado, brillos o resplandores (`box-shadow` de color, `text-shadow` neón) como decoración, glassmorphism (`backdrop-filter` con fondos translúcidos) y manchas o blobs de fondo.
 - Emojis como iconos o como decoración de títulos. Iconos de librerías añadidos por adorno.
 - La plantilla de landing de IA: hero centrado + tres tarjetas «icono + título + frase» + franja de cifras + testimonios. Aquí no hay testimonios ni cifras inventadas.
+- Etiquetas pequeñas encima de los títulos (kickers), numeración decorativa «01 /» y sellos de adorno.
+- Franjas de color en el borde de tarjetas, avisos o filas.
+- Rejillas de tarjetas iguales, y datos en pastillas: van en una línea de texto.
 - Tarjetas dentro de tarjetas, bordes y sombras en todo, `border-radius` grande igual en cada caja, pastillas o badges en cada elemento.
 - Más de una acción roja por pantalla. Tres botones del mismo peso compitiendo.
 - Animaciones de entrada en cada bloque, parallax, contadores que suben, confeti por defecto. El movimiento solo sirve para el juego (temporizador, giro de moneda, revelado), y con `prefers-reduced-motion` se quita.

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="900"/></clipPath>
+    <clipPath id="dial-clip"><path d="M-124 0A124 124 0 0 1 124 0Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <!-- Night petrol base and bold diagonal poster split -->
+    <rect width="1200" height="900" fill="#113942"/>
+    <path d="M680 0H1200V900H420Z" fill="#0b2a30"/>
+
+    <!-- Large round tabletop seen from above -->
+    <circle cx="600" cy="455" r="380" fill="#184a54"/>
+    <circle cx="600" cy="455" r="354" fill="#f0503c"/>
+    <circle cx="600" cy="455" r="326" fill="#113942"/>
+
+    <!-- Subtle geometric table ring -->
+    <circle cx="600" cy="455" r="245" fill="none" stroke="#184a54" stroke-width="3" stroke-dasharray="14 14"/>
+
+    <!-- Top-left: En la onda semicircle dial token -->
+    <g transform="translate(340 270) rotate(-22)">
+      <path d="M-118 0A118 118 0 0 1 118 0Z" fill="#fcebc8"/>
+      <g clip-path="url(#dial-clip)">
+        <path d="M0 0L-56 -136L56 -136Z" fill="#6fcbee"/>
+        <path d="M0 0L-30 -136L30 -136Z" fill="#f6bd2f"/>
+        <path d="M0 0L-11 -136L11 -136Z" fill="#f0503c"/>
+      </g>
+      <rect x="-124" y="-6" width="248" height="14" rx="4" fill="#1c1400"/>
+      <line x1="0" y1="0" x2="22" y2="-98" stroke="#1c1400" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="16" fill="#1c1400"/>
+      <circle cx="0" cy="0" r="6" fill="#f6bd2f"/>
+    </g>
+
+    <!-- Bottom-left: Classic playing card fan (clean geometric suits, no text) -->
+    <g transform="translate(345 645) scale(0.92)">
+      <!-- Card 1: Club -->
+      <g transform="translate(-74 16) rotate(-26)">
+        <rect x="-64" y="-92" width="128" height="184" rx="14" fill="#0b2a30" transform="translate(8 10)"/>
+        <rect x="-64" y="-92" width="128" height="184" rx="14" fill="#fcebc8"/>
+        <g fill="#1c1400" transform="scale(0.82)">
+          <circle cx="0" cy="-24" r="20"/>
+          <circle cx="-22" cy="8" r="20"/>
+          <circle cx="22" cy="8" r="20"/>
+          <path d="M-7 10L-16 44H16L7 10Z"/>
+        </g>
+        <circle cx="-42" cy="-66" r="8" fill="#1c1400"/>
+        <circle cx="42" cy="66" r="8" fill="#1c1400"/>
+      </g>
+      <!-- Card 2: Diamond -->
+      <g transform="translate(4 -8) rotate(-8)">
+        <rect x="-64" y="-92" width="128" height="184" rx="14" fill="#0b2a30" transform="translate(8 10)"/>
+        <rect x="-64" y="-92" width="128" height="184" rx="14" fill="#fcebc8"/>
+        <path d="M0 -44L34 0L0 44L-34 0Z" fill="#f0503c"/>
+        <path d="M-42 -76L-34 -66L-42 -56L-50 -66Z" fill="#f0503c"/>
+        <path d="M42 56L50 66L42 76L34 66Z" fill="#f0503c"/>
+      </g>
+      <!-- Card 3: Spade -->
+      <g transform="translate(82 4) rotate(12)">
+        <rect x="-64" y="-92" width="128" height="184" rx="14" fill="#0b2a30" transform="translate(8 10)"/>
+        <rect x="-64" y="-92" width="128" height="184" rx="14" fill="#f6bd2f"/>
+        <path fill="#1c1400" transform="scale(0.86)" d="M0 -46C48 -6 46 24 22 24C12 24 6 18 4 12Q6 34 18 44H-18Q-6 34-4 12C-6 18-12 24-22 24C-46 24-48 -6 0 -46Z"/>
+        <circle cx="-42" cy="-66" r="7" fill="#1c1400"/>
+        <circle cx="42" cy="66" r="7" fill="#1c1400"/>
+      </g>
+    </g>
+
+    <!-- Top-right: La bomba / timer badge -->
+    <g transform="translate(868 255) rotate(14) scale(0.92)">
+      <polygon points="0,-112 24,-46 94,-72 52,-12 114,22 44,40 62,108 0,62 -62,108 -44,40 -114,22 -52,-12 -94,-72 -24,-46" fill="#f6bd2f"/>
+      <circle cx="0" cy="8" r="56" fill="#1c1400"/>
+      <rect x="-14" y="-58" width="28" height="18" rx="4" fill="#1c1400"/>
+      <path d="M0 -58Q14 -88 46 -78" fill="none" stroke="#fcebc8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="52" cy="-76" r="12" fill="#f0503c"/>
+      <path d="M-24 -6A28 28 0 0 1 -4 -26" fill="none" stroke="#fcebc8" stroke-width="7" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bottom-right: Two choice cards -->
+    <g transform="translate(860 625) scale(0.94)">
+      <g transform="translate(-34 -18) rotate(-14)">
+        <rect x="-74" y="-54" width="148" height="108" rx="14" fill="#0b2a30" transform="translate(8 10)"/>
+        <rect x="-74" y="-54" width="148" height="108" rx="14" fill="#6fcbee"/>
+        <circle cx="0" cy="0" r="24" fill="#1c1400"/>
+        <circle cx="0" cy="0" r="10" fill="#fcebc8"/>
+      </g>
+      <g transform="translate(44 38) rotate(10)">
+        <rect x="-74" y="-54" width="148" height="108" rx="14" fill="#0b2a30" transform="translate(8 10)"/>
+        <rect x="-74" y="-54" width="148" height="108" rx="14" fill="#ff8db4"/>
+        <polygon points="0,-28 28,22 -28,22" fill="#1c1400"/>
+      </g>
+    </g>
+
+    <!-- Centerpiece: One phone in the middle of the table -->
+    <g transform="translate(600 455) rotate(-7)">
+      <rect x="-124" y="-206" width="248" height="412" rx="34" fill="#0b2a30" transform="translate(18 20)"/>
+      <rect x="-124" y="-206" width="248" height="412" rx="34" fill="#1c1400"/>
+      <rect x="-106" y="-188" width="212" height="376" rx="22" fill="#f6bd2f"/>
+      <rect x="-32" y="-176" width="64" height="8" rx="4" fill="#1c1400"/>
+
+      <!-- Cream card inside the phone screen -->
+      <rect x="-78" y="-138" width="156" height="212" rx="16" fill="#fcebc8"/>
+      <path fill="#f0503c" transform="translate(0 -32) scale(1.2)" d="M0 42C-54 4-46-36-20-36C-7-36 0-25 0-17C0-25 7-36 20-36C46-36 54 4 0 42Z"/>
+      <circle cx="-55" cy="-114" r="7" fill="#f0503c"/>
+      <circle cx="55" cy="50" r="7" fill="#f0503c"/>
+
+      <!-- Primary red action button on the phone -->
+      <rect x="-78" y="98" width="156" height="56" rx="10" fill="#f0503c" stroke="#1c1400" stroke-width="5"/>
+      <polygon points="-12,112 18,126 -12,140" fill="#1c1400"/>
+    </g>
+
+    <!-- Floating graphic accents inside safe area -->
+    <path d="M475 162L484 184L506 193L484 202L475 224L466 202L444 193L466 184Z" fill="#fcebc8"/>
+    <path d="M770 468L778 486L796 494L778 502L770 520L762 502L744 494L762 486Z" fill="#f6bd2f"/>
+    <path d="M236 452L244 470L262 478L244 486L236 504L228 486L210 478L228 470Z" fill="#ff8db4"/>
+    <circle cx="965" cy="435" r="20" fill="#6fcbee"/>
+    <circle cx="965" cy="435" r="8" fill="#0b2a30"/>
+    <circle cx="590" cy="138" r="13" fill="#f0503c"/>
+    <circle cx="645" cy="765" r="15" fill="#6fcbee"/>
+    <rect x="466" y="730" width="22" height="22" rx="4" fill="#ff8db4" transform="rotate(24 477 741)"/>
+    <rect x="735" y="148" width="20" height="20" rx="4" fill="#6fcbee" transform="rotate(-18 745 158)"/>
+  </g>
+</svg>

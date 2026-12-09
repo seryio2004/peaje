@@ -20,7 +20,7 @@ const MARGIN = 72;
 const INNER = PIN_SIZE.width - MARGIN * 2;
 const FOOTER = 150;
 
-const DISPLAY = { fontFamily: "Bricolage Grotesque", fontWeight: 800 } as const;
+const DISPLAY = { fontFamily: "Sansita", fontWeight: 800 } as const;
 const GROUNDS: Record<PinGround, { background: string; text: string; symbol: string }> = {
   saffron: { background: C.card, text: C.cardInk, symbol: C.redDeep },
   petrol: { background: C.bg, text: C.ink, symbol: C.card },
@@ -28,7 +28,7 @@ const GROUNDS: Record<PinGround, { background: string; text: string; symbol: str
   cream: { background: C.ink, text: C.cardInk, symbol: C.redDeep },
 };
 
-/** Advance in em, by groups of similar glyphs. Bricolage 800 and Inter 600–700 share them closely. */
+/** Advance in em, by groups of similar glyphs. Wide enough for Overpass 700; Sansita 800 runs a little narrower. */
 function advance(text: string): number {
   return Array.from(text).reduce((sum, char) => sum
     + (/[ iíjlI.,:;!¡’]/.test(char) ? 0.3 : /[frtJ1¿?]/.test(char) ? 0.45 : /[mwMW%…]/.test(char) ? 0.96 : /[A-ZÁÉÍÓÚÑ«»]/.test(char) ? 0.7 : 0.62), 0);
@@ -52,13 +52,13 @@ function fitText(text: string, { max, min, width = INNER, lines }: { max: number
 }
 
 function Title({ text, size, color }: { text: string; size: number; color: string }) {
-  return <div style={{ display: "flex", ...DISPLAY, fontSize: size, lineHeight: 1, letterSpacing: -size * 0.025, color, textWrap: "balance" }}>{text}</div>;
+  return <div style={{ display: "flex", ...DISPLAY, fontSize: size, lineHeight: 1, color, textWrap: "balance" }}>{text}</div>;
 }
 function Domain({ color }: { color: string }) {
-  return <div style={{ position: "absolute", left: MARGIN, bottom: 62, display: "flex", fontFamily: "JetBrains Mono", fontWeight: 700, fontSize: 38, lineHeight: 1, color }}>{SHARE_DOMAIN}</div>;
+  return <div style={{ position: "absolute", left: MARGIN, bottom: 62, display: "flex", fontFamily: "Overpass", fontWeight: 700, fontSize: 38, lineHeight: 1, color }}>{SHARE_DOMAIN}</div>;
 }
 function Canvas({ background, children }: { background: string; children: ReactNode }) {
-  return <div style={{ position: "relative", display: "flex", flexDirection: "column", width: "100%", height: "100%", background, fontFamily: "Inter", overflow: "hidden" }}>{children}</div>;
+  return <div style={{ position: "relative", display: "flex", flexDirection: "column", width: "100%", height: "100%", background, fontFamily: "Overpass", overflow: "hidden" }}>{children}</div>;
 }
 
 const LINE_SIZE = 54;
@@ -96,8 +96,8 @@ function Rows({ rows }: { rows: Extract<PinSample, { kind: "rows" }>["rows"] }) 
   return <div style={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
     {rows.map((row, index) => <div key={row.text} style={{ display: "flex", flexDirection: "column", flexGrow: 1, flexBasis: 0, justifyContent: "center", gap: 12, borderTop: index > 0 ? `4px solid ${C.cardInk}` : "none" }}>
       <div style={withNotes
-        ? { display: "flex", ...DISPLAY, fontSize: size, lineHeight: 1, letterSpacing: -size * 0.02 }
-        : { display: "flex", fontSize: size, fontWeight: 700, lineHeight: 1.18, letterSpacing: -1, textWrap: "balance" }}>{row.text}</div>
+        ? { display: "flex", ...DISPLAY, fontSize: size, lineHeight: 1 }
+        : { display: "flex", fontSize: size, fontWeight: 700, lineHeight: 1.18, textWrap: "balance" }}>{row.text}</div>
       {row.note ? <div style={{ display: "flex", fontSize: noteSize, fontWeight: 600, lineHeight: 1.2 }}>{row.note}</div> : null}
     </div>)}
   </div>;
@@ -130,7 +130,7 @@ const NEEDLES = [0.78, 0.24, 0.56];
 function Scales({ scales }: { scales: Extract<PinSample, { kind: "scales" }>["scales"] }) {
   return <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "space-around" }}>
     {scales.map((scale, index) => <div key={scale.left} style={{ display: "flex", flexDirection: "column", gap: 30 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", ...DISPLAY, fontSize: 80, lineHeight: 1, letterSpacing: -2 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", ...DISPLAY, fontSize: 80, lineHeight: 1 }}>
         <div style={{ display: "flex" }}>{scale.left}</div><div style={{ display: "flex" }}>{scale.right}</div>
       </div>
       <div style={{ position: "relative", display: "flex", alignItems: "center", height: 64 }}>
@@ -148,7 +148,7 @@ function ListPin({ art }: { art: Extract<PinArt, { kind: "list" }> }) {
   const titleSize = fitText(art.title, { max: art.count ? 108 : 132, min: 88, lines: () => art.count ? 2 : 3 });
   return <Canvas background={C.bg}>
     <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: `${MARGIN}px ${MARGIN}px 56px` }}>
-      {art.count ? <div style={{ display: "flex", ...DISPLAY, fontSize: 290, lineHeight: 0.78, letterSpacing: -14, color: accent }}>{art.count}</div> : null}
+      {art.count ? <div style={{ display: "flex", ...DISPLAY, fontSize: 290, lineHeight: 0.78, letterSpacing: -4, color: accent }}>{art.count}</div> : null}
       <Title text={art.title} size={titleSize} color={art.count ? C.ink : accent} />
     </div>
     {sample.kind === "versus" ? <Versus options={sample.options} cards={sample.cards} /> : <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, padding: `44px ${MARGIN}px ${FOOTER}px`, background: sheet, color: C.cardInk }}>

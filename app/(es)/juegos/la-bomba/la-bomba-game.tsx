@@ -154,7 +154,6 @@ export default function LaBombaGame() {
     const winners = match.winners.map(index => match.players[index]);
     return <div className={styles.game}>
       <div className={`gs-screen ${styles.stage}`} ref={stageRef} tabIndex={-1} aria-live="polite">
-        <p className="gs-label">Fin de la partida</p>
         <p className={styles.category}>{winners.length === 1 ? `¡Gana ${winners[0]}!` : `Empate: ${winners.join(", ")}`}</p>
         {message && <p className="gs-note">{message}</p>}
         <ol className={`gs-steps ${styles.standings}`}>{bombStandings(match).map(row => <li key={row.name}>{row.name}: {match.mode === "vidas" ? countLabel(row.count, "vida", "vidas") : countLabel(row.count, "explosión", "explosiones")}</li>)}</ol>
@@ -172,7 +171,6 @@ export default function LaBombaGame() {
   if (phase === "boom") return <div className={styles.game}>
     <div className={`gs-screen ${styles.stage}`} data-state="boom" ref={stageRef} tabIndex={-1} role="alert">
       <p className={styles.boomText}>¡BUM!</p>
-      <p className="gs-label">La bomba ha explotado</p>
       <p><strong>¿Quién tenía el móvil en la mano?</strong></p>
       <div className={styles.who}>
         {match.players.map((name, index) => isActive(match, index) && <button key={name} type="button" className="secondary-button" onClick={() => blame(index)}>{name}</button>)}

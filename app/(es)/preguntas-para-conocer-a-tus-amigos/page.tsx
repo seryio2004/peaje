@@ -7,7 +7,6 @@ export const metadata = pageMetadata(PATH);
 
 type QuestionGroup = {
   id: string;
-  kicker: string;
   title: string;
   lead: string;
   questions: readonly string[];
@@ -26,7 +25,6 @@ const MAPA_BLOQUES: [nivel: string, cantidad: string, cuandoUsarlo: string, jueg
 const QUESTION_GROUPS: readonly QuestionGroup[] = [
   {
     id: "para-empezar",
-    kicker: "Nivel 1 · 20 preguntas ligeras",
     title: "Preguntas para empezar y calentar la conversación",
     lead: "Funcionan bien en los primeros veinte minutos o cuando se juntan amigos de distintos grupos. Hablan de gustos, costumbres y pequeños planes, sin pedir datos personales ni poner a nadie en un compromiso.",
     questions: [
@@ -64,7 +62,6 @@ const QUESTION_GROUPS: readonly QuestionGroup[] = [
   },
   {
     id: "divertidas",
-    kicker: "Nivel 2 · 20 preguntas con humor",
     title: "Preguntas divertidas para reírse en grupo",
     lead: "Escenarios ocurrentes, manías inofensivas e hipótesis absurdas para sacar ocurrencias sin meterse con nadie. Funcionan igual de bien en un piso lleno que en un viaje en coche.",
     questions: [
@@ -102,7 +99,6 @@ const QUESTION_GROUPS: readonly QuestionGroup[] = [
   },
   {
     id: "de-recuerdos",
-    kicker: "Nivel 3 · 20 preguntas de memoria",
     title: "Preguntas de recuerdos y anécdotas pasadas",
     lead: "Pensadas para saber cómo eran tus amigos antes de conoceros o rescatar historias compartidas que llevaban años sin salir. Generan anécdotas largas y unen mucho al grupo.",
     questions: [
@@ -140,7 +136,6 @@ const QUESTION_GROUPS: readonly QuestionGroup[] = [
   },
   {
     id: "para-profundizar",
-    kicker: "Nivel 4 · 20 preguntas de confianza",
     title: "Preguntas para profundizar sin incomodar",
     lead: "Para el tramo tranquilo de la quedada, una sobremesa sin prisas o un viaje largo. Tocan valores, cambios personales y amistad real, siempre formuladas con respeto para que cualquiera responda hasta donde quiera.",
     questions: [
@@ -220,7 +215,6 @@ export default function PreguntasConocerAmigosPage() {
       <div className="content-shell">
         <PageHero
           path={PATH}
-          kicker={`${TOTAL_PREGUNTAS} preguntas originales · 4 niveles de confianza`}
           title="Preguntas para conocer mejor a tus amigos"
         >
           <p>
@@ -246,7 +240,6 @@ export default function PreguntasConocerAmigosPage() {
         <article className="editorial-article">
           <section className="content-section" id="como-usar" aria-labelledby="como-usar-title">
             <div className="content-heading">
-              <p className="content-kicker">Sin formato rígido</p>
               <h2 id="como-usar-title">Cómo usar estas preguntas en una quedada</h2>
             </div>
             <div className="content-prose">
@@ -302,7 +295,6 @@ export default function PreguntasConocerAmigosPage() {
           {QUESTION_GROUPS.map((group) => (
             <section className="content-section" id={group.id} aria-labelledby={`${group.id}-title`} key={group.id}>
               <div className="content-heading">
-                <p className="content-kicker">{group.kicker}</p>
                 <h2 id={`${group.id}-title`}>{group.title}</h2>
               </div>
               <div className="content-prose">
@@ -336,7 +328,6 @@ export default function PreguntasConocerAmigosPage() {
 
           <section className="content-section editorial-grid" id="juegos-preguntas" aria-labelledby="juegos-preguntas-title">
             <div className="content-heading">
-              <p className="content-kicker">Cuando apetece mecánica y turnos</p>
               <h2 id="juegos-preguntas-title">Juegos de preguntas del catálogo con un solo móvil</h2>
             </div>
             <div className="content-prose">
@@ -381,7 +372,6 @@ export default function PreguntasConocerAmigosPage() {
           </section>
 
           <section className="responsible-section" aria-labelledby="cierre-preguntas-title">
-            <p className="content-kicker">Más ideas para el salón</p>
             <h2 id="cierre-preguntas-title">Alterna conversación con rondas rápidas</h2>
             <p>
               Si la quedada dura más de una hora, combinar veinte minutos de estas preguntas con un juego de ritmo corto
@@ -396,7 +386,6 @@ export default function PreguntasConocerAmigosPage() {
 
         <section className="content-section faq-section" aria-labelledby="faq-title">
           <div className="content-heading">
-            <p className="content-kicker">Dudas frecuentes</p>
             <h2 id="faq-title">Preguntas frecuentes sobre esta lista</h2>
           </div>
           <div className="faq-list">

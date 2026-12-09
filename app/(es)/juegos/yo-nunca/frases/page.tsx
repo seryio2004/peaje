@@ -17,10 +17,10 @@ const FAQS = [
 ];
 
 export default function YoNuncaFrasesPage() {
-  return <PhraseListPage game={meta} page="frases" kicker={`${YO_NUNCA.length} frases originales · Tranquilas, divertidas y atrevidas`} title={`${YO_NUNCA.length} preguntas y frases de Yo nunca para amigos`}
+  return <PhraseListPage game={meta} page="frases" title={`${YO_NUNCA.length} preguntas y frases de Yo nunca para amigos`}
     intro={<p>Aquí tenéis {YO_NUNCA.length} preguntas y frases de Yo nunca para amigos en tres tonos: tranquilas para empezar, divertidas de torpezas cotidianas y atrevidas de citas y ligoteo suave, listas para leer en voz alta o jugar gratis con un solo móvil.</p>}
     editorial={<section className="content-section" aria-labelledby="como-usarlas">
-      <div className="content-heading"><p className="content-kicker">Antes de leerlas</p><h2 id="como-usarlas">Cómo sacarles partido</h2></div>
+      <div className="content-heading"><h2 id="como-usarlas">Cómo sacarles partido</h2></div>
       <div className={styles.prose}>
         <p>Podéis leerlas en orden, abrir la lista por cualquier sitio o dejar que las saque <Link prefetch={false} href="/juegos/yo-nunca">el juego de Yo nunca</Link>, que las baraja, no repite y recuerda las que ya han salido. En cualquier caso, la regla es la misma: se lee la frase y quien la haya hecho lo reconoce, bajando un dedo o apuntándose un «yo sí».</p>
         <h3>La regla de la mitad</h3>

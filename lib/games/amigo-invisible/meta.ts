@@ -16,6 +16,5 @@ export const meta: GameMeta = {
     title: "Sorteo de amigo invisible en persona sin email",
     description: "Sorteo de amigo invisible en persona con un solo móvil, gratis y sin email ni apps. Apuntad de 3 a 20 nombres, marcad exclusiones y pasadlo antes de cenar.",
     h1: "Sorteo de amigo invisible en persona con un solo móvil",
-    kicker: "Herramienta de quedada · De 3 a 20 personas · Sin email ni app",
   },
 };

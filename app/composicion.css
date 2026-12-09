@@ -1,0 +1,376 @@
+/*
+ * Composition: how games, rules and lists are laid out. Loaded last, after neon.css.
+ * Rhythm comes from drawings, type size and space. Nothing here is a box: the only
+ * filled shapes are the saffron card (--card) and the recommender band (--surface).
+ * Hairlines appear only between the rows of a list.
+ */
+
+/* ---------- Shared type ---------- */
+.game-art, .home-cover-art { display: block; width: 100%; height: auto; object-fit: cover; }
+.game-art { aspect-ratio: 4 / 3; background: var(--surface-2); }
+.content-page .content-heading { max-width: 44rem; }
+.content-page .content-heading > p { max-width: 38rem; margin: 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.65; }
+:is(.gs-card, .gs-rules, .gs-tips, .gs-picks, .rec-result, .home-prose, .home-rules, .rules-grid, .variants-grid, .choice-guide, .guide-links) h3,
+.gs-card h2 { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 800; letter-spacing: 0; word-spacing: 0.08em; line-height: 1.15; text-wrap: balance; }
+:is(.gs-card, .gs-rules, .gs-tips, .gs-picks, .rec-result, .home-prose, .rules-grid, .variants-grid, .choice-guide, .guide-links) p { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+
+/* Players, minutes and mood: a line of text */
+.gs-facts { display: block; margin: 0; padding: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; list-style: none; }
+.gs-facts li { display: inline-block; }
+.gs-facts li:not(:last-child)::after { content: "·"; content: "·" / ""; margin-inline: 0.4em; }
+
+/* Heading on the left, text on the right */
+@media (min-width: 900px) {
+  .gs-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 56px; align-items: start; }
+  .gs-split > .content-heading { margin: 0; }
+  .content-page .gs-split > .content-heading > p { margin-top: 16px; }
+  .content-page .gs-split > .content-heading h2 { margin: 0; font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1.08; }
+}
+
+/* ---------- Games as a list ---------- */
+.gs-card { position: relative; }
+.gs-card-link { color: inherit; text-decoration: none; }
+.gs-card-link::after { content: ""; position: absolute; inset: 0; }
+.gs-card .gs-card-link:focus-visible { outline: none; }
+.gs-card:has(.gs-card-link:focus-visible) { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
+.gs-card:hover .gs-card-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.gs-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.gs-card-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.gs-list > :first-child:is(.gs-card-row), .gs-list > :first-child > .gs-card-row { border-top: 0; }
+.gs-card-row :is(h2, h3) { margin-bottom: 4px; font-size: 1.35rem; }
+.gs-card-row p { font-size: 0.95rem; line-height: 1.4; }
+.gs-card-row .gs-facts { margin-top: 4px; font-size: 0.875rem; }
+.gs-list-end { margin: 28px 0 0; }
+@media (max-width: 699px) {
+  .gs-card-row .gs-card-more { display: none; }
+}
+/* Phone rows: players and minutes, so the facts stay on one line */
+@media (max-width: 519px) {
+  :is(.gs-card-row, .gs-card-feature + .gs-card-feature) .gs-facts li:nth-child(n + 3),
+  :is(.gs-card-row, .gs-card-feature + .gs-card-feature) .gs-facts li:nth-child(2)::after { display: none; }
+  .rec-result[data-exact="true"]:not(:first-child) .rec-reason { display: none; }
+  .content-page .rec-result[data-exact="true"]:not(:first-child) .gs-facts { display: block; }
+  .rec-result:not(:first-child) .gs-facts li:nth-child(n + 3), .rec-result:not(:first-child) .gs-facts li:nth-child(2)::after { display: none; }
+  .rec-result:not(:first-child) .gs-facts li::after { margin-inline: 0.25em; }
+  .rec-panel .rec-group:has(> .rec-players) { display: flex; align-items: center; gap: 20px; }
+  .rec-panel .rec-group:has(> .rec-players) > .rec-label { margin: 0; }
+  .rec-result .gs-facts { font-size: 0.875rem; }
+}
+@media (min-width: 700px) {
+  .gs-card-row { grid-template-columns: 176px minmax(0, 1fr); gap: 32px; align-items: center; padding: 18px 0; }
+  .gs-card-row .gs-card-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; align-items: start; }
+  .gs-card-row :is(h2, h3) { grid-row: 1 / span 2; margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.05; }
+  .gs-list .gs-card-row :is(h2, h3), .gs-features h3 { word-spacing: 0; }
+  .gs-card-row p { font-size: 1rem; line-height: 1.55; }
+  .gs-card-row .gs-facts { grid-column: 2; margin-top: 8px; font-size: 0.95rem; }
+}
+
+/* Two games with the drawing at full size, and not the same size */
+.gs-features { display: grid; gap: 32px; margin-bottom: 20px; }
+.gs-card-feature .gs-card-text { padding-top: 14px; }
+.gs-card-feature :is(h2, h3) { margin-bottom: 6px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); line-height: 1; }
+.gs-card-feature p { max-width: 34rem; }
+.gs-card-feature .gs-facts { margin-top: 8px; }
+@media (max-width: 699px) {
+  .gs-features { gap: 24px; margin: 0; }
+  .gs-card-feature:first-child .game-art { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); aspect-ratio: 16 / 9; }
+  /* Only one big drawing on a phone: the second game joins the list */
+  .gs-card-feature + .gs-card-feature { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .gs-card-feature + .gs-card-feature .gs-card-text { padding: 0; }
+  .gs-card-feature + .gs-card-feature h3 { margin-bottom: 4px; font-size: 1.35rem; line-height: 1.15; }
+  .gs-card-feature + .gs-card-feature p { font-size: 0.95rem; line-height: 1.4; }
+  .gs-card-feature + .gs-card-feature .gs-facts { margin-top: 4px; font-size: 0.875rem; }
+  .gs-card-feature + .gs-card-feature .gs-card-more { display: none; }
+  .gs-features + .gs-list > .gs-card-row:first-child { border-top: 1px solid var(--line); }
+}
+@media (min-width: 700px) {
+  .gs-features { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; margin-bottom: 44px; }
+  .gs-card-feature + .gs-card-feature :is(h2, h3) { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+}
+
+/* ---------- Home ---------- */
+.content-page.home-page .content-shell { padding-top: 0; padding-bottom: 24px; }
+.home-page .content-page-hero { padding: 28px 0 24px; }
+.home-cover-text h1 { margin: 0; color: var(--ink); font-size: clamp(2.6rem, 11vw, 3.4rem); line-height: 0.98; letter-spacing: 0; }
+.home-cover-text h1 em { color: var(--tone-risas); font-style: normal; }
+.home-cover-text p { margin: 14px 0 0; color: var(--ink-soft); line-height: 1.6; }
+.home-cover-art { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); aspect-ratio: 16 / 9; }
+.home-cover-text { padding: 22px 0 32px; }
+@media (min-width: 900px) {
+  .home-cover { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+  .home-cover-text { grid-row: 1; padding: 48px 0; }
+  .home-cover-text h1 { font-size: clamp(3.4rem, 5.6vw, 5rem); line-height: 0.94; }
+  .home-cover-text p { margin-top: 22px; font-size: 1.05rem; }
+  /* Runs off the right edge of the window */
+  .home-cover-art { grid-column: 2; width: calc(100% + (100vw - min(1120px, 100vw - 32px)) / 2); margin: 0; height: min(660px, 56vw); aspect-ratio: auto; }
+}
+
+.home-section { padding-top: 72px; }
+.home-section > p { max-width: 42rem; color: var(--ink-soft); line-height: 1.7; }
+.home-section > p + p { margin-top: 0.9em; }
+@media (max-width: 699px) { .home-section { padding-top: 44px; } }
+
+/* Plans: a list you read down, in big type */
+.home-plans { margin: 0; padding: 0; list-style: none; }
+.home-plans a { display: block; padding: 11px 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 1.05rem; line-height: 1.3; text-decoration: none; }
+.home-plans a:hover { color: var(--tone-risas); }
+@media (min-width: 900px) {
+  .home-plans { columns: 2; column-gap: 56px; }
+  .home-plans li { break-inside: avoid; }
+  .home-plans a { padding: 14px 0; font: 800 1.3rem/1.2 var(--font-display); }
+}
+
+/* Prose with side heads */
+.home-prose { display: grid; gap: 26px; }
+.home-prose h3 { margin-bottom: 6px; font-size: 1.3rem; }
+.home-prose p { max-width: 40rem; }
+.home-prose p + p { margin-top: 0.9em; }
+.home-prose p > a:not([class]) { color: var(--ink); }
+
+/* House rules: the one saffron card of the page */
+.home-rules { margin-top: 48px; padding: 28px 22px 30px; border-radius: var(--r-card); background: var(--card); color: var(--card-ink); }
+.content-page .home-rules :is(h2, h3) { color: var(--card-ink); }
+.home-rules .content-heading { margin-bottom: 20px; }
+.home-rules article + article { margin-top: 18px; }
+.home-rules h3 { margin-bottom: 3px; font-size: 1.3rem; }
+.home-rules p { margin: 0; color: var(--cream-ink-soft); line-height: 1.6; }
+.home-rules p > a { color: var(--card-ink); }
+.home-rules a:focus-visible { outline-color: var(--card-ink); }
+@media (min-width: 900px) {
+  .home-rules { margin-top: 80px; padding: 52px 56px 56px; }
+  .content-page .home-rules h2 { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 0.98; }
+  .home-rules .content-heading { max-width: 30rem; margin-bottom: 32px; }
+  .home-rules article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 40px; align-items: baseline; }
+  .home-rules article + article { margin-top: 24px; }
+  .home-rules h3 { margin: 0; font-size: 1.7rem; word-spacing: 0; }
+}
+
+/* ---------- Recommender ---------- */
+.rec-panel { position: relative; padding: 28px 0 32px; }
+.rec-panel::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--surface); }
+.content-page { position: relative; z-index: 0; }
+.rec-ask > h2 { margin: 0 0 6px; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1; }
+.rec-ask > p { margin: 0 0 20px; color: var(--ink-soft); line-height: 1.5; }
+.rec-panel .rec-controls { display: grid; gap: 16px; }
+.rec-results { margin: 0; padding: 0; list-style: none; }
+.rec-answer { margin-top: 28px; }
+.rec-answer > .rec-note { margin: 0 0 14px; }
+/* The best match is the answer; the other two are second choices */
+.rec-result:first-child .game-art { aspect-ratio: 2; }
+.rec-result:first-child h3 { margin: 14px 0 6px; word-spacing: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1; }
+.rec-result:first-child .gs-facts { margin-top: 4px; }
+.rec-result:first-child .primary-button { width: 100%; margin: 16px 0 22px; }
+.content-page .rec-result:not(:first-child) { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.rec-result:not(:first-child) h3 { margin-bottom: 2px; font-size: 1.2rem; }
+.rec-result:not(:first-child) .rec-reason { font-size: 0.9rem; line-height: 1.35; }
+.rec-result:not(:first-child) .gs-facts { display: none; }
+.content-page .rec-result .primary-button { border-color: var(--card); background: var(--card); color: var(--card-ink); }
+.content-page .rec-result:not(:first-child) .primary-button { padding-inline: 14px; border-color: var(--edge); background: transparent; color: var(--ink); }
+@media (min-width: 900px) {
+  .rec-panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; padding: 52px 0 44px; }
+  .rec-panel .rec-controls { gap: 22px; }
+  .rec-answer { margin-top: 0; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .rec-panel .rec-controls { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 600px) {
+  .rec-result:first-child { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: 28px; align-items: start; padding-bottom: 28px; }
+  .rec-result:first-child .game-art { grid-row: 1 / span 2; aspect-ratio: 1; }
+  .rec-result:first-child h3 { margin-top: 0; }
+  .rec-result:first-child .gs-facts { margin-top: 10px; }
+  .rec-result:first-child .primary-button { margin: 18px 0 0; }
+  .rec-result:not(:first-child) { column-gap: 20px; }
+}
+
+/* /juegos: the filter is a toolbar, not a panel */
+.gs-filter { display: grid; gap: 18px; padding-bottom: 20px; }
+@media (min-width: 700px) { .gs-filter { grid-template-columns: auto 1fr; gap: 48px; } }
+
+/* ---------- Sections ---------- */
+.content-page .content-section { padding: 32px 0; }
+.content-page .content-section > .content-heading { margin-bottom: 22px; }
+@media (min-width: 900px) {
+  .content-page .content-section { padding: 44px 0; }
+}
+
+/* ---------- Page headers ---------- */
+.guide-wayfinding { margin-bottom: 20px; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.guide-wayfinding .article-breadcrumb { padding: 0; color: inherit; font: inherit; }
+.guide-wayfinding a { display: inline-block; margin: -12px -2px; padding: 12px 2px; color: var(--ink-soft); text-decoration: none; }
+.guide-wayfinding a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hero-card .guide-wayfinding { color: var(--card-muted); }
+.hero-card .guide-wayfinding a { color: var(--card-ink); }
+.content-page-hero h1 { max-width: 15em; margin: 0; font-size: clamp(2.2rem, 5.3vw, 4rem); line-height: 1.02; letter-spacing: 0; }
+.content-page-hero.hero-card { padding: 18px 18px 24px; border-radius: var(--r-card); }
+.content-page-hero > p, .content-page-intro p { max-width: 42rem; margin: 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+.content-page-hero > p { margin: 16px 0; }
+.hero-card .content-page-intro p { color: var(--cream-ink-soft); }
+.content-page-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 16px; }
+@media (min-width: 900px) {
+  .guide-wayfinding { margin-bottom: 32px; }
+  .content-page-hero { padding-bottom: 12px; }
+  .content-page-hero.hero-card { padding: 32px 40px 44px; }
+  .content-page-intro { gap: 24px; margin-top: 22px; }
+}
+
+/* Game page: a saffron card with the game's drawing running to its edges */
+.hero-card.gs-hero { overflow: hidden; border-radius: var(--r-card); background: none; }
+.gs-hero .game-art { aspect-ratio: 5 / 2; }
+.gs-hero-text { background: var(--card); display: grid; align-content: center; justify-items: start; gap: 12px; padding: 16px 18px 20px; }
+.gs-hero .guide-wayfinding { margin: 0; }
+.gs-hero h1 { margin: 0; font-size: clamp(2rem, 8.4vw, 2.6rem); line-height: 1; letter-spacing: 0; }
+.gs-hero-text > p { margin: 0; color: var(--cream-ink-soft); line-height: 1.5; }
+.gs-hero .gs-facts { font-weight: 700; }
+/* On a phone the play zone already shows under the card: no button to jump to it */
+@media (max-width: 699px) { .gs-hero a[href^="#"] { display: none; } }
+@media (min-width: 900px) {
+  .gs-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .gs-hero .game-art { grid-column: 2; grid-row: 1; height: 100%; min-height: 420px; aspect-ratio: auto; }
+  .gs-hero-text { grid-column: 1; grid-row: 1; gap: 18px; padding: 32px 40px 38px; }
+  .gs-hero h1 { font-size: clamp(2.8rem, 4.4vw, 3.8rem); }
+  .gs-hero-text > p { font-size: 1.05rem; line-height: 1.6; }
+}
+
+/* ---------- Game page: how to play ---------- */
+.gs-howto { padding: 56px 0 24px; }
+.gs-howto h2 { margin: 0 0 24px; }
+.gs-howto > section + section { margin-top: 48px; }
+.gs-howto .gs-steps { max-width: 40rem; }
+/* Numbered rules: one column, the number hangs outside the text */
+.gs-rules, .rules-grid { display: grid; gap: 26px; max-width: 44rem; margin: 0; padding: 0; list-style: none; counter-reset: rule; }
+.gs-rules li, .rules-grid li { position: relative; padding-left: 52px; counter-increment: rule; }
+.gs-rules li::before, .rules-grid li::before { content: counter(rule); position: absolute; top: 0; left: 0; color: var(--tone-risas); font: 800 2.3rem/0.9 var(--font-display); font-variant-numeric: tabular-nums; }
+.rules-grid li > span { display: none; }
+.rules-grid + .rules-note { max-width: 44rem; margin-top: 32px; }
+:is(.gs-rules, .rules-grid) h3 { margin-bottom: 6px; font-size: 1.35rem; }
+@media (min-width: 900px) {
+  .gs-howto:has(> section + section) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; align-items: start; padding-top: 80px; }
+  .gs-howto > section + section { margin-top: 0; }
+  .gs-howto:has(> section + section) > section:first-child { position: sticky; top: calc(var(--site-header-h) + 24px); }
+  .gs-howto > section:first-child:not(:last-child) h2 { font-size: 1.6rem; }
+  .gs-rules, .rules-grid { gap: 32px; }
+  .gs-rules li, .rules-grid li { padding-left: 72px; }
+  .gs-rules li::before, .rules-grid li::before { font-size: 3rem; }
+  :is(.gs-rules, .rules-grid) h3 { font-size: 1.5rem; }
+  :is(.gs-rules, .rules-grid) p { font-size: 1.05rem; line-height: 1.65; }
+}
+
+/* Tips: running text in two newspaper columns */
+.gs-tips article { break-inside: avoid; padding-bottom: 22px; }
+.gs-tips article h3 { margin-bottom: 4px; font: 700 1.05rem/1.4 var(--font-body); word-spacing: 0; }
+@media (min-width: 900px) { .gs-tips { columns: 2; column-gap: 56px; } }
+
+/* Variants and modes: name on the left, what it means on the right */
+.variants-grid article { padding: 18px 0; border-top: 1px solid var(--line); }
+.variants-grid article:first-child { padding-top: 0; border-top: 0; }
+.variants-grid h3 { margin-bottom: 6px; font-size: 1.25rem; }
+.variants-grid article > span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.95rem; }
+.variants-grid p + p { margin-top: 0.7em; }
+.variants-grid strong { color: var(--ink); }
+.variants-grid + p { max-width: 44rem; margin-top: 24px; color: var(--ink-soft); line-height: 1.7; }
+@media (min-width: 900px) {
+  .variants-grid article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 56px; padding-block: 22px; }
+  .variants-grid h3 { grid-row: 1 / span 9; margin: 0; font-size: 1.5rem; }
+  .variants-grid :is(p, article > span) { grid-column: 2; max-width: 42rem; }
+}
+
+/* Lists of links */
+.gs-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.gs-links li { color: var(--ink-soft); line-height: 1.5; }
+.gs-links a { display: inline-block; padding: 11px 0; color: var(--ink); font-weight: 600; line-height: 1.4; text-decoration: none; }
+.gs-links a::after { content: "\00a0→"; content: "\00a0→" / ""; color: var(--tone-risas); }
+.gs-links a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gs-situations { max-width: 44rem; margin: 24px 0; color: var(--ink-soft); line-height: 1.7; }
+
+/* Questions: rows with a hairline */
+.faq-list details { border-top: 1px solid var(--line); }
+.faq-list details:first-child { border-top: 0; }
+.faq-list summary { position: relative; display: flex; min-height: 56px; align-items: center; padding: 14px 44px 14px 0; color: var(--ink); cursor: pointer; font-size: 1.08rem; font-weight: 700; line-height: 1.3; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; content: "+" / ""; position: absolute; right: 8px; color: var(--tone-risas); font-size: 1.5rem; line-height: 1; }
+.faq-list details[open] summary::after { content: "−"; content: "−" / ""; }
+.faq-list details p { max-width: 42rem; margin: 0; padding: 0 44px 20px 0; color: var(--ink-soft); line-height: 1.65; }
+
+/* ---------- Situations: hand-picked games ---------- */
+.gs-picks { display: grid; gap: 32px; }
+.gs-picks h3 a { display: inline-block; margin: -8px 0; padding: 8px 0; color: inherit; text-decoration: none; }
+.gs-picks h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.gs-picks h3 { margin-bottom: 8px; font-size: 1.6rem; }
+.gs-picks .gs-facts { margin-top: 8px; }
+.gs-pick-play { display: inline-flex; min-height: 44px; align-items: center; color: var(--tone-risas); font-weight: 700; text-decoration: none; }
+.gs-pick-play::after { content: "\00a0→"; content: "\00a0→" / ""; }
+.gs-pick-play:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 699px) {
+  .gs-picks article:not(:first-child) { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .gs-picks article:first-child h3 { margin-top: 14px; font-size: 2rem; word-spacing: 0; }
+  .gs-picks article:first-child .game-art { aspect-ratio: 16 / 10; }
+}
+@media (min-width: 700px) {
+  .gs-picks { gap: 40px; }
+  .gs-picks article { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start; }
+  .gs-picks p { max-width: 40rem; }
+  .gs-picks article:first-child { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; margin-bottom: 16px; }
+  .gs-picks article:first-child h3 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1; word-spacing: 0; }
+}
+
+/* ---------- El Peaje and its guides ---------- */
+/* The figures of the game, read as one sentence */
+.route-strip { margin: 32px 0 0; color: var(--ink-soft); line-height: 1.5; }
+.route-strip > div { display: inline-block; margin-right: 1.2em; }
+.route-strip strong { margin-right: 0.3em; color: var(--ink); font: 800 1.7rem/1.3 var(--font-display); }
+.gs-stage > .gs-links { display: block; margin: 16px 0 20px; }
+.gs-stage > .gs-links strong { color: var(--ink); }
+@media (min-width: 700px) { .gs-stage > .gs-links { columns: 2; } }
+.landing-section { padding: 64px 0 0; }
+.landing-section > p { max-width: 42rem; margin: 14px 0 20px; color: var(--ink-soft); line-height: 1.7; }
+.landing-responsible { padding: 64px 0 0; }
+.landing-responsible p { max-width: 42rem; margin: 14px 0 0; color: var(--ink-soft); line-height: 1.7; }
+.landing-responsible a { display: inline-flex; min-height: 44px; align-items: center; color: var(--tone-risas); font-weight: 700; text-decoration: none; }
+.landing-responsible a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Where to read on: the whole row is the link */
+.guide-links { margin: 0; padding: 0; list-style: none; }
+.guide-links a { display: block; padding: 16px 0; color: inherit; text-decoration: none; }
+.guide-links li + li { border-top: 1px solid var(--line); }
+.guide-links h3 { margin-bottom: 4px; font-size: 1.35rem; }
+.guide-links span { color: var(--tone-risas); font-weight: 700; }
+@media (min-width: 900px) {
+  .landing-section:not(.gs-split) .guide-links a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 56px; align-items: baseline; }
+  .landing-section.gs-split .guide-links li:first-child a { padding-top: 0; }
+  .landing-responsible p { margin-top: 0; }
+}
+.guide-links a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+/* Short answers without a box around them */
+.choice-guide { max-width: 44rem; padding: 8px 0; }
+.choice-guide :is(h2, h3) { margin: 0 0 14px; }
+.choice-guide h3 { font-size: 1.25rem; }
+.choice-guide p + p { margin-top: 0.7em; }
+.choice-guide p + h3 { margin-top: 26px; }
+.choice-guide strong { color: var(--ink); }
+
+/* The three difficulties compared, one under another */
+.difficulty-guide { margin-top: 40px; }
+.difficulty-guide h3 { margin: 0 0 12px; color: var(--ink); font: 800 1.25rem/1.2 var(--font-display); word-spacing: 0.08em; }
+.difficulty-guide-grid article { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 2px 20px; max-width: 44rem; padding: 12px 0; line-height: 1.55; }
+.difficulty-guide-grid article + article { border-top: 1px solid var(--line); }
+.difficulty-guide-grid strong { grid-row: 1 / span 2; color: var(--ink); }
+.difficulty-guide-grid span { color: var(--ink); }
+.difficulty-guide-grid p { margin: 0; color: var(--ink-soft); }
+
+/* Translated guides: sections that only have a paragraph read as side head + text */
+@media (min-width: 900px) {
+  .localized-page .content-section:not(:has(.variants-grid)) .content-heading { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 56px; max-width: none; }
+  .localized-page .content-section:not(:has(.variants-grid)) h2 { margin: 0; font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1.08; }
+  .localized-page .content-section:not(:has(.variants-grid)) > p { margin-left: calc((100% - 56px) / 3 + 56px); }
+}
+
+/* Guides: a readable measure, and paragraphs closer to each other than to the next heading */
+.content-page :is(.content-section, .content-prose, .editorial-article section, .responsible-section) > :is(p, ul:not([class]), ol:not([class]), .gs-steps, .quick-rules) { max-width: 44rem; }
+.content-section > h2 + .content-prose { margin-top: 20px; }
+.content-prose { gap: 0; }
+.content-page .content-prose > * + :is(ul, ol) { margin-top: 10px; }
+.content-page .content-prose > h3:not(:first-child) { margin-top: 30px; }
+.content-prose article { max-width: 44rem; padding: 20px 0; }
+.content-prose > article:first-child { padding-top: 0; }
+.content-prose > article:last-child { border-bottom: 0; }
+.responsible-section > a:not([class]) { display: inline-block; padding: 11px 0; }
+.responsible-section + .choice-guide { margin-top: 56px; }

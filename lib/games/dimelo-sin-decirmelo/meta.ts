@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "Dímelo sin decírmelo, mímica por equipos",
     description: "Juega gratis a Dímelo sin decírmelo online por equipos con un móvil: 240 palabras y 12 restricciones de mímica, gestos y sonidos contrarreloj sin registro.",
     h1: "Dímelo sin decírmelo, juega con gestos y pistas",
-    kicker: "Mímica con restricciones · Por equipos · Gratis",
   },
   contentPages: [{
     slug: "palabras",

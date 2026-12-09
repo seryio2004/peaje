@@ -14,6 +14,7 @@ import "../measurement.css";
 import "../sharing.css";
 import "../games-shared/games.css";
 import "../neon.css";
+import "../composicion.css";
 
 export const metadata: Metadata = {
   robots: siteConfig.environment === "production" ? { index: true, follow: true } : { index: false, follow: false },

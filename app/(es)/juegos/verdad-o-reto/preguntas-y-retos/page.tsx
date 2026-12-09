@@ -20,10 +20,10 @@ const FAQS = [
 ];
 
 export default function VerdadORetoListaPage() {
-  return <PhraseListPage game={meta} page="preguntas-y-retos" kicker={`${VERDADES.length + RETOS.length} ideas originales · Para amigos y en pareja`} title={`${VERDADES.length} preguntas y ${RETOS.length} retos para Verdad o reto`}
+  return <PhraseListPage game={meta} page="preguntas-y-retos" title={`${VERDADES.length} preguntas y ${RETOS.length} retos para Verdad o reto`}
     intro={<p>Aquí tienes {VERDADES.length} preguntas de Verdad o reto y {RETOS.length} retos divertidos originales para jugar con amigos o en pareja. Están separados en tres tonos (tranquilo, risas y atrevido) y todos los retos duran menos de un minuto y se cumplen en el salón, sin material ni mensajes a terceros.</p>}
     editorial={<section className="content-section" aria-labelledby="nuestras-reglas">
-      <div className="content-heading"><p className="content-kicker">Lo que no vas a encontrar aquí</p><h2 id="nuestras-reglas">Las reglas con las que están escritas</h2></div>
+      <div className="content-heading"><h2 id="nuestras-reglas">Las reglas con las que están escritas las tarjetas</h2></div>
       <div className={styles.prose}>
         <p>Una partida de Verdad o reto se estropea rápido: basta una pregunta que alguien no quiere contestar o un reto que le deja en ridículo. Esta lista está escrita para evitarlo, y podéis usarla tal cual o dejar que <Link prefetch={false} href="/juegos/verdad-o-reto">el juego de Verdad o reto</Link> sortee turnos, saque las tarjetas y lleve los puntos.</p>
         <h3>Verdades que buscan historias</h3>

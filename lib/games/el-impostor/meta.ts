@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "Juego del impostor online con un móvil",
     description: "Juega al juego del impostor online gratis con un solo móvil: reparto secreto de palabras en 12 categorías, pistas por turnos, votación y marcador. Sin registro.",
     h1: "El impostor, juego de palabras online",
-    kicker: "De 3 a 12 jugadores · Gratis · Un solo móvil",
   },
   contentPages: [
     {

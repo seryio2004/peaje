@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "Juego de 5 segundos online: 3 en 5",
     description: "Juega gratis al juego de 5 segundos online con un solo móvil: 3 en 5 trae 150 categorías, cuenta atrás, rebotes y marcador para decir tres cosas a tiempo.",
     h1: "3 en 5, di tres cosas en cinco segundos",
-    kicker: "Juego de 5 segundos · De 2 a 12+ jugadores · Gratis",
   },
   contentPages: [{
     slug: "categorias",

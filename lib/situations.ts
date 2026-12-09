@@ -22,7 +22,6 @@ export type Situation = {
   /** Unique meta description, 120–165 characters. */
   description: string;
   h1: string;
-  kicker: string;
   intro: string;
   /** Representative group size: every pick must admit it. */
   players: number;
@@ -41,7 +40,6 @@ export const SITUATIONS = [
     title: "Juegos para 2 personas con un solo móvil",
     description: "Juegos para 2 personas con un solo móvil, gratis y sin registro: El Peaje, Mayor o menor, ¿Qué prefieres?, En la onda y Verdad o reto para jugar a dos.",
     h1: "Juegos para dos personas con un solo móvil",
-    kicker: "2 jugadores · En el mismo móvil · Gratis",
     intro: "Para 2 personas con un solo móvil no hay corro que vote ni equipos que formar: aquí funcionan los duelos en el mismo teléfono y los juegos de adivinar qué elegirá el otro. Todos se juegan gratis y sin registro desde el navegador.",
     players: 2,
     picks: [
@@ -68,7 +66,6 @@ export const SITUATIONS = [
     title: "Juegos para grupos grandes con un móvil",
     description: "Juegos para grupos grandes de adultos en casa con un solo móvil, gratis y sin materiales: opciones para 10 o más personas por equipos o todos a la vez.",
     h1: "Juegos para grupos grandes de adultos",
-    kicker: "8, 10 o más personas · Gratis · Un solo móvil",
     intro: "En una quedada con 8, 10 o más personas en casa, el reto no es encontrar tema, sino que nadie espere media hora su turno. Estos juegos para grupos grandes de adultos funcionan gratis, sin materiales y con un solo móvil: por equipos, de respuesta simultánea o de turnos relámpago.",
     players: 10,
     picks: [
@@ -98,7 +95,6 @@ export const SITUATIONS = [
     title: "Juegos para romper el hielo entre adultos",
     description: "Juegos para romper el hielo entre adultos en casa con un solo móvil: dinámicas gratis y sin preguntas incómodas para conocer gente en persona sin forzar.",
     h1: "Juegos para romper el hielo en una quedada",
-    kicker: "Rompehielos para adultos · Sin conocerse",
     intro: "Cuando se juntan amigos de amigos, compañeros nuevos o gente que no se conoce, los mejores juegos para romper el hielo entre adultos en casa no piden datos personales ni ponen a nadie en un compromiso. Funcionan gratis y con un solo móvil para conocer gente en persona desde el primer minuto.",
     players: 6,
     picks: [
@@ -125,7 +121,6 @@ export const SITUATIONS = [
     title: "Juegos rápidos para previas y quedadas",
     description: "Juegos rápidos para previas y ratos de 5 minutos con amigos en casa: rondas cortas gratis, sin registro y con un solo móvil que se paran cuando toque salir.",
     h1: "Juegos rápidos para jugar antes de salir",
-    kicker: "Rondas de 5 minutos · Gratis · Un solo móvil",
     intro: "Cuando la previa dura lo que tarda el último en llegar o en aparecer el taxi, hacen falta juegos rápidos para previas de 5 minutos. Son partidas de rondas cortas para amigos en casa, gratis y con un solo móvil, que se explican en una frase y se paran en seco al salir.",
     players: 5,
     picks: [
@@ -153,7 +148,6 @@ export const SITUATIONS = [
     title: "Juegos de preguntas para amigos",
     description: "Juegos de preguntas para amigos online, gratis y con un solo móvil: Yo nunca, ¿Quién es más probable?, ¿Qué prefieres?, Verdad o reto y Paranoia.",
     h1: "Juegos de preguntas para jugar con amigos",
-    kicker: "Preguntas y votos · Gratis · Un solo móvil",
     intro: "Los juegos de preguntas para amigos online convierten una frase corta en diez minutos de anécdotas. Aquí reunimos cinco mecánicas gratis y con un solo móvil para grupos o fiestas en casa, con cientos de preguntas divertidas en tres tonos (tranquilo, risas y atrevido).",
     players: 6,
     picks: [
@@ -181,7 +175,6 @@ export const SITUATIONS = [
     title: "Juegos para Navidad en casa",
     description: "Juegos divertidos para Navidad y Nochebuena en casa con un solo móvil, gratis y sin registro: sobremesa en familia para todas las edades adultas.",
     h1: "Juegos para Navidad en familia con un móvil",
-    kicker: "Sobremesa de Navidad, Nochebuena y Reyes",
     intro: "En Nochebuena, Navidad o Reyes se juntan en la misma mesa varias generaciones de adultos, así que funcionan los juegos para Navidad en familia que se explican en medio minuto y se juegan sentados en la sobremesa navideña. Todos son gratis, sin registro y con un solo móvil.",
     players: 8,
     picks: [
@@ -211,7 +204,6 @@ export const SITUATIONS = [
     title: "Juegos para Nochevieja con amigos",
     description: "Juegos para Nochevieja con amigos en casa, gratis y con un solo móvil: rondas cortas antes de las campanadas y juegos de grupo para después de las uvas.",
     h1: "Juegos para Nochevieja antes y después de las uvas",
-    kicker: "Fin de año en casa · Antes y después de las 12",
     intro: "La noche del 31 tiene dos tiempos muy distintos: el rato antes de las doce, cuando nadie quiere empezar nada largo por no perderse las campanadas, y la madrugada de después. Estos juegos para Nochevieja con amigos en casa cubren todo fin de año gratis y con un solo móvil.",
     players: 8,
     picks: [
@@ -241,7 +233,6 @@ export const SITUATIONS = [
     title: "Juegos para la cena de empresa",
     description: "Juegos divertidos para la cena de empresa con un solo móvil, gratis y sin registro: dinámicas de palabras, equipos y dilemas ligeros sin incomodar.",
     h1: "Juegos para la cena de empresa sin preparar",
-    kicker: "Cena de Navidad de empresa · Un solo móvil",
     intro: "En una cena de Navidad de empresa se mezclan departamentos, recién llegados y responsables que apenas coinciden a diario. Estos juegos para la cena de empresa y dinámicas de mesa se basan en palabras, equipos y dilemas ligeros: gratis, sin preguntas incómodas y con un solo móvil.",
     players: 10,
     picks: [
@@ -270,7 +261,6 @@ export const SITUATIONS = [
     title: "Juegos para fiestas de adultos en casa",
     description: "Juegos para fiestas de adultos en casa con un solo móvil: opciones por equipos, palabras y preguntas para el salón, sin material ni preparativos.",
     h1: "Juegos para fiestas en casa con un solo móvil",
-    kicker: "Por situación · Fiestas en casa",
     intro: "En una fiesta en casa hay música de fondo, gente de pie en el salón y grupos que se van mezclando a lo largo de la noche. Aquí no valen reglas largas ni tableros que ocupen toda la mesa: funcionan los juegos visuales, por equipos o de respuesta simultánea que arrancan en segundos con un solo móvil.",
     players: 8,
     picks: [
@@ -307,7 +297,6 @@ export const SITUATIONS = [
     title: "Juegos para cumpleaños de adultos",
     description: "Juegos para un cumpleaños de adultos en casa con un solo móvil: rondas cortas para mezclar invitados, sumar a quien llega tarde e implicar al anfitrión.",
     h1: "Juegos para un cumpleaños de adultos en casa",
-    kicker: "Por situación · Cumpleaños de adultos",
     intro: "En un cumpleaños de adultos rara vez llega todo el mundo a la vez y casi siempre coinciden grupos distintos: amigos de toda la vida, compañeros de trabajo y parejas. Esta selección reúne juegos de rondas cortas con un solo móvil para mezclar a los invitados sin forzar a nadie, dar protagonismo a quien cumple años y sumar al vuelo a quien entra tarde por la puerta.",
     players: 8,
     picks: [
@@ -344,7 +333,6 @@ export const SITUATIONS = [
     title: "Juegos para parejas en casa con un móvil",
     description: "Juegos divertidos para parejas en casa con un solo móvil: dilemas, retos, cartas y escalas para una cita, un fin de semana o San Valentín, sin material.",
     h1: "Juegos para parejas en casa",
-    kicker: "Por situación · Citas y noches en casa",
     intro: "Para una cita en casa, una noche tranquila de sofá o un plan distinto en San Valentín no hace falta comprar cartas ni descargar aplicaciones. Estos son los siete juegos del catálogo que funcionan entre dos con un solo móvil, ordenados para empezar conversando y subir el ritmo o el pique según os apetezca.",
     players: 2,
     picks: [
@@ -385,7 +373,6 @@ export const SITUATIONS = [
     title: "Juegos para despedidas de soltera y soltero",
     description: "Juegos para despedida de soltera, soltero o mixta con un solo móvil: preguntas, retos ligeros y partidas por equipos para sobremesa o casa rural, gratis.",
     h1: "Juegos para despedidas de soltera y soltero con un móvil",
-    kicker: "Por situación · Despedidas en casa o casa rural",
     intro: "En una despedida de soltera, de soltero o mixta suelen coincidir amigos del colegio, de la universidad, del trabajo y familia que se ven por primera vez en la sobremesa o en una casa rural. Esta selección reúne juegos gratis y con un solo móvil para poner a quien se casa en el centro con preguntas, mímica y retos de vergüenza ligera, sin imprimir tarjetas ni incomodar a nadie.",
     players: 8,
     picks: [

@@ -11,7 +11,7 @@ export default function GameFilter() {
   const id = useId();
   const visible = GAMES.filter(game => (players === null || fitsPlayers(game, players)) && (tone === null || game.tones.includes(tone)));
   return <>
-    <div className="rec-panel rec-controls" role="group" aria-label="Filtrar juegos">
+    <div className="gs-filter" role="group" aria-label="Filtrar juegos">
       <div className="rec-group">
         <label className="rec-label" htmlFor={id}>Jugadores</label>
         <div className="rec-players">
@@ -33,7 +33,7 @@ export default function GameFilter() {
     </div>
     <p className="rec-note" role="status">{visible.length === GAMES.length ? `${GAMES.length} juegos` : `${visible.length} de ${GAMES.length} juegos`}</p>
     {visible.length > 0
-      ? <div className="gs-grid">{visible.map(game => <GameCard game={game} key={game.slug} headingLevel={2} />)}</div>
+      ? <div className="gs-list">{visible.map(game => <GameCard game={game} key={game.slug} headingLevel={2} />)}</div>
       : <p>No hay juegos con esos filtros. Prueba con otro número de jugadores o con «Todos».</p>}
   </>;
 }

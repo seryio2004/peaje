@@ -90,7 +90,6 @@ export function MatchEnd({ game, players, tones, title, summary, children, onAga
   }, []);
   return <>
     <section className="gs-panel" ref={panel} aria-labelledby={id}>
-      <p className="gs-label">Fin de la partida</p>
       <h3 id={id} ref={heading} tabIndex={-1}>{title}</h3>
       {summary && <p className="gs-lead" role="status">{summary}</p>}
       {children}

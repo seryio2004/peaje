@@ -3,20 +3,17 @@
  * Loaded last in every root layout, so it wins over globals/editorial/games.
  * Tokens live in :root (globals.css). Rules: one strong color (--red) for the
  * main action; moods (--tone-*) only as details; cards in saffron (--card).
+ * Only a card has round corners (--r-card); panels are cut square and mostly
+ * borderless: a change of surface or a hairline separates them, never a stripe.
  */
 
 /* ---------- Base type ---------- */
 body { font-family: var(--font-body); }
-:is(.landing-page, .content-page, .play-page) :is(h1, h2) {
+:is(.content-page, .play-page) :is(h1, h2) {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.03em;
 }
-:is(.landing-page, .content-page, .play-page) .content-kicker,
-.road-label,
-.guide-wayfinding { font-family: var(--font-mono); }
-:is(.landing-page, .content-page, .play-page) .content-kicker { color: var(--tone-risas); letter-spacing: 0.12em; }
-:is(.landing-page, .content-page, .play-page, .site-header, .site-footer) :is(a, button, summary, input, select):focus-visible {
+:is(.content-page, .play-page, .site-header, .site-footer) :is(a, button, summary, input, select):focus-visible {
   outline: 3px solid var(--tone-risas);
   outline-offset: 3px;
 }
@@ -34,21 +31,20 @@ body { font-family: var(--font-body); }
   gap: 10px;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-style: normal;
   font-weight: 800;
-  letter-spacing: -0.02em;
 }
 .site-brand span {
   width: 36px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--r-control);
   background: var(--red);
   color: var(--red-ink);
   box-shadow: none;
   font-size: 1.15rem;
 }
-.site-header nav a { color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
+.site-header nav a { color: var(--ink-soft); font-size: 1rem; font-weight: 600; }
 .site-header nav a:hover, .site-header nav a:focus-visible { color: var(--ink); }
 .site-menu { position: relative; display: none; }
 .site-menu summary {
@@ -57,7 +53,7 @@ body { font-family: var(--font-body); }
   height: 44px;
   place-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--r-control);
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
@@ -77,7 +73,6 @@ body { font-family: var(--font-body); }
   padding: 8px;
   overflow: visible;
   border: 1px solid var(--line-strong);
-  border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
@@ -86,7 +81,7 @@ body { font-family: var(--font-body); }
   min-height: 44px;
   align-items: center;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: var(--r-control);
   color: var(--ink);
   font-size: 1rem;
 }
@@ -99,11 +94,11 @@ body { font-family: var(--font-body); }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); }
-.site-footer strong { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
-.site-footer-groups h2 { color: var(--muted); font-family: var(--font-mono); }
-.site-footer nav a { color: var(--ink-soft); font-size: 0.88rem; font-weight: 600; }
+.site-footer strong { font-family: var(--font-display); font-weight: 800; }
+.site-footer-groups h2 { color: var(--ink); font: 800 1.1rem/1.3 var(--font-display); }
+.site-footer nav a { color: var(--ink-soft); font-size: 0.95rem; font-weight: 600; }
 .site-footer nav a:hover, .site-footer nav a:focus-visible { color: var(--ink); }
-.site-footer-languages { margin: 14px 0 8px; color: var(--muted); font-size: 0.85rem; }
+.site-footer-languages { margin: 14px 0 8px; color: var(--muted); font-size: 0.875rem; }
 .site-footer .language-switcher { margin-left: 0; justify-content: flex-start; }
 .language-switcher a {
   display: inline-grid;
@@ -111,148 +106,53 @@ body { font-family: var(--font-body); }
   min-height: 36px;
   place-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--r-control);
   color: var(--ink-soft);
-  font: 700 0.72rem/1 var(--font-mono);
+  font: 700 0.875rem/1 var(--font-body);
 }
 .language-switcher a[aria-current="page"] { border-color: var(--card); background: var(--card); color: var(--card-ink); }
 
 /* ---------- Surfaces shared by content pages ---------- */
-.content-page-hero,
-.home-hero,
 .gs-stage,
-.rec-panel,
-.content-page :is(.rules-grid li, .variants-grid article, .choice-guide, .contact-panel, .difficulty-guide, .responsible-section) {
-  border: 1px solid var(--line-strong);
-  border-radius: 24px;
+.content-page .responsible-section {
+  border: 0;
+  border-radius: var(--r-panel);
   background: var(--surface);
   box-shadow: none;
 }
-.guide-wayfinding { border-bottom: 1px solid var(--line); color: var(--muted); }
-.guide-wayfinding a { color: var(--ink-soft); }
-.guide-stamp { color: var(--ink-faint); }
-.variants-grid article > span, .rules-grid li > span { font-family: var(--font-mono); }
-
-/* FAQ rows */
-.faq-list details {
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
-  background: var(--surface);
-}
-.faq-list summary { min-height: 56px; font-weight: 600; }
 
 /* ---------- Game page: the hero is a saffron card ---------- */
 .hero-card {
   border: 0;
+  border-radius: var(--r-card);
   background: var(--card);
   color: var(--card-ink);
 }
 .hero-card :is(h1, p, li) { color: var(--card-ink); }
-.hero-card .content-kicker { color: var(--card-muted); }
-.hero-card .content-page-intro p { color: var(--cream-ink-soft); }
-.hero-card .guide-wayfinding { border-bottom-color: var(--card-line); color: var(--card-muted); }
-.hero-card .guide-wayfinding a,
+.hero-card .article-breadcrumb,
 .hero-card .article-breadcrumb a { color: var(--card-ink); }
 .hero-card .article-breadcrumb [aria-current] { color: var(--card-muted); }
-.hero-card .guide-stamp {
-  top: 22px;
-  right: 22px;
-  bottom: auto;
-  color: var(--red-deep);
-  font-family: var(--font-display);
-  font-size: 72px;
-  font-weight: 800;
-  transform: none;
-}
-.hero-card .gs-facts li {
-  border: 0;
-  background: var(--card-ink);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 6px 12px;
-}
 .hero-card .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
 
 /* Play zone, rules, steps */
-.gs-stage > h2 { font: 800 1.45rem/1.15 var(--font-display); letter-spacing: -0.02em; }
+.gs-stage > h2 { font: 800 1.6rem/1.15 var(--font-display); }
 :where(.gs-stage) p, .gs-steps li { color: var(--ink-soft); }
 .gs-steps li::marker { color: var(--tone-risas); }
-.gs-rules li { border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); box-shadow: none; }
-.gs-rules li::before {
-  border: 0;
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--tone-risas);
-  font-family: var(--font-mono);
-}
-.gs-rules h3 { font: 800 1.08rem/1.25 var(--font-display); letter-spacing: -0.01em; }
-.gs-rules p { color: var(--ink-soft); }
-.gs-links a { color: var(--ink); text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
 
-/* Facts chips (dark contexts) */
-.gs-facts li {
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 5px 10px;
-  color: var(--ink-soft);
-  font: 700 0.72rem/1.3 var(--font-mono);
-}
-
-/* ---------- Game cards ---------- */
-.gs-card {
-  --gs-tone: var(--tone-risas);
-  gap: 12px;
-  padding: 20px;
-  border: 1px solid var(--line-strong);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: none;
-  transition: border-color 140ms ease, transform 140ms ease;
-}
-.gs-card[data-tone="tranquilo"] { --gs-tone: var(--tone-tranquilo); }
-.gs-card[data-tone="atrevido"] { --gs-tone: var(--tone-atrevido); }
-/* UI-07: a 6 px stripe in the game's mood colour on top of every catalogue card */
-.gs-card { border-top: 6px solid var(--gs-tone); }
-.gs-card:hover { border-color: var(--gs-tone); transform: translateY(-2px); }
-.gs-card-link::after { border-radius: 20px; }
-.gs-card:has(.gs-card-link:focus-visible) { outline: 3px solid var(--tone-risas); outline-offset: 3px; }
-.gs-card-top { color: var(--muted); font-family: var(--font-mono); }
-/* UI-05: the symbol is a mark in the corner, not an icon tile */
-.gs-card-top { position: absolute; top: 20px; right: 20px; }
-.gs-card-symbol { color: var(--gs-tone); font: 800 1.45rem/1 var(--font-display); }
-.gs-card :is(h2, h3) { padding-right: 36px; }
-.gs-card h3, .gs-card h2 { font: 800 1.3rem/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
-.gs-card p { color: var(--ink-soft); font-size: 0.92rem; }
-.gs-status { border-radius: 999px; padding: 4px 9px; background: var(--surface-2); color: var(--ink-soft); font-size: 0.66rem; }
-
-/* ---------- Home ---------- */
-.home-hero { border: 0; background: transparent; padding: 12px 0 0; }
-.home-hero h1 {
-  font-size: clamp(2.6rem, 9vw, 4.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
-.home-hero h1 em { color: var(--tone-risas); }
-.home-hero > p { color: var(--ink-soft); font-size: 1.05rem; }
-.road-label { color: var(--tone-risas); letter-spacing: 0.12em; }
-.home-prose h3 { font: 800 1.15rem/1.2 var(--font-display); letter-spacing: -0.01em; }
-.home-prose p, .home-section > p { color: var(--ink-soft); }
-.home-prose p a, .play-page .post-game-guide > p a {
+/* After a match */
+.play-page .post-game-guide > p a {
   color: var(--ink);
   text-decoration: underline var(--tone-risas);
   text-underline-offset: 4px;
 }
 
 /* Recommender */
-.rec-panel { padding: 22px; }
-.rec-panel > h2 { font: 800 1.45rem/1.15 var(--font-display); letter-spacing: -0.02em; }
-.rec-panel > p { color: var(--ink-soft); }
-.rec-group legend, .rec-group label.rec-label { color: var(--ink); font: 600 0.95rem/1.3 var(--font-body); letter-spacing: 0; text-transform: none; }
+.rec-group legend, .rec-group label.rec-label { color: var(--ink); font: 700 1rem/1.3 var(--font-body); }
 .rec-chip span {
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--r-control);
   background: transparent;
   color: var(--ink);
   font-weight: 600;
@@ -264,61 +164,33 @@ body { font-family: var(--font-body); }
 .rec-chip input:focus-visible + span { outline: 3px solid var(--tone-risas); }
 .rec-players button, .rec-players select {
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--r-control);
   background: var(--bg);
   color: var(--ink);
 }
-.rec-players select { border-radius: 12px; font: 800 1.15rem var(--font-display); }
+.rec-players select { border-radius: var(--r-control); font: 800 1.15rem var(--font-display); }
 
-/* The first result is a saffron card with a stripe; the rest stay quiet */
-.rec-result {
-  border: 1px solid var(--line-strong);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: none;
-}
-.rec-result[data-exact="false"] { border-style: dashed; }
-.rec-result:first-child {
-  overflow: hidden;
-  padding-top: 26px;
-  border: 0;
-  background: var(--card);
-  color: var(--card-ink);
-}
-.rec-result:first-child::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: var(--tone-risas); }
-.rec-result:first-child :is(h3, .rec-reason) { color: var(--card-ink); }
-.rec-result:first-child .rec-rank { color: var(--card-muted); }
-.rec-result:first-child .gs-facts li { border: 0; background: var(--card-ink); color: var(--ink); }
-.rec-result:first-child .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
-.rec-rank { color: var(--muted); font-family: var(--font-mono); }
-.rec-result h3 { font: 800 1.45rem/1.05 var(--font-display); letter-spacing: -0.02em; }
-.rec-reason { color: var(--ink-soft); }
 .rec-note { color: var(--muted); }
 
-/* ---------- Pass the phone: a full, calm screen ---------- */
+/* ---------- Pass the phone: a full, calm screen, drawn straight on the play zone (no box inside the box) ---------- */
 .gs-pass {
   min-height: min(72vh, 620px);
   align-content: center;
   justify-items: start;
   gap: 16px;
-  padding: 28px 22px;
-  border: 1px solid var(--line-strong);
-  border-radius: 24px;
-  background: var(--bg);
+  padding: 28px 0;
   text-align: left;
 }
-.gs-pass-to { color: var(--muted); font: 600 1.4rem/1.2 var(--font-display); letter-spacing: 0; text-transform: none; }
+.gs-pass-to { color: var(--muted); font: 600 1.4rem/1.2 var(--font-body); }
 .gs-pass-name {
   color: var(--ink);
-  font: 800 clamp(3.2rem, 17vw, 6.5rem)/0.9 var(--font-display);
-  letter-spacing: -0.05em;
+  font: 800 clamp(3.2rem, 17vw, 6.5rem)/1 var(--font-display);
 }
-.gs-pass-name::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 18px; border-radius: 999px; background: var(--tone-risas); }
 .gs-pass-hint { color: var(--ink-soft); font-size: 1rem; }
-.gs-pass .primary-button { width: 100%; min-height: 60px; border-color: var(--card); background: var(--card); color: var(--card-ink); font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; }
+.gs-pass .primary-button { width: 100%; min-height: 60px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
 .gs-pass-secret {
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--r-card);
   background: var(--card);
   color: var(--card-ink);
   font-size: 1.2rem;
@@ -326,48 +198,42 @@ body { font-family: var(--font-body); }
 .gs-pass-secret :is(p, strong, span, li, h2, h3) { color: inherit; }
 
 /* Timer, players, inputs */
-.gs-timer { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); font-family: var(--font-display); }
+.gs-timer { border: 2px solid transparent; background: var(--surface-2); font-family: var(--font-display); }
 .gs-timer[data-urgent="true"] { border-color: var(--red); color: var(--ink); }
 .gs-players input, .gs-player-add input,
 .content-page :is(input[type="text"], input:not([type]), select) {
   border: 1px solid var(--line-strong);
-  border-radius: 14px;
+  border-radius: var(--r-control);
   background: var(--bg);
   color: var(--ink);
 }
-.gs-icon-button { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); }
+.gs-icon-button { border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--surface-2); }
 
 @media (max-width: 520px) {
-  .content-page-hero, .rec-panel, .gs-stage { border-radius: 20px; }
   .gs-pass { min-height: 64vh; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gs-card { transition: none; }
-  .gs-card:hover { transform: none; }
+  /* A coloured state (mecha encendida, tiempo) fills the play zone from edge to edge */
+  .gs-stage .gs-screen { margin-inline: -16px; padding-inline: 13px; }
 }
 
 /* Flat buttons and type (the old 3D drop shadows belong to the felt look) */
 :is(.primary-button, .secondary-button) { box-shadow: none; text-shadow: none; }
-:is(.landing-page, .content-page, .play-page) :is(h1, h2, h3) { text-shadow: none; }
-.hero-card .guide-stamp { top: 64px; }
+:is(.content-page, .play-page) :is(h1, h2, h3) { text-shadow: none; }
 
 /* Same specificity as editorial.css so the flat style wins */
-:is(.landing-page, .content-page, .play-page) :is(.primary-button, .secondary-button) {
+:is(.content-page, .play-page) :is(.primary-button, .secondary-button) {
   min-height: 48px;
   padding: 12px 22px;
-  border-radius: 16px;
+  border-radius: var(--r-control);
   font-size: 1rem;
   font-weight: 700;
   box-shadow: none;
 }
-:is(.landing-page, .content-page, .play-page) .primary-button { border: 1px solid var(--red); background: var(--red); color: var(--red-ink); }
-:is(.landing-page, .content-page, .play-page) .secondary-button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+:is(.content-page, .play-page) .primary-button { border: 1px solid var(--red); background: var(--red); color: var(--red-ink); }
+:is(.content-page, .play-page) .secondary-button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
 .play-page .success-button { box-shadow: none; }
 
 /* Red is for the main action only: alternatives get the quiet button */
-.rec-result:not(:first-child) .primary-button { border-color: var(--line-strong); background: transparent; color: var(--ink); }
-.hero-card .secondary-button,
-.rec-result:first-child .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
+.hero-card .secondary-button { border-color: var(--card-edge); background: transparent; color: var(--card-ink); }
 
 /* Fieldsets default to min-width: min-content and push rows off-screen on phones */
 fieldset { min-width: 0; }
@@ -379,85 +245,37 @@ fieldset { min-width: 0; }
 /* ---------- El Peaje guides ---------- */
 /* Grid children may shrink: a wide table must scroll in its box, not widen the article */
 .editorial-article > *, .editorial-grid > *, .content-section > * { min-width: 0; }
-.probability-table-wrap { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); }
-.probability-table caption { color: var(--muted); font-family: var(--font-mono); font-size: 0.8rem; }
+.probability-table-wrap { background: var(--surface); }
+.probability-table caption { color: var(--muted); font-family: var(--font-body); font-size: 0.875rem; }
 .probability-table th, .probability-table td { border-top-color: var(--line); }
 .probability-table thead { background: var(--surface-2); }
 .probability-table tbody tr:nth-child(even) { background: var(--ink-faint); }
 
-/* Road sign label: a quiet outlined plate instead of the blue sign */
-.road-label > span { border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; color: var(--ink); }
-
-/* Step numbers, like the game rules */
-:is(.landing-page, .content-page) .rules-grid li > span {
-  display: inline-grid;
-  min-width: 32px;
-  height: 32px;
-  place-items: center;
-  padding: 0 6px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--tone-risas);
-  font: 700 0.8rem/1 var(--font-mono);
-}
-:is(.rules-grid, .variants-grid) h3 { color: var(--ink); font: 800 1.1rem/1.25 var(--font-display); letter-spacing: -0.01em; }
-:is(.rules-grid, .variants-grid) p { color: var(--ink-soft); }
-.content-page .variants-grid article { border-top-width: 1px; }
-
-/* Notes: a plain surface with a mono label, no coloured left border */
+/* Notes: a plain surface */
 .rules-note {
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
   background: var(--surface);
   box-shadow: none;
 }
 .rules-note strong { color: var(--tone-risas); }
 
 /* Prose links: ink with a sand underline */
-.content-prose a, .legal-copy a, .editorial-article a, .post-game-guide a {
+.content-prose a, .legal-copy a, .editorial-article a, .post-game-guide a, .contact-panel a:not([class]) {
   color: var(--ink);
   text-decoration-color: var(--tone-risas);
   text-underline-offset: 4px;
 }
 
 /* /jugar setup: option cards */
-.setup-option { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); }
+.setup-option { border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--surface); }
 .setup-option:hover { border-color: var(--muted); background: var(--surface-2); }
 .setup-option[data-selected="true"] { border-color: var(--ink); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--ink); }
 .setup-option[data-selected="true"]::after { color: var(--ink); }
-.play-page .setup-option strong { color: var(--ink); font: 800 1rem/1.2 var(--font-display); letter-spacing: -0.01em; }
-.setup-option span { color: var(--ink-soft); font-size: 0.78rem; }
+.play-page .setup-option strong { color: var(--ink); font: 800 1.1rem/1.2 var(--font-display); }
+.setup-option span { color: var(--ink-soft); font-size: 0.95rem; }
 .setup-option small { color: var(--muted); }
 
-/* ---------- Home: the three recommendations look the same ---------- */
-.rec-result,
-.rec-result:first-child {
-  overflow: visible;
-  padding: 20px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
-}
-.rec-result:first-child::before { content: none; }
-.rec-result:first-child :is(h3, .rec-reason) { color: inherit; }
-.rec-result:first-child h3 { color: var(--ink); }
-.rec-result:first-child .rec-reason { color: var(--ink-soft); }
-.rec-result:first-child .rec-rank { color: var(--muted); }
-.rec-result:first-child .gs-facts li { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); }
-/* Same cards, but one strong button: only the best match is filled (UI-05) */
-.rec-result .primary-button {
-  border-color: var(--card);
-  background: var(--card);
-  color: var(--card-ink);
-}
-.rec-result:not(:first-child) .primary-button {
-  border-color: var(--line-strong);
-  background: transparent;
-  color: var(--ink);
-}
 /* /jugar: same specificity as journey.css */
-.play-page :is(.setup-option, .card-style-option) { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); box-shadow: none; }
+.play-page :is(.setup-option, .card-style-option) { border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--surface); box-shadow: none; }
 .play-page :is(.setup-option, .card-style-option)[data-selected="true"] { border-color: var(--ink); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--ink); }
 .play-page :is(.setup-option strong, .card-style-copy strong) { font-family: var(--font-display); font-weight: 800; }
 .play-page .setup-option span { color: var(--ink-soft); }
@@ -466,7 +284,6 @@ fieldset { min-width: 0; }
 /* Juegos (UI-02): the play zone of every game page */
 /* Secondary buttons need an edge against the play-zone surface */
 .gs-stage .secondary-button { border-color: var(--edge); background: var(--surface-2); color: var(--ink); }
-.gs-stage .gs-pass .secondary-button { background: var(--surface); }
 /* Wide screens: the game keeps a phone-like reading width; the zone itself stays full width */
 @media (min-width: 900px) {
   .gs-stage { padding: 30px 34px; }
@@ -512,45 +329,29 @@ fieldset { min-width: 0; }
   gap: 8px;
   padding: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
-.site-menu .site-menu-panel nav { position: static; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.site-menu .site-menu-panel nav { position: static; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; }
 .site-menu-panel .language-switcher { flex-direction: row; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 10px 4px 4px; border-top: 1px solid var(--line); }
-.site-menu .site-menu-panel .language-switcher a { display: inline-grid; min-width: 44px; min-height: 44px; padding: 0 6px; place-items: center; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); box-shadow: none; font: 700 0.72rem/1 var(--font-mono); }
+.site-menu .site-menu-panel .language-switcher a { display: inline-grid; min-width: 44px; min-height: 44px; padding: 0 6px; place-items: center; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); box-shadow: none; font: 700 0.875rem/1 var(--font-body); }
 /* editorial.css paints every header link to /jugar/ red; «ES» on the translated play pages points there */
-.site-header .language-switcher a:is([href="/jugar"], [href="/jugar/"]):not([aria-current]) { padding: 0 6px; border-radius: 10px; background: transparent; color: var(--ink-soft); box-shadow: none; }
+.site-header .language-switcher a:is([href="/jugar"], [href="/jugar/"]):not([aria-current]) { padding: 0 6px; border-radius: var(--r-control); background: transparent; color: var(--ink-soft); box-shadow: none; }
 .site-menu .site-menu-panel .language-switcher a[aria-current="page"] { border-color: var(--card); background: var(--card); color: var(--card-ink); }
 
 /* Anchors: the sticky header is handled by scroll-padding-top; no second offset */
 .content-section { scroll-margin-top: 0; }
 
-/* Cream header: as tall as its content, like the game sheets (no empty band on top) */
-.content-page:not(.gs-page) .hero-card { min-height: 0; }
-/* On phones the stamp floats beside the kicker and the title (block layout so the float works) */
-@media (max-width: 640px) {
-  .content-page:not(.gs-page) .hero-card { display: block; }
-  .content-page:not(.gs-page) .hero-card .content-page-intro { margin-top: 18px; }
-  .content-page:not(.gs-page) .hero-card .guide-stamp {
-    position: static;
-    float: right;
-    margin: -4px 0 6px 14px;
-    font-size: 52px;
-    line-height: 1;
-  }
-}
-
 /* Body rhythm: consecutive paragraphs breathe (the reset leaves them at 0) */
-.content-page :is(.content-section, .home-section, .home-prose article, .content-prose, .content-prose article, .responsible-section, .choice-guide, .qr-share-copy, .editorial-grid > div) > p + p { margin-top: 0.9em; }
+.content-page :is(.content-section, .content-prose, .content-prose article, .responsible-section, .qr-share-copy, .editorial-grid > div) > p + p { margin-top: 0.9em; }
 .content-page .content-section > h2 + p { margin-top: 14px; }
+.content-page .content-section > :is(ol, ul) + p { margin-top: 1.2em; }
 .content-page .editorial-grid .content-heading { margin-bottom: 8px; }
 
 /* Headings inside articles use the display face, like the game rules */
 .content-page :is(.editorial-article, .legal-copy, .content-prose) h3 {
   color: var(--ink);
   font: 800 1.08rem/1.25 var(--font-display);
-  letter-spacing: -0.01em;
 }
 
 .content-page :is(.editorial-article, .legal-copy, .content-prose) h3 + p { margin-top: 8px; }
@@ -559,13 +360,11 @@ fieldset { min-width: 0; }
 .content-page .editorial-article > section:first-child { border-top: 0; }
 
 /* Labels inside panels: the sand detail colour, not the old green */
-.content-page :is(.choice-guide, .difficulty-guide, .responsible-section) strong { color: var(--tone-risas); }
-.difficulty-guide-heading, .difficulty-guide h3 { color: var(--ink); font-family: var(--font-display); }
+.content-page .responsible-section strong { color: var(--tone-risas); }
 
 /* /compartir: the QR ticket is a plain saffron card, like the game sheets */
-.qr-ticket { border: 0; border-radius: 20px; background: var(--card); color: var(--card-ink); box-shadow: none; }
-.qr-ticket .road-label { color: var(--card-muted); }
-.share-canonical, .qr-share-copy > a:not([class]) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
+.qr-ticket { border: 0; border-radius: var(--r-card); background: var(--card); color: var(--card-ink); box-shadow: none; }
+.share-canonical, .qr-share-copy > a:not([class]) { color: var(--ink); text-decoration-color: var(--tone-risas); text-underline-offset: 4px; }
 
 /* Translated pages: steps and tips like the game sheets */
 .localized-page .content-heading h2 { margin-bottom: 12px; }
@@ -573,22 +372,6 @@ fieldset { min-width: 0; }
 .localized-page .content-section + .content-section { border-top: 1px solid var(--line); }
 
 /* ---------- Revisión sin slop (UI-05) ---------- */
-/* El Peaje sheet: the figures strip sits under the play zone with air, at its width */
-.gs-page .route-strip { width: 100%; margin: 18px 0 0; }
-.gs-stage > .gs-links { margin: 14px 0 20px; }
-@media (max-width: 520px) {
-  .gs-page .route-strip > div { padding: 18px 10px; }
-}
-/* Home: the three recommendations live inside the recommender panel, so they are rows, not cards */
-.rec-result,
-.rec-result:first-child { padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
-.rec-result[data-exact="false"] { border-top-style: dashed; }
-/* Game sheets on phones: the symbol floats beside the kicker, as in the guides (UI-01) */
-@media (max-width: 640px) {
-  .gs-page .hero-card { display: block; }
-  .gs-page .hero-card .guide-stamp { position: static; float: right; margin: -4px 0 6px 14px; font-size: 52px; line-height: 1; }
-  .gs-page .hero-card .content-page-intro { margin-top: 18px; }
-}
 /* /jugar: the answers to a question are a set of equal choices, in saffron like the other games' pairs (UI-02); red stays for single actions */
 .play-page .answer-grid .primary-button { border-color: var(--card); background: var(--card); color: var(--card-ink); font-family: var(--font-display); font-weight: 800; }
 
@@ -608,18 +391,6 @@ fieldset { min-width: 0; }
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
 }
-/* Lists of links already say «these are links»: no underline, an arrow and a thumb-sized row */
-.gs-links { gap: 0 22px; }
-.gs-links a {
-  display: inline-block;
-  padding: 11px 0;
-  line-height: 1.4;
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-}
-.gs-links a::after { content: "\00a0→"; content: "\00a0→" / ""; color: var(--tone-risas); font-weight: 700; }
-.gs-links a:hover,
 .share-canonical:hover,
 .qr-share-copy > a:not([class]):hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 /* /compartir: the address and «Seguir jugando en la web →» stand on their own lines */
@@ -628,17 +399,9 @@ fieldset { min-width: 0; }
 .hero-card :is(p, dd) > a:not([class]):not(:hover, :focus-visible) { text-decoration-color: color-mix(in srgb, currentColor 62%, transparent); }
 
 /* ---------- Móvil (UI-09) ---------- */
-/* Breadcrumbs: readable size and a thumb-sized hit area without moving the layout */
-.guide-wayfinding .article-breadcrumb a { display: inline-block; padding: 12px 2px; margin: -12px -2px; }
 @media (max-width: 640px) {
   /* The saffron header of game sheets and guides used the whole first screen: tighter rhythm, same content */
   .content-page .content-shell { padding-top: 20px; }
-  .content-page .hero-card { padding: 18px 18px 22px; }
-  .hero-card .guide-wayfinding { margin-bottom: 18px; padding-bottom: 12px; font-size: 0.72rem; }
-  .hero-card .guide-wayfinding > span:last-child { display: none; }
-  .hero-card .content-page-intro { gap: 16px; }
-  .hero-card .content-page-intro p { line-height: 1.55; }
-  .gs-page .hero-card .content-page-intro { margin-top: 12px; }
   .gs-page .gs-stage { margin-top: 20px; }
   /* Footer: two columns of 44 px rows instead of one long list of 29 px lines */
   .site-footer-groups nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; column-gap: 16px; row-gap: 0; }
@@ -665,4 +428,4 @@ fieldset { min-width: 0; }
 /* The focus ring is saffron (--tone-risas); on a saffron card it would vanish, so it turns to the card ink there */
 :is(.hero-card, .gs-pass-secret, .qr-ticket) :is(a, button, summary, input, select):focus-visible { outline-color: var(--card-ink); }
 /* Red on saffron is only 2:1: the main button on a card gets an ink edge so its shape still reads (3:1+) */
-:is(.landing-page, .content-page, .play-page) :is(.hero-card, .gs-pass-secret) .primary-button { border: 2px solid var(--card-ink); }
+:is(.content-page, .play-page) :is(.hero-card, .gs-pass-secret) .primary-button { border: 2px solid var(--card-ink); }

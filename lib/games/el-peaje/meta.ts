@@ -17,6 +17,5 @@ export const meta: GameMeta = {
     title: "El Peaje, juego de cartas con peajes",
     description: "El Peaje es el juego de cartas con peajes gratis y sin registro: predice cartas de la baraja francesa, avanza por la ruta y juega en 6 modos con un móvil.",
     h1: "El Peaje, juego de cartas con peajes",
-    kicker: "52 cartas · De 1 a 8 jugadores · Gratis",
   },
 };

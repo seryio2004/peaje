@@ -10,7 +10,7 @@ export const metadata = gameMetadata(meta);
 export default function Page() {
   return <GamePage game={meta} content={content}
     extra={<section className="content-section" aria-labelledby="sin-movil-title">
-      <div className="content-heading"><p className="content-kicker">Sin pantalla</p><h2 id="sin-movil-title">¿Jugáis con papelitos?</h2></div>
+      <div className="content-heading"><h2 id="sin-movil-title">¿Jugáis con papelitos?</h2></div>
       <p>Las 400 palabras del juego, ordenadas en sus 10 packs, están en <Link prefetch={false} href="/juegos/en-la-frente/palabras">la lista de palabras de En la frente</Link>. Escribidlas en papeles, que quien adivina se pegue uno en la frente sin mirarlo y el resto le dé pistas con un reloj de un minuto.</p>
     </section>}>
     <EnLaFrenteGame />

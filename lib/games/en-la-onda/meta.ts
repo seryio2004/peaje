@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "En la onda, juego de escalas y pistas online",
     description: "Juega gratis a En la onda online con un solo móvil: 150 escalas de extremos, objetivo oculto, una pista y una aguja. Cooperativo o por equipos sin registro.",
     h1: "En la onda, adivina en qué punto de la escala",
-    kicker: "Escalas y pistas · De 2 a 12+ jugadores · Gratis",
   },
   contentPages: [{
     slug: "escalas",

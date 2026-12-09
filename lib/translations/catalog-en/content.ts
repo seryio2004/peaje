@@ -89,5 +89,5 @@ export type EnglishGameSlug = keyof typeof gameCopy;
 // Keep the Spanish game facts and the English short-form copy in one card model.
 export function englishGame(slug: EnglishGameSlug, source: GameMeta, href: string): GameMeta {
   const { name, summary } = gameCopy[slug];
-  return { ...source, slug, name, summary, playPath: href, seo: { title: name + " online", description: summary, h1: name + " online", kicker: "" } };
+  return { ...source, art: source.slug, slug, name, summary, playPath: href, seo: { title: name + " online", description: summary, h1: name + " online" } };
 }

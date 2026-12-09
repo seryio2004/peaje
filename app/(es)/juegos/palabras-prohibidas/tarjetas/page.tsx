@@ -18,7 +18,7 @@ const GROUPS = SORTED.reduce<{ letter: string; cards: (typeof TARJETAS)[number][
 export default function TarjetasPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/palabras-prohibidas/tarjetas" kicker={`${TARJETAS.length} tarjetas originales · Para copiar o jugar sin móvil`} title={`${TARJETAS.length} tarjetas para jugar a Palabras prohibidas`}>
+      <PageHero path="/juegos/palabras-prohibidas/tarjetas" title={`${TARJETAS.length} tarjetas para jugar a Palabras prohibidas`}>
         <p>Estas {TARJETAS.length} tarjetas de Palabras prohibidas reúnen cada palabra objetivo con sus cinco palabras vetadas, listas para leer en voz alta, copiar en papel o usar con un reloj de cocina. Son los mismos ejemplos que reparte la versión online, que además lleva la cuenta atrás y el marcador por equipos con un solo móvil.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/palabras-prohibidas">Jugar con el móvil</Link>
       </PageHero>

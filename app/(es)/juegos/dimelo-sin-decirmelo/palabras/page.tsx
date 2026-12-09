@@ -19,7 +19,7 @@ const TONE_INTROS: Record<GameTone, string> = {
 export default function PalabrasDimeloPage() {
   return <main className="content-page">
     <div className="content-shell">
-      <PageHero path="/juegos/dimelo-sin-decirmelo/palabras" kicker={`${PALABRAS_DIMELO.length} palabras · ${RESTRICCIONES_DIMELO.length} restricciones · Mímica por equipos`} title="Palabras y restricciones para Dímelo sin decírmelo">
+      <PageHero path="/juegos/dimelo-sin-decirmelo/palabras" title="Palabras y restricciones para Dímelo sin decírmelo">
         <p>Estas {PALABRAS_DIMELO.length} palabras para Dímelo sin decírmelo y sus {RESTRICCIONES_DIMELO.length} restricciones (solo gestos, solo sonidos, una sílaba, de espaldas y más) sirven para jugar a mímica por equipos con papelitos y cronómetro o gratis en el navegador con un solo móvil.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/dimelo-sin-decirmelo">Jugar a Dímelo sin decírmelo</Link>
       </PageHero>

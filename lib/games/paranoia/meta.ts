@@ -16,7 +16,6 @@ export const meta: GameMeta = {
     title: "Paranoia, juego online de preguntas secretas",
     description: "Juega gratis a Paranoia, el juego online de preguntas secretas con un solo móvil: 150 preguntas, un nombre en voz alta y moneda para saber si se revela.",
     h1: "Juega a Paranoia con preguntas secretas",
-    kicker: "Pregunta secreta y moneda · De 3 a 12+ · Gratis",
   },
   contentPages: [{
     slug: "preguntas",

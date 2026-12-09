@@ -33,7 +33,7 @@ export default function EscalasPage() {
   return <main className="content-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData(PATH, FAQS)) }} />
     <div className="content-shell">
-      <PageHero path={PATH} kicker={`${ESCALAS.length} escalas originales · Con ejemplos de pistas`} title={`${ESCALAS.length} escalas para jugar a En la onda`}>
+      <PageHero path={PATH} title={`${ESCALAS.length} escalas para jugar a En la onda`}>
         <p>Lista de {ESCALAS.length} escalas para jugar a En la onda con pares de extremos ordenados por tono y ejemplos reales de pistas (como «Infravalorado ↔ Sobrevalorado» o «Cringe ↔ Aura»). Sirven para jugar dibujando la escala en papel o en el modo online con diana secreta y un solo móvil.</p>
         <Link prefetch={false} className="primary-button" href="/juegos/en-la-onda">Jugar a En la onda</Link>
       </PageHero>
@@ -44,7 +44,7 @@ export default function EscalasPage() {
       </ul></nav>
 
       <section className="content-section" aria-labelledby="como-dar-pistas">
-        <div className="content-heading"><p className="content-kicker">Antes de jugar</p><h2 id="como-dar-pistas">Cómo dar una buena pista</h2></div>
+        <div className="content-heading"><h2 id="como-dar-pistas">Cómo dar una buena pista</h2></div>
         <div className={styles.prose}>
           <p>Una pista funciona cuando tu grupo la colocaría justo donde tú la ves. No se trata de tener razón, sino de pensar como los demás: si todos sabéis que una amiga del grupo vive en su main character era, ponerla de pista en «Main character ↔ NPC» es casi una diana segura.</p>
           <p>Cuando el objetivo cae en un extremo, busca lo más exagerado que se te ocurra. Cuando cae en el centro, busca algo que divida: ahí es donde el grupo discute y la partida se pone buena. Y si no se te ocurre nada en diez segundos, pide otra escala.</p>
@@ -58,19 +58,19 @@ export default function EscalasPage() {
       {GAME_TONES.map(tone => {
         const list = ESCALAS.filter(escala => escala.tono === tone);
         return <section className="content-section" aria-labelledby={TONE_IDS[tone]} key={tone}>
-          <div className="content-heading"><p className="content-kicker">{list.length} escalas</p><h2 id={TONE_IDS[tone]}>{TONE_HEADINGS[tone]}</h2></div>
-          <p className={styles.groupLead}>{TONE_INTROS[tone]}</p>
+          <div className="content-heading"><h2 id={TONE_IDS[tone]}>{TONE_HEADINGS[tone]}</h2></div>
+          <p className={styles.groupLead}>{TONE_INTROS[tone]} Son {list.length} escalas.</p>
           <ol className={styles.list}>{list.map(escala => <li key={escala.izquierda + escala.derecha}><span>{escala.izquierda}</span><span className={styles.arrow} aria-hidden="true">↔</span><span className="sr-only"> hasta </span><span>{escala.derecha}</span></li>)}</ol>
         </section>;
       })}
 
       <section className="content-section faq-section" aria-labelledby="preguntas-frecuentes">
-        <div className="content-heading"><p className="content-kicker">Antes de copiar la lista</p><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2></div>
+        <div className="content-heading"><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2></div>
         <div className="faq-list">{FAQS.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
 
       <section className="content-section" aria-labelledby="mas-juegos">
-        <div className="content-heading"><p className="content-kicker">Con el mismo móvil</p><h2 id="mas-juegos">Mejor, que el móvil esconda la diana</h2></div>
+        <div className="content-heading"><h2 id="mas-juegos">Mejor, que el móvil esconda la diana</h2></div>
         <p className={styles.groupLead}>En la página del juego las escalas salen de una en una, con el objetivo escondido hasta que fijáis la aguja y los puntos contados solos. Si os gusta debatir opiniones, probad también <Link prefetch={false} href="/juegos/que-prefieres">¿Qué prefieres?</Link>; si preferís adivinar quién miente, <Link prefetch={false} href="/juegos/el-impostor">El impostor</Link>.</p>
         <div className={styles.cta}>
           <Link prefetch={false} className="primary-button" href="/juegos/en-la-onda">Jugar a En la onda</Link>

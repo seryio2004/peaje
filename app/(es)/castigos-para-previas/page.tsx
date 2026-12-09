@@ -25,7 +25,7 @@ export default function ChallengesPage() {
   return (
     <main className="content-page">
       <div className="content-shell">
-        <PageHero path="/castigos-para-previas" kicker="Castigos y retos · Sin preparar nada" title="Retos y pruebas para previas">
+        <PageHero path="/castigos-para-previas" title="Retos y pruebas para previas">
           <p>Ideas de castigos y retos para previas en casa: una tabla del 2 al as para sortear pruebas graciosas con cartas, opciones según el ambiente y una regla para quien llega tarde. Todas se cumplen en la mesa, en menos de un minuto, y sirven como peajes en El Peaje o en cualquier juego de grupo.</p>
           <Link prefetch={false} className="primary-button" href="/juegos">Elegir un juego</Link>
         </PageHero>
@@ -66,7 +66,7 @@ export default function ChallengesPage() {
         <AdPlacement position="after-previa" />
 
         <section className="content-section editorial-grid" aria-labelledby="retos-title">
-          <div className="content-heading"><p className="content-kicker">Más ideas</p><h2 id="retos-title">Retos para previas según el ambiente</h2></div>
+          <div className="content-heading"><h2 id="retos-title">Retos para previas según el ambiente</h2></div>
           <div className="content-prose">
             <article><h3>Para romper el hielo</h3><p>Cuenta la anécdota más rara de tu semana, di tu plan ideal para esta noche o recomienda una serie en diez segundos. Funcionan bien cuando no todo el grupo se conoce.</p></article>
             <article><h3>Para reírse</h3><p>Narra en diez segundos lo último que desayunaste con voz de narrador de documentales, haz de presentador de la siguiente carta o cuenta un chiste malo. Si nadie se ríe, se repite al próximo peaje.</p></article>
@@ -81,7 +81,6 @@ export default function ChallengesPage() {
         </section>
 
         <section className="responsible-section" aria-labelledby="limites">
-          <p className="content-kicker">Para que todos quieran repetir</p>
           <h2 id="limites">Qué no debería ser un reto</h2>
           <p>Nada que humille, que obligue a comer algo, que implique publicar en redes o escribir a otras personas, que cueste dinero o que ponga a alguien en peligro. Un buen reto es corto, se cumple en la mesa y hace gracia también a quien lo cumple. Cualquiera puede pasar sin dar explicaciones.</p>
           <Link prefetch={false} href="/previa">Cómo organizar El Peaje en la previa →</Link>

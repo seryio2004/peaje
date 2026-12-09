@@ -1,18 +1,18 @@
 import type { Translation } from "./types";
 export const en: Translation = {
   nav: { home: "Card game", play: "Play", rules: "How to play", modes: "Game modes", party: "Party game", faq: "FAQ" },
-  homeLabel: "El Peaje card game", guideLabel: "GAME GUIDE", footer: "A free online card game for one player, couples or groups.", legalLabel: "Legal and privacy information (Spanish)",
+  homeLabel: "El Peaje card game", footer: "A free online card game for one player, couples or groups.", legalLabel: "Legal and privacy information (Spanish)",
   pages: {
-    home: { title: "El Peaje: free online card game for parties", description: "Play El Peaje online for free. Predict cards, cross tolls and choose from six modes for 1 to 8 players. No download or sign-up required.", kicker: "52 cards · 1 to 8 players", intro: "El Peaje is a free online card game for friends, couples and solo players. Guess the next card to move forward. A wrong guess sends you back; crossing a toll means completing a challenge chosen by your group.", cta: "Play free now", sections: [
+    home: { title: "El Peaje: free online card game for parties", description: "Play El Peaje online for free. Predict cards, cross tolls and choose from six modes for 1 to 8 players. No download or sign-up required.", intro: "El Peaje is a free online card game for friends, couples and solo players. You play with a 52-card deck, from 1 to 8 players. Guess the next card to move forward. A wrong guess sends you back; crossing a toll means completing a challenge chosen by your group.", cta: "Play free now", sections: [
       { heading: "How does El Peaje work?", body: "The site shuffles a standard 52-card deck. Start with a visible card, predict whether the next one is higher or lower, then answer questions about its suit and colour. Each correct answer moves you along the route.", link: "rules", linkLabel: "Read the rules" },
       { heading: "A card game for your next party", body: "Play alone, take turns as a pair or share one phone with 3 to 8 players in Hot Potato mode. Choose a short route for a quick game or a harder route for a longer challenge.", link: "modes", linkLabel: "Compare the modes" },
       { heading: "Ideas for the tolls", body: "The group decides what each toll means before the first card: a point, a quick question or a short challenge done at the table. Anyone can skip a challenge and simply confirm the toll.", link: "party", linkLabel: "See the party setup guide" },
     ] },
-    play: { title: "Play El Peaje online for free", description: "Start a free El Peaje card game in your browser. Pick a mode and difficulty and play solo, as a pair or with up to eight people.", kicker: "No download · No sign-up", intro: "Choose your players, mode and difficulty below. The cards are shuffled online, so you can start immediately.", cta: "Start a game", sections: [
+    play: { title: "Play El Peaje online for free", description: "Start a free El Peaje card game in your browser. Pick a mode and difficulty and play solo, as a pair or with up to eight people.", intro: "Choose your players, mode and difficulty below. The cards are shuffled online, so you can start immediately, with no download or sign-up.", cta: "Start a game", sections: [
       { heading: "Need the rules?", body: "Read how the card predictions and tolls work before starting a game.", link: "rules", linkLabel: "How to play" },
       { heading: "Playing with friends?", body: "Hot Potato is designed for 3 to 8 people sharing one phone. A correct guess on certain cards lets you pass it on.", link: "modes", linkLabel: "Explore game modes" },
     ] },
-    rules: { title: "How to play El Peaje: card game rules", description: "Learn the rules of El Peaje: predict cards, move along the route, complete tolls and find out how to win or finish a game.", kicker: "Rules in a minute", intro: "The goal is to complete a route of card predictions using a standard 52-card deck. Correct guesses move you forward. Wrong guesses send you back, sometimes across a toll.", cta: "Play El Peaje", sections: [
+    rules: { title: "How to play El Peaje: card game rules", description: "Learn the rules of El Peaje: predict cards, move along the route, complete tolls and find out how to win or finish a game.", intro: "The goal is to complete a route of card predictions using a standard 52-card deck. Correct guesses move you forward. Wrong guesses send you back, sometimes across a toll.", cta: "Play El Peaje", sections: [
       { heading: "The basic rules", items: [
         { title: "1. Start with a visible card", body: "This is your reference card. The deck is shuffled at the start and no card is repeated during the game." },
         { title: "2. Predict the next card", body: "First guess higher or lower. An ace is high and an equal rank counts as a miss. Later questions ask about the suit shape, colour and exact suit." },
@@ -22,7 +22,7 @@ export const en: Translation = {
     ] },
       { heading: "What is a toll?", body: "A toll is a checkpoint between card questions. Agree on a short, safe consequence before playing: a point, a question or a brief challenge. Anyone can skip it.", link: "party", linkLabel: "Toll ideas for a group game" },
     ] },
-    modes: { title: "El Peaje game modes and difficulty", description: "Compare six El Peaje game modes, including Hot Potato for 3 to 8 players, and choose a route that fits your group.", kicker: "Choose your route", intro: "El Peaje offers six modes and different route lengths. The card predictions stay the same; the scoring, turn order or goal changes.", cta: "Choose a mode and play", sections: [
+    modes: { title: "El Peaje game modes and difficulty", description: "Compare six El Peaje game modes, including Hot Potato for 3 to 8 players, and choose a route that fits your group.", intro: "El Peaje offers six modes and different route lengths. The card predictions stay the same; the scoring, turn order or goal changes.", cta: "Choose a mode and play", sections: [
       { heading: "Six ways to play", items: [
         { title: "Classic", body: "Reach the last question. Correct answers move you forward; wrong answers move you back. This mode adds no score objective or failure cap. Use it to learn the route alone, or have a second person reveal and judge a spoken prediction." },
         { title: "Points", body: "Each miss adds one point and each toll adds two. Finish with the lowest score. For example, three misses and two toll crossings give seven points. Backward crossings count too; compare completed routes at the same difficulty, since each new game shuffles a different deck." },
@@ -33,7 +33,7 @@ export const en: Translation = {
       ] },
       { heading: "Easy, medium and hard", body: "Easy has three questions and one toll. Medium has four questions and one toll. Hard has four questions and two tolls. Hot Potato has Normal and Hard routes; Hard adds an even-or-odd question.", link: "play", linkLabel: "Start playing" },
     ] },
-    party: { title: "El Peaje: a free online party card game", description: "Set up El Peaje for a party: quick rules, group modes and flexible tolls. Play online for free with one phone and no sign-up.", kicker: "Before the night starts", intro: "Bring one phone and a group of friends. El Peaje shuffles the cards and guides the game; you choose the mode and what each toll means.", cta: "Start the party game", sections: [
+    party: { title: "El Peaje: a free online party card game", description: "Set up El Peaje for a party: quick rules, group modes and flexible tolls. Play online for free with one phone and no sign-up.", intro: "Bring one phone and a group of friends. El Peaje shuffles the cards and guides the game; you choose the mode and what each toll means.", cta: "Start the party game", sections: [
       { heading: "A quick party setup", items: [
         { title: "Pick your group", body: "Play as a pair or select Hot Potato for 3 to 8 people sharing the phone." },
         { title: "Choose a toll", body: "Agree on points, questions or brief challenges that everyone is happy with. Anyone can skip." },
@@ -42,7 +42,7 @@ export const en: Translation = {
     ] },
       { heading: "Which mode should we choose?", body: "Classic and Easy make a short introduction. Points adds a score to compare. Hot Potato adds surprise phone passes after some correct guesses.", link: "modes", linkLabel: "Compare all six modes" },
     ] },
-    faq: { title: "El Peaje FAQ: rules, players and tolls", description: "Answers about El Peaje's cards, free online play, group size, tolls, challenges and the end of a game.", kicker: "Quick answers", intro: "Here are the most common questions before you play El Peaje online.", cta: "Play now", sections: [
+    faq: { title: "El Peaje FAQ: rules, players and tolls", description: "Answers about El Peaje's cards, free online play, group size, tolls, challenges and the end of a game.", intro: "Here are the most common questions before you play El Peaje online.", cta: "Play now", sections: [
       { heading: "Frequently asked questions", items: [
         { title: "Is El Peaje free to play online?", body: "Yes. Open it in a browser; there is no account, download or physical deck to prepare." },
         { title: "How many people can play?", body: "Play alone or in a pair. Hot Potato supports groups of 3 to 8 with a shared phone." },

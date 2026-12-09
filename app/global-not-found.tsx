@@ -8,6 +8,7 @@ import "./editorial.css";
 import "./journey.css";
 import "./games-shared/games.css";
 import "./neon.css";
+import "./composicion.css";
 
 export const metadata: Metadata = {
   title: "Página no encontrada | El Peaje",

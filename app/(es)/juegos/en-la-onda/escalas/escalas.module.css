@@ -1,19 +1,19 @@
 /* /juegos/en-la-onda/escalas/: long, readable list that works without JavaScript. */
 .prose { max-width: 760px; }
 .prose p { color: var(--ink-soft); line-height: 1.75; }
-.prose h3 { margin: 26px 0 8px; color: var(--ink); font: 900 1.05rem var(--font-mono); }
+.prose h3 { margin: 26px 0 8px; color: var(--ink); font: 800 1.05rem var(--font-display); }
 .prose a { color: var(--tone-risas); }
 .jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 24px 0 0; padding: 0; list-style: none; }
-.jump a { display: inline-block; padding: 10px 0; color: var(--tone-risas); font: 700 .85rem var(--font-mono); }
+.jump a { display: inline-block; padding: 10px 0; color: var(--tone-risas); font: 700 0.875rem var(--font-body); }
 .groupLead { max-width: 760px; color: var(--ink-soft); line-height: 1.7; }
 .groupLead a { color: var(--tone-risas); }
-.examples { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.examples li { display: grid; gap: 4px; padding: 12px 14px; border-left: 3px solid var(--tone-risas); background: var(--surface); color: var(--ink-soft); line-height: 1.55; }
-.examples strong { color: var(--ink); font-family: var(--font-mono); }
+.examples { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.examples li { display: grid; gap: 4px; color: var(--ink-soft); line-height: 1.55; }
+.examples strong { color: var(--ink); font: 800 1.15rem/1.25 var(--font-display); }
 .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px 26px; margin: 18px 0 0; padding-left: 2.6rem; }
 .list li { padding: 6px 0; border-bottom: 1px dashed var(--line); color: var(--ink); line-height: 1.5; }
-.list li::marker { color: var(--tone-risas); font: 700 .8rem var(--font-mono); }
-.arrow { margin: 0 .45em; color: var(--tone-risas); font-weight: 900; }
+.list li::marker { color: var(--tone-risas); font: 700 0.875rem var(--font-body); }
+.arrow { margin: 0 .45em; color: var(--tone-risas); font-weight: 800; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 @media (max-width: 520px) {
   .list { padding-left: 2.2rem; }

@@ -42,7 +42,7 @@ export function shareCardTexts(data: ShareCardData): string[] {
  * the game's symbol. No mood colours, gradients or glows (interfaz-sin-slop).
  */
 const C = {
-  bg: "#0b2a30", surface: "#113942", surface2: "#184a54", lineStrong: "#2a5c66", ink: "#fcebc8", muted: "#a8c6c1",
+  bg: "#0b2a30", surface: "#0f343c", surface2: "#143f48", lineStrong: "#6a8681", ink: "#fcebc8", muted: "#ecdcbb",
   card: "#f6bd2f", cardInk: "#1c1400", cardSoft: "#3a2a04", redDeep: "#b3200f",
   cardAlt: "#7fd0ee", toneAtrevido: "#ff8db4",
 } as const;
@@ -50,10 +50,9 @@ const C = {
 export { C as SHARE_PALETTE };
 
 const fontFiles = [
-  { name: "Bricolage Grotesque", file: "bricolage-800.ttf", weight: 800 },
-  { name: "Inter", file: "inter-600.ttf", weight: 600 },
-  { name: "Inter", file: "inter-700.ttf", weight: 700 },
-  { name: "JetBrains Mono", file: "jetbrains-mono-700.ttf", weight: 700 },
+  { name: "Sansita", file: "sansita-800.ttf", weight: 800 },
+  { name: "Overpass", file: "overpass-600.ttf", weight: 600 },
+  { name: "Overpass", file: "overpass-700.ttf", weight: 700 },
 ] as const;
 let fontsPromise: Promise<{ name: string; data: Buffer; weight: 600 | 700 | 800; style: "normal" }[]> | undefined;
 export function loadShareFonts() {
@@ -73,7 +72,7 @@ function nameLayout(name: string): { fontSize: number; symbolSize: number } {
 
 export function GameSymbol({ symbol, size, color = C.redDeep }: { symbol: string; size: number; color?: string }) {
   const shape = SYMBOL_SHAPES[symbol];
-  if (!shape) return <div style={{ display: "flex", height: size, alignItems: "center", color, fontFamily: "Bricolage Grotesque", fontSize: size * 1.12, fontWeight: 800, lineHeight: 1 }}>{symbol}</div>;
+  if (!shape) return <div style={{ display: "flex", height: size, alignItems: "center", color, fontFamily: "Sansita", fontSize: size * 1.12, fontWeight: 800, lineHeight: 1 }}>{symbol}</div>;
   const scale = size / Math.max(shape.width, shape.height);
   return <svg width={Math.round(shape.width * scale)} height={Math.round(shape.height * scale)} viewBox={`0 0 ${shape.width} ${shape.height}`}>
     {shape.paths.map(path => <path key={path} d={path} fill={color} />)}
@@ -94,25 +93,25 @@ function BackCard({ rotate, left }: { rotate: number; left: number }) {
 
 export function ShareCard({ name, symbol, players }: ShareCardData) {
   const layout = nameLayout(name);
-  return <div style={{ position: "relative", display: "flex", width: "100%", height: "100%", background: C.bg, fontFamily: "Inter" }}>
+  return <div style={{ position: "relative", display: "flex", width: "100%", height: "100%", background: C.bg, fontFamily: "Overpass" }}>
     <BackCard rotate={-11} left={250} />
     <BackCard rotate={10} left={390} />
 
     {/* Brand, left column */}
     <div style={{ position: "absolute", left: 44, top: 44, display: "flex", alignItems: "center", gap: 14 }}>
-      <div style={{ display: "flex", width: 54, height: 54, borderRadius: 14, border: `3px solid ${C.lineStrong}`, background: C.surface2, color: C.ink, alignItems: "center", justifyContent: "center", fontFamily: "Bricolage Grotesque", fontSize: 36, fontWeight: 800 }}>P</div>
-      <div style={{ display: "flex", color: C.ink, fontFamily: "Bricolage Grotesque", fontSize: 38, fontWeight: 800, letterSpacing: -1 }}>{SHARE_BRAND}</div>
+      <div style={{ display: "flex", width: 54, height: 54, borderRadius: 8, border: `3px solid ${C.lineStrong}`, background: C.surface2, color: C.ink, alignItems: "center", justifyContent: "center", fontFamily: "Sansita", fontSize: 36, fontWeight: 800 }}>P</div>
+      <div style={{ display: "flex", color: C.ink, fontFamily: "Sansita", fontSize: 38, fontWeight: 800 }}>{SHARE_BRAND}</div>
     </div>
-    <div style={{ position: "absolute", right: 44, bottom: 40, display: "flex", color: C.muted, fontFamily: "JetBrains Mono", fontSize: 24, fontWeight: 700, letterSpacing: 1 }}>{SHARE_DOMAIN}</div>
+    <div style={{ position: "absolute", right: 44, bottom: 40, display: "flex", color: C.muted, fontFamily: "Overpass", fontSize: 24, fontWeight: 700 }}>{SHARE_DOMAIN}</div>
 
     {/* Main saffron card, centred */}
     <div style={{ position: "absolute", left: 280, top: 34, width: 640, height: 562, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between", padding: "40px 40px 38px", borderRadius: 40, background: C.card, color: C.cardInk }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flexGrow: 1, justifyContent: "center", gap: 22 }}>
         <GameSymbol symbol={symbol} size={layout.symbolSize} />
-        <div style={{ display: "flex", textAlign: "center", justifyContent: "center", fontFamily: "Bricolage Grotesque", fontSize: layout.fontSize, fontWeight: 800, lineHeight: 1, letterSpacing: -2.5, color: C.cardInk, maxWidth: 560 }}>{name}</div>
+        <div style={{ display: "flex", textAlign: "center", justifyContent: "center", fontFamily: "Sansita", fontSize: layout.fontSize, fontWeight: 800, lineHeight: 1, color: C.cardInk, maxWidth: 560 }}>{name}</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <div style={{ display: "flex", padding: "10px 26px 12px", borderRadius: 999, background: C.cardInk, color: C.ink, fontSize: 36, fontWeight: 700 }}>{players}</div>
+        <div style={{ display: "flex", color: C.cardInk, fontSize: 44, fontWeight: 700 }}>{players}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 12, color: C.cardSoft, fontSize: 32, fontWeight: 600 }}><PhoneIcon />{SHARE_TAGLINE}</div>
       </div>
     </div>

@@ -11,7 +11,7 @@ export default function FaqPage() {
     <main className="content-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData("/preguntas-frecuentes", FAQS)) }} />
       <div className="content-shell">
-        <PageHero path="/preguntas-frecuentes" kicker="Dudas de El Peaje · Respuestas rápidas" title="Preguntas frecuentes sobre el juego El Peaje">
+        <PageHero path="/preguntas-frecuentes" title="Preguntas frecuentes sobre el juego El Peaje">
           <p>
             Resuelve tus dudas sobre el juego de cartas El Peaje: qué pasa con los
             empates, cómo funcionan los peajes, las opciones de la baraja y cómo

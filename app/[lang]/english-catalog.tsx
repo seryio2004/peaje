@@ -6,6 +6,7 @@ import { englishDecks } from "@/lib/translations/catalog-en/decks";
 import { localPath } from "@/lib/i18n";
 import { serializeJsonLd, siteUrl } from "@/lib/seo";
 import HomeRecommender from "../home-recommender";
+import GameArt from "../games-shared/game-art";
 import GameCard, { GameFacts } from "../games-shared/game-card";
 import EnglishGame from "./english-game";
 
@@ -29,11 +30,15 @@ export function EnglishCatalog({ path }: { path: keyof typeof catalogCopy }) {
   return <main className="content-page home-page">
     <PageData path={path} />
     <div className="content-shell">
-      <header className="home-hero"><h1>{copy.title}</h1><p>{copy.intro}</p></header>
+      <header className="home-cover">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG in a static export: nothing to optimise */}
+        <img className="home-cover-art" src="/images/portada.svg" alt="" width={1200} height={900} fetchPriority="high" />
+        <div className="home-cover-text"><h1>{copy.title}</h1><p>{copy.intro}</p></div>
+      </header>
       <HomeRecommender games={games} locale="en" />
       <section className="home-section">
         <h2>Browse the games</h2>
-        <ul className="gs-grid">{games.map(game => <li key={game.slug}><GameCard game={game} locale="en" /></li>)}</ul>
+        <ul className="gs-list">{games.map(game => <li key={game.slug}><GameCard game={game} locale="en" /></li>)}</ul>
         <p><Link href={localPath("en", "home")}>El Peaje card game and guides</Link></p>
       </section>
     </div>
@@ -55,12 +60,15 @@ export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
   return <main className="content-page gs-page">
     <PageData path={path} />
     <div className="content-shell">
-      <header className="content-page-hero hero-card">
-        <div className="guide-wayfinding"><Crumbs slug={slug} list={false} /></div>
-        <span className="guide-stamp" aria-hidden="true">{game.symbol}</span>
-        <h1>{game.seo.h1}</h1>
-        <div className="content-page-intro"><p>{copy.summary}</p><a className="secondary-button" href="#play">Jump to the game</a></div>
-        <GameFacts game={game} className="gs-facts gs-hero-facts" locale="en" />
+      <header className="hero-card gs-hero">
+        <GameArt slug={game.art ?? game.slug} eager />
+        <div className="gs-hero-text">
+          <div className="guide-wayfinding"><Crumbs slug={slug} list={false} /></div>
+          <h1>{game.seo.h1}</h1>
+          <p>{copy.summary}</p>
+          <GameFacts game={game} locale="en" />
+          <a className="secondary-button" href="#play">Jump to the game</a>
+        </div>
       </header>
       <section className="gs-stage" id="play"><h2>Play {copy.name}</h2><EnglishGame slug={slug} /></section>
       <section className="content-section">

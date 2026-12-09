@@ -1,18 +1,18 @@
 import type { Translation } from "./types";
 export const fr: Translation = {
   nav: { home: "Accueil", play: "Jouer", rules: "Règles", modes: "Modes de jeu", party: "Pour la soirée", faq: "Questions" },
-  homeLabel: "Retour à l'accueil", guideLabel: "GUIDE DU JEU", footer: "Jeu de cartes gratuit en ligne, seul, à deux ou en groupe.", legalLabel: "Mentions légales et confidentialité (en espagnol)",
+  homeLabel: "Retour à l'accueil", footer: "Jeu de cartes gratuit en ligne, seul, à deux ou en groupe.", legalLabel: "Mentions légales et confidentialité (en espagnol)",
   pages: {
-    home: { title: "El Peaje : jeu de cartes gratuit en ligne pour soirées", description: "Jouez gratuitement à El Peaje en ligne. Devinez les cartes, franchissez les péages et choisissez parmi six modes pour 1 à 8 personnes. Sans inscription.", kicker: "52 cartes · 1 à 8 joueurs", intro: "El Peaje est un jeu de cartes gratuit en ligne pour jouer seul, à deux ou entre amis. Devinez la prochaine carte pour avancer. Une erreur vous fait reculer ; au péage, relevez un défi choisi ensemble.", cta: "Jouer gratuitement", sections: [
+    home: { title: "El Peaje : jeu de cartes gratuit en ligne pour soirées", description: "Jouez gratuitement à El Peaje en ligne. Devinez les cartes, franchissez les péages et choisissez parmi six modes pour 1 à 8 personnes. Sans inscription.", intro: "El Peaje est un jeu de cartes gratuit en ligne pour jouer seul, à deux ou entre amis. Il se joue avec 52 cartes, de 1 à 8 joueurs. Devinez la prochaine carte pour avancer. Une erreur vous fait reculer ; au péage, relevez un défi choisi ensemble.", cta: "Jouer gratuitement", sections: [
       { heading: "Comment fonctionne El Peaje ?", body: "Le site mélange un jeu de 52 cartes. Une carte visible sert de référence : devinez si la suivante sera plus haute ou plus basse, puis répondez aux questions sur sa couleur et son enseigne. Chaque bonne réponse vous fait avancer.", link: "rules", linkLabel: "Lire les règles" },
       { heading: "Un jeu de cartes pour votre soirée", body: "Jouez seul, à deux chacun votre tour ou partagez un téléphone à 3–8 en mode Patate chaude. Choisissez un parcours court ou plus difficile.", link: "modes", linkLabel: "Comparer les modes" },
       { heading: "Des idées pour les péages", body: "Avant la première carte, le groupe décide ce que signifie chaque péage : un point, une question rapide ou un petit défi à faire à table. Chacun peut passer le défi et confirmer le péage.", link: "party", linkLabel: "Voir le guide pour la soirée" },
     ] },
-    play: { title: "Jouer à El Peaje gratuitement en ligne", description: "Lancez une partie gratuite d'El Peaje dans votre navigateur. Choisissez un mode et jouez seul, à deux ou jusqu'à huit personnes.", kicker: "Sans téléchargement · Sans inscription", intro: "Choisissez le nombre de joueurs, le mode et la difficulté ci-dessous. Les cartes sont mélangées en ligne : commencez immédiatement.", cta: "Lancer une partie", sections: [
+    play: { title: "Jouer à El Peaje gratuitement en ligne", description: "Lancez une partie gratuite d'El Peaje dans votre navigateur. Choisissez un mode et jouez seul, à deux ou jusqu'à huit personnes.", intro: "Choisissez le nombre de joueurs, le mode et la difficulté ci-dessous. Les cartes sont mélangées en ligne : commencez immédiatement, sans téléchargement ni inscription.", cta: "Lancer une partie", sections: [
       { heading: "Besoin des règles ?", body: "Découvrez les prédictions de cartes et le fonctionnement des péages avant de jouer.", link: "rules", linkLabel: "Comment jouer" },
       { heading: "Vous jouez entre amis ?", body: "Patate chaude est conçu pour 3 à 8 personnes autour d'un téléphone. Certaines bonnes réponses permettent de le passer.", link: "modes", linkLabel: "Découvrir les modes" },
     ] },
-    rules: { title: "Règles d'El Peaje : comment jouer", description: "Apprenez les règles d'El Peaje : prédisez les cartes, avancez sur le parcours, franchissez les péages et terminez la partie.", kicker: "Les règles en une minute", intro: "Le but est de terminer un parcours de prédictions avec un jeu de 52 cartes. Les bonnes réponses vous font avancer ; les erreurs vous font reculer, parfois à travers un péage.", cta: "Jouer à El Peaje", sections: [
+    rules: { title: "Règles d'El Peaje : comment jouer", description: "Apprenez les règles d'El Peaje : prédisez les cartes, avancez sur le parcours, franchissez les péages et terminez la partie.", intro: "Le but est de terminer un parcours de prédictions avec un jeu de 52 cartes. Les bonnes réponses vous font avancer ; les erreurs vous font reculer, parfois à travers un péage.", cta: "Jouer à El Peaje", sections: [
       { heading: "Les règles essentielles", items: [
         { title: "1. Commencez avec une carte visible", body: "C'est votre carte de référence. Le paquet est mélangé au début et aucune carte ne revient pendant la partie." },
         { title: "2. Prédisez la prochaine carte", body: "D'abord, choisissez plus haute ou plus basse. L'as est le plus fort et une égalité compte comme erreur. Ensuite, répondez sur la forme, la couleur et l'enseigne exacte." },
@@ -22,7 +22,7 @@ export const fr: Translation = {
     ] },
       { heading: "Qu'est-ce qu'un péage ?", body: "Un arrêt entre deux questions. Convenez avant de jouer d'une conséquence courte et sûre : un point, une question ou un petit défi. Chacun peut passer.", link: "party", linkLabel: "Idées de péages pour le groupe" },
     ] },
-    modes: { title: "Modes de jeu et difficulté d'El Peaje", description: "Comparez les six modes d'El Peaje, dont Patate chaude pour 3 à 8 joueurs, et choisissez votre difficulté.", kicker: "Choisissez votre parcours", intro: "El Peaje propose six modes et plusieurs longueurs de parcours. Les prédictions restent les mêmes ; le score, les tours ou l'objectif changent.", cta: "Choisir un mode", sections: [
+    modes: { title: "Modes de jeu et difficulté d'El Peaje", description: "Comparez les six modes d'El Peaje, dont Patate chaude pour 3 à 8 joueurs, et choisissez votre difficulté.", intro: "El Peaje propose six modes et plusieurs longueurs de parcours. Les prédictions restent les mêmes ; le score, les tours ou l'objectif changent.", cta: "Choisir un mode", sections: [
       { heading: "Six façons de jouer", items: [
         { title: "Classique", body: "Atteignez la dernière question. Une réussite vous fait avancer, une erreur vous fait reculer. Ce mode n'ajoute ni objectif de score ni limite d'erreurs. Il permet d'apprendre seul ou avec une personne qui révèle la carte et valide une réponse donnée à voix haute." },
         { title: "Points", body: "Chaque erreur ajoute un point et chaque péage deux. Terminez avec le score le plus bas. Trois erreurs et deux passages au péage donnent sept points. Les passages en arrière comptent aussi ; comparez des parcours terminés de même difficulté, car chaque partie mélange un nouveau paquet." },
@@ -33,7 +33,7 @@ export const fr: Translation = {
       ] },
       { heading: "Facile, moyen et difficile", body: "Facile : trois questions et un péage. Moyen : quatre questions et un péage. Difficile : quatre questions et deux péages. Patate chaude propose Normal et Difficile ; ce dernier ajoute pair ou impair.", link: "play", linkLabel: "Commencer à jouer" },
     ] },
-    party: { title: "El Peaje : jeu de cartes gratuit pour soirées", description: "Préparez El Peaje pour votre soirée : règles rapides, modes de groupe et péages souples. Jouez gratuitement sur un téléphone.", kicker: "Avant de sortir", intro: "Un téléphone et quelques amis suffisent. El Peaje mélange les cartes et guide la partie ; vous choisissez le mode et le sens des péages.", cta: "Lancer la partie", sections: [
+    party: { title: "El Peaje : jeu de cartes gratuit pour soirées", description: "Préparez El Peaje pour votre soirée : règles rapides, modes de groupe et péages souples. Jouez gratuitement sur un téléphone.", intro: "Un téléphone et quelques amis suffisent. El Peaje mélange les cartes et guide la partie ; vous choisissez le mode et le sens des péages.", cta: "Lancer la partie", sections: [
       { heading: "Une mise en place rapide", items: [
         { title: "Choisissez le groupe", body: "Jouez à deux ou choisissez Patate chaude pour 3 à 8 personnes." },
         { title: "Fixez le péage", body: "Prévoyez des points, des questions ou de petits défis qui conviennent à tous. Chacun peut passer." },
@@ -42,7 +42,7 @@ export const fr: Translation = {
     ] },
       { heading: "Quel mode choisir ?", body: "Classique et Facile offrent une partie courte. Points ajoute un score. Patate chaude permet des passages surprise du téléphone après certaines réussites.", link: "modes", linkLabel: "Comparer les six modes" },
     ] },
-    faq: { title: "El Peaje : questions sur les règles et les péages", description: "Réponses sur les cartes, le jeu gratuit en ligne, le nombre de joueurs, les péages, les défis et la fin de partie.", kicker: "Réponses rapides", intro: "Les questions les plus fréquentes avant de jouer à El Peaje en ligne.", cta: "Jouer maintenant", sections: [
+    faq: { title: "El Peaje : questions sur les règles et les péages", description: "Réponses sur les cartes, le jeu gratuit en ligne, le nombre de joueurs, les péages, les défis et la fin de partie.", intro: "Les questions les plus fréquentes avant de jouer à El Peaje en ligne.", cta: "Jouer maintenant", sections: [
       { heading: "Questions fréquentes", items: [
         { title: "El Peaje est-il gratuit en ligne ?", body: "Oui. Ouvrez le jeu dans votre navigateur : aucun compte, téléchargement ou paquet physique n'est nécessaire." },
         { title: "Combien de personnes peuvent jouer ?", body: "Seul, à deux ou à 3–8 personnes autour d'un téléphone en mode Patate chaude." },

@@ -25,12 +25,11 @@ export default function PreguntasAtrevidasPage() {
       game={meta}
       page={page}
       playHref="/juegos/verdad-o-reto/?tono=atrevido"
-      kicker={`${verdades.length} verdades · ${retos.length} retos`}
       title="Preguntas atrevidas para jugar a Verdad o reto"
       intro={<p>Aquí tenéis las {verdades.length} verdades y los {retos.length} retos del tono atrevido: citas fallidas, indirectas en redes y pequeñas vergüenzas como «¿Cuál es el ick más absurdo que te ha hecho perder el interés de golpe?» o el reto de hacer una declaración de amor a la nevera. Esta lista encaja en grupos con confianza o en una cita con varias quedadas encima, cuando los temas tranquilos ya se quedan cortos. Leed las tarjetas en voz alta por turnos o pulsad «Jugar con esta lista» para abrir el juego online con el tono «Atrevido» ya marcado.</p>}
       editorial={
         <section className="content-section" aria-labelledby="consejos">
-          <div className="content-heading"><p className="content-kicker">Antes de sacar la primera tarjeta</p><h2 id="consejos">Tres consejos para jugar en tono atrevido</h2></div>
+          <div className="content-heading"><h2 id="consejos">Tres consejos para jugar en tono atrevido</h2></div>
           <div className={styles.prose}>
             <p>Estas cien tarjetas tiran de ligoteo, ex y primeras impresiones, pero ninguno de los retos pide contacto físico ni escribir a nadie fuera del salón. Si preferís calentar antes con tarjetas suaves, tenéis todos los tonos juntos en la <Link prefetch={false} href="/juegos/verdad-o-reto/preguntas-y-retos">lista general de Verdad o reto</Link>.</p>
             <h3>Calentad con tres turnos suaves</h3>

@@ -16,6 +16,5 @@ export const meta: GameMeta = {
     title: "Mayor o menor, juego de cartas online",
     description: "Juega gratis a Mayor o menor, juego de cartas online con baraja francesa: adivina la siguiente carta, encadena tu racha y bate tu récord solo o en grupo.",
     h1: "Mayor o menor exprés, adivina la siguiente carta",
-    kicker: "Baraja francesa · De 1 a 8 jugadores · Gratis",
   },
 };

@@ -23,12 +23,11 @@ export default function PreguntasGraciosasPage() {
       game={meta}
       page={page}
       playHref="/juegos/que-prefieres/?tono=risas"
-      kicker={`${dilemas.length} dilemas`}
       title="Preguntas graciosas para jugar a ¿Qué prefieres?"
       intro={<p>Aquí están los {dilemas.length} dilemas del tono Risas de ¿Qué prefieres?: despistes cotidianos, meteduras de pata y escenas absurdas como elegir entre «que tu risa suene como la de un villano» o «que tu risa suene como un pato», o entre bailar en la cola del súper y desfilar por el pasillo. Funciona con cualquier grupo de amigos, incluso si acaba de llegar gente que no se conoce, porque nadie tiene que contar nada personal. Leedlos en voz alta o pulsad «Jugar con esta lista» para votar en secreto con el tono «Risas» ya marcado.</p>}
       editorial={
         <section className="content-section" aria-labelledby="consejos">
-          <div className="content-heading"><p className="content-kicker">Sacarle jugo a los dilemas absurdos</p><h2 id="consejos">Tres consejos para que el tono Risas no decaiga</h2></div>
+          <div className="content-heading"><h2 id="consejos">Tres consejos para que el tono Risas no decaiga</h2></div>
           <div className={styles.prose}>
             <p>Cuando las dos opciones dan vergüenza ajena, votar en dos segundos sabe a poco si nadie defiende su elección. Si después os apetece mezclar con dilemas más serios, tenéis los 150 completos en la <Link prefetch={false} href="/juegos/que-prefieres/preguntas">lista general de ¿Qué prefieres?</Link> o la selección de <Link prefetch={false} href="/juegos/que-prefieres/preguntas-dificiles">preguntas difíciles</Link>.</p>
             <h3>Defended vuestra opción totalmente en serio</h3>

@@ -17,10 +17,10 @@ const FAQS = [
 ];
 
 export default function QuienPreguntasPage() {
-  return <PhraseListPage game={meta} page="preguntas" kicker={`${QUIEN_ES_MAS_PROBABLE.length} preguntas para amigos · Juego de señalar`} title={`${QUIEN_ES_MAS_PROBABLE.length} preguntas de ¿Quién es más probable?`}
+  return <PhraseListPage game={meta} page="preguntas" title={`${QUIEN_ES_MAS_PROBABLE.length} preguntas de ¿Quién es más probable?`}
     intro={<p>Recopilación de {QUIEN_ES_MAS_PROBABLE.length} preguntas de ¿Quién es más probable? para amigos, pensadas para el juego de señalar a la cuenta de tres. Están ordenadas en tranquilas, graciosas y atrevidas para votar en un segundo sin herir a nadie, en papel o con cuenta atrás en un solo móvil.</p>}
     editorial={<section className="content-section" aria-labelledby="como-elegir">
-      <div className="content-heading"><p className="content-kicker">Antes de señalar</p><h2 id="como-elegir">Cómo elegir las preguntas</h2></div>
+      <div className="content-heading"><h2 id="como-elegir">Cómo elegir las preguntas</h2></div>
       <div className={styles.prose}>
         <p>¿Quién es más probable? depende de algo que las otras dinámicas no necesitan: que el grupo tenga una idea, aunque sea vaga, de cómo es cada uno. Por eso la lista va de lo que se adivina por intuición a lo que solo saben los amigos de verdad. Podéis leerlas de aquí o jugar en <Link prefetch={false} href="/juegos/quien-es-mas-probable">la versión con cuenta atrás</Link>, que además apunta quién sale más señalado.</p>
         <h3>Votar a la vez lo cambia todo</h3>
