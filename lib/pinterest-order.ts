@@ -52,6 +52,9 @@ export const PIN_ORDER = [
   "/como-elegir-juegos-para-un-grupo",
   "/preguntas-para-conocer-a-tus-amigos",
   "/castigos-para-previas",
+] as const;
+
+export const PIN_ORDER_EN = [
   "/en/party-games-for-adults",
   "/en/house-party-games",
   "/en/couples-games-at-home",

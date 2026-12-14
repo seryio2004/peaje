@@ -6,7 +6,7 @@ import { QUE_PREFIERES } from "../lib/games/que-prefieres/data/dilemas";
 import { pinArt } from "../lib/og/pin-content";
 import { pinTexts } from "../lib/og/pinterest-card";
 import { assertCovered } from "../lib/og/share-card";
-import { PIN_FEED_PATH, PINTEREST_ORIGIN, PINS } from "../lib/pins";
+import { PIN_FEED_PATH, PIN_FEED_PATH_EN, PINTEREST_ORIGIN, PINS } from "../lib/pins";
 import { ENGLISH_CATALOG_PATHS, SITE_PATHS } from "../lib/site-routes";
 import { SITUATIONS } from "../lib/situations";
 import worker from "../worker/index";
@@ -23,6 +23,7 @@ test("Games, guides and lists in both languages each get a trackable pin and a s
   assert.deepEqual(generateStaticParams().map(params => params.image), PINS.map(pin => pin.image.split("/").pop()));
   const sitePaths = new Set<string>([...SITE_PATHS, ...ENGLISH_CATALOG_PATHS.map(path => path.slice(0, -1))]);
   assert.ok(!sitePaths.has(PIN_FEED_PATH));
+  assert.ok(!sitePaths.has(PIN_FEED_PATH_EN));
   for (const pin of PINS) {
     const url = new URL(pin.url);
     assert.equal(url.origin, PINTEREST_ORIGIN);
@@ -100,6 +101,11 @@ test("image route produces the vertical PNG and Worker preserves asset status", 
     METRICS: { idFromName: () => "", get: () => ({ fetch: async () => new Response(null) }) },
     STATS_KEY_SHA256: "",
   };
+  for (const path of [PIN_FEED_PATH, PIN_FEED_PATH_EN]) {
+    const feed = await worker.fetch(new Request(PINTEREST_ORIGIN + path), env);
+    assert.equal(feed.status, 200);
+    assert.match(feed.headers.get("content-type") ?? "", /application\/rss/);
+  }
   const missingImage = await worker.fetch(new Request(PINTEREST_ORIGIN + "/pinterest/images/missing.png"), env);
   assert.equal(missingImage.status, 404);
   assert.equal(missingImage.headers.get("x-robots-tag"), "noindex, noimageindex");
@@ -108,15 +114,28 @@ test("image route produces the vertical PNG and Worker preserves asset status", 
   assert.equal(other.headers.get("x-robots-tag"), null);
 });
 
-test("the bilingual batch follows the 46 original pins from 9 December", async () => {
+test("each board releases two pins per day from 9 December on its own schedule", async () => {
   const start = "2026-12-09";
   assert.equal(scheduledPins(start, Date.parse("2026-12-31")).length, 46);
-  const batch = scheduledPins(start, Date.parse("2027-01-08")).slice(46);
-  assert.equal(batch[0].pin.path, "/recomendador-de-juegos");
-  assert.equal(batch[0].date.toISOString(), "2027-01-01T00:00:00.000Z");
-  assert.equal(batch.at(-1)?.pin.path, "/en/games/most-likely-to/questions");
-  const xml = await pinterestFeed(new Request(PINTEREST_ORIGIN + PIN_FEED_PATH), start, Date.parse("2027-01-08")).text();
-  assert.equal(xml.match(/xml:lang="en"/g)?.length, 9);
-  assert.equal(xml.match(/xml:lang="es"/g)?.length, 52);
-  assert.match(xml, /120 Would You Rather questions/);
+  assert.equal(scheduledPins(start, Date.parse("2026-12-14"), "en").length, 9);
+  for (const [language, path, count] of [["es", PIN_FEED_PATH, 52], ["en", PIN_FEED_PATH_EN, 9]] as const) {
+    const request = new Request(PINTEREST_ORIGIN + path);
+    const xml = await pinterestFeed(request, start, Date.parse("2027-01-08")).text();
+    assert.ok(xml.includes(`<language>${language}</language>`));
+    assert.ok(xml.includes(`<link>${PINTEREST_ORIGIN}${language === "en" ? "/en/" : "/"}</link>`));
+    if (language === "es") assert.ok(!xml.includes("/en/"));
+    const items = xml.split("<item ").slice(1);
+    assert.equal(items.length, count);
+    const pins = PINS.filter(pin => pin.path.startsWith("/en/") === (language === "en"));
+    assert.equal(pins.length, count);
+    items.forEach((item, index) => {
+      const pin = pins[index];
+      const date = new Date(Date.UTC(2026, 11, 9 + Math.floor(index / 2)));
+      assert.ok(item.startsWith(`xml:lang="${language}">`));
+      assert.ok(item.includes(`<pubDate>${date.toUTCString()}</pubDate>`));
+      assert.ok(item.includes(`<link>${pin.url.replaceAll("&", "&amp;")}</link>`));
+      assert.ok(item.includes(`<guid isPermaLink="true">${pin.guid}</guid>`));
+      assert.ok(item.includes(`<media:content url="${PINTEREST_ORIGIN}${pin.image}"`));
+    });
+  }
 });

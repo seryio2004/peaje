@@ -17,6 +17,7 @@
     "run_worker_first": [
       "/api/*",
       "/pinterest.xml",
+      "/pinterest-en.xml",
       "/pinterest/images/*"
     ]
   },

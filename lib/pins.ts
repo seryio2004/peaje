@@ -13,16 +13,17 @@ import { CATEGORIAS_TRES } from "./games/tres-en-cinco/data/categorias";
 import { RETOS } from "./games/verdad-o-reto/data/retos";
 import { VERDADES } from "./games/verdad-o-reto/data/verdades";
 import { YO_NUNCA } from "./games/yo-nunca/data/frases";
-import { PIN_ORDER } from "./pinterest-order";
+import { PIN_ORDER, PIN_ORDER_EN } from "./pinterest-order";
 import { ENGLISH_CATALOG_PAGES } from "./english-catalog-routes";
 import { SITE_PAGES } from "./site-routes";
 
 export const PINTEREST_ORIGIN = "https://elpejae.com";
 export const PIN_FEED_PATH = "/pinterest.xml";
+export const PIN_FEED_PATH_EN = "/pinterest-en.xml";
 export const PIN_IMAGE_DIR = "/pinterest/images/";
 
 type PinCopy = { title: string; description: string };
-type PinPath = typeof PIN_ORDER[number];
+type PinPath = typeof PIN_ORDER[number] | typeof PIN_ORDER_EN[number];
 
 // List counts come from the same decks that the Spanish pages render.
 const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
@@ -91,7 +92,7 @@ for (const game of [...GAMES, giftDraw]) {
   }
 }
 
-export const PINS = PIN_ORDER.map(path => {
+export const PINS = [...PIN_ORDER, ...PIN_ORDER_EN].map(path => {
   const page = catalog.get(path);
   if (!page) throw new Error(`Unknown Pinterest destination: ${path}`);
   const [title, description] = listCopy[path] ?? [page.title, page.description];

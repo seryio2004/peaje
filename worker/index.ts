@@ -1,4 +1,4 @@
-import { PIN_FEED_PATH, PIN_IMAGE_DIR } from "../lib/pins";
+import { PIN_FEED_PATH, PIN_FEED_PATH_EN, PIN_IMAGE_DIR } from "../lib/pins";
 import { createMetricsWorker } from "./metrics";
 import { PIN_ROBOTS, pinterestFeed } from "./pinterest";
 
@@ -10,7 +10,7 @@ type Bindings = Parameters<typeof metrics.fetch>[1] & { PINTEREST_START_DATE?: s
 const worker = {
   async fetch(request: Request, env: Bindings): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (pathname === PIN_FEED_PATH) return pinterestFeed(request, env.PINTEREST_START_DATE);
+    if (pathname === PIN_FEED_PATH || pathname === PIN_FEED_PATH_EN) return pinterestFeed(request, env.PINTEREST_START_DATE);
     if (!pathname.startsWith(PIN_IMAGE_DIR)) return metrics.fetch(request, env);
 
     const asset = await env.ASSETS.fetch(request);

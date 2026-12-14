@@ -1,4 +1,4 @@
-import { PINTEREST_ORIGIN, PINS } from "../lib/pins";
+import { PIN_FEED_PATH_EN, PINTEREST_ORIGIN, PINS } from "../lib/pins";
 
 const DAY_MS = 86_400_000;
 const PINS_PER_DAY = 2;
@@ -12,12 +12,13 @@ const SEASONAL_DEADLINES = new Map([
 
 export const PIN_ROBOTS = "noindex, noimageindex";
 
-export function scheduledPins(start: string | undefined, now: number) {
+export function scheduledPins(start: string | undefined, now: number, language: "es" | "en" = "es") {
   const midnight = Date.parse(`${start}T00:00:00Z`);
   if (!start || !Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0, 10) !== start) return [];
 
   const entries: { pin: (typeof PINS)[number]; date: Date }[] = [];
   for (const pin of PINS) {
+    if (pin.language !== language) continue;
     const date = new Date(midnight + Math.floor(entries.length / PINS_PER_DAY) * DAY_MS);
     if (date.getTime() > now) break;
 
@@ -44,7 +45,12 @@ export function pinterestFeed(request: Request, start: string | undefined, now =
   }
   if (request.method === "HEAD") return new Response(null, { headers });
 
-  const items = scheduledPins(start, now).map(({ pin, date }) => `
+  const english = new URL(request.url).pathname === PIN_FEED_PATH_EN;
+  const language = english ? "en" : "es";
+  const description = english
+    ? "Free party games, questions and icebreakers for adults to play on one phone."
+    : "Juegos para previas con un solo móvil";
+  const items = scheduledPins(start, now, language).map(({ pin, date }) => `
     <item xml:lang="${pin.language}">
       <title>${xml(pin.title)}</title>
       <description>${xml(pin.description)}</description>
@@ -57,8 +63,9 @@ export function pinterestFeed(request: Request, start: string | undefined, now =
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>El Peaje</title>
-    <link>${PINTEREST_ORIGIN}/</link>
-    <description>Juegos para previas con un solo móvil / Party games on one phone</description>${items}
+    <link>${PINTEREST_ORIGIN}${english ? "/en/" : "/"}</link>
+    <language>${language}</language>
+    <description>${description}</description>${items}
   </channel>
 </rss>`, { headers });
 }
