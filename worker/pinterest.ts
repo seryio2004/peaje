@@ -45,7 +45,7 @@ export function pinterestFeed(request: Request, start: string | undefined, now =
   if (request.method === "HEAD") return new Response(null, { headers });
 
   const items = scheduledPins(start, now).map(({ pin, date }) => `
-    <item>
+    <item xml:lang="${pin.language}">
       <title>${xml(pin.title)}</title>
       <description>${xml(pin.description)}</description>
       <link>${xml(pin.url)}</link>
@@ -58,8 +58,7 @@ export function pinterestFeed(request: Request, start: string | undefined, now =
   <channel>
     <title>El Peaje</title>
     <link>${PINTEREST_ORIGIN}/</link>
-    <description>Juegos para previas con un solo móvil</description>
-    <language>es</language>${items}
+    <description>Juegos para previas con un solo móvil / Party games on one phone</description>${items}
   </channel>
 </rss>`, { headers });
 }

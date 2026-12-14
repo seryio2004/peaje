@@ -1,3 +1,7 @@
+import { englishGameRoute } from "../english-catalog-routes";
+import { gameCopy } from "../translations/catalog-en/content";
+import { englishDecks } from "../translations/catalog-en/decks";
+import { ENGLISH_SITUATIONS } from "../translations/catalog-en/situations";
 import { formatPlayers, GAMES, getGame, giftDraw, gamePath, contentPagePath } from "../games";
 import { QUESTIONS } from "../games/conversaciones-a-dos/data/preguntas";
 import { PALABRAS_DIMELO } from "../games/dimelo-sin-decirmelo/data/palabras";
@@ -153,8 +157,62 @@ SITUATIONS.forEach((situation, index) => {
   });
 });
 
+function guide(path: Pin["path"], title: string, ...entries: string[]) {
+  artByPath.set(path, {
+    kind: "list", title, bold: false,
+    sample: { kind: "rows", sheet: "cream", rows: entries.map(text => ({ text })) },
+  });
+}
+
+guide("/recomendador-de-juegos", "¿A qué jugamos?",
+  "¿Cuántos sois?", "¿Cuánto tiempo tenéis?", "Elegid el ambiente y os proponemos tres juegos.");
+guide("/juegos-sin-material", "Juegos sin material",
+  "En la cola, 3 en 5", "En el coche, ¿Qué prefieres?", "En la sobremesa, Yo nunca");
+guide("/como-organizar-una-previa-en-casa", "Cómo organizar una previa en casa",
+  "Para romper el hielo, El impostor", "Entre amigos, Paranoia", "Antes de salir, 3 en 5");
+guide("/como-elegir-juegos-para-un-grupo", "Cómo elegir juego según el grupo",
+  "Dos con diez minutos, Mayor o menor", "Seis que se acaban de conocer, La bomba");
+guide("/preguntas-para-conocer-a-tus-amigos", "80 preguntas para conocer a tus amigos",
+  "¿Qué olor te transporta de golpe a un buen momento?", "¿Qué comida sencilla te alegra el día al instante aunque estés agotado?");
+guide("/castigos-para-previas", "Retos para la previa",
+  "Habla con un acento inventado hasta tu siguiente acierto.", "Dedica un cumplido sincero a la persona de tu derecha.");
+
+const topics = {
+  "party-games-for-adults": ["Party games", "for adults"],
+  "house-party-games": ["House party", "games"],
+  "couples-games-at-home": ["Couples games", "at home"],
+  "icebreaker-games": ["Icebreaker", "games"],
+};
+ENGLISH_SITUATIONS.forEach(({ slug, picks }, index) => {
+  const [lead, topic] = topics[slug];
+  artByPath.set("/en/" + slug, {
+    kind: "situation", lead, topic, ground: SITUATION_GROUNDS[index % SITUATION_GROUNDS.length],
+    games: picks.slice(0, PICKS_SHOWN).map(({ slug }) => ({
+      name: gameCopy[slug].name, symbol: getGame(englishGameRoute(slug)!.spanish).symbol,
+    })),
+  });
+});
+
+const [early, late] = englishDecks["would-you-rather"][0];
+const { Truth, Dare } = englishDecks["truth-or-dare"];
+const englishRows = (entries: readonly string[]): PinSample => ({
+  kind: "rows", sheet: "saffron", rows: entries.map(text => ({ text })),
+});
+const englishSamples: Record<keyof typeof englishDecks, PinSample> = {
+  "would-you-rather": { kind: "versus", options: [{ text: early }, { text: late }], cards: ["saffron", "sky"] },
+  "never-have-i-ever": englishRows(englishDecks["never-have-i-ever"].slice(0, 2)),
+  "truth-or-dare": { kind: "versus", options: [{ label: "Truth", text: Truth[0] }, { label: "Dare", text: Dare[2] }], cards: ["sky", "cream"] },
+  imposter: englishRows(englishDecks.imposter.slice(0, 3)),
+  "most-likely-to": englishRows(englishDecks["most-likely-to"].slice(0, 2)),
+};
+for (const [slug, sample] of Object.entries(englishSamples)) {
+  const route = englishGameRoute(slug)!;
+  const title = gameCopy[route.slug].listTitle;
+  artByPath.set(route.listPath.slice(0, -1), { kind: "list", title, bold: false, sample });
+}
+
 export function pinArt(pin: Pin): PinArt {
-  const art = artByPath.get(new URL(pin.guid).pathname.slice(0, -1));
+  const art = artByPath.get(pin.path);
   if (!art) throw new Error(`Pinterest pin without artwork: ${pin.slug}`);
   return art;
 }

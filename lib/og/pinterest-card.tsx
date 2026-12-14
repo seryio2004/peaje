@@ -54,8 +54,8 @@ function fitText(text: string, { max, min, width = INNER, lines }: { max: number
 function Title({ text, size, color }: { text: string; size: number; color: string }) {
   return <div style={{ display: "flex", ...DISPLAY, fontSize: size, lineHeight: 1, color, textWrap: "balance" }}>{text}</div>;
 }
-function Domain({ color }: { color: string }) {
-  return <div style={{ position: "absolute", left: MARGIN, bottom: 62, display: "flex", fontFamily: "Overpass", fontWeight: 700, fontSize: 38, lineHeight: 1, color }}>{SHARE_DOMAIN}</div>;
+function Domain({ color, language }: { color: string; language?: string }) {
+  return <div style={{ position: "absolute", left: MARGIN, bottom: 62, display: "flex", fontFamily: "Overpass", fontWeight: 700, fontSize: language ? 48 : 38, lineHeight: 1, color }}>{language ? language + " · " + SHARE_DOMAIN : SHARE_DOMAIN}</div>;
 }
 function Canvas({ background, children }: { background: string; children: ReactNode }) {
   return <div style={{ position: "relative", display: "flex", flexDirection: "column", width: "100%", height: "100%", background, fontFamily: "Overpass", overflow: "hidden" }}>{children}</div>;
@@ -141,7 +141,7 @@ function Scales({ scales }: { scales: Extract<PinSample, { kind: "scales" }>["sc
   </div>;
 }
 
-function ListPin({ art }: { art: Extract<PinArt, { kind: "list" }> }) {
+function ListPin({ art, language }: { language?: string; art: Extract<PinArt, { kind: "list" }> }) {
   const { sample } = art;
   const sheet = sample.kind === "rows" && sample.sheet === "cream" ? C.ink : C.card;
   const accent = art.bold ? C.toneAtrevido : sheet === C.card ? C.ink : C.card;
@@ -156,7 +156,7 @@ function ListPin({ art }: { art: Extract<PinArt, { kind: "list" }> }) {
       {sample.kind === "forbidden" ? <Forbidden word={sample.word} banned={sample.banned} /> : null}
       {sample.kind === "scales" ? <Scales scales={sample.scales} /> : null}
     </div>}
-    <Domain color={C.cardInk} />
+    <Domain language={language} color={C.cardInk} />
   </Canvas>;
 }
 
@@ -166,7 +166,7 @@ const LEAD_SIZE = 104;
 const FACES: Record<PinGround, readonly string[]> = {
   petrol: [C.card, C.ink], cream: [C.bg, C.card], sky: [C.card, C.ink], saffron: [C.bg, C.ink],
 };
-function SituationPin({ art }: { art: Extract<PinArt, { kind: "situation" }> }) {
+function SituationPin({ art, language }: { language?: string; art: Extract<PinArt, { kind: "situation" }> }) {
   const ground = GROUNDS[art.ground];
   const top = PIN_SIZE.height - FOOTER - STRIP * art.games.length;
   const nameWidth = INNER - 190;
@@ -185,7 +185,7 @@ function SituationPin({ art }: { art: Extract<PinArt, { kind: "situation" }> }) 
         </div>
       </div>;
     })}
-    <Domain color={FACES[art.ground][(art.games.length - 1) % 2] === C.bg ? C.ink : C.cardInk} />
+    <Domain language={language} color={FACES[art.ground][(art.games.length - 1) % 2] === C.bg ? C.ink : C.cardInk} />
   </Canvas>;
 }
 
@@ -203,6 +203,7 @@ export function pinTexts(art: PinArt): string[] {
 export async function pinterestCardResponse(pin: Pin): Promise<ImageResponse> {
   const art = pinArt(pin);
   for (const text of pinTexts(art)) assertCovered(text, `pin ${pin.slug}`);
-  const card = art.kind === "game" ? <GamePin art={art} /> : art.kind === "list" ? <ListPin art={art} /> : <SituationPin art={art} />;
+  const language = pin.language === "en" ? "English" : art.kind === "list" && !pin.path.startsWith("/juegos/") ? "Español" : undefined;
+  const card = art.kind === "game" ? <GamePin art={art} /> : art.kind === "list" ? <ListPin language={language} art={art} /> : <SituationPin language={language} art={art} />;
   return new ImageResponse(card, { ...PIN_SIZE, fonts: await loadShareFonts() });
 }

@@ -14,7 +14,8 @@ import { RETOS } from "./games/verdad-o-reto/data/retos";
 import { VERDADES } from "./games/verdad-o-reto/data/verdades";
 import { YO_NUNCA } from "./games/yo-nunca/data/frases";
 import { PIN_ORDER } from "./pinterest-order";
-import { SITUATIONS, situationPath } from "./situations";
+import { ENGLISH_CATALOG_PAGES } from "./english-catalog-routes";
+import { SITE_PAGES } from "./site-routes";
 
 export const PINTEREST_ORIGIN = "https://elpejae.com";
 export const PIN_FEED_PATH = "/pinterest.xml";
@@ -79,15 +80,15 @@ const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
   ],
 };
 
-const catalog = new Map<string, PinCopy>();
+const catalog = new Map<string, PinCopy>(Object.entries(SITE_PAGES));
+for (const page of ENGLISH_CATALOG_PAGES) catalog.set(page.en.slice(0, -1), page);
+
+// Keep the original game summaries and list descriptions in the published feed.
 for (const game of [...GAMES, giftDraw]) {
   catalog.set(gamePath(game.slug), { title: game.seo.title, description: game.summary });
   for (const page of game.contentPages ?? []) {
     catalog.set(contentPagePath(game.slug, page.slug), page);
   }
-}
-for (const situation of SITUATIONS) {
-  catalog.set(situationPath(situation.slug), situation);
 }
 
 export const PINS = PIN_ORDER.map(path => {
@@ -102,7 +103,7 @@ export const PINS = PIN_ORDER.map(path => {
     utm_medium: "social",
     utm_campaign: slug,
   }).toString();
-  return { slug, title, description, guid, url: url.href, image: `${PIN_IMAGE_DIR}${slug}.png` };
+  return { path, language: path.startsWith("/en/") ? "en" : "es", slug, title, description, guid, url: url.href, image: `${PIN_IMAGE_DIR}${slug}.png` };
 });
 
 export type Pin = (typeof PINS)[number];

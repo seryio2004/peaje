@@ -1,24 +1,27 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { generateStaticParams, GET } from "../app/pinterest/images/[image]/route";
-import { GAMES, giftDraw } from "../lib/games";
 import { QUE_PREFIERES } from "../lib/games/que-prefieres/data/dilemas";
 import { pinArt } from "../lib/og/pin-content";
 import { pinTexts } from "../lib/og/pinterest-card";
 import { assertCovered } from "../lib/og/share-card";
 import { PIN_FEED_PATH, PINTEREST_ORIGIN, PINS } from "../lib/pins";
-import { SITE_PATHS } from "../lib/site-routes";
+import { ENGLISH_CATALOG_PATHS, SITE_PATHS } from "../lib/site-routes";
 import { SITUATIONS } from "../lib/situations";
 import worker from "../worker/index";
 import { pinterestFeed, scheduledPins } from "../worker/pinterest";
 
-test("Spanish games, lists and situations each get a trackable pin and a static image", () => {
-  const games = [...GAMES, giftDraw];
-  assert.equal(PINS.length, games.length + games.flatMap(game => game.contentPages ?? []).length + SITUATIONS.length);
+test("Games, guides and lists in both languages each get a trackable pin and a static image", () => {
+  assert.equal(PINS.length, 61);
+  // Freeze the ordered paths from the original December feed, including unpublished slots.
+  const original = PINS.slice(0, 46).map(pin => pin.path).join(",");
+  assert.equal(createHash("sha256").update(original).digest("hex"),
+    "bf4623765f94c6d72fe3c89d4b81cd08ed783c8eb1a5aff66e84580b7d7ccc76");
   assert.equal(new Set(PINS.map(pin => pin.guid)).size, PINS.length);
   assert.equal(new Set(PINS.map(pin => pin.image)).size, PINS.length);
   assert.deepEqual(generateStaticParams().map(params => params.image), PINS.map(pin => pin.image.split("/").pop()));
-  const sitePaths = new Set<string>(SITE_PATHS);
+  const sitePaths = new Set<string>([...SITE_PATHS, ...ENGLISH_CATALOG_PATHS.map(path => path.slice(0, -1))]);
   assert.ok(!sitePaths.has(PIN_FEED_PATH));
   for (const pin of PINS) {
     const url = new URL(pin.url);
@@ -38,9 +41,11 @@ test("every pin draws published content with the bundled fonts", () => {
     const art = pinArt(pin);
     for (const text of pinTexts(art)) assert.doesNotThrow(() => assertCovered(text, pin.slug));
     const path = new URL(pin.guid).pathname;
-    assert.equal(art.kind, !path.startsWith("/juegos/") ? "situation" : path.split("/").length > 4 ? "list" : "game", pin.slug);
+    const situation = SITUATIONS.some(entry => path === "/" + entry.slug + "/") || /^\/en\/[^/]+\/$/.test(path);
+    assert.equal(art.kind, situation ? "situation" : /^\/juegos\/[^/]+\/$/.test(path) ? "game" : "list", pin.slug);
+    assert.doesNotMatch([pin.title, pin.description, ...pinTexts(art)].join(" "), /alcohol|cerveza|borracho|beer|drunk|drinking game/i);
     if (art.kind === "list" && art.count) assert.equal(`${art.count} ${art.title}`, pin.title);
-    if (art.kind === "situation") assert.equal(art.games.length, 4, pin.slug);
+    if (art.kind === "situation" && pin.language === "es") assert.equal(art.games.length, 4, pin.slug);
   }
 });
 
@@ -73,7 +78,7 @@ test("RSS 2.0 includes escaped item links, dates, GUIDs and PNG media", async ()
   assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
   const xml = await response.text();
   assert.match(xml, /<rss version="2.0"/);
-  assert.equal((xml.match(/<item>/g) ?? []).length, 2);
+  assert.equal((xml.match(/<item xml:lang="es">/g) ?? []).length, 2);
   assert.match(xml, /utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=juegos-para-navidad/);
   assert.match(xml, /<guid isPermaLink="true">https:\/\/elpejae.com\/juegos-para-navidad\/<\/guid>/);
   assert.match(xml, /<pubDate>Mon, 07 Dec 2026 00:00:00 GMT<\/pubDate>/);
@@ -101,4 +106,17 @@ test("image route produces the vertical PNG and Worker preserves asset status", 
   const other = await worker.fetch(new Request(PINTEREST_ORIGIN + "/missing"), env);
   assert.equal(other.status, 404);
   assert.equal(other.headers.get("x-robots-tag"), null);
+});
+
+test("the bilingual batch follows the 46 original pins from 9 December", async () => {
+  const start = "2026-12-09";
+  assert.equal(scheduledPins(start, Date.parse("2026-12-31")).length, 46);
+  const batch = scheduledPins(start, Date.parse("2027-01-08")).slice(46);
+  assert.equal(batch[0].pin.path, "/recomendador-de-juegos");
+  assert.equal(batch[0].date.toISOString(), "2027-01-01T00:00:00.000Z");
+  assert.equal(batch.at(-1)?.pin.path, "/en/games/most-likely-to/questions");
+  const xml = await pinterestFeed(new Request(PINTEREST_ORIGIN + PIN_FEED_PATH), start, Date.parse("2027-01-08")).text();
+  assert.equal(xml.match(/xml:lang="en"/g)?.length, 9);
+  assert.equal(xml.match(/xml:lang="es"/g)?.length, 52);
+  assert.match(xml, /120 Would You Rather questions/);
 });
