@@ -3,8 +3,10 @@ import { catalogEquivalent, ENGLISH_GAME_INDEX, ENGLISH_GAME_SLUGS, englishGameR
 import { getGame } from "@/lib/games";
 import { catalogCopy, englishGame, gameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
 import { englishDecks } from "@/lib/translations/catalog-en/decks";
+import { ENGLISH_SITUATIONS, englishSituationPath, getEnglishSituation, type EnglishSituationSlug } from "@/lib/translations/catalog-en/situations";
 import { localPath } from "@/lib/i18n";
 import { serializeJsonLd, siteUrl } from "@/lib/seo";
+import AdPlacement from "../ad-placement";
 import HomeRecommender from "../home-recommender";
 import GameArt from "../games-shared/game-art";
 import GameCard, { GameFacts } from "../games-shared/game-card";
@@ -39,6 +41,11 @@ export function EnglishCatalog({ path }: { path: keyof typeof catalogCopy }) {
       <section className="home-section">
         <h2>Browse the games</h2>
         <ul className="gs-list">{games.map(game => <li key={game.slug}><GameCard game={game} locale="en" /></li>)}</ul>
+        <AdPlacement position="after-catalog-list" />
+      </section>
+      <section className="content-section" aria-labelledby="en-occasions-title">
+        <div className="content-heading"><h2 id="en-occasions-title">Games by occasion</h2></div>
+        <ul className="gs-links">{ENGLISH_SITUATIONS.map(item => <li key={item.slug}><Link href={englishSituationPath(item.slug)}>{item.h1}</Link></li>)}</ul>
         <p><Link href={localPath("en", "home")}>El Peaje card game and guides</Link></p>
       </section>
     </div>
@@ -93,11 +100,103 @@ export function EnglishListPage({ slug }: { slug: EnglishGameSlug }) {
         <p>{copy.listDescription}</p>
         <Link className="secondary-button" href={path}>Play {copy.name}</Link>
       </header>
+      <AdPlacement position="after-list-editorial" />
       <section className="content-section">
         {slug === "truth-or-dare"
           ? <><h2>Truth questions</h2>{list(englishDecks[slug].Truth)}<h2>Dares</h2>{list(englishDecks[slug].Dare)}</>
           : list(slug === "would-you-rather" ? englishDecks[slug].map(([a, b]) => `${a} or ${b}?`) : englishDecks[slug])}
       </section>
+      <AdPlacement position="after-list-faq" />
+      <nav className="content-section" aria-labelledby="en-list-more">
+        <div className="content-heading"><h2 id="en-list-more">More party game guides</h2></div>
+        <ul className="gs-links">
+          {ENGLISH_SITUATIONS.map(item => <li key={item.slug}><Link href={englishSituationPath(item.slug)}>{item.title}</Link></li>)}
+          <li><Link href={ENGLISH_GAME_INDEX}>All English party games</Link></li>
+        </ul>
+      </nav>
+    </div>
+  </main>;
+}
+
+export function EnglishSituationPage({ slug }: { slug: EnglishSituationSlug }) {
+  const situation = getEnglishSituation(slug)!;
+  const path = englishSituationPath(slug);
+  const picks = situation.picks.map(pick => {
+    const route = englishGameRoute(pick.slug)!;
+    return { ...pick, route, game: cardModel(pick.slug), copy: gameCopy[pick.slug] };
+  });
+  const others = ENGLISH_SITUATIONS.filter(item => item.slug !== slug);
+  const itemList = {
+    "@context": "https://schema.org", "@type": "ItemList", "@id": siteUrl(path) + "#games", url: siteUrl(path),
+    name: situation.h1,
+    itemListElement: picks.map(({ route, copy }, index) => ({
+      "@type": "ListItem", position: index + 1, name: copy.name, url: siteUrl(route.path),
+    })),
+  };
+  const faqPage = {
+    "@context": "https://schema.org", "@type": "FAQPage", "@id": siteUrl(path) + "#faq", url: siteUrl(path),
+    inLanguage: "en",
+    mainEntity: situation.faqs.map(item => ({
+      "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+  return <main className="content-page gs-page">
+    <PageData path={path} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemList) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPage) }} />
+    <div className="content-shell">
+      <header className="content-page-hero">
+        <div className="guide-wayfinding">
+          <nav className="article-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/en/">Home</Link> / <Link href={ENGLISH_GAME_INDEX}>Games</Link> / <span aria-current="page">{situation.title}</span>
+          </nav>
+        </div>
+        <h1>{situation.h1}</h1>
+        <div className="content-page-intro">
+          <p>{situation.intro}</p>
+          <a className="primary-button" href="#picks">See the games</a>
+        </div>
+      </header>
+
+      <section className="content-section" id="picks" aria-labelledby="picks-title">
+        <div className="content-heading"><h2 id="picks-title">Games that fit best</h2></div>
+        <div className="gs-picks">{picks.map(({ game, route, copy, why }) => <article key={route.slug}>
+          <GameArt slug={game.art ?? game.slug} />
+          <div>
+            <h3><Link href={route.path}>{copy.name}</Link></h3>
+            <p>{why}</p>
+            <GameFacts game={game} locale="en" />
+            <Link className="gs-pick-play" href={route.path}>Play {copy.name}</Link>
+          </div>
+        </article>)}</div>
+      </section>
+
+      <AdPlacement position="after-situation-picks" />
+
+      <section className="content-section" aria-labelledby="tips-title">
+        <div className="content-heading"><h2 id="tips-title">Tips for hosting</h2></div>
+        <div className="gs-tips">{situation.tips.map(tip => <article key={tip.title}><h3>{tip.title}</h3><p>{tip.text}</p></article>)}</div>
+      </section>
+
+      <section className="content-section" aria-labelledby="lists-title">
+        <div className="content-heading"><h2 id="lists-title">Full prompt lists</h2></div>
+        <ul className="gs-links">{picks.map(({ route, copy }) => <li key={route.listPath}><Link href={route.listPath}>{copy.listTitle}</Link></li>)}</ul>
+      </section>
+
+      <section className="content-section faq-section gs-split" aria-labelledby="faq-title">
+        <div className="content-heading"><h2 id="faq-title">Frequently asked questions</h2></div>
+        <div className="faq-list">{situation.faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+      </section>
+
+      <AdPlacement position="after-situation-faq" />
+
+      <nav className="content-section" aria-labelledby="other-occasions-title">
+        <div className="content-heading"><h2 id="other-occasions-title">More occasions</h2></div>
+        <ul className="gs-links">
+          {others.map(item => <li key={item.slug}><Link href={englishSituationPath(item.slug)}>{item.h1}</Link></li>)}
+          <li><Link href={ENGLISH_GAME_INDEX}>Browse all English games</Link></li>
+        </ul>
+      </nav>
     </div>
   </main>;
 }

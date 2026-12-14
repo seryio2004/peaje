@@ -39,6 +39,23 @@ export const getServerConsentSnapshot = () => "null";
 export function hasConsent(purpose: "analytics" | "advertising"): boolean {
   return getConsent()?.[purpose] === true;
 }
+/** Detects Google's certified TCF v2.2 CMP (Funding Choices) so we never show two banners. */
+export function hasGoogleCmp(): boolean {
+  if (typeof window === "undefined") return false;
+  const win = window as Window & { __tcfapi?: unknown; googlefc?: unknown };
+  return typeof win.__tcfapi === "function" || typeof win.googlefc === "object";
+}
+/** Opens Google CMP revocation UI when available (used from /cookies once ING-02 is active). */
+export function openGoogleCmp(): boolean {
+  if (typeof window === "undefined") return false;
+  const win = window as Window & { googlefc?: { callbackQueue?: Array<() => void>; showRevocationMessage?: () => void } };
+  if (!win.googlefc?.callbackQueue) return false;
+  win.googlefc.callbackQueue.push(() => { win.googlefc?.showRevocationMessage?.(); });
+  return true;
+}
+export function shouldShowLocalConsentBanner(): boolean {
+  return hasOptionalAnalytics() && !hasGoogleCmp();
+}
 export function saveConsent(choices: Pick<Consent, "analytics" | "advertising">): Consent {
   const consent: Consent = { version: 2, policy: getConsentPolicy(), necessary: true, analytics: hasOptionalAnalytics() && choices.analytics === true,
     advertising: false, updatedAt: Date.now() };

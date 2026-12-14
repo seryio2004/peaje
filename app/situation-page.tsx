@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AdPlacement from "./ad-placement";
 import PageBreadcrumb from "./page-breadcrumb";
 import GameArt from "./games-shared/game-art";
 import { GameFacts } from "./games-shared/game-card";
@@ -51,6 +52,8 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
         </article>)}</div>
       </section>
 
+      <AdPlacement position="after-situation-picks" />
+
       <section className="content-section" aria-labelledby="consejos-title">
         <div className="content-heading"><h2 id="consejos-title">Consejos para esta situación</h2></div>
         <div className="gs-tips">{situation.blocks.map(block => <article key={block.title}><h3>{block.title}</h3><p>{block.text}</p></article>)}</div>
@@ -76,6 +79,8 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
         <div className="content-heading"><h2 id="faq-title">Preguntas frecuentes</h2></div>
         <div className="faq-list">{situation.faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
+
+      <AdPlacement position="after-situation-faq" />
 
       <nav className="content-section" aria-labelledby="otras-title">
         <div className="content-heading"><h2 id="otras-title">Juegos para otras situaciones</h2></div>

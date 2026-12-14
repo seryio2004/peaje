@@ -5,8 +5,7 @@ import { gameText as t } from "@/lib/game-i18n";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { clearAnalyticsSession } from "@/lib/analytics";
-import { CONSENT_CHANGED, CONSENT_MAX_AGE_MS } from "@/lib/consent";
-import { hasOptionalAnalytics } from "@/lib/config";
+import { CONSENT_CHANGED, CONSENT_MAX_AGE_MS, shouldShowLocalConsentBanner } from "@/lib/consent";
 import ConsentControls, { useConsent } from "./consent-controls";
 import { OPEN_PRIVACY_SETTINGS } from "./privacy-settings-button";
 
@@ -18,7 +17,7 @@ export default function PrivacyRuntime({ locale = "es" }: { locale?: Locale }) {
   const [dismissed, setDismissed] = useState(false);
   const allowed = consent?.analytics === true;
   const isCookiesPage = pathname.replace(/\/$/, "").endsWith("/cookies");
-  const open = manuallyOpened || (hasOptionalAnalytics() && !isCookiesPage && !consent && !dismissed);
+  const open = manuallyOpened || (shouldShowLocalConsentBanner() && !isCookiesPage && !consent && !dismissed);
   function showDialog() {
     setDismissed(false);
     setManuallyOpened(true);

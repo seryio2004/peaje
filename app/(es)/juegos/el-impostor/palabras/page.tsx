@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { IMPOSTOR_CATEGORIES } from "@/lib/games/el-impostor/logic";
+import AdPlacement from "../../../../ad-placement";
 import PageHero from "../../../../page-hero";
 import styles from "../impostor.module.css";
 
@@ -48,6 +49,8 @@ export default function ImpostorWordsPage() {
         </div>
         <p>Una buena palabra para el impostor se puede describir de muchas maneras sin nombrarla y tiene vecinas cercanas en su categoría: «flan» convive con «natillas» y «bizcocho», así que una pista vaga no la delata. Si al leer una palabra solo se os ocurre una pista posible, saltadla.</p>
       </section>
+
+      <AdPlacement position="after-list-editorial" />
 
       {IMPOSTOR_CATEGORIES.map(category => <section className="content-section" aria-labelledby={category.id} key={category.id}>
         <h2 id={category.id}>Palabras de {category.name.toLocaleLowerCase("es")} para el impostor</h2>

@@ -74,7 +74,7 @@ export default function ModesPage() {
           <h2 id="choice-title">¿Cuál conviene elegir?</h2>
           <p><strong>Para aprender:</strong> clásico y fácil.</p>
           <p><strong>Para competir:</strong> por puntos y dificultad media.</p>
-          <p><strong>Para grupos de 3 a 8:</strong> La patata, con un móvil compartido y pases sorpresa al acertar.</p>
+          <p><strong>Para grupos de 3 a 8:</strong> La patata, con un móvil compartido y pases sorpresa al acertar. Si necesitas repasar el orden de preguntas antes de empezar, consulta <Link prefetch={false} href="/como-jugar">las reglas de El Peaje</Link> o <Link prefetch={false} href="/castigos-para-previas">ideas de retos para los peajes</Link>.</p>
         </section>
 
         <section className="content-section" aria-labelledby="variantes">
@@ -93,7 +93,7 @@ export default function ModesPage() {
               </article>
             ))}
           </div>
-          <p>Si sois más de ocho, formad mesas separadas o jugad por equipos con un operador: La patata admite como máximo ocho números de jugador y cada móvil abre una partida independiente. Para grupos grandes también funcionan <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> y <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link>.</p>
+          <p>Si sois más de ocho, formad mesas separadas o jugad por equipos con un operador: La patata admite como máximo ocho números de jugador y cada móvil abre una partida independiente. Para mesas numerosas también tenéis <Link prefetch={false} href="/juegos-para-grupos-grandes">juegos para grupos grandes</Link> como <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> y <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link>.</p>
         </section>
       </div>
     </main>

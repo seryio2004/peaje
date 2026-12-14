@@ -2,17 +2,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FOREIGN_LOCALES, isForeignLocale, LOCAL_PAGES, localPath, localizedMetadata, pageForSlug } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
+import { ENGLISH_SITUATION_SLUGS, englishSituationPath, isEnglishSituation } from "@/lib/translations/catalog-en/situations";
 import GameWithAds from "../../game-with-ads";
+import { EnglishSituationPage } from "../english-catalog";
 import LocalizedContent from "../localized-content";
-import { localizedPageStructuredData, serializeJsonLd } from "@/lib/seo";
+import { englishCatalogMetadata, localizedPageStructuredData, serializeJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return FOREIGN_LOCALES.flatMap(lang => LOCAL_PAGES.filter(page => page !== "home").map(page => ({ lang, slug: localPath(lang, page).split("/")[2] })));
+  return [
+    ...FOREIGN_LOCALES.flatMap(lang => LOCAL_PAGES.filter(page => page !== "home").map(page => ({ lang, slug: localPath(lang, page).split("/")[2] }))),
+    ...ENGLISH_SITUATION_SLUGS.map(slug => ({ lang: "en", slug })),
+  ];
 }
 export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">) {
   const { lang, slug } = await params;
   if (!isForeignLocale(lang)) notFound();
+  if (lang === "en" && isEnglishSituation(slug)) return englishCatalogMetadata(englishSituationPath(slug));
   const page = pageForSlug(lang, slug);
   if (!page) notFound();
   const { title, description } = translations[lang].pages[page];
@@ -21,6 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">) 
 export default async function LocalizedPage({ params }: PageProps<"/[lang]/[slug]">) {
   const { lang, slug } = await params;
   if (!isForeignLocale(lang)) notFound();
+  if (lang === "en" && isEnglishSituation(slug)) return <EnglishSituationPage slug={slug} />;
   const page = pageForSlug(lang, slug);
   if (!page) notFound();
   if (page !== "play") return <LocalizedContent lang={lang} page={page} />;

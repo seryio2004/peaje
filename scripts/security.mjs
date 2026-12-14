@@ -10,20 +10,64 @@ export function inlineScriptHashes(html) {
   }
   return [...hashes];
 }
-export function documentPolicy(html) {
+const AD_SCRIPT_ORIGINS = [
+  "https://pagead2.googlesyndication.com",
+  "https://fundingchoicesmessages.google.com",
+  "https://tpc.googlesyndication.com",
+  "https://ep2.adtrafficquality.google",
+].join(" ");
+
+const AD_FRAME_ORIGINS = [
+  "https://googleads.g.doubleclick.net",
+  "https://tpc.googlesyndication.com",
+  "https://fundingchoicesmessages.google.com",
+  "https://ep2.adtrafficquality.google",
+  "https://www.google.com",
+].join(" ");
+
+const AD_CONNECT_ORIGINS = [
+  "https://pagead2.googlesyndication.com",
+  "https://fundingchoicesmessages.google.com",
+  "https://ep1.adtrafficquality.google",
+  "https://googleads.g.doubleclick.net",
+].join(" ");
+
+const AD_IMG_ORIGINS = [
+  "https://pagead2.googlesyndication.com",
+  "https://googleads.g.doubleclick.net",
+  "https://tpc.googlesyndication.com",
+  "https://ep1.adtrafficquality.google",
+].join(" ");
+
+export function isAdEligibleExportPath(relativeHtmlPath) {
+  const normalized = "/" + String(relativeHtmlPath || "")
+    .replace(/\\/g, "/")
+    .replace(/^\/+/, "")
+    .replace(/(?:^|\/)index\.html$/, "")
+    .replace(/\.html$/, "")
+    .replace(/\/+$/, "");
+  const clean = normalized === "/" ? "/" : normalized;
+  if (/^\/(?:jugar|en\/play|fr\/jouer|it\/gioca|de\/spielen|pt\/jogar)$/.test(clean)) return false;
+  if (/^\/(?:juegos|en\/games)\/[^/]+$/.test(clean)) return false;
+  if (/^\/(?:aviso-legal|cookies|privacidad|contacto|compartir|404|_not-found)$/.test(clean)) return false;
+  return true;
+}
+
+export function documentPolicy(html, { adsEnabled = false } = {}) {
+  const hashes = inlineScriptHashes(html).join(" ");
   return [
     "default-src 'self'",
-    "script-src 'self' " + inlineScriptHashes(html).join(" "),
+    "script-src 'self' " + hashes + (adsEnabled ? " " + AD_SCRIPT_ORIGINS : ""),
     "script-src-attr 'none'",
     // The board uses React style attributes for movement and CSS variables.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    "img-src 'self' data:" + (adsEnabled ? " " + AD_IMG_ORIGINS : ""),
     "font-src 'self'",
     "media-src 'self'",
     "manifest-src 'self'",
     "worker-src 'self'",
-    "connect-src 'self'",
-    "frame-src 'none'",
+    "connect-src 'self'" + (adsEnabled ? " " + AD_CONNECT_ORIGINS : ""),
+    "frame-src " + (adsEnabled ? AD_FRAME_ORIGINS : "'none'"),
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'none'",
@@ -41,17 +85,19 @@ export function securityHeaders(profile) {
   ].map(line => "  " + line + "\n").join("") +
     (profile === "production" ? "\n/sw.js\n  Cache-Control: no-store\n" : "");
 }
-export function hardenExport(directory, profile) {
+export function hardenExport(directory, profile, { adsEnabled = false } = {}) {
   let pages = 0;
-  function visit(dir) {
+  function visit(dir, prefix = "") {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = join(dir, entry.name);
-      if (entry.isDirectory()) { visit(path); continue; }
+      const rel = prefix ? prefix + "/" + entry.name : entry.name;
+      if (entry.isDirectory()) { visit(path, rel); continue; }
       if (!entry.name.endsWith(".html")) continue;
       let html = readFileSync(path, "utf8");
       // Idempotent; hashes are computed from final inline script bytes.
       html = html.replace(/<meta data-peaje-csp="true"[^>]*>/g, "");
-      const policy = documentPolicy(html).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+      const allowAds = adsEnabled && isAdEligibleExportPath(rel);
+      const policy = documentPolicy(html, { adsEnabled: allowAds }).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
       if (!html.includes("<head>")) throw new Error("Missing head in " + path);
       html = html.replace("<head>", '<head><meta data-peaje-csp="true" http-equiv="Content-Security-Policy" content="' + policy + '"/>');
       writeFileSync(path, html);

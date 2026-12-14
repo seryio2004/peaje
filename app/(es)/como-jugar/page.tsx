@@ -12,10 +12,9 @@ export default function RulesPage() {
       <div className="content-shell">
         <PageHero path="/como-jugar" title="Cómo jugar a El Peaje paso a paso">
           <p>
-            Aprende cómo jugar a El Peaje con las reglas de cartas paso a paso:
-            predice sobre una baraja francesa de 52 cartas, avanza por la ruta al
-            acertar, retrocede al fallar y repasa cómo funcionan los peajes y
-            cuándo termina la partida.
+            Se juega con una baraja francesa de 52 cartas sin repetición: acierta
+            mayor o menor, palo o color para avanzar por la ruta, retrocede si
+            fallas y cumple el peaje en cada cruce con un solo móvil.
           </p>
           <Link prefetch={false} className="primary-button" href="/jugar">Empezar una partida</Link>
         </PageHero>
@@ -76,7 +75,7 @@ export default function RulesPage() {
           <h2>Define un peaje seguro antes de empezar.</h2>
           <p>
             El peaje lo decide el grupo: puntos, preguntas o retos breves
-            adecuados para todas las personas de la mesa. Cualquiera puede pasar.
+            adecuados para todas las personas de la mesa (tienes ideas en la <Link prefetch={false} href="/castigos-para-previas">tabla de retos para previas</Link>). Cualquiera puede pasar.
           </p>
           <Link prefetch={false} href="/previa">Cómo organizar El Peaje para una previa →</Link>
         </section>

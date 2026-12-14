@@ -2,7 +2,11 @@
 
 Cada lunes ejecuta `npm run informe` desde el proyecto. El informe compara los últimos siete días cerrados con los siete anteriores, en UTC. Añade `-- --json` para guardar una copia en `docs/metricas/`, que Git ignora.
 
-El apartado de tráfico usa las vistas del sitio. El Worker guarda el dominio de procedencia y la etiqueta UTM por separado. Una misma vista puede aparecer en las dos listas, y las pruebas etiquetadas como `verificacion` siguen dentro del total. Los objetivos usan las vistas como aproximación y descuentan las pruebas identificadas. Si la semana suma menos de 100, el informe muestra la comparación semanal y omite el equivalente mensual.
+El apartado de tráfico usa las vistas del sitio y separa las **vistas editoriales** (portada, catálogo, guías, situaciones y listas, elegibles para anuncios) de las **pantallas de juego** (`/jugar/`, `/en/play/` y fichas jugables `/juegos/<slug>/` y `/en/games/<slug>/`, siempre sin anuncios) y las páginas legales. Al final compara las vistas editoriales semanales frente al umbral de 1.000 vistas editoriales/mes para solicitar AdSense (`TIT-03`).
+
+El Worker guarda el dominio de procedencia y la etiqueta UTM por separado. Una misma vista puede aparecer en las dos listas, y las pruebas etiquetadas como `verificacion` siguen dentro del total. Los objetivos usan las vistas como aproximación y descuentan las pruebas identificadas. Si la semana suma menos de 100, el informe muestra la comparación semanal y omite el equivalente mensual.
+
+> Nota sobre el primer informe (`2026-11-30` a `2026-12-06`): mostró `0` partidas empezadas porque la medición agregada de partidas en el catálogo (`MED-03`, commit `c2f825fc`) se publicó el 6 de diciembre a las 18:32 UTC, después de las visitas de esa semana. Todos los juegos están conectados mediante `useMatchMetrics` y `recordGameMetric`.
 
 ## Search Console por CSV (unos 2 minutos cada lunes)
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { gameListStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
+import AdPlacement from "../../ad-placement";
 import PageHero from "../../page-hero";
 import GameFilter from "../../game-filter";
 import { SITUATIONS, situationPath } from "@/lib/situations";
@@ -17,6 +18,7 @@ export default function GamesIndexPage() {
         <section className="content-section" aria-label="Lista de juegos">
           <GameFilter />
         </section>
+        <AdPlacement position="after-catalog-list" />
         <section className="content-section" aria-labelledby="situaciones-title">
           <div className="content-heading">
             <h2 id="situaciones-title">Juegos para cada situación</h2>

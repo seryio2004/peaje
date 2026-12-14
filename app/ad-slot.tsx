@@ -3,9 +3,13 @@
  */
 export const AD_SLOT_IDS = [
   "after-rules", "after-modes", "after-faq", "after-previa", "about-rail",
+  "after-situation-picks", "after-situation-faq",
+  "after-catalog-list",
+  "after-list-editorial", "after-list-faq",
+  "after-editorial-article",
 ] as const;
 export type AdSlotId = typeof AD_SLOT_IDS[number];
-export const EDITORIAL_AD_SLOTS: ReadonlySet<AdSlotId> = new Set(["after-rules", "after-modes", "after-faq", "after-previa", "about-rail"]);
+export const EDITORIAL_AD_SLOTS: ReadonlySet<AdSlotId> = new Set(AD_SLOT_IDS);
 export default function AdSlot({ id }: { id: AdSlotId }) {
   if (!EDITORIAL_AD_SLOTS.has(id)) return null;
   // A feature flag alone must never create placeholders or enable advertising.

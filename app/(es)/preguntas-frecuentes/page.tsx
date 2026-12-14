@@ -30,6 +30,12 @@ export default function FaqPage() {
           </div>
         </section>
         <AdPlacement position="after-faq" />
+        <section className="responsible-section" aria-labelledby="faq-next-title">
+          <h2 id="faq-next-title">Siguiente paso</h2>
+          <p>
+            Si ya tienes claras las reglas, abre una partida directa en <Link prefetch={false} href="/jugar">jugar a El Peaje</Link>, compara los <Link prefetch={false} href="/modos-de-juego">seis modos de juego</Link> o repasa <Link prefetch={false} href="/previa">cómo montarlo en una previa</Link>. Para cambiar de dinámica, entra al <Link prefetch={false} href="/juegos">catálogo de juegos con un solo móvil</Link>.
+          </p>
+        </section>
       </div>
     </main>
   );

@@ -1,5 +1,6 @@
 import { gamePath, contentPagePath } from "./games";
 import { catalogCopy, gameCopy, type EnglishGameSlug } from "./translations/catalog-en/content";
+import { ENGLISH_SITUATIONS, englishSituationPath } from "./translations/catalog-en/situations";
 
 /** Exact Spanish counterparts. Extra Spanish lists have no English alternate. */
 const gameRoutes = {
@@ -32,6 +33,12 @@ export const ENGLISH_CATALOG_PAGES = [
       { es: contentPagePath(spanish, spanishList), en: listPath, title: copy.listTitle, description: copy.listDescription },
     ];
   }),
+  ...ENGLISH_SITUATIONS.map(situation => ({
+    es: situation.spanish,
+    en: englishSituationPath(situation.slug),
+    title: situation.title,
+    description: situation.description,
+  })),
 ];
 
 export function catalogEquivalent(path: string) {

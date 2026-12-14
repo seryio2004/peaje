@@ -76,7 +76,7 @@ export default function Home() {
 
         <section className="home-section" aria-labelledby="sitio-title">
           <div className="content-heading"><h2 id="sitio-title">Un sitio de juegos para previas, hecho alrededor de una baraja</h2></div>
-          <p>El Peaje empezó como un juego de cartas online: predices la siguiente carta, avanzas o retrocedes y cumples los peajes que cruzas. Sigue siendo el juego principal, con seis modos y guías de <Link prefetch={false} href="/como-jugar">reglas</Link>, <Link prefetch={false} href="/probabilidades">probabilidades</Link> y <Link prefetch={false} href="/estrategia">estrategia</Link>. A su alrededor hemos reunido otros {GAMES.length - 1} juegos de grupo listos para jugar en el navegador, con sus propias listas de palabras, frases y retos. Más sobre el proyecto en <Link prefetch={false} href="/sobre-el-juego">sobre el sitio</Link>.</p>
+          <p>El Peaje empezó como un <Link prefetch={false} href="/jugar">juego de cartas online</Link>: predices la siguiente carta, avanzas o retrocedes y cumples los peajes que cruzas. Sigue siendo el juego principal, con <Link prefetch={false} href="/modos-de-juego">seis modos de juego</Link> y guías de <Link prefetch={false} href="/como-jugar">reglas</Link>, <Link prefetch={false} href="/previa">cómo jugarlo en la previa</Link>, <Link prefetch={false} href="/probabilidades">probabilidades</Link> y <Link prefetch={false} href="/estrategia">estrategia</Link>. A su alrededor hemos reunido otros {GAMES.length - 1} juegos de grupo listos para jugar en el navegador, con sus propias listas de palabras, frases y retos. Más sobre el proyecto en <Link prefetch={false} href="/sobre-el-juego">sobre el sitio</Link>.</p>
         </section>
       </div>
     </main>

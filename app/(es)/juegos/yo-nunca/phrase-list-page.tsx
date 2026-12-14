@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import AdPlacement from "../../../ad-placement";
 import PageHero from "../../../page-hero";
 import { faqStructuredData, serializeJsonLd } from "@/lib/seo";
 import { contentPagePath, gamePath, type GameMeta } from "@/lib/games";
@@ -49,6 +50,8 @@ export default function PhraseListPage({ game, page, playHref, title, intro, edi
 
       {editorial}
 
+      <AdPlacement position="after-list-editorial" />
+
       {groups.map(group => <section className="content-section" aria-labelledby={group.id} key={group.id}>
         <div className="content-heading"><h2 id={group.id}>{group.title}</h2></div>
         <p className={styles.groupLead}>{group.lead}{groups.length > 1 && ` Son ${group.lists.reduce((total, list) => total + list.items.length, 0)} tarjetas.`}</p>
@@ -62,6 +65,8 @@ export default function PhraseListPage({ game, page, playHref, title, intro, edi
         <div className="content-heading"><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2></div>
         <div className="faq-list">{faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
+
+      <AdPlacement position="after-list-faq" />
 
       <section className="content-section" aria-labelledby="jugar-ahora">
         <div className="content-heading"><h2 id="jugar-ahora">Mejor, que las saque el móvil</h2></div>

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { readWeeklyCsv } from "../scripts/informe-busquedas.mjs";
-import { compareGoal, summarize, weeklyRanges } from "../scripts/informe-semanal.mjs";
+import { classifyPage, compareGoal, isAdEligiblePath, summarize, weeklyRanges } from "../scripts/informe-semanal.mjs";
 
 test("el informe usa dos semanas completas en UTC incluso al cambiar de año", () => {
   assert.deepEqual(weeklyRanges(Date.parse("2027-01-03T00:01:00Z")), {
@@ -48,6 +48,36 @@ test("distingue procedencia externa, navegación interna, directo y UTM sin suma
     { game: "paranoia", starts: 4, ends: 3 },
     { game: "yo-nunca", starts: 0, ends: 1 },
   ]);
+});
+
+test("clasifica vistas editoriales, pantallas de juego y páginas legales para el umbral de AdSense", () => {
+  assert.equal(classifyPage("/"), "editorial");
+  assert.equal(classifyPage("/juegos/"), "editorial");
+  assert.equal(classifyPage("/juegos-para-fiestas-en-casa/"), "editorial");
+  assert.equal(classifyPage("/juegos/yo-nunca/frases/"), "editorial");
+  assert.equal(classifyPage("/en/games/would-you-rather/questions/"), "editorial");
+  assert.equal(classifyPage("/jugar/"), "game");
+  assert.equal(classifyPage("/en/play/"), "game");
+  assert.equal(classifyPage("/juegos/paranoia"), "game");
+  assert.equal(classifyPage("/en/games/imposter/"), "game");
+  assert.equal(classifyPage("/aviso-legal/"), "utility");
+  assert.equal(classifyPage("/cookies"), "utility");
+  assert.equal(isAdEligiblePath("/juegos/paranoia/"), false);
+  assert.equal(isAdEligiblePath("/juegos/paranoia/preguntas/"), true);
+
+  const count = (dimension: string, value: string, count: number) => ({ dimension, value, count });
+  const result = summarize({
+    from: "2026-12-08", to: "2026-12-14",
+    days: [{ day: "2026-12-08", views: 20, visitors: 10 }],
+    counts: [
+      count("page", "/", 6),
+      count("page", "/juegos-para-fiestas-en-casa/", 4),
+      count("page", "/juegos/paranoia", 7),
+      count("page", "/jugar/", 1),
+      count("page", "/privacidad/", 2),
+    ],
+  });
+  assert.deepEqual(result.pageMix, { editorial: 10, game: 8, utility: 2, editorialShare: 0.5 });
 });
 
 test("el hito incluye su fecha límite y el ritmo mensual requiere al menos 100 vistas", () => {

@@ -173,9 +173,18 @@ Referencia: [Dominios personalizados de Pages](https://developers.cloudflare.com
 
 ## 8. AdSense y medición de impacto (fase final)
 
-`AdSlot` conserva puntos de integración editorial: after-rules, after-modes, after-faq, after-previa y about-rail. No renderiza nada, aunque ADS_ENABLED=true. Se han retirado los anuncios pospartida y se excluyen contacto, compartir y políticas del conjunto elegible. Todas las rutas del juego permanecen sin publicidad. Consulta [el informe de preparación](adsense-readiness.md) antes de integrar un proveedor.
+`AdSlot` conserva puntos de integración editorial: `after-rules`, `after-modes`, `after-faq`, `after-previa`, `about-rail`, `after-situation-picks`, `after-situation-faq`, `after-catalog-list`, `after-list-editorial`, `after-list-faq` y `after-editorial-article`. No renderiza nada ni placeholders, aunque `NEXT_PUBLIC_ADS_ENABLED=true`. Se han retirado los anuncios pospartida y se excluyen contacto, compartir, páginas legales y todas las rutas de juego (`/jugar/`, `/en/play/`, `/juegos/<slug>/`, `/en/games/<slug>/`). Consulta [el informe de preparación](adsense-readiness.md) antes de integrar un proveedor.
 
-Pasos pendientes:
+### Preparación técnica de CSP y Google CMP (ING-07)
+
+- **CSP diferenciada (`scripts/security.mjs` y `scripts/verify-export.ts`):** cuando `NEXT_PUBLIC_ADS_ENABLED=true`, solo las páginas editoriales elegibles (`isAdEligibleExportPath`) abren `script-src`, `frame-src`, `connect-src` e `img-src` a los orígenes oficiales de AdSense y Google CMP (`pagead2.googlesyndication.com`, `fundingchoicesmessages.google.com`, `googleads.g.doubleclick.net`, `tpc.googlesyndication.com`, `ep1/ep2.adtrafficquality.google`), manteniendo `script-src` sin `unsafe-inline` ni `unsafe-eval`. Todas las pantallas de juego y páginas legales conservan `frame-src 'none'` y cero orígenes publicitarios. En `production.json`, `NEXT_PUBLIC_ADS_ENABLED` sigue en `false` hasta aprobar `TIT-03` e `ING-01`.
+- **Convivencia con Google CMP TCF v2.2 (`lib/consent.ts` y `app/privacy-runtime.tsx`):** `hasGoogleCmp()` detecta `__tcfapi`/`googlefc` para que el diálogo local de preferencias no se abra encima del aviso certificado de Google (sin doble banner). `openGoogleCmp()` permite reabrir el panel de revocación de Google desde `/cookies/` cuando `ING-02` active el script de Funding Choices.
+- **Borrador de cambios legales al activar `ING-02` (tras `ING-01` y `TIT-03`):**
+  1. En `app/(es)/aviso-legal/page.tsx`: publicar NIF y dirección de notificaciones (LSSI art. 10) y sustituir «actualmente no realiza actividad económica, no muestra publicidad ni recibe ingresos» por la mención a la financiación mediante publicidad en páginas editoriales.
+  2. En `app/(es)/cookies/page.tsx`: añadir el bloque de cookies publicitarias de Google AdSense (finalidad, conservación, enlace a las políticas de Google) y el botón que llama a `openGoogleCmp()` para cambiar o retirar el consentimiento publicitario.
+  3. En `app/(es)/privacidad/page.tsx`: indicar a Google Ireland Limited como destinatario de datos de publicidad (solo si la persona otorga consentimiento en la CMP certificada, base jurídica art. 6.1.a RGPD) y señalar que las pantallas de juego siguen sin anuncios.
+
+Pasos pendientes para `ING-02`:
 1. Tener contenido y páginas legales completas y solicitar revisión de AdSense. La aprobación y los ingresos no están garantizados.
 2. Para servir anuncios a usuarios del EEE, Reino Unido y Suiza, implementar una CMP certificada por Google compatible con TCF según sus requisitos vigentes.
 3. Obtener publisher ID y unidades reales, publicar ads.txt con el valor indicado por AdSense y verificar dominio.

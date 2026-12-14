@@ -5,7 +5,7 @@ import { ENGLISH_CATALOG_PAGES, ENGLISH_GAME_SLUGS, englishGamePath } from "../l
 import { SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
 import { GAMES, gamePath } from "../lib/games";
 import { breadcrumbTrail, gameShareImagePath, shareImage } from "../lib/seo";
-import { inlineScriptHashes } from "./security.mjs";
+import { inlineScriptHashes, isAdEligibleExportPath } from "./security.mjs";
 import { createPrecache, renderServiceWorker } from "./pwa.mjs";
 
 const decode = (text: string) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
@@ -62,6 +62,14 @@ for (const path of pages) {
  verifyInstallMetadata(html, policy);
  for (const hash of inlineScriptHashes(html)) assert.ok(policy.includes(hash), "Inline script hash missing on " + path);
  assert.ok(!/script-src [^;]*'unsafe-(inline|eval)'/.test(policy));
+ const expectAdsCsp = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" && isAdEligibleExportPath(path === "/" ? "index.html" : path.slice(1) + "/index.html");
+ if (expectAdsCsp) {
+   assert.ok(policy.includes("https://pagead2.googlesyndication.com"), path + " missing AdSense origin in CSP");
+   assert.ok(policy.includes("https://fundingchoicesmessages.google.com"), path + " missing Google CMP origin in CSP");
+ } else {
+   assert.ok(policy.includes("frame-src 'none'"), path + " must keep frame-src 'none'");
+   assert.ok(!policy.includes("googlesyndication"), path + " must not allow ad origins in CSP");
+ }
  assert.ok(html.indexOf('data-peaje-csp="true"') < html.indexOf("<script"));
  let breadcrumbFound = false;
  for (const script of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
 import { METRICS_SCRIPT } from "../lib/metrics-client";
-import { documentPolicy, inlineScriptHashes, securityHeaders } from "../scripts/security.mjs";
+import { documentPolicy, inlineScriptHashes, isAdEligibleExportPath, securityHeaders } from "../scripts/security.mjs";
 import { validateSiteUrl } from "../scripts/site-environment.mjs";
 import { serializeJsonLd, englishCatalogMetadata, siteUrl, pageMetadata, pageStructuredData, siteStructuredData, localizedPageStructuredData, faqStructuredData, breadcrumbTrail, gamePageStructuredData, gameListStructuredData } from "../lib/seo";
 import { GAMES, getGame } from "../lib/games";
@@ -21,6 +21,18 @@ test("CSP permits only the exact inline metrics script and same-origin requests"
  assert.ok(policy.includes(expected)); assert.ok(!policy.includes("cloudflareinsights"));
  assert.ok(!/script-src [^;]*unsafe-inline/.test(policy)); assert.ok(!policy.includes("unsafe-eval"));
  assert.ok(policy.includes("connect-src 'self';"));
+ assert.ok(policy.includes("frame-src 'none';"));
+ const adPolicy = documentPolicy(html, { adsEnabled: true });
+ assert.ok(adPolicy.includes("https://pagead2.googlesyndication.com"));
+ assert.ok(adPolicy.includes("https://fundingchoicesmessages.google.com"));
+ assert.ok(!/script-src [^;]*unsafe-inline/.test(adPolicy)); assert.ok(!adPolicy.includes("unsafe-eval"));
+ assert.equal(isAdEligibleExportPath("index.html"), true);
+ assert.equal(isAdEligibleExportPath("juegos-para-fiestas-en-casa/index.html"), true);
+ assert.equal(isAdEligibleExportPath("juegos/yo-nunca/frases/index.html"), true);
+ assert.equal(isAdEligibleExportPath("jugar/index.html"), false);
+ assert.equal(isAdEligibleExportPath("juegos/el-impostor/index.html"), false);
+ assert.equal(isAdEligibleExportPath("en/games/imposter/index.html"), false);
+ assert.equal(isAdEligibleExportPath("aviso-legal/index.html"), false);
  assert.ok(securityHeaders("staging").includes("noindex")); assert.ok(!securityHeaders("production").includes("noindex"));
 });
 test("production URLs use the one canonical domain", () => {
@@ -75,7 +87,7 @@ test("translated pages describe themselves in their language and link to the sha
 
 test("English catalog pages pair only with their exact Spanish equivalents", async () => {
  const sitemap = (await import("../app/sitemap")).default();
- assert.equal(ENGLISH_CATALOG_PATHS.length, 12);
+ assert.equal(ENGLISH_CATALOG_PATHS.length, 16);
  for (const { es, en } of ENGLISH_CATALOG_PAGES) {
    assert.ok(es in SITE_PAGES, es);
    const languages = { es: siteUrl(es), en: siteUrl(en) };
@@ -87,4 +99,12 @@ test("English catalog pages pair only with their exact Spanish equivalents", asy
    }
  }
  assert.equal(pageMetadata("/juegos/que-prefieres/preguntas-dificiles").alternates?.languages, undefined);
+});
+
+test("sitemap emits recorded lastModified dates without fabricating missing ones", async () => {
+ const sitemap = (await import("../app/sitemap")).default();
+ const home = sitemap.find(page => page.url === siteUrl("/"));
+ const privacy = sitemap.find(page => page.url === siteUrl("/privacidad"));
+ assert.match(String(home?.lastModified ?? ""), /^\d{4}-\d{2}-\d{2}$/);
+ assert.equal(privacy?.lastModified, undefined);
 });

@@ -27,7 +27,8 @@ const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", c
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
 if (command === "build") {
-  const pages = hardenExport("out", profile);
+  const adsEnabled = env.NEXT_PUBLIC_ADS_ENABLED === "true";
+  const pages = hardenExport("out", profile, { adsEnabled });
   console.log("Security: protected " + pages + " static HTML files.");
   const check = spawnSync(process.execPath, ["--import", "tsx", "scripts/verify-export.ts"], { env, stdio: "inherit" });
   if (check.status !== 0) process.exit(check.status || 1);

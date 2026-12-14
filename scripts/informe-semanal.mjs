@@ -8,6 +8,19 @@ const number = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 });
 const percent = new Intl.NumberFormat("es-ES", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
 const sources = ["Google", "Otros buscadores", "TikTok", "Pinterest", "Otras webs", "Directo"];
 const within = (value, domain) => value === domain || value.endsWith("." + domain);
+export const ADSENSE_MONTHLY_THRESHOLD = 1000;
+
+export function classifyPage(path) {
+  const clean = (path || "/").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  if (/^\/(?:jugar|en\/play|fr\/jouer|it\/gioca|de\/spielen|pt\/jogar)$/.test(clean)) return "game";
+  if (/^\/(?:juegos|en\/games)\/[^/]+$/.test(clean)) return "game";
+  if (/^\/(?:aviso-legal|cookies|privacidad|contacto|compartir)$/.test(clean)) return "utility";
+  return "editorial";
+}
+
+export function isAdEligiblePath(path) {
+  return classifyPage(path) === "editorial";
+}
 
 export function weeklyRanges(now) {
   const yesterday = Date.parse(formatDay(now)) - DAY_MS;
@@ -46,8 +59,12 @@ export function summarize(stats) {
   }
   const total = totals(stats);
   const externalViews = sources.filter(source => source !== "Directo").reduce((sum, source) => sum + referrers[source], 0);
+  const pageMix = { editorial: 0, game: 0, utility: 0, editorialShare: 0 };
+  for (const { page, views } of pages) pageMix[classifyPage(page)] += views;
+  const classifiedViews = pageMix.editorial + pageMix.game + pageMix.utility;
+  pageMix.editorialShare = classifiedViews ? pageMix.editorial / classifiedViews : 0;
   return {
-    from: stats.from, to: stats.to, ...total, referrers, externalViews, utmSources, verificationViews, pages,
+    from: stats.from, to: stats.to, ...total, referrers, externalViews, utmSources, verificationViews, pages, pageMix,
     games: [...games.values()].sort((a, b) => b.starts - a.starts || a.game.localeCompare(b.game, "es")),
   };
 }
@@ -70,6 +87,8 @@ function print({ current, previous, goal, search }) {
   console.log("\nTráfico y partidas · anterior → actual");
   const rows = [
     ["Vistas", previous.views, current.views],
+    ["Vistas editoriales (elegibles para anuncios)", previous.pageMix.editorial, current.pageMix.editorial],
+    ["Vistas en pantallas de juego (sin anuncios)", previous.pageMix.game, current.pageMix.game],
     ["Suma de visitantes únicos diarios", previous.visitors, current.visitors],
     ["Partidas empezadas", previous.starts, current.starts],
     ["Partidas terminadas", previous.ends, current.ends],
@@ -110,6 +129,10 @@ function print({ current, previous, goal, search }) {
   console.log("  El cálculo usa vistas como aproximación de visitas y un mes de 30 días.");
   if (goal.smallSample) console.log("  Muestra pequeña (menos de 100 vistas). Se omite la estimación mensual.");
   else console.log("  Equivalente al ritmo de esta semana · " + number.format(Math.round(goal.monthlyRate)) + " vistas en 30 días si se mantiene.");
+  const adsWeekly = ADSENSE_MONTHLY_THRESHOLD * 7 / 30;
+  const shareLabel = new Intl.NumberFormat("es-ES", { style: "percent", maximumFractionDigits: 1 }).format(current.pageMix.editorialShare);
+  console.log("\nUmbral para solicitar AdSense (TIT-03) · " + number.format(ADSENSE_MONTHLY_THRESHOLD) + " vistas editoriales al mes");
+  console.log("  " + number.format(current.pageMix.editorial) + " vistas editoriales esta semana (" + shareLabel + " del tráfico clasificado), frente a " + number.format(adsWeekly) + " por semana.");
   console.log("\nBúsquedas en Google");
   if (search.source) {
     console.log("  " + search.source + " · " + search.from + " a " + search.to + " (hora del Pacífico)");
