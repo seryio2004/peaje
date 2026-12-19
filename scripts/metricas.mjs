@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import https from "node:https";
 import { parseArgs, parseEnv } from "node:util";
 import { pathToFileURL } from "node:url";
 
@@ -13,14 +14,57 @@ export function dateRange(lastDay, days) {
   return { from: formatDay(lastDay - (days - 1) * DAY_MS), to: formatDay(lastDay) };
 }
 
+// Algunos operadores españoles bloquean rangos de Cloudflare (p. ej. en los partidos de LaLiga).
+// Si la IP que da el DNS no responde, se reintenta por otras IP de Cloudflare, que sirven
+// cualquier dominio suyo. El certificado se sigue verificando contra el nombre del dominio.
+export const CLOUDFLARE_FALLBACK_IPS = ["104.21.0.1", "104.16.0.1", "104.18.0.1"];
+
+function requestViaIp(url, headers, ip) {
+  return new Promise((resolve, reject) => {
+    const request = https.get(url, {
+      headers,
+      servername: url.hostname,
+      lookup: (_host, options, callback) => options?.all ? callback(null, [{ address: ip, family: 4 }]) : callback(null, ip, 4),
+      timeout: 15_000,
+    }, response => {
+      let body = "";
+      response.setEncoding("utf8");
+      response.on("data", chunk => { body += chunk; });
+      response.on("end", () => resolve({
+        ok: response.statusCode >= 200 && response.statusCode < 300,
+        status: response.statusCode,
+        json: async () => JSON.parse(body),
+      }));
+      response.on("error", reject);
+    });
+    request.on("timeout", () => request.destroy(new Error("Tiempo de espera agotado en " + ip)));
+    request.on("error", reject);
+  });
+}
+
+async function getStats(url, headers) {
+  try {
+    return await fetch(url, { headers, redirect: "error", signal: AbortSignal.timeout(15_000) });
+  } catch (error) {
+    if (url.protocol !== "https:" || url.hostname !== "elpejae.com") throw error;
+    const ips = process.env.PEAJE_CF_IP ? [process.env.PEAJE_CF_IP] : CLOUDFLARE_FALLBACK_IPS;
+    for (const ip of ips) {
+      try {
+        const response = await requestViaIp(url, headers, ip);
+        if (response.status >= 300 && response.status < 400) throw new Error("Redirección inesperada desde " + ip);
+        return response;
+      } catch {
+        // Se prueba la siguiente IP.
+      }
+    }
+    throw new Error("No se pudo conectar con " + url.hostname + " (" + error.message + "), tampoco por otras IP de Cloudflare");
+  }
+}
+
 export async function readStats(base, key, range) {
   const url = new URL("/api/s", base);
   url.search = new URLSearchParams({ desde: range.from, hasta: range.to });
-  const result = await fetch(url, {
-    headers: { Authorization: "Bearer " + key },
-    redirect: "error",
-    signal: AbortSignal.timeout(15_000),
-  });
+  const result = await getStats(url, { Authorization: "Bearer " + key });
   if (!result.ok) throw new Error("La consulta del " + range.from + " al " + range.to + " devolvió HTTP " + result.status);
   const stats = await result.json();
   if (stats.from !== range.from || stats.to !== range.to || !Array.isArray(stats.days) || !Array.isArray(stats.counts)) {
