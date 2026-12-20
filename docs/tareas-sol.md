@@ -12,7 +12,7 @@ Encargo autocontenido dentro de la migración de `elpejae.com` a un sitio de **j
 
 1. **Original**: escrito por ti para este sitio. No copies listas de otras webs, aplicaciones ni juegos comerciales.
 2. **Español de España**, coloquial, de colegas de 18 a 30 años. Sin palabrotas en este contenido.
-3. **Cero alcohol**: ninguna mención a alcohol, beber, bebidas, tragos, chupitos, cerveza, copas, bares de copas, resaca, borrachera ni fiesta entendida como beber. El tema no existe.
+3. **Cero alcohol**: ninguna mención a alcohol, beber, bebidas, tragos, chupitos, cerveza, copas, bares de copas, resaca, borrachera ni fiesta entendida como beber. El tema no existe. Única excepción desde el 20 de diciembre de 2026: la página `/juegos-de-beber/` (ver `docs/juegos-de-beber.md`).
 4. **Apto para publicidad**: nada sexual explícito, ni drogas, tabaco, apuestas con dinero, violencia, armas, autolesiones, política, religión, ni burlas por físico, origen, orientación, discapacidad o dinero. Nada que humille o ponga a alguien en riesgo.
 5. Tres tonos:
    - `tranquilo`: para gente que se conoce poco; anécdotas, gustos, manías.

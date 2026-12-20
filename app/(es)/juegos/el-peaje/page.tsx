@@ -45,7 +45,7 @@ export default function ElPeajePage() {
       </section>
       <section className="landing-responsible gs-split">
         <div><h2>Que mañana<br />os sigáis hablando.</h2></div>
-        <div><p>El peaje lo ponéis vosotros: puntos, preguntas o retos cortos. Acordad algo que os apetezca a todos. Si alguien pasa, se respeta. No hace falta montar un interrogatorio por una carta.</p><Link prefetch={false} href="/castigos-para-previas">Ideas de retos para los peajes →</Link></div>
+        <div><p>El peaje lo ponéis vosotros: puntos, preguntas o retos cortos. Acordad algo que os apetezca a todos. Si alguien pasa, se respeta. No hace falta montar un interrogatorio por una carta.</p><Link prefetch={false} href="/castigos-para-previas">Ideas de retos para los peajes →</Link> <Link prefetch={false} href="/juegos-de-beber">Cómo se juega al peaje de toda la vida →</Link></div>
       </section>
       <section className="landing-section share-invitation"><h2>Mándales algo que se pueda jugar.</h2><p>Pásales el QR. No hay que hacerse una cuenta ni descargarse nada. Cada móvil abre su propia partida; para jugar en grupo, compartid una pantalla.</p><Link prefetch={false} className="secondary-button" href="/compartir">Compartir el QR o el enlace →</Link></section>
     </>}>

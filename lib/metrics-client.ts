@@ -11,6 +11,9 @@ declare global {
 export const METRICS_SCRIPT = String.raw`(() => {
   if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
   let previousPath;
+  // The view of the current page, until a person touches, clicks, scrolls with
+  // the wheel or types on it. Crawlers that render the page never do.
+  let pendingHit;
   function send(body) {
     if (document.prerendering) return false;
     try {
@@ -49,7 +52,16 @@ export const METRICS_SCRIPT = String.raw`(() => {
       if (value && /^[a-z0-9][a-z0-9._-]{0,63}$/.test(value)) hit[field] = value;
     }
     previousPath = path;
+    pendingHit = hit;
     send(hit);
+  }
+  function engaged(event) {
+    if (!pendingHit || !event.isTrusted) return;
+    send(Object.assign({}, pendingHit, { engaged: true }));
+    pendingHit = undefined;
+  }
+  for (const type of ["pointerdown", "touchstart", "keydown", "wheel"]) {
+    window.addEventListener(type, engaged, { capture: true, passive: true });
   }
   window.peajeMetrics = { page, send };
   if (document.prerendering) document.addEventListener("prerenderingchange", page, { once: true });

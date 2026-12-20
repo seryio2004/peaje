@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { DURATION_LABELS, GAME_DURATIONS, GAME_TONES, TONE_LABELS, GAMES, playHref, type GameMeta } from "@/lib/games";
+import { DURATION_LABELS, GAME_DURATIONS, GAME_TONES, TONE_LABELS, GAMES, startHref, type GameMeta } from "@/lib/games";
 import { criteriaFromSearch, criteriaToSearch, DEFAULT_CRITERIA, MAX_PLAYERS, MIN_PLAYERS, recommend, type RecommendCriteria } from "@/lib/recommender";
 import GameArt from "./games-shared/game-art";
 import { GameFacts, playLabel } from "./games-shared/game-card";
@@ -91,7 +91,7 @@ export default function HomeRecommender({ games = GAMES, locale = "es" }: { game
             <p className="rec-reason">{en ? (entry.exact ? "Fits your choices." : entry.mismatches.map(key => englishMismatch[key]).join(" ")) : entry.reason}</p>
             <GameFacts game={entry.game} locale={locale} />
           </div>
-          <Link prefetch={false} className="primary-button" href={playHref(entry.game)} aria-label={`${entry.game.status === "playable" ? copy.play : playLabel(entry.game)}: ${entry.game.name}`}>{entry.game.status === "playable" ? copy.play : playLabel(entry.game)}</Link>
+          <Link prefetch={false} className="primary-button" href={startHref(entry.game)} aria-label={`${entry.game.status === "playable" ? copy.play : playLabel(entry.game)}: ${entry.game.name}`}>{entry.game.status === "playable" ? copy.play : playLabel(entry.game)}</Link>
         </li>)}
       </ol>
     </div>

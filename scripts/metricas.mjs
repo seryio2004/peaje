@@ -86,6 +86,9 @@ export function totals(stats) {
     visitors: stats.days.reduce((total, row) => total + row.visitors, 0),
     starts: stats.counts.filter(row => row.dimension === "game_start").reduce((total, row) => total + row.count, 0),
     ends: stats.counts.filter(row => row.dimension === "game_end").reduce((total, row) => total + row.count, 0),
+    // Views where someone touched, clicked or typed: people, not crawlers (since 20 Dec 2026).
+    engaged: stats.counts.filter(row => row.dimension === "interaccion_dia").reduce((total, row) => total + row.count, 0),
+    filtered: stats.counts.filter(row => row.dimension === "filtrado").reduce((total, row) => total + row.count, 0),
   };
 }
 
@@ -99,12 +102,21 @@ function printRanking(stats, dimension, title, display = value => value) {
 function printReport(current, previous) {
   console.log("El Peaje · " + current.from + " a " + current.to + " (UTC)");
   console.log("El día de hoy está en curso.");
-  console.log("\nFecha       Vistas  Visitantes únicos estimados");
+  const engagedByDay = new Map(current.counts.filter(row => row.dimension === "interaccion_dia").map(row => [row.value, row.count]));
+  console.log("\nFecha       Vistas  Únicos  Con interacción");
   for (const { day, views, visitors } of current.days) {
-    console.log(day + "  " + number.format(views).padStart(6) + "  " + number.format(visitors).padStart(7));
+    console.log(day + "  " + number.format(views).padStart(6) + "  " + number.format(visitors).padStart(6) + "  " + number.format(engagedByDay.get(day) ?? 0).padStart(15));
   }
+  const { engaged, filtered } = totals(current);
+  console.log("«Con interacción»: vistas en las que alguien tocó, hizo clic, usó la rueda o el teclado. Se mide desde el 20 dic 2026.");
+  console.log("Descartadas por venir de centros de datos: " + number.format(filtered) + ".");
 
-  printRanking(current, "page", "Páginas más vistas");
+  printRanking(current, "h_page", "Páginas con interacción (personas)");
+  printRanking(current, "h_referrer", "Procedencia con interacción");
+  printRanking(current, "h_country", "País con interacción", value => value === "--" ? "Desconocido" : countries.of(value));
+  if (!engaged) console.log("\n(Sin vistas con interacción en el periodo: las listas siguientes incluyen robots.)");
+
+  printRanking(current, "page", "Páginas más vistas (todas)");
   printRanking(current, "referrer", "Dominios de procedencia");
   printRanking(current, "utm_source", "UTM · fuente");
   printRanking(current, "utm_medium", "UTM · medio");
@@ -136,7 +148,7 @@ function printReport(current, previous) {
   const currentTotal = totals(current);
   const previousTotal = totals(previous);
   for (const [key, label] of Object.entries({
-    views: "Vistas", visitors: "Suma de únicos diarios", starts: "Partidas empezadas", ends: "Partidas terminadas",
+    views: "Vistas", engaged: "Vistas con interacción", visitors: "Suma de únicos diarios", starts: "Partidas empezadas", ends: "Partidas terminadas",
   })) {
     const before = previousTotal[key];
     const after = currentTotal[key];

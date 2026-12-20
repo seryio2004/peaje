@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { formatMinutes, formatPlayers, getGame, playHref, type GameTone } from "@/lib/games";
+import { formatMinutes, formatPlayers, getGame, playHref, startHref, type GameTone } from "@/lib/games";
 import { nextGames } from "@/lib/games/shared/next-games";
 import { trackEvent } from "@/lib/analytics";
 import { siteConfig } from "@/lib/config";
@@ -33,7 +33,7 @@ export default function GameEnd({ game, players, tones, share = true }: {
     <h3 className="gs-label" id={id}>Siguiente juego</h3>
     <ul className="gs-end-games">
       {picks.map(pick => <li key={pick.slug}>
-        <Link prefetch={false} className="gs-end-game" href={playHref(pick)} data-tone={pick.tones[0]}
+        <Link prefetch={false} className="gs-end-game" href={startHref(pick)} data-tone={pick.tones[0]}
           onClick={() => { trackEvent("game_next_click", { game_slug: game, target_slug: pick.slug }); }}>
           <span className="gs-end-symbol" aria-hidden="true">{pick.symbol}</span>
           <span className="gs-end-name">{pick.name}</span>

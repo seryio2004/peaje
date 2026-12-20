@@ -3,7 +3,7 @@ import AdPlacement from "./ad-placement";
 import PageBreadcrumb from "./page-breadcrumb";
 import GameArt from "./games-shared/game-art";
 import { GameFacts } from "./games-shared/game-card";
-import { contentPagePath, gamePath, getGame, giftDraw, playHref } from "@/lib/games";
+import { contentPagePath, gamePath, getGame, giftDraw, startHref } from "@/lib/games";
 import { faqStructuredData, pageMetadata, pageStructuredData, serializeJsonLd, siteUrl } from "@/lib/seo";
 import { SITUATIONS, getSituation, situationPath, type SituationSlug } from "@/lib/situations";
 
@@ -18,7 +18,8 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
   const picks = situation.picks.map(pick => {
     const game = getGame(pick.slug);
     const packHref = pick.pack ? `${gamePath(game.slug)}/?pack=${pick.pack}` : null;
-    return { ...pick, game, packHref };
+    const playPackHref = pick.pack ? startHref(game, `?pack=${pick.pack}`) : null;
+    return { ...pick, game, packHref, playPackHref };
   });
   const lists = picks.flatMap(({ game }) => (game.contentPages ?? []).map(page => ({ href: contentPagePath(game.slug, page.slug), label: `${page.label} (${game.name})` })));
   const itemList = { "@type": "ItemList", "@id": siteUrl(path) + "#games", url: siteUrl(path), name: situation.h1,
@@ -41,13 +42,13 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
 
       <section className="content-section" id="seleccion" aria-labelledby="seleccion-title">
         <div className="content-heading"><h2 id="seleccion-title">Los juegos que mejor funcionan</h2></div>
-        <div className="gs-picks">{picks.map(({ game, why, packHref }) => <article key={game.slug}>
+        <div className="gs-picks">{picks.map(({ game, why, packHref, playPackHref }) => <article key={game.slug}>
           <GameArt slug={game.slug} />
           <div>
             <h3><Link prefetch={false} href={packHref ?? gamePath(game.slug)}>{game.name}</Link></h3>
             <p>{why}</p>
             <GameFacts game={game} />
-            <Link prefetch={false} className="gs-pick-play" href={packHref ?? playHref(game)}>Jugar a {game.name}</Link>
+            <Link prefetch={false} className="gs-pick-play" href={playPackHref ?? startHref(game)}>Jugar a {game.name}</Link>
           </div>
         </article>)}</div>
       </section>

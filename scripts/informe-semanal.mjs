@@ -87,6 +87,8 @@ function print({ current, previous, goal, search }) {
   console.log("\nTráfico y partidas · anterior → actual");
   const rows = [
     ["Vistas", previous.views, current.views],
+    ["Vistas con interacción (personas, desde el 20 dic 2026)", previous.engaged, current.engaged],
+    ["Vistas descartadas por centro de datos", previous.filtered, current.filtered],
     ["Vistas editoriales (elegibles para anuncios)", previous.pageMix.editorial, current.pageMix.editorial],
     ["Vistas en pantallas de juego (sin anuncios)", previous.pageMix.game, current.pageMix.game],
     ["Suma de visitantes únicos diarios", previous.visitors, current.visitors],

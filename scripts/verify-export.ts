@@ -160,12 +160,17 @@ for (const { es, en } of ENGLISH_CATALOG_PAGES) {
    for (const slug of ENGLISH_GAME_SLUGS) assert.ok(main.includes(`href="${englishGamePath(slug)}"`), en + " missing link to " + slug);
  }
 }
-// Banned topic: no mention anywhere in the published export. public/_redirects is the one
-// exception: its source paths are retired URLs that must keep redirecting.
+// Banned topic: no mention anywhere in the published export. Exceptions: public/_redirects
+// (retired URLs that must keep redirecting) and, since 20 December 2026, the single page
+// /juegos-de-beber/ (docs/juegos-de-beber.md). Other pages may link to it, but its path is
+// the only place where the word can appear on them.
 const BANNED = /alcohol|\bbeber\b|bebida|\btragos?\b|chupito|cerveza|borrach|drink|trinkspiel|getränk|\bboire\b|boisson|álcool|alkohol|\balcool\b|\balcol\b|bevand/i;
 const exportFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? exportFiles(dir + "/" + entry.name) : /\.(html|txt|xml|json|webmanifest)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+const DRINKING_PAGE = "/juegos-de-beber";
 for (const file of exportFiles("out")) {
- const match = read(file).match(BANNED);
+ if (file.startsWith("out" + DRINKING_PAGE + "/")) continue;
+ // Next lists route segments without the slash in its RSC payloads.
+ const match = read(file).replaceAll(DRINKING_PAGE.slice(1), "").match(BANNED);
  assert.ok(!match, file + " mentions a banned topic: " + match?.[0]);
 }
 const sitemap = read("out/sitemap.xml");

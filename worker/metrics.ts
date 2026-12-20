@@ -23,8 +23,20 @@ const encoder = new TextEncoder();
 
 export type Dimension = "page" | "referrer" | "device" | "country" | "language" | typeof UTM_FIELDS[number];
 export type Hit =
-  | { kind: "view"; dimensions: [Dimension, string][] }
-  | { kind: "event"; name: string; slug: string };
+  | { kind: "view"; engaged: boolean; dimensions: [Dimension, string][] }
+  | { kind: "event"; name: string; slug: string }
+  | { kind: "filtered"; reason: string };
+
+/**
+ * Hosting networks. A page view from one of them is a crawler or a script, not a
+ * person on a sofa: it is counted under «filtrado» and nowhere else. Akamai,
+ * Cloudflare and Fastly stay out on purpose: iCloud Private Relay and WARP send
+ * real people through them.
+ */
+const HOSTING = /amazon|\baws\b|google cloud|google llc|microsoft|digitalocean|\bovh|hetzner|linode|oracle|alibaba|tencent|huawei cloud|contabo|vultr|choopa|constant company|m247|leaseweb|datacamp|scaleway|hostinger|ionos|upcloud|kamatera|cdn77|zenlayer|psychz|colocrossing|quadranet|hosting|data ?cent(?:er|re)|servers?\b/i;
+export function hostingNetwork(organization: unknown): boolean {
+  return typeof organization === "string" && HOSTING.test(organization);
+}
 
 export function cleanHit(value: unknown, country: unknown): Hit | null {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
@@ -33,7 +45,8 @@ export function cleanHit(value: unknown, country: unknown): Hit | null {
     typeof body.game_slug === "string" && GAME_SLUGS.has(body.game_slug) && Object.keys(body).length === 2) {
     return { kind: "event", name: body.event, slug: body.game_slug };
   }
-  if (Object.keys(body).some(key => !["path", "referrer", "device", "language", ...UTM_FIELDS].includes(key))) return null;
+  if (Object.keys(body).some(key => !["path", "referrer", "device", "language", "engaged", ...UTM_FIELDS].includes(key))) return null;
+  if (body.engaged !== undefined && body.engaged !== true) return null;
   if (typeof body.path !== "string" || !PATHS.has(normalizePath(body.path))) return null;
   if (body.device !== "mobile" && body.device !== "desktop") return null;
   if (typeof body.language !== "string" || !/^[a-z]{2,3}$/.test(body.language)) return null;
@@ -53,7 +66,7 @@ export function cleanHit(value: unknown, country: unknown): Hit | null {
     if (typeof raw !== "string" || !UTM.test(raw)) return null;
     dimensions.push([field, raw]);
   }
-  return { kind: "view", dimensions };
+  return { kind: "view", engaged: body.engaged === true, dimensions };
 }
 
 export function utcDay(time: number): string {
@@ -184,10 +197,16 @@ export function createMetricsWorker(now = Date.now) {
       } catch (error) {
         return response(error instanceof RangeError ? 413 : 400);
       }
-      const hit = cleanHit(body, (request as Request & { cf?: { country?: string } }).cf?.country);
+      const cf = (request as Request & { cf?: { country?: string; asOrganization?: string } }).cf;
+      let hit = cleanHit(body, cf?.country);
       if (!hit) return response(400);
+      if (hit.kind === "view" && hostingNetwork(cf?.asOrganization)) {
+        // Engagement from a hosting network is not counted twice.
+        if (hit.engaged) return response(204);
+        hit = { kind: "filtered", reason: "centro-de-datos" };
+      }
       // The object receives only validated dimensions and a transient digest for page views.
-      const visitor = hit.kind === "view" && ip ? Array.from(await sha256(JSON.stringify([ip, ua]))) : undefined;
+      const visitor = hit.kind === "view" && !hit.engaged && ip ? Array.from(await sha256(JSON.stringify([ip, ua]))) : undefined;
       return env.METRICS.get(env.METRICS.idFromName("site")).fetch(new Request("https://metrics.internal/v", {
         method: "POST",
         body: JSON.stringify({ hit, visitor }),

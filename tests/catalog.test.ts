@@ -97,3 +97,10 @@ test("the English recommender ranks the five English games and their registered 
     assert.equal(playHref(entry.game), `/en/games/${entry.game.slug}/`);
   }
 });
+
+test("«Jugar» outside a game page lands on its play zone", async () => {
+  const { startHref, getGame } = await import("../lib/games");
+  assert.equal(startHref(getGame("la-bomba")), "/juegos/la-bomba/#jugar");
+  assert.equal(startHref(getGame("la-bomba"), "?pack=navidad"), "/juegos/la-bomba/?pack=navidad#jugar");
+  assert.equal(startHref(getGame("el-peaje")), "/jugar");
+});

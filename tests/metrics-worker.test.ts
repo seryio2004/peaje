@@ -74,13 +74,13 @@ function fixture() {
   };
   return {
     db, store, alarm: () => alarm,
-    post(data: unknown, headers: Record<string, string> = {}) {
+    post(data: unknown, headers: Record<string, string> = {}, cf: Record<string, string> = { country: "ES" }) {
       const req = new Request(base + "/api/v", {
         method: "POST",
         headers: { ...browser, ...headers },
         body: typeof data === "string" ? data : JSON.stringify(data),
       });
-      return worker.fetch(Object.assign(req, { cf: { country: "ES" } }), env);
+      return worker.fetch(Object.assign(req, { cf }), env);
     },
     get(path: string, authorization?: string) {
       return worker.fetch(new Request(base + path, { headers: authorization ? { authorization } : {} }), env);
@@ -240,5 +240,62 @@ test("browser bootstrap counts activation and SPA paths without sending query UR
     ["/api/v", "omit", "no-referrer", { path: "/", device: "mobile", language: "es", referrer: "buscador.example", utm_source: "red", utm_medium: "share" }],
     ["/api/v", "omit", "no-referrer", { path: "/juegos/", device: "mobile", language: "es", referrer: "elpejae.com" }],
     ["/api/v", "omit", "no-referrer", { event: "game_start", game_slug: "el-peaje" }],
+  ]);
+});
+
+test("engaged views count apart and hosting networks are filtered out", async t => {
+  const { db, post, get } = fixture();
+  t.after(() => db.close());
+  assert.equal((await post(view)).status, 204);
+  assert.equal((await post({ ...view, engaged: true })).status, 204);
+  assert.equal((await post({ ...view, engaged: false })).status, 400);
+  assert.equal((await post({ ...view, engaged: "yes" })).status, 400);
+  // A crawler on a cloud server, then its fake engagement.
+  const cloud = { country: "BR", asOrganization: "Amazon.com, Inc." };
+  assert.equal((await post(view, {}, cloud)).status, 204);
+  assert.equal((await post({ ...view, engaged: true }, {}, cloud)).status, 204);
+  // iCloud Private Relay goes through Akamai or Cloudflare: those are people.
+  assert.equal((await post(view, { "cf-connecting-ip": "192.0.2.9" }, { country: "ES", asOrganization: "Akamai Technologies, Inc." })).status, 204);
+  const stats = await (await get(query(), bearer)).json();
+  assert.deepEqual(stats.days.map((row: { views: number; visitors: number }) => [row.views, row.visitors]), [[2, 2]]);
+  const counts = new Map(stats.counts.map(({ dimension, value, count }: { dimension: string; value: string; count: number }) => [dimension + ":" + value, count]));
+  assert.equal(counts.get("interaccion_dia:" + day()), 1);
+  assert.equal(counts.get("h_page:/juegos/la-bomba"), 1);
+  assert.equal(counts.get("h_country:ES"), 1);
+  assert.equal(counts.get("h_utm_campaign:navidad"), 1);
+  assert.equal(counts.get("filtrado:centro-de-datos"), 1);
+  assert.equal(counts.get("page:/juegos/la-bomba"), 2);
+  assert.equal(counts.get("country:BR"), undefined);
+});
+
+test("the browser reports engagement once per page and only for trusted input", () => {
+  const hits: Record<string, unknown>[] = [];
+  const doc = Object.assign(new EventTarget(), { prerendering: false, referrer: "" });
+  const handlers = new Map<string, (event: { isTrusted: boolean }) => void>();
+  // Real input events cannot be built with isTrusted: keep the handlers and call them directly.
+  const window = Object.assign(new EventTarget(), {
+    addEventListener: (type: string, handler: (event: { isTrusted: boolean }) => void) => { handlers.set(type, handler); },
+  }) as unknown as EventTarget & { peajeMetrics?: Window["peajeMetrics"] };
+  const location = { href: base + "/juegos/" };
+  runInNewContext(METRICS_SCRIPT, {
+    window, document: doc, location, URL,
+    navigator: { language: "es-ES", webdriver: false },
+    matchMedia: () => ({ matches: false }),
+    fetch: async (_path: string, init: RequestInit) => { hits.push(JSON.parse(init.body as string)); },
+  });
+  const input = (type: string, isTrusted = true) => handlers.get(type)!({ isTrusted });
+  input("pointerdown", false);
+  assert.equal(hits.length, 1);
+  input("pointerdown");
+  input("keydown");
+  input("touchstart");
+  location.href = base + "/juegos/la-bomba/";
+  window.peajeMetrics!.page();
+  input("wheel");
+  assert.deepEqual(hits, [
+    { path: "/juegos/", device: "desktop", language: "es" },
+    { path: "/juegos/", device: "desktop", language: "es", engaged: true },
+    { path: "/juegos/la-bomba/", device: "desktop", language: "es", referrer: "elpejae.com" },
+    { path: "/juegos/la-bomba/", device: "desktop", language: "es", referrer: "elpejae.com", engaged: true },
   ]);
 });

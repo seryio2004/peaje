@@ -9,7 +9,11 @@ type Storage = {
 };
 
 const MAX_VALUES_PER_DAY = 100;
-const DYNAMIC_DIMENSIONS = new Set(["referrer", "utm_source", "utm_medium", "utm_campaign"]);
+const DYNAMIC_DIMENSIONS = new Set(["referrer", "utm_source", "utm_medium", "utm_campaign",
+  "h_referrer", "h_utm_source", "h_utm_medium", "h_utm_campaign"]);
+/** Engaged views: same dimensions with an «h_» prefix, plus one count per day. */
+export const ENGAGED_PREFIX = "h_";
+export const ENGAGED_DAY = "interaccion_dia";
 
 export class Metrics {
   private readonly storage: Storage;
@@ -89,6 +93,15 @@ export class Metrics {
       this.storage.transactionSync(() => {
         if (hit.kind === "event") {
           this.increment(day, hit.name, hit.slug);
+          return;
+        }
+        if (hit.kind === "filtered") {
+          this.increment(day, "filtrado", hit.reason);
+          return;
+        }
+        if (hit.engaged) {
+          this.increment(day, ENGAGED_DAY, day);
+          for (const [dimension, value] of hit.dimensions) this.increment(day, ENGAGED_PREFIX + dimension, value);
           return;
         }
         const unique = digest ? [...sql.exec("INSERT OR IGNORE INTO seen VALUES (?) RETURNING 1", digest)].length : 0;

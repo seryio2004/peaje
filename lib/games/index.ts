@@ -41,6 +41,15 @@ export function contentPagePath(slug: string, page: string): `/juegos/${string}`
 export function playHref(game: GameMeta): string {
   return game.playPath ?? gamePath(game.slug);
 }
+/**
+ * Where a «Jugar» button outside the game page points: straight to the play
+ * zone (`#jugar`) instead of the top of the page, where the game is two screens
+ * down on a phone. Games played elsewhere keep their own route.
+ */
+export function startHref(game: GameMeta, query = ""): string {
+  if (game.playPath) return game.playPath;
+  return game.status === "playable" ? `${gamePath(game.slug)}/${query}#jugar` : gamePath(game.slug);
+}
 export function formatPlayers(game: GameMeta, locale: "es" | "en" = "es"): string {
   const { min, max } = game.players;
   const [one, many] = locale === "en" ? ["player", "players"] : ["jugador", "jugadores"];
