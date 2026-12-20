@@ -1,4 +1,4 @@
-import { englishGameRoute } from "../english-catalog-routes";
+import { ENGLISH_GAME_SLUGS, englishGameRoute } from "../english-catalog-routes";
 import { gameCopy } from "../translations/catalog-en/content";
 import { englishDecks } from "../translations/catalog-en/decks";
 import { ENGLISH_SITUATIONS } from "../translations/catalog-en/situations";
@@ -134,7 +134,7 @@ games.forEach((game, index) => {
   });
   for (const page of game.contentPages ?? []) {
     const path = contentPagePath(game.slug, page.slug);
-    const pin = PINS.find(candidate => new URL(candidate.guid).pathname === path + "/");
+    const pin = PINS.find(candidate => !candidate.variant && candidate.path === path);
     const sample = SAMPLES[`${game.slug}/${page.slug}`];
     if (!pin || !sample) throw new Error(`Pinterest list without pin or sample: ${path}`);
     // «150 preguntas y 150 retos…» has two totals: it stays a plain title.
@@ -211,8 +211,99 @@ for (const [slug, sample] of Object.entries(englishSamples)) {
   artByPath.set(route.listPath.slice(0, -1), { kind: "list", title, bold: false, sample });
 }
 
+// English game pins: same layout as the Spanish ones, with the English copy.
+ENGLISH_GAME_SLUGS.forEach((slug, index) => {
+  const route = englishGameRoute(slug)!;
+  const game = getGame(route.spanish);
+  artByPath.set(route.path.slice(0, -1), {
+    kind: "game", name: gameCopy[slug].name, symbol: game.symbol, players: formatPlayers(game, "en"),
+    line: gameCopy[slug].summary.split(/(?<=\.) /)[0],
+    ground: GAME_GROUNDS[(index + 1) % GAME_GROUNDS.length], symbolFirst: index % 2 === 1,
+  });
+});
+
+/** Second pins of a page (`path#2` in lib/pinterest-order.ts). Each one shows entries the first pin does not. */
+const rows = (sheet: "saffron" | "cream", entries: readonly (string | { text: string; note?: string })[]): PinSample => ({
+  kind: "rows", sheet, rows: entries.map(entry => typeof entry === "string" ? { text: entry } : entry),
+});
+const variantList = (title: string, sample: PinSample): PinArt => ({ kind: "list", title, bold: false, sample });
+const word = (fragment: string) => {
+  const entry = pick(impostorWords, candidate => candidate.palabra, fragment);
+  return { text: entry.palabra, note: entry.pista };
+};
+const englishDare = (fragment: string) => pick(Dare, entry => entry, fragment);
+const VARIANT_ART: Readonly<Record<string, PinArt>> = {
+  "/juegos-para-nochevieja#2": variantList("Nochevieja con amigos", rows("cream", [
+    { text: "Antes de las uvas", note: "3 en 5 o La bomba" },
+    { text: "Tras las doce", note: "Yo nunca o ¿Quién es más probable?" },
+    { text: "De madrugada", note: "Paranoia" },
+  ])),
+  "/juegos/amigo-invisible#2": variantList("Amigo invisible para Reyes", rows("saffron", [
+    { text: "Nombres", note: "De 3 a 20 personas" },
+    { text: "Exclusiones", note: "Parejas que no se regalan" },
+    { text: "Presupuesto", note: "5, 10, 20 o 30 euros" },
+  ])),
+  "/juegos/yo-nunca/frases#2": variantList("Frases de Yo nunca",
+    rows("cream", texts(YO_NUNCA, "literalmente «aaa»", "400 pestañas", "al 3 %"))),
+  "/juegos/que-prefieres/preguntas#2": variantList("¿Qué prefieres?",
+    dilemma(QUE_PREFIERES, "siempre lleva cargador", ["sky", "saffron"])),
+  "/juegos/quien-es-mas-probable/preguntas#2": variantList("¿Quién es más probable…?", rows("saffron",
+    texts(QUIEN_ES_MAS_PROBABLE, "hable con el gato", "apps del móvil por colores", "14.000 fotos")
+      .map(row => "…" + row.text.slice(QUIEN_OPENING.length)))),
+  "/juegos/verdad-o-reto/preguntas-y-retos#2": variantList("Verdad o reto", {
+    kind: "versus", cards: ["sky", "saffron"],
+    options: [
+      { label: "Verdad", ...texts(VERDADES, "fondo de pantalla")[0] },
+      { label: "Reto", ...texts(RETOS, "mucho aura")[0] },
+    ],
+  }),
+  "/juegos-para-2-personas#2": variantList("Juegos para dos", rows("cream", [
+    { text: "El peaje", note: "Al mejor de tres" },
+    { text: "¿Qué prefieres?", note: "Adivina qué elegirá el otro" },
+    { text: "En la onda", note: "En cooperativo" },
+  ])),
+  "/juegos/el-impostor/palabras#2": variantList("Palabras para El impostor",
+    rows("cream", [word("Champiñón"), word("Palomitas"), word("Acordeón")])),
+  "/juegos/conversaciones-a-dos/preguntas#2": variantList("Preguntas para conocerse en pareja", rows("cream",
+    ["comida de otro país", "te costó meses aprender"].map(fragment => pick(Object.values(QUESTIONS).flat(), entry => entry, fragment)))),
+  "/juegos/que-prefieres/preguntas-para-parejas#2": variantList("¿Qué prefieres? En pareja",
+    dilemma(DILEMMA_LISTS.parejas, "Ligar solo por audios", ["cream", "sky"])),
+  "/juegos-rapidos-para-previas#2": variantList("Juegos rápidos para la previa", rows("saffron", [
+    { text: "3 en 5", note: "Turnos de cinco segundos" },
+    { text: "La bomba", note: "Hasta que explota la mecha" },
+    { text: "Mayor o menor", note: "Rachas de segundos" },
+  ])),
+  "/juegos/paranoia/preguntas#2": variantList("Preguntas de Paranoia",
+    rows("saffron", texts(PREGUNTAS_PARANOIA, "la playlist más delulu", "el ick más absurdo", "el ex más majo"))),
+  "/juegos/palabras-prohibidas/tarjetas#2": variantList("Palabras prohibidas",
+    (({ palabra, prohibidas }) => ({ kind: "forbidden", word: palabra, banned: prohibidas }) as const)(pick(TARJETAS, card => card.palabra, "Helado"))),
+  "/juegos/la-bomba/categorias#2": variantList("Categorías de La bomba",
+    rows("cream", texts(CATEGORIAS_BOMBA, "no bajar la basura", "mientras gira el microondas", "a un pez"))),
+  "/preguntas-para-conocer-a-tus-amigos#2": variantList("Preguntas para conocer a tus amigos", rows("saffron", [
+    "¿Qué pequeño lujo cotidiano no te da ninguna pereza permitirte?",
+    "¿En qué momento del día notas que te rinde más la cabeza?",
+  ])),
+  "/en/games/would-you-rather/questions#2": variantList("Would You Rather", (() => {
+    const [a, b] = pick(englishDecks["would-you-rather"], entry => entry[0], "red light");
+    return { kind: "versus", options: [{ text: a }, { text: b }], cards: ["sky", "cream"] } as const;
+  })()),
+  "/en/games/never-have-i-ever/questions#2": variantList("Never Have I Ever", rows("cream",
+    ["glass door", "flat ground"].map(fragment => pick(englishDecks["never-have-i-ever"], entry => entry, fragment)))),
+  "/en/games/truth-or-dare/questions-and-dares#2": variantList("Truth or Dare", {
+    kind: "versus", cards: ["saffron", "sky"],
+    options: [
+      { label: "Truth", text: pick(Truth, entry => entry, "oddly competitive") },
+      { label: "Dare", text: englishDare("one foot with your eyes closed") },
+    ],
+  }),
+  "/en/games/imposter/words#2": variantList("Imposter game words",
+    rows("cream", ["Lighthouse", "Laundromat", "Hammock"].map(fragment => pick(englishDecks.imposter, entry => entry, fragment)))),
+  "/en/games/most-likely-to/questions#2": variantList("Most Likely To", rows("saffron",
+    ["where they parked", "a shortcut"].map(fragment => pick(englishDecks["most-likely-to"], entry => entry, fragment)))),
+};
+
 export function pinArt(pin: Pin): PinArt {
-  const art = artByPath.get(pin.path);
+  const art = pin.variant ? VARIANT_ART[`${pin.path}#${pin.variant}`] : artByPath.get(pin.path);
   if (!art) throw new Error(`Pinterest pin without artwork: ${pin.slug}`);
   return art;
 }

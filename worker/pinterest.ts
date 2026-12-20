@@ -1,4 +1,5 @@
 import { PIN_FEED_PATH_EN, PINTEREST_ORIGIN, PINS } from "../lib/pins";
+import { PIN_QUEUE_RESTARTS } from "../lib/pinterest-order";
 
 const DAY_MS = 86_400_000;
 const PINS_PER_DAY = 2;
@@ -8,6 +9,9 @@ const SEASONAL_DEADLINES = new Map([
   ["juegos-para-navidad", "2026-12-23"],
   ["juegos--amigo-invisible", "2026-12-23"],
   ["juegos-para-nochevieja", "2026-12-30"],
+  ["juegos-para-nochevieja--2", "2026-12-30"],
+  // Many groups do the draw for Reyes, on 6 January.
+  ["juegos--amigo-invisible--2", "2027-01-03"],
 ]);
 
 export const PIN_ROBOTS = "noindex, noimageindex";
@@ -16,15 +20,23 @@ export function scheduledPins(start: string | undefined, now: number, language: 
   const midnight = Date.parse(`${start}T00:00:00Z`);
   if (!start || !Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0, 10) !== start) return [];
 
+  const restarts = PIN_QUEUE_RESTARTS[language];
   const entries: { pin: (typeof PINS)[number]; date: Date }[] = [];
-  for (const pin of PINS) {
-    if (pin.language !== language) continue;
-    const date = new Date(midnight + Math.floor(entries.length / PINS_PER_DAY) * DAY_MS);
+  // Days count from `base`; `released` is how many pins have used its slots.
+  let base = midnight, released = 0;
+  for (const [position, pin] of PINS.filter(candidate => candidate.language === language).entries()) {
+    const restart = Date.parse(`${restarts[position]}T00:00:00Z`);
+    if (restart > base + Math.floor(released / PINS_PER_DAY) * DAY_MS) {
+      base = restart;
+      released = 0;
+    }
+    const date = new Date(base + Math.floor(released / PINS_PER_DAY) * DAY_MS);
     if (date.getTime() > now) break;
 
     const deadline = SEASONAL_DEADLINES.get(pin.slug);
     if (deadline && date.toISOString().slice(0, 10) > deadline) continue;
     entries.push({ pin, date });
+    released += 1;
   }
   return entries;
 }

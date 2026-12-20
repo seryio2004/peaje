@@ -1,4 +1,7 @@
-// Keep existing positions when adding pins. Append new paths after the published schedule.
+// Keep the positions of pins already in the feed. New paths go at the end, or
+// right after the pins published so far when they have a seasonal deadline.
+// «path#n» is another pin for the same page, with its own image and copy (see
+// VARIANT_COPY in lib/pins.ts and VARIANT_ART in lib/og/pin-content.ts).
 export const PIN_ORDER = [
   "/juegos-para-navidad",
   "/juegos-para-nochevieja",
@@ -24,6 +27,9 @@ export const PIN_ORDER = [
   "/juegos/la-bomba",
   "/juegos/la-bomba/categorias",
   "/juegos/mayor-o-menor",
+  // Added on 20 December 2026, after the 24 pins published until then.
+  "/juegos-para-nochevieja#2",
+  "/juegos/amigo-invisible#2",
   "/juegos/tres-en-cinco",
   "/juegos/tres-en-cinco/categorias",
   "/juegos/en-la-frente",
@@ -52,6 +58,19 @@ export const PIN_ORDER = [
   "/como-elegir-juegos-para-un-grupo",
   "/preguntas-para-conocer-a-tus-amigos",
   "/castigos-para-previas",
+  "/juegos/yo-nunca/frases#2",
+  "/juegos/que-prefieres/preguntas#2",
+  "/juegos/quien-es-mas-probable/preguntas#2",
+  "/juegos/verdad-o-reto/preguntas-y-retos#2",
+  "/juegos-para-2-personas#2",
+  "/juegos/el-impostor/palabras#2",
+  "/juegos/conversaciones-a-dos/preguntas#2",
+  "/juegos/que-prefieres/preguntas-para-parejas#2",
+  "/juegos-rapidos-para-previas#2",
+  "/juegos/paranoia/preguntas#2",
+  "/juegos/palabras-prohibidas/tarjetas#2",
+  "/juegos/la-bomba/categorias#2",
+  "/preguntas-para-conocer-a-tus-amigos#2",
 ] as const;
 
 export const PIN_ORDER_EN = [
@@ -64,4 +83,25 @@ export const PIN_ORDER_EN = [
   "/en/games/truth-or-dare/questions-and-dares",
   "/en/games/imposter/words",
   "/en/games/most-likely-to/questions",
+  // Second batch: the queue had run out, so it restarts on PIN_QUEUE_RESTARTS.en.
+  "/en/games/would-you-rather",
+  "/en/games/never-have-i-ever/questions#2",
+  "/en/games/never-have-i-ever",
+  "/en/games/would-you-rather/questions#2",
+  "/en/games/truth-or-dare",
+  "/en/games/most-likely-to/questions#2",
+  "/en/games/imposter",
+  "/en/games/truth-or-dare/questions-and-dares#2",
+  "/en/games/most-likely-to",
+  "/en/games/imposter/words#2",
 ] as const;
+
+/**
+ * Queue position (within its language) → UTC day from which counting starts
+ * again. Without it, pins appended to a queue that has already run out would
+ * all appear at once with past dates.
+ */
+export const PIN_QUEUE_RESTARTS: Record<"es" | "en", Readonly<Record<number, string>>> = {
+  es: {},
+  en: { 9: "2026-12-21" },
+};

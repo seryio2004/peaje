@@ -14,6 +14,8 @@ import { RETOS } from "./games/verdad-o-reto/data/retos";
 import { VERDADES } from "./games/verdad-o-reto/data/verdades";
 import { YO_NUNCA } from "./games/yo-nunca/data/frases";
 import { PIN_ORDER, PIN_ORDER_EN } from "./pinterest-order";
+import { DILEMMA_LISTS } from "./games/que-prefieres/lists";
+import { englishDecks } from "./translations/catalog-en/decks";
 import { ENGLISH_CATALOG_PAGES } from "./english-catalog-routes";
 import { SITE_PAGES } from "./site-routes";
 
@@ -23,7 +25,9 @@ export const PIN_FEED_PATH_EN = "/pinterest-en.xml";
 export const PIN_IMAGE_DIR = "/pinterest/images/";
 
 type PinCopy = { title: string; description: string };
-type PinPath = typeof PIN_ORDER[number] | typeof PIN_ORDER_EN[number];
+type PinEntry = typeof PIN_ORDER[number] | typeof PIN_ORDER_EN[number];
+type PinPath = Exclude<PinEntry, `${string}#${string}`>;
+type PinVariant = Extract<PinEntry, `${string}#${string}`>;
 
 // List counts come from the same decks that the Spanish pages render.
 const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
@@ -81,6 +85,92 @@ const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
   ],
 };
 
+// Second pins for pages that already have one. Each opens with a real entry of the
+// page, so the pin is not a copy of the first one with another picture.
+const impostorWords = IMPOSTOR_CATEGORIES.reduce((sum, pack) => sum + pack.words.length, 0);
+const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
+  "/juegos-para-nochevieja#2": [
+    "Juegos para Nochevieja: qué jugar antes y después de las uvas",
+    "Antes de las doce, 3 en 5 o La bomba, que se cortan en cuanto salen los cuartos. Después de las campanadas, Yo nunca, ¿Quién es más probable? o Paranoia. Gratis y con un solo móvil.",
+  ],
+  "/juegos/amigo-invisible#2": [
+    "Sorteo de amigo invisible para Reyes, en persona y sin email",
+    "Apuntad de 3 a 20 nombres, marcad qué parejas no se regalan y elegid Reyes como fecha. Luego pasad el móvil: cada uno mantiene pulsado su nombre para ver a quién regala.",
+  ],
+  "/juegos/yo-nunca/frases#2": [
+    "Yo nunca he mandado un audio de tres minutos para decir «vale»",
+    `Es una de las ${YO_NUNCA.length} frases de Yo nunca, en tres tonos. Leed una por turno y que cuente la historia quien lo haya hecho.`,
+  ],
+  "/juegos/que-prefieres/preguntas#2": [
+    "¿Ser quien siempre lleva cargador o quien siempre lo pide?",
+    `Está entre los ${QUE_PREFIERES.length} dilemas de ¿Qué prefieres? Cada uno vota y el móvil enseña cómo se ha partido el grupo.`,
+  ],
+  "/juegos/quien-es-mas-probable/preguntas#2": [
+    "¿Quién es más probable que siga usando la misma contraseña desde 2014?",
+    `Una de las ${QUIEN_ES_MAS_PROBABLE.length} preguntas de ¿Quién es más probable? Leed la pregunta, esperad la cuenta atrás y señalad todos a la vez.`,
+  ],
+  "/juegos/verdad-o-reto/preguntas-y-retos#2": [
+    "Verdad o reto: ¿qué historia hay detrás de tu fondo de pantalla?",
+    `${VERDADES.length} verdades y ${RETOS.length} retos que se cumplen sin salir del salón, como imitar a alguien con mucho aura entrando en una sala. Pasar siempre está permitido.`,
+  ],
+  "/juegos-para-2-personas#2": [
+    "Juegos para dos con un solo móvil, al mejor de tres",
+    "El peaje se juega como un duelo, en ¿Qué prefieres? la gracia está en adivinar qué elegirá el otro y En la onda va en cooperativo para batir vuestro récord.",
+  ],
+  "/juegos/el-impostor/palabras#2": [
+    "Palabras para El impostor, cada una con su pista",
+    `${impostorWords} palabras con una pista para el modo fácil: «Tiene sombrero pero no cabeza» es champiñón. Hay temas como comida, profesiones, piso compartido o primera cita.`,
+  ],
+  "/juegos/conversaciones-a-dos/preguntas#2": [
+    "Preguntas para conocerse en pareja, en tres niveles",
+    "Para romper el hielo, más a fondo y en pareja. Una de ellas: «¿Qué comida de otro país te gustaría aprender a preparar desde cero?». Cualquier pregunta se puede saltar.",
+  ],
+  "/juegos/que-prefieres/preguntas-para-parejas#2": [
+    "¿Qué prefieres en pareja: ligar solo por audios o solo con memes?",
+    `${DILEMMA_LISTS.parejas.length} dilemas para jugar en pareja, como el domingo en pijama o la terraza en un quinto sin ascensor. Antes de votar, intentad adivinar qué elegirá el otro.`,
+  ],
+  "/juegos-rapidos-para-previas#2": [
+    "Juegos rápidos para el rato antes de salir",
+    "En 3 en 5 cada turno dura cinco segundos, una ronda de La bomba acaba cuando explota la mecha y una racha de Mayor o menor dura segundos. Podéis parar cuando llegue el taxi.",
+  ],
+  "/juegos/paranoia/preguntas#2": [
+    "¿Quién de aquí le pone nombre a todas sus plantas?",
+    `Una de las ${PREGUNTAS_PARANOIA.length} preguntas de Paranoia. Se susurra, se responde con un nombre en voz alta y la moneda decide si el resto se entera de la pregunta.`,
+  ],
+  "/juegos/palabras-prohibidas/tarjetas#2": [
+    "Describe «helado» sin decir frío, verano ni cucurucho",
+    `Una de las ${TARJETAS.length} tarjetas de Palabras prohibidas, cada una con cinco palabras vetadas. Se juega por equipos y el rival vigila que no se te escape ninguna.`,
+  ],
+  "/juegos/la-bomba/categorias#2": [
+    "La bomba: excusas para no bajar la basura hoy",
+    `Una de las ${CATEGORIAS_BOMBA.length} categorías de La bomba. Decid una respuesta y pasad el móvil: la mecha está oculta y nadie sabe cuándo explota.`,
+  ],
+  "/preguntas-para-conocer-a-tus-amigos#2": [
+    "¿Qué olor te transporta de golpe a un buen momento?",
+    "Una de las 80 preguntas para conocer a tus amigos, repartidas en cuatro bloques: para calentar, divertidas, de recuerdos y para profundizar sin incomodar.",
+  ],
+  "/en/games/would-you-rather/questions#2": [
+    "Would you rather never hit a red light or never wait in a grocery store line?",
+    `One of ${englishDecks["would-you-rather"].length} Would You Rather questions. Everyone votes in secret, the phone shows the split and the minority explains.`,
+  ],
+  "/en/games/never-have-i-ever/questions#2": [
+    "Never have I ever pulled a door that clearly said push for more than two seconds",
+    `One of ${englishDecks["never-have-i-ever"].length} Never Have I Ever prompts. Hold up five fingers, read a card aloud and drop one if you have done it.`,
+  ],
+  "/en/games/truth-or-dare/questions-and-dares#2": [
+    "Truth or dare: what small thing are you oddly competitive about?",
+    `${englishDecks["truth-or-dare"].Truth.length} truths and ${englishDecks["truth-or-dare"].Dare.length} dares you can do without leaving the living room. Passing is always allowed.`,
+  ],
+  "/en/games/imposter/words#2": [
+    "Imposter game words: everyone gets the word except one",
+    `${englishDecks.imposter.length} secret words, like lighthouse, laundromat and hammock. Everyone sees the word except the impostor, who has to bluff through the clues.`,
+  ],
+  "/en/games/most-likely-to/questions#2": [
+    "Who's most likely to lose their keys while holding them?",
+    `One of ${englishDecks["most-likely-to"].length} Most Likely To questions. Read it aloud, run the three-second countdown and point at the same time.`,
+  ],
+};
+
 const catalog = new Map<string, PinCopy>(Object.entries(SITE_PAGES));
 for (const page of ENGLISH_CATALOG_PAGES) catalog.set(page.en.slice(0, -1), page);
 
@@ -92,19 +182,21 @@ for (const game of [...GAMES, giftDraw]) {
   }
 }
 
-export const PINS = [...PIN_ORDER, ...PIN_ORDER_EN].map(path => {
+export const PINS = [...PIN_ORDER, ...PIN_ORDER_EN].map((entry: PinEntry) => {
+  const [path, variant] = entry.split("#") as [PinPath, string | undefined];
   const page = catalog.get(path);
   if (!page) throw new Error(`Unknown Pinterest destination: ${path}`);
-  const [title, description] = listCopy[path] ?? [page.title, page.description];
-  const slug = path.slice(1).replaceAll("/", "--");
+  const [title, description] = variant ? VARIANT_COPY[entry as PinVariant] : listCopy[path] ?? [page.title, page.description];
+  const slug = path.slice(1).replaceAll("/", "--") + (variant ? "--" + variant : "");
   const url = new URL(path + "/", PINTEREST_ORIGIN);
-  const guid = url.href;
+  // The first pin of a page keeps the bare URL as GUID; Pinterest already has those.
+  const guid = url.href + (variant ? "#" + variant : "");
   url.search = new URLSearchParams({
     utm_source: "pinterest",
     utm_medium: "social",
     utm_campaign: slug,
   }).toString();
-  return { path, language: path.startsWith("/en/") ? "en" : "es", slug, title, description, guid, url: url.href, image: `${PIN_IMAGE_DIR}${slug}.png` };
+  return { path, variant, language: path.startsWith("/en/") ? "en" : "es", slug, title, description, guid, url: url.href, image: `${PIN_IMAGE_DIR}${slug}.png` };
 });
 
 export type Pin = (typeof PINS)[number];
