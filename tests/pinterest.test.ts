@@ -18,7 +18,7 @@ const PUBLISHED_ES_HASH = "8af6d9cd2e768391269244ffb0bc60254366568460a1721efa1ef
 const PUBLISHED_EN_HASH = "800ea490b3605cadee273f7fef425718d49ed1af2b537c6a627be45a2b3e9fcf";
 
 test("Games, guides and lists in both languages each get a trackable pin and a static image", () => {
-  assert.equal(PINS.length, 103);
+  assert.equal(PINS.length, 105);
   // Freeze the 24 Spanish pins that were already in the feed on 20 December 2026.
   const published = PINS.slice(0, 24).map(pin => pin.path).join(",");
   assert.equal(createHash("sha256").update(published).digest("hex"),
@@ -130,7 +130,7 @@ test("each board releases two pins/day through 21 Dec and slows to one pin/day f
   assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "en").length, 9);
   assert.equal(scheduledPins(start, Date.parse("2026-12-21"), "en").length, 11);
   assert.equal(scheduledPins(start, Date.parse("2026-12-22"), "en").length, 12);
-  for (const [language, path, count] of [["es", PIN_FEED_PATH, 77], ["en", PIN_FEED_PATH_EN, 26]] as const) {
+  for (const [language, path, count] of [["es", PIN_FEED_PATH, 79], ["en", PIN_FEED_PATH_EN, 26]] as const) {
     const request = new Request(PINTEREST_ORIGIN + path);
     const xml = await pinterestFeed(request, start, Date.parse("2027-02-20")).text();
     assert.ok(xml.includes(`<language>${language}</language>`));
@@ -214,31 +214,34 @@ test("topic feeds partition upcoming Spanish pins without duplicating already-pu
   assert.equal(seenInTopics.size, allEs.length - PIN_TOPIC_START_INDEX);
 });
 
-test("the 21 December batch adds five second pins per language at the end of each queue", () => {
-  const added = (language: "es" | "en") => PINS.filter(pin => pin.language === language).slice(-5);
-  assert.deepEqual(added("es").map(pin => pin.slug), [
+test("the 21 December batch adds second pins and Adivina el dibujo at the end of each queue", () => {
+  const esPins = PINS.filter(pin => pin.language === "es");
+  const enPins = PINS.filter(pin => pin.language === "en");
+  assert.deepEqual(esPins.slice(-7).map(pin => pin.slug), [
     "recomendador-de-juegos--2",
     "juegos--conversaciones-a-dos--2",
     "juegos--en-la-onda--2",
     "juegos-para-despedidas-de-soltera-y-soltero--2",
     "juegos-para-grupos-grandes--2",
+    "juegos--adivina-el-dibujo",
+    "juegos--adivina-el-dibujo--palabras",
   ]);
-  assert.deepEqual(added("en").map(pin => pin.slug), [
+  assert.deepEqual(enPins.slice(-5).map(pin => pin.slug), [
     "en--party-games-for-adults--2",
     "en--house-party-games--2",
     "en--couples-games-at-home--2",
     "en--icebreaker-games--2",
     "en--games--2",
   ]);
-  for (const pin of [...added("es"), ...added("en")]) {
+  for (const pin of [...esPins.slice(-7, -2), ...enPins.slice(-5)]) {
     assert.equal(pin.variant, "2");
     if (pin.language === "es") assert.ok(pin.topic, pin.slug);
     assert.ok(pin.title.length <= 100 && pin.description.length <= 500, pin.slug);
   }
-  // One a day from 22 December: the last Spanish pin lands on 10 February and the last English one on 5 January.
+  // One a day from 22 December: the last Spanish pin lands on 12 February and the last English one on 5 January.
   const last = (language: "es" | "en") => scheduledPins("2026-12-09", Date.parse("2027-03-01"), language).at(-1)!;
-  assert.equal(last("es").pin.slug, "juegos-para-grupos-grandes--2");
-  assert.equal(last("es").date.toISOString(), "2027-02-10T00:00:00.000Z");
+  assert.equal(last("es").pin.slug, "juegos--adivina-el-dibujo--palabras");
+  assert.equal(last("es").date.toISOString(), "2027-02-12T00:00:00.000Z");
   assert.equal(last("en").pin.slug, "en--games--2");
   assert.equal(last("en").date.toISOString(), "2027-01-05T00:00:00.000Z");
 });

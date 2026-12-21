@@ -1,0 +1,75 @@
+/* Adivina el dibujo. Shared pieces (gs-field, gs-cardface, gs-answers…) live in games.css. */
+.game { display: grid; gap: 14px; min-width: 0; }
+.teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.team { display: grid; gap: 4px; padding: 14px 16px; background: var(--surface-2); }
+.team p { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.roundInfo { text-align: center; }
+.roundInfo:focus { outline: none; }
+
+/* Secret word on the pass-the-phone screen */
+.secret { gap: 8px; padding: 20px 16px; }
+.secret p.wordLabel { color: var(--cream-red); font: 700 .95rem/1.3 var(--font-body); }
+.secret p.wordMeta { color: var(--cream-ink-soft); font-size: .95rem; }
+.change { justify-self: center; margin-top: 12px; }
+.game :global(.gs-pass-secret) :global(.gs-note) { margin-top: 12px; }
+
+/* Drawing screen: everything has to fit one phone screen, so gaps are tight */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.topbar > span { color: var(--ink-soft); font: 600 1rem/1.3 var(--font-body); overflow-wrap: anywhere; }
+.topbar strong { color: var(--ink); }
+.clock { display: flex; align-items: center; gap: 6px; }
+.clock :global(.gs-timer) { padding: 4px 6px; }
+
+.boardWrap { position: relative; display: grid; justify-items: center; min-width: 0; }
+/* The sheet: cream paper, dark inks. The board is never scrolled or zoomed by a finger (touch-action). */
+.board {
+  --pen-negro: var(--card-ink);
+  --pen-rojo: var(--red);
+  --pen-azul: var(--cream-blue);
+  --pen-verde: var(--hit-bg);
+  --pen-amarillo: var(--card);
+  display: block;
+  width: min(100%, max(260px, calc(100svh - 330px)));
+  aspect-ratio: 1;
+  border-radius: var(--r-control);
+  background: var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+}
+.board[data-tool="goma"] { cursor: cell; }
+.board[data-disabled="true"] { cursor: default; }
+.cover { position: absolute; inset: 0; display: grid; place-items: center; margin: 0 auto; width: min(100%, max(260px, calc(100svh - 330px))); aspect-ratio: 1; border-radius: var(--r-control); }
+.cover:not(.peekCard) { background: var(--surface-2); }
+.cover p { margin: 0; }
+.peekCard { align-content: center; padding: 20px; }
+
+/* Five inks and the eraser: one row of 44 px targets */
+.tools { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)) minmax(72px, 1.6fr); gap: 6px; }
+.swatch, .eraser { display: grid; place-items: center; min-height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--surface-2); color: var(--ink); font: 700 .95rem/1 var(--font-body); cursor: pointer; }
+.swatch span { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--pen); }
+.swatch[data-pen="negro"] { --pen: var(--card-ink); }
+.swatch[data-pen="rojo"] { --pen: var(--red); }
+.swatch[data-pen="azul"] { --pen: var(--cream-blue); }
+.swatch[data-pen="verde"] { --pen: var(--hit-bg); }
+.swatch[data-pen="amarillo"] { --pen: var(--card); }
+.swatch[aria-pressed="true"], .eraser[aria-pressed="true"] { border: 2px solid var(--ink); background: var(--bg); }
+.swatch:focus-visible, .eraser:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
+.actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.game .actions > :global(.secondary-button.gs-small) { min-width: 0; padding-inline: 6px; }
+
+/* Turn summary: the drawing, small, for a laugh before passing the phone */
+.preview { width: min(100%, 260px); justify-self: center; cursor: default; }
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; }
+
+@media (min-width: 700px) {
+  .board, .cover { aspect-ratio: 4 / 3; width: min(100%, max(360px, calc((100svh - 390px) * 4 / 3))); }
+  .preview { aspect-ratio: 4 / 3; width: min(100%, 320px); }
+}
+@media (max-width: 520px) {
+  /* The sheet takes the play zone's side padding too, like the full-width game screens */
+  .boardWrap { margin-inline: -10px; }
+}

@@ -83,6 +83,9 @@ export const PIN_ORDER = [
   "/juegos/en-la-onda#2",
   "/juegos-para-despedidas-de-soltera-y-soltero#2",
   "/juegos-para-grupos-grandes#2",
+  // Adivina el dibujo, added on 21 December 2026.
+  "/juegos/adivina-el-dibujo",
+  "/juegos/adivina-el-dibujo/palabras",
 ] as const;
 
 export const PIN_ORDER_EN = [
@@ -151,6 +154,8 @@ export const PIN_TOPICS: Readonly<Record<string, PinTopic>> = {
   "/juegos/en-la-onda/escalas": "fiestas",
   "/juegos/dimelo-sin-decirmelo": "fiestas",
   "/juegos/dimelo-sin-decirmelo/palabras": "fiestas",
+  "/juegos/adivina-el-dibujo": "fiestas",
+  "/juegos/adivina-el-dibujo/palabras": "fiestas",
   "/juegos-para-grupos-grandes": "fiestas",
   "/juegos-para-romper-el-hielo": "fiestas",
   "/juegos-rapidos-para-previas": "fiestas",

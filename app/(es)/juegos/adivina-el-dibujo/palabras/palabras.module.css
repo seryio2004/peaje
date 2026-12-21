@@ -1,0 +1,9 @@
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 0 24px; padding: 0; margin: 12px 0 0; list-style: none; }
+.words li { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.theme { margin-top: 26px; }
+.theme h3 { margin: 0; }
+.random { display: grid; gap: 10px; margin-top: 18px; }
+.randomButtons { display: flex; flex-wrap: wrap; gap: 10px; }
+.randomWord { min-height: 1.6em; margin: 0; color: var(--ink-soft); }
+.randomWord strong { display: block; color: var(--ink); font: 800 clamp(1.6rem, 7vw, 2.2rem)/1.1 var(--font-display); overflow-wrap: anywhere; }
+.randomWord span { font-size: .95rem; }
