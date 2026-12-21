@@ -1,3 +1,5 @@
+import RelatedReading from "../../games-shared/related-reading";
+import { guideReading } from "@/lib/editorial-links";
 import { faqStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { FAQS } from "../../../lib/site-content";
@@ -36,6 +38,7 @@ export default function FaqPage() {
             Si ya tienes claras las reglas, abre una partida directa en <Link prefetch={false} href="/jugar">jugar a El Peaje</Link>, compara los <Link prefetch={false} href="/modos-de-juego">seis modos de juego</Link> o repasa <Link prefetch={false} href="/previa">cómo montarlo en una previa</Link>. Para cambiar de dinámica, entra al <Link prefetch={false} href="/juegos">catálogo de juegos con un solo móvil</Link>.
           </p>
         </section>
+        <RelatedReading title="Para la próxima partida" links={guideReading("/preguntas-frecuentes")} />
       </div>
     </main>
   );

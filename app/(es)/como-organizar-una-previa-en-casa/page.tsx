@@ -327,8 +327,8 @@ export default function OrganizarPreviaPage() {
         <nav className="article-related" aria-label="Seguir leyendo">
           <Link prefetch={false} href="/juegos-sin-material">Juegos sin material</Link>
           <Link prefetch={false} href="/como-elegir-juegos-para-un-grupo">Cómo elegir juego según el grupo</Link>
-          <Link prefetch={false} href="/castigos-para-previas">Castigos y retos para previas</Link>
-          <Link prefetch={false} href="/juegos">Todos los juegos</Link>
+          <Link prefetch={false} href="/juegos/yo-nunca/frases">Frases de Yo nunca para el sofá</Link>
+          <Link prefetch={false} href="/juegos-para-fiestas-en-casa">Juegos para fiestas en casa</Link>
           <Link prefetch={false} href="/">Recomendador de juegos</Link>
         </nav>
       </div>

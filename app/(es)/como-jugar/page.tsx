@@ -1,3 +1,5 @@
+import RelatedReading from "../../games-shared/related-reading";
+import { guideReading } from "@/lib/editorial-links";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { RULES } from "../../../lib/site-content";
@@ -79,6 +81,7 @@ export default function RulesPage() {
           </p>
           <Link prefetch={false} href="/previa">Cómo organizar El Peaje para una previa →</Link>
         </section>
+        <RelatedReading title="Para la próxima partida" links={guideReading("/como-jugar")} />
       </div>
     </main>
   );

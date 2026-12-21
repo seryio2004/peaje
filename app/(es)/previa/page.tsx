@@ -1,3 +1,5 @@
+import RelatedReading from "../../games-shared/related-reading";
+import { guideReading } from "@/lib/editorial-links";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import PageHero from "../../page-hero";
@@ -42,6 +44,7 @@ export default function PreviaPage() {
           <p>La patata fija el número de jugadores al empezar. Si cambia el grupo, terminad o interrumpid esa partida e iniciad otra con la nueva configuración. Para más de ocho personas, dividid la mesa o utilizad un operador por equipo; no existen salas compartidas entre móviles. Si buscáis alternar las cartas con otra dinámica en la misma noche, probad <Link prefetch={false} href="/juegos/el-impostor">El impostor</Link>, <Link prefetch={false} href="/juegos/yo-nunca">Yo nunca</Link> o la guía sobre <Link prefetch={false} href="/como-organizar-una-previa-en-casa">cómo organizar una previa en casa</Link>.</p>
           <Link prefetch={false} href="/juegos">Más juegos para la previa con un solo móvil →</Link>
         </section>
+        <RelatedReading title="Para la próxima partida" links={guideReading("/previa")} />
       </div>
     </main>
   );

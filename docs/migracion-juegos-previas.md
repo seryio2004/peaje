@@ -559,3 +559,9 @@ npx eslint "lib/games/<slug>" "app/(es)/juegos/<slug>"
 - El catálogo vive en `lib/pins.ts`, la plantilla en `lib/og/pinterest-card.tsx` y la guía de conexión en `docs/pinterest.md`.
 - Verificación local con 270 pruebas, ESLint, TypeScript y revisión de redacción. Wrangler sirvió XML y PNG y confirmó una visita de prueba, una redirección y la 404. Se renderizaron los 46 PNG y se adjuntaron capturas a Kanvas.
 - Pendientes el diseño de Opus, el despliegue, la cuenta de empresa, la verificación DNS y la conexión del feed al tablero público.
+
+### [CR-07 · gpt-6.2-sol] 2026-12-21
+
+- Las guías, listas, situaciones y el cierre de partida llevan a listas y planes relacionados. Los índices permiten saltar por tonos, categorías y letras. En Verdad o reto también separan verdades y retos dentro de cada tono.
+- El informe semanal muestra páginas por visitante y páginas editoriales por visitante en texto y JSON. Ambas cifras usan la suma de visitantes únicos diarios.
+- Chromium comprobó 33 páginas y el cierre de Yo nunca a 390 y 1280 px. Las capturas están en Kanvas. Queda pendiente el export de producción.

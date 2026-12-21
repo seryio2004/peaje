@@ -1,3 +1,5 @@
+import RelatedReading from "../../games-shared/related-reading";
+import { guideReading } from "@/lib/editorial-links";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import PageHero from "../../page-hero";
@@ -95,6 +97,7 @@ export default function ChallengesPage() {
           <h3>¿Y si alguien no quiere cumplir un reto?</h3>
           <p>Pasa y se sigue jugando. Si queréis llevar la cuenta, apuntadle un punto en lugar del reto. Consulta <Link prefetch={false} href="/como-jugar">las reglas completas de El Peaje</Link> antes de empezar.</p>
         </section>
+        <RelatedReading title="Para la próxima partida" links={guideReading("/castigos-para-previas")} />
       </div>
     </main>
   );

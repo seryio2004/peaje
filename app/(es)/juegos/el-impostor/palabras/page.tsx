@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { IMPOSTOR_CATEGORIES } from "@/lib/games/el-impostor/logic";
@@ -25,11 +29,7 @@ export default function ImpostorWordsPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/el-impostor">Jugar con un solo móvil</Link>
       </PageHero>
 
-      <nav id="categorias" aria-label="Categorías de palabras" className="content-section">
-        <ul className={styles.categoryNav}>
-          {IMPOSTOR_CATEGORIES.map(category => <li key={category.id}><a href={`#${category.id}`}>{category.name}</a></li>)}
-        </ul>
-      </nav>
+      <ListIndex id="categorias" title="Categorías de palabras" entries={IMPOSTOR_CATEGORIES.map(category => ({ id: category.id, title: category.name }))} />
 
       <section className="content-section" aria-labelledby="como-usar">
         <h2 id="como-usar">Cómo usar la lista sin móvil</h2>
@@ -57,7 +57,7 @@ export default function ImpostorWordsPage() {
         <ul className={styles.wordList}>
           {category.words.map(word => <li key={word.key}><strong>{word.word}</strong><span>Pista: {word.hint}</span></li>)}
         </ul>
-        <p className={styles.backToTop}><a href="#categorias">Volver a las categorías</a></p>
+        <ListIndexBack id="categorias" />
       </section>)}
 
       <section className="content-section" aria-labelledby="inventar">
@@ -65,6 +65,7 @@ export default function ImpostorWordsPage() {
         <p>Usad sustantivos concretos que todos conozcan y evitad nombres propios, marcas o bromas que solo entiende una parte del grupo: el impostor tiene que poder fingir que sabe de qué se habla. Comprobad antes que la palabra admite al menos cinco pistas distintas; si no, la primera persona que hable la dejará al descubierto.</p>
         <p>Si queréis cambiar de juego de palabras, probad <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> por equipos o <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link> con temporizador, o volved a <Link prefetch={false} href="/juegos/el-impostor">las reglas completas de El impostor</Link>.</p>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("el-impostor"), "palabras")} />
     </div>
   </main>;
 }

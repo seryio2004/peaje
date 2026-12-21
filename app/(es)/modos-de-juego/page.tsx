@@ -1,3 +1,5 @@
+import RelatedReading from "../../games-shared/related-reading";
+import { guideReading } from "@/lib/editorial-links";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { DIFFICULTIES, GAME_MODES } from "../../../lib/site-content";
@@ -95,6 +97,7 @@ export default function ModesPage() {
           </div>
           <p>Si sois más de ocho, formad mesas separadas o jugad por equipos con un operador: La patata admite como máximo ocho números de jugador y cada móvil abre una partida independiente. Para mesas numerosas también tenéis <Link prefetch={false} href="/juegos-para-grupos-grandes">juegos para grupos grandes</Link> como <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> y <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link>.</p>
         </section>
+        <RelatedReading title="Para la próxima partida" links={guideReading("/modos-de-juego")} />
       </div>
     </main>
   );

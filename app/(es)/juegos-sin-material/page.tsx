@@ -322,7 +322,7 @@ export default function JuegosSinMaterialPage() {
           <Link prefetch={false} href="/como-organizar-una-previa-en-casa">Cómo organizar una previa en casa</Link>
           <Link prefetch={false} href="/como-elegir-juegos-para-un-grupo">Cómo elegir juego según el grupo</Link>
           <Link prefetch={false} href="/juegos-para-romper-el-hielo">Juegos para romper el hielo</Link>
-          <Link prefetch={false} href="/juegos">Catálogo completo</Link>
+          <Link prefetch={false} href="/juegos/que-prefieres/preguntas">Dilemas para jugar a ¿Qué prefieres?</Link>
           <Link prefetch={false} href="/">Recomendador de juegos</Link>
         </nav>
       </div>

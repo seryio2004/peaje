@@ -390,7 +390,7 @@ export default function ImpostorQueDecirPage() {
         <nav className="article-related" aria-label="Seguir leyendo">
           <Link prefetch={false} href="/juegos/el-impostor">Jugar a El impostor</Link>
           <Link prefetch={false} href="/juegos/el-impostor/palabras">360 palabras para el impostor</Link>
-          <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link>
+          <Link prefetch={false} href="/juegos/palabras-prohibidas/tarjetas">Tarjetas de Palabras prohibidas</Link>
           <Link prefetch={false} href="/juegos-para-romper-el-hielo">Juegos para romper el hielo</Link>
           <Link prefetch={false} href="/juegos">Todos los juegos</Link>
         </nav>

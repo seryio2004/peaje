@@ -277,9 +277,15 @@
 /* Lists of links */
 .gs-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
 .gs-links li { color: var(--ink-soft); line-height: 1.5; }
-.gs-links a { display: inline-block; padding: 11px 0; color: var(--ink); font-weight: 600; line-height: 1.4; text-decoration: none; }
+.gs-links a { display: inline-block; min-height: 44px; padding: 11px 0; color: var(--ink); font-weight: 600; line-height: 1.4; text-decoration: none; }
 .gs-links a::after { content: "\00a0→"; content: "\00a0→" / ""; color: var(--tone-risas); }
 .gs-links a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gs-list-index { margin-top: 24px; }
+.gs-list-index p { margin: 0; font-weight: 700; }
+.gs-list-index .gs-links a { min-width: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.gs-list-index .gs-links a::after { content: none; }
+.gs-index-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
 .gs-situations { max-width: 44rem; margin: 24px 0; color: var(--ink-soft); line-height: 1.7; }
 
 /* Questions: rows with a hairline */

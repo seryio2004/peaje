@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { faqStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
 import { PREGUNTAS_PARANOIA } from "@/lib/games/paranoia/data/preguntas";
@@ -29,10 +33,7 @@ export default function ParanoiaPreguntasPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/paranoia">Jugar a Paranoia</Link>
       </PageHero>
 
-      <nav aria-label="Tonos de la lista"><ul className={styles.jump}>
-        {GROUPS.map(group => <li key={group.id}><a href={`#${group.id}`}>{group.title}</a></li>)}
-        <li><a href="#preguntas-frecuentes">Dudas</a></li>
-      </ul></nav>
+      <ListIndex entries={[...GROUPS, { id: "preguntas-frecuentes", title: "Dudas" }]} />
 
       <section className="content-section" aria-labelledby="como-usar">
         <div className="content-heading"><h2 id="como-usar">Cómo usar esta lista</h2></div>
@@ -51,6 +52,7 @@ export default function ParanoiaPreguntasPage() {
           <div className="content-heading"><h2 id={group.id}>{group.title}</h2></div>
           <p className={styles.groupLead}>{group.lead} Son {list.length} preguntas.</p>
           <ol className={styles.list}>{list.map(question => <li key={question.texto}>{question.texto}</li>)}</ol>
+          <ListIndexBack />
         </section>;
       })}
 
@@ -67,6 +69,7 @@ export default function ParanoiaPreguntasPage() {
           <Link prefetch={false} className="secondary-button" href="/juegos">Ver todos los juegos</Link>
         </div>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("paranoia"), "preguntas")} />
     </div>
   </main>;
 }

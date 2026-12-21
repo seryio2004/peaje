@@ -5,6 +5,8 @@ import { formatMinutes, formatPlayers, getGame, playHref, startHref, type GameTo
 import { nextGames } from "@/lib/games/shared/next-games";
 import { trackEvent } from "@/lib/analytics";
 import { siteConfig } from "@/lib/config";
+import { matchReading } from "@/lib/editorial-links";
+import RelatedReading from "./related-reading";
 
 /**
  * Block under the result of a finished match: two games for the same group
@@ -42,6 +44,7 @@ export default function GameEnd({ game, players, tones, share = true }: {
       </li>)}
     </ul>
     {share && <ShareWithGroup game={game} />}
+    <RelatedReading title="Ideas para otra partida" links={matchReading(getGame(game), picks, players)} inGame />
   </section>;
 }
 

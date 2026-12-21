@@ -80,6 +80,24 @@ test("clasifica vistas editoriales, pantallas de juego y páginas legales para e
   assert.deepEqual(result.pageMix, { editorial: 10, game: 8, utility: 2, editorialShare: 0.5 });
 });
 
+test("calcula las páginas por visitante con la suma diaria y distingue las editoriales", () => {
+  const stats = {
+    from: "2026-12-08", to: "2026-12-14",
+    days: [{ day: "2026-12-08", views: 10, visitors: 3 }, { day: "2026-12-09", views: 7, visitors: 5 }],
+    counts: [
+      { dimension: "page", value: "/juegos/yo-nunca/frases/", count: 9 },
+      { dimension: "page", value: "/juegos/yo-nunca/", count: 7 },
+    ],
+  };
+  const result = summarize(stats);
+  assert.equal(result.pagesPerVisitor, 17 / 8);
+  assert.equal(result.editorialPagesPerVisitor, 9 / 8);
+
+  const noVisitors = summarize({ ...stats, days: [] });
+  assert.equal(noVisitors.pagesPerVisitor, null);
+  assert.equal(noVisitors.editorialPagesPerVisitor, null);
+});
+
 test("el hito incluye su fecha límite y el ritmo mensual requiere al menos 100 vistas", () => {
   const objectives = { "2027-03-31": 3000, "2026-12-31": 500 };
   const small = compareGoal(objectives, "2026-12-31", 99);

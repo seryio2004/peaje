@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { CATEGORIAS_BOMBA } from "@/lib/games/la-bomba/data/categorias";
@@ -22,6 +26,8 @@ export default function CategoriasPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/la-bomba">Jugar a La bomba</Link>
       </PageHero>
 
+      <ListIndex entries={GAME_TONES.map(tone => ({ id: `tono-${tone}`, title: TONE_HEADINGS[tone] }))} />
+
       <section className="content-section" aria-labelledby="elegir">
         <h2 id="elegir">Cómo elegir una buena categoría</h2>
         <div className="content-prose">
@@ -38,6 +44,7 @@ export default function CategoriasPage() {
           <h2 id={`tono-${tone}`}>{TONE_HEADINGS[tone]} ({list.length})</h2>
           <p>{TONE_INTROS[tone]}</p>
           <ol className="quick-rules">{list.map(category => <li key={category.texto}>{category.texto}</li>)}</ol>
+          <ListIndexBack />
         </section>;
       })}
 
@@ -45,6 +52,7 @@ export default function CategoriasPage() {
         <h2 id="mas-juegos">Más juegos con el mismo móvil</h2>
         <p>Si os quedáis con ganas de palabras, <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> pone a describir por equipos con cuenta atrás. Para algo más tranquilo entre rondas, <Link prefetch={false} href="/juegos/mayor-o-menor">Mayor o menor exprés</Link> se juega en un minuto por persona.</p>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("la-bomba"), "categorias")} />
     </div>
   </main>;
 }

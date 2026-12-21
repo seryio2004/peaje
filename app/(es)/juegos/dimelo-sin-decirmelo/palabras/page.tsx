@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { PALABRAS_DIMELO } from "@/lib/games/dimelo-sin-decirmelo/data/palabras";
@@ -24,6 +28,8 @@ export default function PalabrasDimeloPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/dimelo-sin-decirmelo">Jugar a Dímelo sin decírmelo</Link>
       </PageHero>
 
+      <ListIndex entries={[{ id: "restricciones", title: "Restricciones" }, ...GAME_TONES.map(tone => ({ id: `tono-${tone}`, title: TONE_HEADINGS[tone] }))]} />
+
       <section className="content-section" aria-labelledby="restricciones">
         <h2 id="restricciones">Las {RESTRICCIONES_DIMELO.length} restricciones</h2>
         <p>Cada palabra se comunica de una de estas formas. Todas se cumplen en un salón, de pie o sentado, sin tocar a nadie y sin material. Quien actúa lee la restricción en voz alta; el equipo rival vigila que se cumpla.</p>
@@ -46,6 +52,7 @@ export default function PalabrasDimeloPage() {
           <h2 id={`tono-${tone}`}>{TONE_HEADINGS[tone]} ({list.length})</h2>
           <p>{TONE_INTROS[tone]}</p>
           <ul className={styles.words}>{list.map(word => <li key={word.texto}>{word.texto}</li>)}</ul>
+          <ListIndexBack />
         </section>;
       })}
 
@@ -53,6 +60,7 @@ export default function PalabrasDimeloPage() {
         <h2 id="mas-juegos">Más juegos por equipos con el mismo móvil</h2>
         <p>Si preferís describir hablando, <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link> veta las cinco pistas más obvias de cada tarjeta. Para turnos rapidísimos entre partidas, <Link prefetch={false} href="/juegos/tres-en-cinco">3 en 5</Link> pide tres respuestas en cinco segundos.</p>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("dimelo-sin-decirmelo"), "palabras")} />
     </div>
   </main>;
 }

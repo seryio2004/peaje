@@ -402,8 +402,8 @@ export default function PreguntasConocerAmigosPage() {
 
         <nav className="article-related" aria-label="Seguir leyendo">
           <Link prefetch={false} href="/juegos-de-preguntas-para-amigos">Juegos de preguntas para amigos</Link>
-          <Link prefetch={false} href="/juegos/quien-es-mas-probable">¿Quién es más probable?</Link>
-          <Link prefetch={false} href="/juegos/paranoia">Paranoia</Link>
+          <Link prefetch={false} href="/juegos/quien-es-mas-probable/preguntas">Preguntas de ¿Quién es más probable?</Link>
+          <Link prefetch={false} href="/juegos/paranoia/preguntas">Preguntas para Paranoia</Link>
           <Link prefetch={false} href="/juegos/verdad-o-reto">Verdad o reto</Link>
           <Link prefetch={false} href="/juegos/que-prefieres">¿Qué prefieres?</Link>
           <Link prefetch={false} href="/juegos-para-romper-el-hielo">Juegos para romper el hielo</Link>

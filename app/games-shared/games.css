@@ -146,6 +146,8 @@
 .gs-end-game[data-tone="atrevido"] .gs-end-symbol { color: var(--tone-atrevido); }
 .gs-end-name { grid-column: 2; font: 800 1.15rem/1.2 var(--font-display); overflow-wrap: anywhere; }
 .gs-end-facts { grid-column: 2; color: var(--muted); font: 600 0.875rem/1.35 var(--font-body); }
+.gs-end-reading { margin-top: 8px; }
+.gs-end-reading .gs-links { display: block; }
 .gs-end-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 4px; }
 
 /* ---------- Terminar partida (UI-06): games without a natural end ----------

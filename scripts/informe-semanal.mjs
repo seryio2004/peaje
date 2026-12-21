@@ -65,6 +65,8 @@ export function summarize(stats) {
   pageMix.editorialShare = classifiedViews ? pageMix.editorial / classifiedViews : 0;
   return {
     from: stats.from, to: stats.to, ...total, referrers, externalViews, utmSources, verificationViews, pages, pageMix,
+    pagesPerVisitor: total.visitors ? total.views / total.visitors : null,
+    editorialPagesPerVisitor: total.visitors ? pageMix.editorial / total.visitors : null,
     games: [...games.values()].sort((a, b) => b.starts - a.starts || a.game.localeCompare(b.game, "es")),
   };
 }
@@ -92,13 +94,17 @@ function print({ current, previous, goal, search }) {
     ["Vistas editoriales (elegibles para anuncios)", previous.pageMix.editorial, current.pageMix.editorial],
     ["Vistas en pantallas de juego (sin anuncios)", previous.pageMix.game, current.pageMix.game],
     ["Suma de visitantes únicos diarios", previous.visitors, current.visitors],
+    ["Páginas por visitante", previous.pagesPerVisitor, current.pagesPerVisitor],
+    ["Páginas editoriales por visitante", previous.editorialPagesPerVisitor, current.editorialPagesPerVisitor],
     ["Partidas empezadas", previous.starts, current.starts],
     ["Partidas terminadas", previous.ends, current.ends],
   ];
+  const displayValue = value => value == null ? "sin datos" : number.format(value);
   for (const [label, before, after] of rows) {
-    const change = before ? percent.format((after - before) / before) : "sin base de comparación";
-    console.log("  " + label + " · " + number.format(before) + " → " + number.format(after) + " (" + change + ")");
+    const change = before && after != null ? percent.format((after - before) / before) : "sin base de comparación";
+    console.log("  " + label + " · " + displayValue(before) + " → " + displayValue(after) + " (" + change + ")");
   }
+  console.log("Las páginas por visitante se calculan con la suma de visitantes únicos de cada día.");
   console.log("Los días sin registros figuran con cero. El inicio de la medición puede afectar a la comparación.");
   for (const [label, key] of [["Vistas por página", "pages"], ["Origen de las vistas", "referrers"], ["UTM de las vistas", "utmSources"], ["Partidas por juego", "games"]]) {
     console.log("\n" + label + " · anterior → actual");

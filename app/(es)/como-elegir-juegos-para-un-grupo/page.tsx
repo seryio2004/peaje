@@ -399,8 +399,8 @@ export default function ElegirJuegoGrupoPage() {
         <nav className="article-related" aria-label="Seguir leyendo">
           <Link prefetch={false} href="/como-organizar-una-previa-en-casa">Cómo organizar una previa en casa</Link>
           <Link prefetch={false} href="/juegos-sin-material">Juegos sin material</Link>
-          <Link prefetch={false} href="/castigos-para-previas">Castigos y retos para previas</Link>
-          <Link prefetch={false} href="/juegos">Todos los juegos</Link>
+          <Link prefetch={false} href="/juegos/palabras-prohibidas/tarjetas">Tarjetas de Palabras prohibidas</Link>
+          <Link prefetch={false} href="/juegos-para-grupos-grandes">Juegos para grupos grandes</Link>
           <Link prefetch={false} href="/recomendador-de-juegos">Recomendador de juegos</Link>
         </nav>
       </div>

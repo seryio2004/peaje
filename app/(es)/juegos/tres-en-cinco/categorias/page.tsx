@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { CATEGORIAS_TRES } from "@/lib/games/tres-en-cinco/data/categorias";
@@ -23,6 +27,8 @@ export default function CategoriasTresPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/tres-en-cinco">Jugar a 3 en 5</Link>
       </PageHero>
 
+      <ListIndex entries={GAME_TONES.map(tone => ({ id: `tono-${tone}`, title: TONE_HEADINGS[tone] }))} />
+
       <section className="content-section" aria-labelledby="como-usar">
         <h2 id="como-usar">Cómo usar esta lista</h2>
         <div className="content-prose">
@@ -30,9 +36,6 @@ export default function CategoriasTresPage() {
           <p>Para jugar sin la web, que una persona lea la categoría en voz alta y cuente «cinco, cuatro, tres, dos, uno» mientras la otra responde. Si el grupo es nuevo, contad hasta diez. El rebote funciona igual: si alguien falla, la misma categoría pasa a la persona de al lado, que no puede repetir lo ya dicho.</p>
           <p>Las categorías de risas y atrevidas tienen respuestas abiertas. Ahí el jurado manda, y lo normal es ser generoso: el juego va de reírse con lo que sale bajo presión, no de discutir si «hablar con la nevera» cuenta como algo que se hace en casa.</p>
         </div>
-        <ul className={styles.toc} aria-label="Ir a un tono">
-          {GAME_TONES.map(tone => <li key={tone}><a href={`#tono-${tone}`}>{TONE_HEADINGS[tone]}</a></li>)}
-        </ul>
       </section>
 
       {GAME_TONES.map(tone => {
@@ -44,6 +47,7 @@ export default function CategoriasTresPage() {
             <strong>{category.texto}</strong>
             <span className={styles.examples}>Por ejemplo: {category.ejemplos.join(", ")}.</span>
           </li>)}</ol>
+          <ListIndexBack />
         </section>;
       })}
 
@@ -51,6 +55,7 @@ export default function CategoriasTresPage() {
         <h2 id="mas-juegos">Más juegos de reflejos con el mismo móvil</h2>
         <p>Si os gusta la presión del reloj, <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link> pasa el móvil con un temporizador oculto mientras cada persona dice una respuesta. Para jugar por equipos, <Link prefetch={false} href="/juegos/dimelo-sin-decirmelo">Dímelo sin decírmelo</Link> mezcla mímica y restricciones al azar.</p>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("tres-en-cinco"), "categorias")} />
     </div>
   </main>;
 }

@@ -1,11 +1,28 @@
 import Link from "next/link";
 import AdPlacement from "./ad-placement";
+import RelatedReading from "./games-shared/related-reading";
+import { situationLink } from "@/lib/editorial-links";
 import PageBreadcrumb from "./page-breadcrumb";
 import GameArt from "./games-shared/game-art";
 import { GameFacts } from "./games-shared/game-card";
 import { contentPagePath, gamePath, getGame, giftDraw, startHref } from "@/lib/games";
 import { faqStructuredData, pageMetadata, pageStructuredData, serializeJsonLd, siteUrl } from "@/lib/seo";
-import { SITUATIONS, getSituation, situationPath, type SituationSlug } from "@/lib/situations";
+import { getSituation, situationPath, type SituationSlug } from "@/lib/situations";
+
+const relatedSituations: Record<SituationSlug, readonly SituationSlug[]> = {
+  "juegos-para-2-personas": ["juegos-para-parejas-en-casa", "juegos-rapidos-para-previas"],
+  "juegos-para-grupos-grandes": ["juegos-para-fiestas-en-casa", "juegos-de-preguntas-para-amigos"],
+  "juegos-para-romper-el-hielo": ["juegos-de-preguntas-para-amigos", "juegos-para-cena-de-empresa"],
+  "juegos-rapidos-para-previas": ["juegos-para-romper-el-hielo", "juegos-para-fiestas-en-casa"],
+  "juegos-de-preguntas-para-amigos": ["juegos-para-romper-el-hielo", "juegos-para-grupos-grandes"],
+  "juegos-para-navidad": ["juegos-para-nochevieja", "juegos-para-grupos-grandes"],
+  "juegos-para-nochevieja": ["juegos-para-navidad", "juegos-para-fiestas-en-casa"],
+  "juegos-para-cena-de-empresa": ["juegos-para-romper-el-hielo", "juegos-para-grupos-grandes"],
+  "juegos-para-fiestas-en-casa": ["juegos-para-grupos-grandes", "juegos-para-cumpleanos-de-adultos"],
+  "juegos-para-cumpleanos-de-adultos": ["juegos-para-fiestas-en-casa", "juegos-para-romper-el-hielo"],
+  "juegos-para-parejas-en-casa": ["juegos-para-2-personas", "juegos-de-preguntas-para-amigos"],
+  "juegos-para-despedidas-de-soltera-y-soltero": ["juegos-para-fiestas-en-casa", "juegos-para-grupos-grandes"],
+};
 
 export function situationMetadata(slug: SituationSlug) {
   return pageMetadata(situationPath(slug));
@@ -71,10 +88,7 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
         })}</ul>
       </section>)}
 
-      {lists.length > 0 && <section className="content-section" aria-labelledby="listas-title">
-        <div className="content-heading"><h2 id="listas-title">Listas completas</h2></div>
-        <ul className="gs-links">{lists.map(list => <li key={list.href}><Link prefetch={false} href={list.href}>{list.label}</Link></li>)}</ul>
-      </section>}
+      <RelatedReading title="Listas completas de los juegos" links={lists} />
 
       <section className="content-section faq-section gs-split" aria-labelledby="faq-title">
         <div className="content-heading"><h2 id="faq-title">Preguntas frecuentes</h2></div>
@@ -83,11 +97,10 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
 
       <AdPlacement position="after-situation-faq" />
 
-      <nav className="content-section" aria-labelledby="otras-title">
-        <div className="content-heading"><h2 id="otras-title">Juegos para otras situaciones</h2></div>
-        <ul className="gs-links">{SITUATIONS.filter(other => other.slug !== slug).map(other => <li key={other.slug}><Link prefetch={false} href={situationPath(other.slug)}>{other.h1}</Link></li>)}</ul>
-        <p><Link prefetch={false} className="secondary-button" href="/juegos">Ver todos los juegos →</Link></p>
-      </nav>
+      <RelatedReading title="Juegos para otras quedadas" links={[
+        ...relatedSituations[slug].map(situationLink),
+        { href: "/juegos", label: "Ver todos los juegos" },
+      ]} />
     </div>
   </main>;
 }

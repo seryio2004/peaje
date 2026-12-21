@@ -35,9 +35,9 @@ export default function VerdadORetoListaPage() {
       </div>
     </section>}
     groups={[
-      { id: "tranquilas", title: "Preguntas y retos tranquilos para empezar o en pareja", lead: "Para empezar, jugar en pareja o romper el hielo: preguntas sobre gustos y costumbres, y retos de ingenio que se hacen sentado.", lists: group("tranquilo") },
-      { id: "risas", title: "Preguntas y retos divertidos para amigos", lead: "Torpezas, imitaciones de la mesa, teletienda con un cojín y gestos de NPC para el salón. El objetivo es que se ría también quien cumple el reto.", lists: group("risas") },
-      { id: "atrevidas", title: "Preguntas y retos atrevidos de citas y ligoteo", lead: "Citas, ex, ligoteo y mensajes con doble intención. Sugerente como mucho y nunca explícito; solo si todo el grupo está cómodo.", lists: group("atrevido") },
+      { id: "tranquilas", indexTitle: "Tranquilo", title: "Preguntas y retos tranquilos para empezar o en pareja", lead: "Para empezar, jugar en pareja o romper el hielo: preguntas sobre gustos y costumbres, y retos de ingenio que se hacen sentado.", lists: group("tranquilo") },
+      { id: "risas", indexTitle: "De risas", title: "Preguntas y retos divertidos para amigos", lead: "Torpezas, imitaciones de la mesa, teletienda con un cojín y gestos de NPC para el salón. El objetivo es que se ría también quien cumple el reto.", lists: group("risas") },
+      { id: "atrevidas", indexTitle: "Atrevido", title: "Preguntas y retos atrevidos de citas y ligoteo", lead: "Citas, ex, ligoteo y mensajes con doble intención. Sugerente como mucho y nunca explícito; solo si todo el grupo está cómodo.", lists: group("atrevido") },
     ]}
     faqs={FAQS} />;
 }

@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { PACKS } from "@/lib/games/en-la-frente/logic";
@@ -24,11 +28,7 @@ export default function EnLaFrenteWordsPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/en-la-frente">Jugar con el móvil en la frente</Link>
       </PageHero>
 
-      <nav aria-label="Packs de palabras" className="content-section">
-        <ul className={styles.packNav}>
-          {PACKS.map(pack => <li key={pack.id}><a href={`#${pack.id}`}>{pack.nombre}</a></li>)}
-        </ul>
-      </nav>
+      <ListIndex title="Packs de palabras" entries={PACKS.map(pack => ({ id: pack.id, title: pack.nombre }))} />
 
       <section className="content-section" aria-labelledby="como-usar">
         <h2 id="como-usar">Cómo jugar con esta lista sin móvil</h2>
@@ -53,6 +53,7 @@ export default function EnLaFrenteWordsPage() {
         {PACKS.map(pack => <section key={pack.id} id={pack.id} className={styles.pack} aria-labelledby={`${pack.id}-title`}>
           <h3 id={`${pack.id}-title`}>{pack.nombre} <span>({pack.palabras.length})</span></h3>
           <ul className={styles.words}>{pack.palabras.map(word => <li key={word}>{word}</li>)}</ul>
+          <ListIndexBack />
         </section>)}
       </section>
 
@@ -68,6 +69,7 @@ export default function EnLaFrenteWordsPage() {
         <h2 id="mas-juegos">Otros juegos de adivinar para el grupo</h2>
         <p>Si os gusta describir a contrarreloj, probad <Link prefetch={false} href="/juegos/palabras-prohibidas">Palabras prohibidas</Link>, donde hay cinco palabras que no se pueden decir, o <Link prefetch={false} href="/juegos/el-impostor">El impostor</Link>, en el que todos describen la misma palabra menos uno que no la conoce.</p>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("en-la-frente"), "palabras")} />
     </div>
   </main>;
 }

@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { TARJETAS } from "@/lib/games/palabras-prohibidas/data/tarjetas";
@@ -23,6 +27,8 @@ export default function TarjetasPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/palabras-prohibidas">Jugar con el móvil</Link>
       </PageHero>
 
+      <ListIndex title="Tarjetas por letra" entries={GROUPS.map(group => ({ id: `letra-${group.letter}`, title: group.letter }))} />
+
       <section className="content-section" aria-labelledby="sin-movil">
         <h2 id="sin-movil">Cómo jugar con esta lista</h2>
         <ol className="quick-rules">
@@ -45,7 +51,6 @@ export default function TarjetasPage() {
 
       <section className="content-section" aria-labelledby="lista-tarjetas">
         <h2 id="lista-tarjetas">Las {TARJETAS.length} tarjetas, por orden alfabético</h2>
-        <nav className={styles.letters} aria-label="Ir a la letra">{GROUPS.map(group => <a key={group.letter} href={`#letra-${group.letter}`}>{group.letter}</a>)}</nav>
         {GROUPS.map(group => <div key={group.letter}>
           <h3 className={styles.letter} id={`letra-${group.letter}`}>{group.letter}</h3>
           <ul className={styles.grid}>
@@ -55,6 +60,7 @@ export default function TarjetasPage() {
               <ul>{card.prohibidas.map(word => <li key={word}>{word}</li>)}</ul>
             </li>)}
           </ul>
+          <ListIndexBack />
         </div>)}
       </section>
 
@@ -62,6 +68,7 @@ export default function TarjetasPage() {
         <h2 id="mas-juegos">Otros juegos de palabras para el grupo</h2>
         <p>Si os gusta describir a contrarreloj, probad <Link prefetch={false} href="/juegos/la-bomba">La bomba</Link>, donde hay que decir palabras de una categoría antes de que explote el móvil, o <Link prefetch={false} href="/juegos/el-impostor">El impostor</Link>, en el que todos describen la misma palabra menos uno que no la conoce.</p>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("palabras-prohibidas"), "tarjetas")} />
     </div>
   </main>;
 }

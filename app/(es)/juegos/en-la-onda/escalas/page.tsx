@@ -1,3 +1,7 @@
+import ListIndex, { ListIndexBack } from "../../../../games-shared/list-index";
+import RelatedReading from "../../../../games-shared/related-reading";
+import { listReading } from "@/lib/editorial-links";
+import { getGame } from "@/lib/games";
 import Link from "next/link";
 import { faqStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
 import { ESCALAS } from "@/lib/games/en-la-onda/data/escalas";
@@ -38,10 +42,7 @@ export default function EscalasPage() {
         <Link prefetch={false} className="primary-button" href="/juegos/en-la-onda">Jugar a En la onda</Link>
       </PageHero>
 
-      <nav aria-label="Tonos de la lista"><ul className={styles.jump}>
-        {GAME_TONES.map(tone => <li key={tone}><a href={`#${TONE_IDS[tone]}`}>{TONE_HEADINGS[tone]}</a></li>)}
-        <li><a href="#preguntas-frecuentes">Dudas</a></li>
-      </ul></nav>
+      <ListIndex entries={[...GAME_TONES.map(tone => ({ id: TONE_IDS[tone], title: TONE_HEADINGS[tone] })), { id: "preguntas-frecuentes", title: "Dudas" }]} />
 
       <section className="content-section" aria-labelledby="como-dar-pistas">
         <div className="content-heading"><h2 id="como-dar-pistas">Cómo dar una buena pista</h2></div>
@@ -61,6 +62,7 @@ export default function EscalasPage() {
           <div className="content-heading"><h2 id={TONE_IDS[tone]}>{TONE_HEADINGS[tone]}</h2></div>
           <p className={styles.groupLead}>{TONE_INTROS[tone]} Son {list.length} escalas.</p>
           <ol className={styles.list}>{list.map(escala => <li key={escala.izquierda + escala.derecha}><span>{escala.izquierda}</span><span className={styles.arrow} aria-hidden="true">↔</span><span className="sr-only"> hasta </span><span>{escala.derecha}</span></li>)}</ol>
+          <ListIndexBack />
         </section>;
       })}
 
@@ -77,6 +79,7 @@ export default function EscalasPage() {
           <Link prefetch={false} className="secondary-button" href="/juegos">Ver todos los juegos</Link>
         </div>
       </section>
+      <RelatedReading title="Más ideas para jugar" links={listReading(getGame("en-la-onda"), "escalas")} />
     </div>
   </main>;
 }
