@@ -1,16 +1,17 @@
 import type { GameMeta } from "../../games/types";
 import { englishDecks } from "./decks";
+import type { EnglishSituationSlug } from "./situations";
 
 export const catalogCopy = {
   "/en/": {
     title: "Party games for one phone",
-    description: "Play five free party games on one shared phone with friends. Compare Would You Rather, Never Have I Ever, Truth or Dare, Imposter, and Most Likely To.",
-    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter five group games by players, mood, and time, or open any game below.",
+    description: "Play seven free party games on one shared phone, from Would You Rather and Imposter to Couples Questions and a five-second naming game.",
+    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter seven group games by players, mood, and time, or open any game below.",
   },
   "/en/games/": {
     title: "Party games to play with friends",
-    description: "Browse five free group games for one phone: Would You Rather, Never Have I Ever, Truth or Dare, Imposter, and Most Likely To, each with 120 prompts.",
-    intro: "Compare all five shared-phone games below, use the quick picker to narrow down a match for your group, or jump straight into each prompt list.",
+    description: "Browse seven free group games for one phone, including Truth or Dare, Most Likely To, Couples Questions and Name 3 in 5 Seconds, each with 120 prompts.",
+    intro: "Compare all seven shared-phone games below, use the quick picker to narrow down a match for your group, or jump straight into each prompt list.",
   },
 };
 
@@ -31,6 +32,12 @@ export type EnglishGameCopy = {
   faqs: readonly { question: string; answer: string }[];
   listTitle: string;
   listDescription: string;
+  /** Heading over the examples when the deck is not made of cards. */
+  examplesTitle?: string;
+  /** Group size of the English version when it differs from the Spanish game. */
+  players?: GameMeta["players"];
+  /** One sentence per occasion page, with the link text in the middle. */
+  occasions?: readonly { slug: EnglishSituationSlug; before: string; link: string; after: string }[];
 };
 
 export const gameCopy = {
@@ -209,6 +216,91 @@ export const gameCopy = {
     listTitle: "120 Most Likely To questions",
     listDescription: "Use 120 funny Most Likely To questions for friends. Read a prompt aloud, count down from three, and point together at the person who fits it best.",
   },
+  "couples-questions": {
+    name: "Couples Questions",
+    seoTitle: "Couples questions game online: 120 questions",
+    summary: "Play a couples questions game on one phone: 120 open questions in three levels, from icebreakers to date night, for 2 to 6 players taking turns.",
+    setup: [
+      "Choose how many are playing, from 2 to 6, and pick a level. Icebreakers suits a first date or friends of friends, Go Deeper suits people who already know the basics, and For Couples is written for two people who are together.",
+      "Decide who goes first and sit in the order you'll pass the phone. The screen calls people Player 1, Player 2 and so on, so remember your number.",
+      "Agree before the first card that anyone can skip a question without explaining why. There's a button for it, and nobody keeps score.",
+    ],
+    rules: [
+      { title: "Draw a question", text: "Tap Draw first question. The screen shows whose turn it is and one open question, such as what's a food you refused to eat as a kid and now order on purpose." },
+      { title: "Answer out loud", text: "The player named on screen answers. There's no time limit and no right answer, but a real example beats a one-word reply. When you're done, tap I've answered and hand the phone on." },
+      { title: "Everyone answers the same card", text: "The question stays on screen until every player has answered it, then a new one comes out. With two of you, that means you both answer every card, and comparing the two answers is half the game." },
+      { title: "Pass or skip", text: "Pass my turn lets one person sit a question out while the others still answer it. Skip question drops the card for everyone and draws a new one, starting with the next player." },
+      { title: "Stop whenever you like", text: "Each new question starts with a different player, so nobody always goes first. Tap End game when you're done: the screen shows how many answers were said out loud and offers another round." },
+    ],
+    tips: [
+      { title: "One follow-up, not five", text: "When an answer is interesting, anyone can ask one follow-up: when was that, or what happened next. Ask three in a row and it turns into a job interview." },
+      { title: "Switch levels as the evening goes", text: "Icebreakers runs out of surprises after twenty minutes with someone you know well. End the game, pick Go Deeper, and start again. It takes two taps and the new level gets its own shuffled pile." },
+      { title: "Keep For Couples for two", text: "The third level asks about us, like which of our dates you'd repeat exactly as it was. With friends in the room, stay on the first two levels and save it for later." },
+      { title: "Valentine's Day without a reservation", text: "Staying in on February 14? Play For Couples after dinner. A question like big plan or quiet night in works better on the couch than over a crowded restaurant table." },
+    ],
+    examples: [
+      { label: "Icebreakers", card: "What's a food you refused to eat as a kid and now order on purpose?", note: "Works with anyone, including people who met an hour ago. The answer usually comes with a story about a parent, and the next player tends to top it with their own." },
+      { label: "Go Deeper", card: "What's a risk you didn't take that you still wonder about?", note: "Give people a moment before they answer. The first thing that comes to mind is rarely the real one, and a job someone turned down makes for a better story than a haircut." },
+      { label: "For Couples", card: "What was the first thing you noticed about me, honestly?", note: "Both of you answer, one after the other. The two answers almost never match, and whoever goes second gets to react to the first." },
+      { label: "For Couples", card: "What does a good Valentine's Day look like for you: big plan or quiet night in?", note: "Ask it in January rather than on the day. It saves a booking nobody wanted." },
+    ],
+    faqs: [
+      { question: "How many people can play Couples Questions?", answer: "From 2 to 6. Everyone answers the same question in turn, so with six players one card can take a few minutes. That's fine for Icebreakers and Go Deeper, while For Couples is written for two." },
+      { question: "Is it only for couples?", answer: "No. Icebreakers and Go Deeper work for friends, roommates, family or a first date. Only the third level, For Couples, assumes the people playing are together, with questions like which of our arguments you find funny now." },
+      { question: "Do the questions repeat?", answer: "Not until you've seen all 40 in a level. Each level is its own shuffled pile, and a skipped question counts as seen. Reloading the page or changing level starts a fresh shuffle." },
+      { question: "Does the game save our answers?", answer: "No. Nobody types anything into the phone and nothing is stored. The screen only counts how many answers were said out loud, and that number is gone when you close the tab." },
+    ],
+    listTitle: "120 couples questions to ask each other",
+    listDescription: "Read 120 couples questions in three levels: icebreakers, deeper questions and ones written for two. Use them on a date night, a road trip or a first date.",
+    examplesTitle: "Questions from the deck",
+    occasions: [
+      { slug: "couples-games-at-home", before: "For the rest of a night in, ", link: "couples games at home", after: " has three more games that work with two players and one phone." },
+      { slug: "icebreaker-games", before: "With a group that has only just met, start on Icebreakers here, then move to one of the ", link: "icebreaker games for groups", after: ", where nobody has to talk about themselves." },
+    ],
+  },
+  "five-second-rule": {
+    name: "Name 3 in 5 Seconds",
+    seoTitle: "5 second game online: name 3 things in 5 seconds",
+    summary: "Play a 5 second game on one phone: a category appears, the clock starts, and you name three things before it hits zero. 120 categories for 2 to 10 players.",
+    setup: [
+      "Choose how many are playing, from 2 to 10, and how the game ends: first to 5, 10 or 15 points, or no limit if you'd rather stop when you feel like it.",
+      "Pick the clock. Five seconds is the classic, 7 or 10 seconds is kinder for a first game. Sound and vibration at zero are on by default.",
+      "Sit in the order you'll pass the phone. The scoreboard calls people Player 1, Player 2 and so on, so remember your number.",
+    ],
+    rules: [
+      { title: "Start your turn", text: "The player named on screen taps Show category and start. The category and the clock appear together, so nobody gets a head start." },
+      { title: "Name three", text: "Say three answers out loud before the clock hits zero. For Name 3 things you forget to pack, charger, toothbrush, socks counts. Stumbling is allowed, repeating yourself isn't: phone charger and laptop charger are one answer, not two." },
+      { title: "The group judges", text: "Tap Got 3 if the group accepts the answers, or Missed if not. If all three are out after two seconds, tap Got 3 straight away. Each Got 3 is one point." },
+      { title: "Missed categories bounce", text: "A missed category moves to the next player with a fresh clock, and nothing already said can be used again. Once every player has missed it, a new category comes out." },
+      { title: "First to the target wins", text: "The game ends when someone reaches the points target. With no limit, tap End game here whenever you like and the leader wins, ties included. Play again keeps the same group and settings." },
+    ],
+    tips: [
+      { title: "Obvious answers are fine", text: "Five seconds is too short to be clever. For Name 3 pizza toppings, pepperoni, mushrooms and cheese all count. The player hunting for something original is the one who runs out of time." },
+      { title: "Settle borderline answers fast", text: "Does a houseplant count as a useless thing you still own? Vote by show of hands and move on. A minute of debate kills the pace of a game built on five-second turns." },
+      { title: "Turn the screen to the group", text: "As soon as the category appears, the player on the clock should tilt the phone toward the others so the judges know what's being asked. The countdown is big enough to read from across a coffee table." },
+      { title: "Warm up at 10 seconds", text: "If half the table has never played, start a short game at 10 seconds, then end it and switch to 5. Five seconds feels impossible until you've done it twice. With younger players at a family get-together, keep the whole game on 10 seconds, since the clock is the same for everyone at the table." },
+    ],
+    examples: [
+      { card: "Name 3 things you forget to pack", note: "Everyone has an answer, so it makes a good first category. Charger and toothbrush come out in the first second, and the third answer is where people freeze." },
+      { card: "Name 3 excuses for being late", note: "Fast for anyone who used one this week. Traffic and a dead alarm go first, so the player who bounces it in second place has to dig deeper. Expect the group to ask which one is really yours." },
+      { card: "Name 3 things you'd hide before your parents visit", note: "Gets a laugh, and the answers give away more than the player planned. Better once everyone has warmed up with a few of the easy categories from the start of the deck." },
+      { card: "Name 3 Valentine's Day gifts that would go badly", note: "Good for February. Kitchen appliances count, and so does a gym membership if the group agrees." },
+    ],
+    faqs: [
+      { question: "How many people can play Name 3 in 5 Seconds?", answer: "From 2 to 10 on the scoreboard. For a bigger crowd, split into two teams, set the game to 2 players, and let each team send a different person to the phone every turn. Teammates can't help once the clock is running." },
+      { question: "What counts as a valid answer?", answer: "Anything that fits the category, said before the clock runs out, that nobody has already used for that category. The group decides by majority, and the player on the clock doesn't vote." },
+      { question: "Can we make the timer longer?", answer: "Yes. Choose 5, 7 or 10 seconds before you start. Ten works as a warm-up for new players, and five is the classic." },
+      { question: "Do the categories repeat?", answer: "Not within a game until all 120 have come up. The deck is shuffled at the start of every game, and a bounced category stays on screen until someone gets it or everyone has missed it." },
+    ],
+    listTitle: "120 categories for the 5 second game",
+    listDescription: "120 categories for the 5 second game, like Name 3 excuses for being late or Name 3 things you forget to pack. Read them aloud or play with the timer.",
+    examplesTitle: "Categories from the deck",
+    players: { min: 2, max: 10, ideal: [3, 8] },
+    occasions: [
+      { slug: "party-games-for-adults", before: "For longer games to play after a few rounds of this one, ", link: "party games for adults", after: " compares four of them for one phone." },
+      { slug: "house-party-games", before: "Turns last five seconds, so it copes with people coming and going. The ", link: "house party games", after: " page has more games that late arrivals can join on the next card." },
+    ],
+  },
 } satisfies Record<string, EnglishGameCopy>;
 
 export type EnglishGameSlug = keyof typeof gameCopy;
@@ -219,11 +311,16 @@ const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1
 export function englishCards(slug: EnglishGameSlug): readonly string[] {
   if (slug === "would-you-rather") return englishDecks[slug].map(([a, b]) => `Would you rather ${lowerFirst(a)} or ${lowerFirst(b)}?`);
   if (slug === "truth-or-dare") return [...englishDecks[slug].Truth, ...englishDecks[slug].Dare];
+  if (slug === "couples-questions") return Object.values(englishDecks[slug]).flat();
   return englishDecks[slug];
 }
 
 // Keep the Spanish game facts and the English short-form copy in one card model.
 export function englishGame(slug: EnglishGameSlug, source: GameMeta, href: string): GameMeta {
-  const { name, summary } = gameCopy[slug];
-  return { ...source, art: source.slug, slug, name, summary, playPath: href, seo: { title: name + " online", description: summary, h1: name + " online" } };
+  const copy: EnglishGameCopy = gameCopy[slug];
+  const { name, summary } = copy;
+  return {
+    ...source, art: source.slug, slug, name, summary, players: copy.players ?? source.players, playPath: href,
+    seo: { title: name + " online", description: summary, h1: name + " online" },
+  };
 }

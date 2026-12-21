@@ -82,7 +82,7 @@ test("Conversaciones a dos appears in recommendations, the sitemap in production
   }
 });
 
-test("the English recommender ranks the five English games and their registered lists", async () => {
+test("the English recommender ranks the seven English games and their registered lists", async () => {
   const { ENGLISH_GAME_SLUGS, englishGameRoute } = await import("../lib/english-catalog-routes");
   const { englishGame } = await import("../lib/translations/catalog-en/content");
   const { getGame } = await import("../lib/games");
@@ -92,7 +92,7 @@ test("the English recommender ranks the five English games and their registered 
     assert.ok(SITE_PAGES[`/juegos/${route.spanish}/${route.spanishList}`]);
     return englishGame(slug, getGame(route.spanish), route.path);
   });
-  assert.deepEqual(ENGLISH_GAME_SLUGS, ["would-you-rather", "never-have-i-ever", "truth-or-dare", "imposter", "most-likely-to"]);
+  assert.deepEqual(ENGLISH_GAME_SLUGS, ["would-you-rather", "never-have-i-ever", "truth-or-dare", "imposter", "most-likely-to", "couples-questions", "five-second-rule"]);
   for (const entry of recommend(DEFAULT_CRITERIA, games)) {
     assert.equal(playHref(entry.game), `/en/games/${entry.game.slug}/`);
   }
@@ -143,5 +143,44 @@ test("Adivina el dibujo appears in recommendations, situations, share images and
     const urls = sitemap().map(entry => entry.url);
     assert.ok(urls.includes(siteUrl(path)));
     assert.ok(urls.includes(siteUrl(listPath)));
+  }
+});
+
+test("Couples Questions and Name 3 in 5 Seconds ship full English decks, pages and Spanish pairs", async () => {
+  const { englishGameRoute, catalogEquivalent } = await import("../lib/english-catalog-routes");
+  const { englishGame, gameCopy } = await import("../lib/translations/catalog-en/content");
+  const { englishDecks } = await import("../lib/translations/catalog-en/decks");
+  const { getGame } = await import("../lib/games");
+  const couples = englishDecks["couples-questions"];
+  assert.deepEqual(Object.keys(couples), ["Icebreakers", "Go Deeper", "For Couples"]);
+  for (const questions of Object.values(couples)) assert.equal(new Set(questions).size, 40);
+  const categories = englishDecks["five-second-rule"];
+  assert.equal(new Set(categories).size, 120);
+  assert.ok(categories.every(category => category.startsWith("Name 3 ")));
+  const decks = JSON.stringify([couples, categories]);
+  assert.doesNotMatch(decks, /alcohol|drink|beer|wine|cocktail|\bshots?\b|drunk|\bbar\b|\bpub\b/i);
+
+  const pairs = {
+    "couples-questions": { es: "/juegos/conversaciones-a-dos", list: "/en/games/couples-questions/questions/", esList: "/juegos/conversaciones-a-dos/preguntas", players: [2, 6], occasions: ["couples-games-at-home", "icebreaker-games"] },
+    "five-second-rule": { es: "/juegos/tres-en-cinco", list: "/en/games/five-second-rule/categories/", esList: "/juegos/tres-en-cinco/categorias", players: [2, 10], occasions: ["party-games-for-adults", "house-party-games"] },
+  } as const;
+  for (const [slug, pair] of Object.entries(pairs) as [keyof typeof pairs, (typeof pairs)[keyof typeof pairs]][]) {
+    const route = englishGameRoute(slug)!;
+    assert.equal(route.listPath, pair.list);
+    assert.equal(catalogEquivalent(route.path)?.es, pair.es);
+    assert.equal(catalogEquivalent(route.listPath)?.es, pair.esList);
+    assert.equal(catalogEquivalent(pair.esList)?.en, pair.list);
+    const copy = gameCopy[slug];
+    assert.deepEqual(copy.occasions.map(item => item.slug), pair.occasions);
+    const game = englishGame(slug, getGame(route.spanish), route.path);
+    assert.deepEqual([game.players.min, game.players.max], pair.players);
+    // The guide around the game: setup, rules, tips, examples, FAQ and occasions.
+    const words = [copy.summary, ...copy.setup, ...copy.rules.flatMap(rule => [rule.title, rule.text]),
+      ...copy.tips.flatMap(tip => [tip.title, tip.text]), ...copy.examples.flatMap(example => [example.card, example.note]),
+      ...copy.faqs.flatMap(faq => [faq.question, faq.answer]), ...copy.occasions.flatMap(item => [item.before, item.link, item.after])]
+      .join(" ").split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 800, `${slug}: ${words} words`);
+    assert.ok(copy.listDescription.length >= 110 && copy.listDescription.length <= 165, slug);
+    assert.ok(copy.summary.length >= 110 && copy.summary.length <= 165, slug);
   }
 });

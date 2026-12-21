@@ -1,3 +1,6 @@
+import { COUPLES_QUESTIONS } from "./couples-questions";
+import { FIVE_SECOND_CATEGORIES } from "./five-second-rule";
+
 export const englishDecks = {
   "would-you-rather": [
     // Everyday habits & minor curses
@@ -665,4 +668,6 @@ export const englishDecks = {
     "Who's most likely to keep a lucky pen for five years and panic when it runs out of ink?",
     "Who's most likely to be the first person to suggest playing another game tonight?",
   ],
+  "couples-questions": COUPLES_QUESTIONS,
+  "five-second-rule": FIVE_SECOND_CATEGORIES,
 } as const;
