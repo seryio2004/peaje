@@ -1,0 +1,104 @@
+/* Dos verdades y una mentira. Shared pieces (gs-pass, gs-panel, gs-scoreline, rec-chip…) live in games.css and neon.css. */
+
+/* Writing the three sentences, inside the cream pass-the-phone card */
+.form { display: grid; gap: 16px; }
+p.formLead { margin: 0; color: var(--cream-ink-soft); font-size: 1rem; line-height: 1.45; }
+.field { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--card-line); }
+.fieldLabel { color: var(--card-ink); font: 800 1.15rem/1.2 var(--font-display); }
+.input {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--card-ink);
+  font: 500 1.05rem/1.4 var(--font-body);
+  resize: vertical;
+}
+.input:focus-visible { outline: 3px solid var(--card-ink); outline-offset: 1px; }
+.field[data-lie="true"] .input { border: 2px solid var(--cream-red); }
+
+.lieToggle { position: relative; justify-self: start; }
+.lieToggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.lieToggle span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--r-control);
+  color: var(--card-ink);
+  cursor: pointer;
+  font: 600 .95rem var(--font-body);
+}
+.lieToggle input:checked + span { border-color: var(--cream-red); background: var(--cream-red); color: var(--card); font-weight: 700; }
+.lieToggle input:focus-visible + span { outline: 3px solid var(--card-ink); outline-offset: 2px; }
+
+.ideaBox { display: grid; gap: 10px; justify-items: start; padding-top: 14px; border-top: 1px solid var(--card-line); }
+p.idea { display: grid; gap: 2px; margin: 0; color: var(--card-ink); font: 600 1.05rem/1.4 var(--font-body); }
+
+/* The three sentences, A B C */
+.options, .reveal { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font: 600 1.1rem/1.4 var(--font-body);
+}
+.option[aria-pressed="true"] { border-color: var(--card); background: var(--card); color: var(--card-ink); }
+.option:focus-visible { outline: 3px solid var(--tone-risas); outline-offset: 2px; }
+.option:active { transform: translateY(1px); }
+.letter { font: 800 2rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.sentence { min-width: 0; overflow-wrap: anywhere; }
+
+/* Reveal: the truths settle, then the lie turns into the cream card */
+p.verdict { margin: 0; color: var(--ink); font: 600 1.1rem/1.4 var(--font-body); }
+.revealRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: 500 1.05rem/1.4 var(--font-body);
+  animation: settle 320ms ease-out both;
+  animation-delay: calc(var(--order, 0) * 90ms);
+}
+.revealRow .tag { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: var(--green); font: 700 .95rem var(--font-body); }
+.revealRow .tag small { color: var(--muted); font: 600 .9rem var(--font-body); }
+.revealRow[data-lie="true"] {
+  border-color: var(--card);
+  border-radius: var(--r-card);
+  background: var(--card);
+  color: var(--card-ink);
+  font-weight: 700;
+  animation: unmask 620ms cubic-bezier(.2, .8, .3, 1.2) 380ms both;
+}
+.revealRow[data-lie="true"] .tag { color: var(--cream-red); font: 800 1.2rem var(--font-display); }
+.revealRow[data-lie="true"] .tag small { color: var(--card-muted); font: 600 .9rem var(--font-body); }
+
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+@keyframes unmask {
+  0% { opacity: .4; transform: rotateX(90deg); background: var(--surface); }
+  60% { transform: rotateX(-8deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealRow, .revealRow[data-lie="true"] { animation: none; }
+  .option:active { transform: none; }
+}

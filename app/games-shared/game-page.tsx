@@ -28,13 +28,15 @@ export function gameMetadata(game: GameMeta) {
  *     return <GamePage game={meta} content={content}><ImpostorGame /></GamePage>;
  *   }
  */
-export default function GamePage({ game, content, children, extra, playZoneTitle, playZoneTitleHidden }: {
+export default function GamePage({ game, content, children, extra, editorial, playZoneTitle, playZoneTitleHidden }: {
   game: GameMeta;
   content: GameContent;
   /** The playable game (a client component). Omit for `guide` pages. */
   children?: ReactNode;
   /** Extra sections rendered after the play zone (prerendered, e.g. links to guides). */
   extra?: ReactNode;
+  /** Reading links and ad slots after the FAQ: editorial zone only, never next to the game. */
+  editorial?: ReactNode;
   /** For games whose own screens always open with a heading: the zone title stays for screen readers only. */
   playZoneTitleHidden?: boolean;
   /** Heading of the play zone. Default: «Juega ahora» or «Qué necesitáis». */
@@ -101,6 +103,8 @@ export default function GamePage({ game, content, children, extra, playZoneTitle
         <div className="content-heading"><h2 id="faq-title">Preguntas frecuentes sobre {game.name}</h2></div>
         <div className="faq-list">{content.faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
+
+      {editorial}
 
       <section className="content-section" aria-labelledby="relacionados-title">
         <div className="content-heading"><h2 id="relacionados-title">Juegos parecidos</h2></div>

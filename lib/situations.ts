@@ -103,6 +103,7 @@ export const SITUATIONS = [
       { slug: "la-bomba", why: "Ritmo alto, ninguna pregunta personal y siempre cae alguna risa cuando alguien se queda en blanco con la categoría más fácil." },
       { slug: "palabras-prohibidas", why: "Mezclad los equipos para que cada uno tenga gente que no conoce: cooperar para adivinar une más que cualquier presentación." },
       { slug: "yo-nunca", why: "En tono tranquilo las frases van de móvil, series, costumbres de casa y pequeñas manías: una forma rápida de saber cosas de los demás sin interrogar a nadie." },
+      { slug: "dos-verdades-y-una-mentira", why: "Cada uno escribe tres cosas de su vida y el resto adivina la inventada. Salen anécdotas reales sin que nadie haga una pregunta personal." },
     ],
     blocks: [
       { title: "Conocer gente en persona sin interrogatorios", text: "Los primeros quince minutos, mejor juegos de palabras o de votar opciones que de preguntas personales. Cuando el grupo ya se ríe junto, podéis pasar a Yo nunca o a Verdad o reto en tono tranquilo." },
