@@ -73,7 +73,7 @@ test("expired seasonal pins yield their slots without dropping any published pin
   const next = scheduledPins("2026-12-24", now);
   assert.equal(next[0].pin.slug, "juegos-para-nochevieja");
   assert.equal(next[1].pin.slug, "juegos--el-peaje");
-  assert.deepEqual(scheduledPins("2026-12-31", now).map(entry => entry.pin), PINS.slice(3, 7));
+  assert.deepEqual(scheduledPins("2026-12-31", now).map(entry => entry.pin), PINS.slice(3, 5));
 });
 
 test("RSS 2.0 includes escaped item links, dates, GUIDs and PNG media", async () => {
@@ -118,15 +118,17 @@ test("image route produces the vertical PNG and Worker preserves asset status", 
   assert.equal(other.headers.get("x-robots-tag"), null);
 });
 
-test("each board releases two pins per day from 9 December on its own schedule", async () => {
+test("each board releases two pins/day through 21 Dec and slows to one pin/day from 22 Dec", async () => {
   const start = "2026-12-09";
   assert.equal(scheduledPins(start, Date.parse("2026-12-20")).length, 24);
   assert.deepEqual(scheduledPins(start, Date.parse("2026-12-21")).slice(24).map(entry => entry.pin.slug),
     ["juegos-para-nochevieja--2", "juegos--amigo-invisible--2"]);
   assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "en").length, 9);
+  assert.equal(scheduledPins(start, Date.parse("2026-12-21"), "en").length, 11);
+  assert.equal(scheduledPins(start, Date.parse("2026-12-22"), "en").length, 12);
   for (const [language, path, count] of [["es", PIN_FEED_PATH, 72], ["en", PIN_FEED_PATH_EN, 21]] as const) {
     const request = new Request(PINTEREST_ORIGIN + path);
-    const xml = await pinterestFeed(request, start, Date.parse("2027-01-14")).text();
+    const xml = await pinterestFeed(request, start, Date.parse("2027-02-20")).text();
     assert.ok(xml.includes(`<language>${language}</language>`));
     assert.ok(xml.includes(`<link>${PINTEREST_ORIGIN}${language === "en" ? "/en/" : "/"}</link>`));
     if (language === "es") assert.ok(!xml.includes("/en/"));
@@ -136,8 +138,13 @@ test("each board releases two pins per day from 9 December on its own schedule",
     assert.equal(pins.length, count);
     items.forEach((item, index) => {
       const pin = pins[index];
-      // The English queue ran out after nine pins and restarts on 21 December.
-      const day = language === "en" && index >= 9 ? 21 + Math.floor((index - 9) / 2) : 9 + Math.floor(index / 2);
+      // Two pins/day through 21 Dec (26 ES, 11 EN with restart on 21 Dec); 1 pin/day from 22 Dec.
+      let day: number;
+      if (language === "en") {
+        day = index < 9 ? 9 + Math.floor(index / 2) : index < 11 ? 21 : 22 + (index - 11);
+      } else {
+        day = index < 26 ? 9 + Math.floor(index / 2) : 22 + (index - 26);
+      }
       const date = new Date(Date.UTC(2026, 11, day));
       assert.ok(item.startsWith(`xml:lang="${language}">`));
       assert.ok(item.includes(`<pubDate>${date.toUTCString()}</pubDate>`), pin.slug);
@@ -149,9 +156,9 @@ test("each board releases two pins per day from 9 December on its own schedule",
 });
 
 test("a restart never moves pins back in time or past a later start", () => {
-  // Started after the restart date, the English queue simply keeps going.
-  const late = scheduledPins("2026-12-25", Date.parse("2027-01-10"), "en");
-  late.forEach((entry, index) => assert.equal(entry.date.getTime(), Date.UTC(2026, 11, 25 + Math.floor(index / 2))));
+  // Started after 22 Dec, the English queue releases one pin/day continuously.
+  const late = scheduledPins("2026-12-25", Date.parse("2027-01-20"), "en");
+  late.forEach((entry, index) => assert.equal(entry.date.getTime(), Date.UTC(2026, 11, 25 + index)));
   assert.equal(late.length, 21);
   // Nothing of the second batch appears before 21 December.
   assert.equal(scheduledPins("2026-12-09", Date.parse("2026-12-20T23:59:59Z"), "en").length, 9);
@@ -168,9 +175,9 @@ test("San Valentín and Carnaval pins jump to their page section and expire afte
   const carnaval = PINS.find(pin => pin.slug === "juegos-para-fiestas-en-casa--carnaval");
   assert.equal(new URL(sanValentin!.url).hash, "#san-valentin");
   assert.equal(new URL(carnaval!.url).hash, "#carnaval");
-  // Released on 22 and 24 December 2026 (6–8 weeks ahead).
-  const dec22 = scheduledPins("2026-12-09", Date.parse("2026-12-22")).slice(-2).map(entry => entry.pin.slug);
-  assert.deepEqual(dec22, [
+  // Released at 1/day on 22 and 23 December 2026 (6–8 weeks ahead).
+  const dec23 = scheduledPins("2026-12-09", Date.parse("2026-12-23")).slice(-2).map(entry => entry.pin.slug);
+  assert.deepEqual(dec23, [
     "juegos-para-parejas-en-casa--san-valentin",
     "juegos--que-prefieres--preguntas-para-parejas--san-valentin",
   ]);
@@ -189,14 +196,14 @@ test("topic feeds partition upcoming Spanish pins without duplicating already-pu
   for (const [path, meta] of Object.entries(PIN_TOPIC_FEEDS)) {
     // Nothing in topic feeds before 21 December.
     assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "es", meta.topic).length, 0);
-    const entries = scheduledPins(start, Date.parse("2027-01-14"), "es", meta.topic);
+    const entries = scheduledPins(start, Date.parse("2027-02-20"), "es", meta.topic);
     assert.ok(entries.length > 0, path);
     for (const { pin } of entries) {
       assert.ok(!publishedGuids.has(pin.guid), `${pin.slug} already published`);
       assert.ok(!seenInTopics.has(pin.guid), `${pin.slug} duplicated across topic feeds`);
       seenInTopics.add(pin.guid);
     }
-    const xml = await pinterestFeed(new Request(PINTEREST_ORIGIN + path), start, Date.parse("2027-01-14")).text();
+    const xml = await pinterestFeed(new Request(PINTEREST_ORIGIN + path), start, Date.parse("2027-02-20")).text();
     assert.ok(xml.includes(`<title>${meta.title}</title>`));
     assert.equal((xml.match(/<item /g) ?? []).length, entries.length);
   }

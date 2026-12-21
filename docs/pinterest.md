@@ -14,7 +14,7 @@
 
 ## Calendario de publicación
 
-Los feeds arrancan el 9 de diciembre de 2026 (`PINTEREST_START_DATE` en `wrangler.jsonc`). Cada cola principal añade hasta dos pines a medianoche UTC hasta agotarse. Los anteriores siguen disponibles con su fecha original. Sin fecha, los feeds quedan vacíos.
+Los feeds arrancan el 9 de diciembre de 2026 (`PINTEREST_START_DATE` en `wrangler.jsonc`). Hasta el 21 de diciembre salieron dos pines por día UTC en cada idioma; desde el **22 de diciembre de 2026** el ritmo baja a **un pin por día UTC** por idioma para no saturar una cuenta nueva. Los anteriores siguen disponibles con su fecha original. Sin fecha, los feeds quedan vacíos.
 
 El 13 de diciembre ya están disponibles los nueve pines en inglés. Al conectar ese tablero, conserva la fecha de arranque.
 

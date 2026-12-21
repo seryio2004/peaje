@@ -2,7 +2,14 @@ import { PIN_FEED_PATH_EN, PIN_TOPIC_FEEDS, PINTEREST_ORIGIN, PINS } from "../li
 import { PIN_QUEUE_RESTARTS, PIN_TOPIC_START_INDEX, type PinTopic } from "../lib/pinterest-order";
 
 const DAY_MS = 86_400_000;
-const PINS_PER_DAY = 2;
+const PINS_PER_DAY_INITIAL = 2;
+const PINS_PER_DAY_STEADY = 1;
+// From 22 December 2026 onward, pace drops to 1 pin/day per language without shifting earlier pubDates.
+const STEADY_CADENCE_FROM = Date.parse("2026-12-22T00:00:00Z");
+
+function pinsPerDay(dayMs: number) {
+  return dayMs >= STEADY_CADENCE_FROM ? PINS_PER_DAY_STEADY : PINS_PER_DAY_INITIAL;
+}
 
 // Last intake days for seasonal pins, allowing Pinterest a day to import.
 const SEASONAL_DEADLINES = new Map([
@@ -31,23 +38,26 @@ export function scheduledPins(start: string | undefined, now: number, language: 
 
   const restarts = PIN_QUEUE_RESTARTS[language];
   const entries: { pin: (typeof PINS)[number]; date: Date }[] = [];
-  // Days count from `base`; `released` is how many pins have used its slots.
-  let base = midnight, released = 0;
+  let day = midnight, usedToday = 0;
   for (const [position, pin] of PINS.filter(candidate => candidate.language === language).entries()) {
-    const restart = Date.parse(`${restarts[position]}T00:00:00Z`);
-    if (restart > base + Math.floor(released / PINS_PER_DAY) * DAY_MS) {
-      base = restart;
-      released = 0;
+    if (usedToday >= pinsPerDay(day)) {
+      day += DAY_MS;
+      usedToday = 0;
     }
-    const date = new Date(base + Math.floor(released / PINS_PER_DAY) * DAY_MS);
-    if (date.getTime() > now) break;
+    const restart = Date.parse(`${restarts[position]}T00:00:00Z`);
+    if (restart > day) {
+      day = restart;
+      usedToday = 0;
+    }
+    if (day > now) break;
 
+    const date = new Date(day);
     const deadline = SEASONAL_DEADLINES.get(pin.slug);
     if (deadline && date.toISOString().slice(0, 10) > deadline) continue;
     if (!topic || (position >= PIN_TOPIC_START_INDEX && pin.topic === topic)) {
       entries.push({ pin, date });
     }
-    released += 1;
+    usedToday += 1;
   }
   return entries;
 }
