@@ -1,4 +1,5 @@
 import { GAMES, giftDraw, contentPagePath, gamePath } from "./games";
+import { PALABRAS_DIBUJO } from "./games/adivina-el-dibujo/data/palabras";
 import { QUESTIONS } from "./games/conversaciones-a-dos/data/preguntas";
 import { PALABRAS_DIMELO } from "./games/dimelo-sin-decirmelo/data/palabras";
 import { IMPOSTOR_CATEGORIES } from "./games/el-impostor/logic";
@@ -99,6 +100,10 @@ const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
   "/juegos/dimelo-sin-decirmelo/palabras": [
     `${PALABRAS_DIMELO.length} palabras para Dímelo sin decírmelo`,
     "Haced mímica por equipos con las restricciones de la lista. El equipo tiene que acertar la palabra antes de que acabe el turno.",
+  ],
+  "/juegos/adivina-el-dibujo/palabras": [
+    `${PALABRAS_DIBUJO.length} palabras para dibujar y adivinar`,
+    "De «Paraguas» a «Pagar el pato», en tres dificultades. Dibujad en papel con un minuto por turno o en la pizarra del móvil.",
   ],
   "/juegos/conversaciones-a-dos/preguntas": [
     `${Object.values(QUESTIONS).reduce((sum, questions) => sum + questions.length, 0)} preguntas para conocerse en pareja`,

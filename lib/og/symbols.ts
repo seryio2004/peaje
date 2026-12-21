@@ -2,7 +2,7 @@
  * Symbols of the catalog (GameMeta.symbol) drawn as SVG paths for the share
  * images, so rendering never needs a remote font or emoji CDN at build time.
  * Outlines of ♠♥♦♣✕✹◠⇄↑→ come from DejaVu Sans Bold (Bitstream Vera / public
- * domain licence); ✋, ≈ and ⊞ (gift box) are drawn by hand in a 100×100 box. A symbol made
+ * domain licence); ✋, ≈, ✎ and ⊞ (gift box) are drawn by hand in a 100×100 box. A symbol made
  * only of characters in OG_FONT_CHARSET (e.g. «?» or «5») is drawn as text.
  */
 export type SymbolShape = { width: number; height: number; paths: readonly string[] };
@@ -22,6 +22,8 @@ export const SYMBOL_SHAPES: Readonly<Record<string, SymbolShape>> = {
   "✋": { width: 100, height: 100, paths: ["M30 26a6 6 0 0 1 12 0v30h-12z", "M43 12a6 6 0 0 1 12 0v44h-12z", "M56 16a6 6 0 0 1 12 0v40h-12z", "M69 28a6 6 0 0 1 12 0v34h-12z", "M30 50h51v18c0 17-11 30-27 30h-2c-11 0-19-6-24-15l-14-24a6 6 0 0 1 10-6l6 9z"] },
   // Almost equal (Dímelo sin decírmelo: say it another way): two waves.
   "≈": { width: 100, height: 100, paths: ["M8 36C22 20 36 22 50 34S78 48 92 32V44C78 60 64 58 50 46S22 32 8 48Z", "M8 64C22 48 36 50 50 62S78 76 92 60V72C78 88 64 86 50 74S22 60 8 76Z"] },
+  // Pencil (Adivina el dibujo): tip, body and eraser along the diagonal.
+  "✎": { width: 100, height: 100, paths: ["M6 94l9-27 18 18z", "M19 62l42-42 19 19-42 42z", "M65 16l8-8a7 7 0 0 1 10 0l9 9a7 7 0 0 1 0 10l-8 8z"] },
   // Closing quotation marks: two blocks with a curved tail.
   "❞": { width: 100, height: 100, paths: ["M8 16h35v34c0 18-11 30-28 33v-12c8-3 13-9 13-19H8z", "M57 16h35v34c0 18-11 30-28 33v-12c8-3 13-9 13-19H57z"] },
   // Gift: lid and box split by the ribbon, with a two-loop bow.

@@ -21,11 +21,11 @@ export const RECOMMENDER_PAGE: RecommenderPage = {
     "Recomendador de juegos para previas: di cuántos sois, el ambiente, el tiempo y si os conocéis, y te propone tres juegos gratis para jugar con un solo móvil.",
   h1: "Recomendador de juegos para previas",
   intro:
-    "Si la previa se enfría y nadie quiere pensar a qué jugar, marca cuántos sois, el ambiente y el tiempo. Ordenamos los 15 juegos del catálogo y os proponemos tres que se juegan con un solo móvil.",
+    "Si la previa se enfría y nadie quiere pensar a qué jugar, marca cuántos sois, el ambiente y el tiempo. Ordenamos los 16 juegos del catálogo y os proponemos tres que se juegan con un solo móvil.",
   how: {
     heading: "Cómo decide qué juegos enseñarte",
     paragraphs: [
-      "Aquí no hay inteligencia artificial ni historial de partidas. La herramienta aplica reglas fijas sobre los 15 juegos del catálogo: los mismos filtros devuelven siempre los mismos tres resultados y en el mismo orden.",
+      "Aquí no hay inteligencia artificial ni historial de partidas. La herramienta aplica reglas fijas sobre los 16 juegos del catálogo: los mismos filtros devuelven siempre los mismos tres resultados y en el mismo orden.",
       "Lo que más pesa son los jugadores: entrar en el rango ideal del juego suma 50 puntos, caber fuera de ese rango suma 40 y quedarse corto o pasarse resta 12 por cada persona de diferencia. El ambiente suma 30 si coincide y el tiempo suma 20 si acierta exacto, o 6 si solo se desvía un tramo (por ejemplo, pedir rápido y que el juego sea normal).",
       "Al marcar «No mucho» en confianza, los juegos que piden conoceros pierden 15 puntos y el resto suma 5; marcar «Sí» da 5 puntos extra a los de confianza sin penalizar a los demás. Los juegos que cumplen todo lo que pedís van siempre delante y, si hay empate, manda el orden del catálogo. Si menos de tres encajan del todo, el podio se completa con las alternativas más cercanas indicando qué filtro falla.",
     ],

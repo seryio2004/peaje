@@ -77,6 +77,7 @@ export const SITUATIONS = [
       { slug: "dimelo-sin-decirmelo", why: "Por equipos y con restricciones al azar: mientras uno hace el ridículo, todo su equipo grita respuestas y el otro vigila." },
       { slug: "en-la-frente", why: "Una persona adivina y todas las demás dan pistas a la vez, así que el grupo entero está dentro de cada turno." },
       { slug: "en-la-onda", why: "En modo por equipos, una persona da la pista, todo su equipo debate dónde colocar la aguja y el rival puede sumar un punto acertando izquierda o derecha." },
+      { slug: "adivina-el-dibujo", why: "Por equipos admite toda la lista: una persona dibuja con el dedo en el móvil, su equipo grita respuestas y el rival vigila que no escriba letras. Cada turno dura un minuto." },
     ],
     blocks: [
       { title: "Haced equipos", text: "A partir de doce personas cualquier juego por turnos se alarga. Formad dos equipos para Palabras prohibidas o el modo por equipos de En la onda; si tenéis dos móviles, montad dos corros de La bomba y una final con quienes queden." },
@@ -271,6 +272,7 @@ export const SITUATIONS = [
       { slug: "el-impostor", why: "De 3 a 12 personas, con opción de dos impostores desde siete: baja un poco el volumen para pensar pistas y votar en corro sin necesidad de espacio extra." },
       { slug: "quien-es-mas-probable", why: "Todos señalan a la vez al llegar a uno, así que funciona de pie o sentados y permite que quien acaba de entrar al salón se sume en la siguiente pregunta." },
       { slug: "yo-nunca", why: "240 frases en tres tonos para cuando la fiesta se sienta en círculo en el sofá y pasa del jaleo a contar anécdotas, siempre con la opción de saltar cualquier frase." },
+      { slug: "adivina-el-dibujo", why: "La gente se arremolina alrededor de la pantalla mientras alguien dibuja «Hacer cola» o «Rojo como un tomate» con el dedo. Va por equipos o cada uno por su cuenta hasta diez personas." },
     ],
     blocks: [
       { title: "Elegid según el ruido y el espacio", text: "Si hay música alta o media fiesta está de pie, priorizad juegos visuales o de gritar pistas como En la frente y Dímelo sin decírmelo. Cuando todos quepan en el sofá o alrededor de la mesa, cambiad a El impostor, Yo nunca o ¿Quién es más probable?" },

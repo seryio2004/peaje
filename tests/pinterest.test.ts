@@ -14,7 +14,7 @@ import worker from "../worker/index";
 import { pinterestFeed, scheduledPins } from "../worker/pinterest";
 
 test("Games, guides and lists in both languages each get a trackable pin and a static image", () => {
-  assert.equal(PINS.length, 93);
+  assert.equal(PINS.length, 95);
   // Freeze the 24 Spanish pins that were already in the feed on 20 December 2026.
   const published = PINS.slice(0, 24).map(pin => pin.path).join(",");
   assert.equal(createHash("sha256").update(published).digest("hex"),
@@ -126,7 +126,7 @@ test("each board releases two pins/day through 21 Dec and slows to one pin/day f
   assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "en").length, 9);
   assert.equal(scheduledPins(start, Date.parse("2026-12-21"), "en").length, 11);
   assert.equal(scheduledPins(start, Date.parse("2026-12-22"), "en").length, 12);
-  for (const [language, path, count] of [["es", PIN_FEED_PATH, 72], ["en", PIN_FEED_PATH_EN, 21]] as const) {
+  for (const [language, path, count] of [["es", PIN_FEED_PATH, 74], ["en", PIN_FEED_PATH_EN, 21]] as const) {
     const request = new Request(PINTEREST_ORIGIN + path);
     const xml = await pinterestFeed(request, start, Date.parse("2027-02-20")).text();
     assert.ok(xml.includes(`<language>${language}</language>`));

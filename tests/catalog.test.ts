@@ -8,7 +8,7 @@ const BANNED = /alcohol|beber|bebid|trago|chupito|cerveza|borrach|drink|trink|bo
 const titleOf = (title: string) => title.includes("El Peaje") ? title : title + " | El Peaje";
 
 test("the catalog has the planned games with valid, unique metadata", () => {
-  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo", "conversaciones-a-dos"]);
+  assert.deepEqual(GAMES.map(game => game.slug), ["el-peaje", "el-impostor", "yo-nunca", "quien-es-mas-probable", "que-prefieres", "verdad-o-reto", "palabras-prohibidas", "la-bomba", "mayor-o-menor", "tres-en-cinco", "en-la-frente", "en-la-onda", "paranoia", "dimelo-sin-decirmelo", "conversaciones-a-dos", "adivina-el-dibujo"]);
   assert.equal(GAMES.find(game => game.slug === "el-peaje")?.status, "playable");
   const titles = new Set<string>(), descriptions = new Set<string>(), h1s = new Set<string>();
   for (const game of GAMES) {
@@ -103,4 +103,27 @@ test("«Jugar» outside a game page lands on its play zone", async () => {
   assert.equal(startHref(getGame("la-bomba")), "/juegos/la-bomba/#jugar");
   assert.equal(startHref(getGame("la-bomba"), "?pack=navidad"), "/juegos/la-bomba/?pack=navidad#jugar");
   assert.equal(startHref(getGame("el-peaje")), "/jugar");
+});
+
+test("Adivina el dibujo appears in recommendations, situations, share images and the production sitemap", async () => {
+  const { recommend } = await import("../lib/recommender");
+  const { nextGames } = await import("../lib/games/shared/next-games");
+  const { situationsForGame } = await import("../lib/situations");
+  const { siteConfig } = await import("../lib/config");
+  const { default: sitemap } = await import("../app/sitemap");
+  const slug = "adivina-el-dibujo";
+  const path = gamePath(slug);
+  const listPath = `${path}/palabras` as const;
+
+  assert.ok(recommend({ players: 8, tone: "risas", time: "normal" }).some(entry => entry.game.slug === slug && entry.exact));
+  assert.ok(nextGames({ current: slug, players: 6, tones: "risas" }).every(game => game.slug !== slug));
+  assert.deepEqual(situationsForGame(slug).map(situation => situation.slug).sort(), ["juegos-para-fiestas-en-casa", "juegos-para-grupos-grandes"]);
+  assert.equal(SITE_PAGES[listPath]?.parent, path);
+  assert.ok(shareImage(path).url.endsWith("/og/adivina-el-dibujo.png"));
+  assert.equal(shareImage(listPath).url, shareImage(path).url);
+  if (siteConfig.environment === "production") {
+    const urls = sitemap().map(entry => entry.url);
+    assert.ok(urls.includes(siteUrl(path)));
+    assert.ok(urls.includes(siteUrl(listPath)));
+  }
 });

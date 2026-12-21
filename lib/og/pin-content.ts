@@ -4,6 +4,7 @@ import { englishDecks } from "../translations/catalog-en/decks";
 import { ENGLISH_SITUATIONS } from "../translations/catalog-en/situations";
 import { formatPlayers, GAMES, getGame, giftDraw, gamePath, contentPagePath } from "../games";
 import { QUESTIONS } from "../games/conversaciones-a-dos/data/preguntas";
+import { PALABRAS_DIBUJO } from "../games/adivina-el-dibujo/data/palabras";
 import { PALABRAS_DIMELO } from "../games/dimelo-sin-decirmelo/data/palabras";
 import { RESTRICCIONES_DIMELO } from "../games/dimelo-sin-decirmelo/data/restricciones";
 import { COMODINES_CATEGORIA } from "../games/el-impostor/data/comodines";
@@ -68,6 +69,11 @@ const foreheadWord = (theme: string, word: string) => {
   const pack = pick(EN_LA_FRENTE_PACKS, candidate => candidate.nombre, theme);
   return { text: pick(pack.palabras, entry => entry, word), note: pack.nombre };
 };
+const DIFFICULTY_NOTES = { facil: "Fácil", media: "Media", dificil: "Difícil" } as const;
+const drawingWord = (word: string) => {
+  const entry = pick(PALABRAS_DIBUJO, candidate => candidate.texto, word);
+  return { text: entry.texto, note: DIFFICULTY_NOTES[entry.dificultad] };
+};
 const mimeWord = (word: string, constraint: string) => ({
   text: pick(PALABRAS_DIMELO, entry => entry.texto, word).texto,
   note: pick(RESTRICCIONES_DIMELO, entry => entry.nombre, constraint).nombre,
@@ -114,6 +120,7 @@ const SAMPLES: Readonly<Record<string, PinSample>> = {
   "en-la-onda/escalas": { kind: "scales", scales: ["Cringe", "Desayuno", "Romántico"].map(scale) },
   "paranoia/preguntas": { kind: "rows", sheet: "cream", rows: texts(PREGUNTAS_PARANOIA, "nombre a todas sus plantas", "un reality de convivencia", "el mejor celestino") },
   "dimelo-sin-decirmelo/palabras": { kind: "rows", sheet: "saffron", rows: [mimeWord("Lavadora centrifugando", "Solo sonidos"), mimeWord("Montaña rusa", "Solo gestos"), mimeWord("Karaoke desafinando", "De espaldas")] },
+  "adivina-el-dibujo/palabras": { kind: "rows", sheet: "cream", rows: [drawingWord("Paraguas"), drawingWord("Sacar al perro"), drawingWord("Pagar el pato")] },
   "conversaciones-a-dos/preguntas": {
     kind: "rows", sheet: "saffron",
     rows: ["marcó un verano entero", "una mañana de sábado nuestra"].map(fragment => ({ text: pick(Object.values(QUESTIONS).flat(), entry => entry, fragment) })),
