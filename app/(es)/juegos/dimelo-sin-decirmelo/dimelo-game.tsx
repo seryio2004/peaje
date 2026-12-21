@@ -245,7 +245,7 @@ export default function DimeloGame() {
     {timer.running && rule && word && <div className={`gs-cardface ${styles.card}`} ref={focusRef} tabIndex={-1} aria-live="polite" aria-atomic="true">
       <RuleCard rule={rule} />
       <p className={styles.wordLabel}>Palabra · no la digas</p>
-      <p className="gs-cardface-word">{word.texto}</p>
+      <p className="gs-cardface-word gs-deal" key={word.texto}>{word.texto}</p>
     </div>}
     <div className="gs-answers" hidden={!timer.running}>
       <button type="button" className="primary-button gs-hit" onClick={() => respond("acertada")}>✓ Acertada (+1)</button>

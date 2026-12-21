@@ -70,7 +70,7 @@ export default function YoNuncaGame() {
   });
 
   return <div className={styles.game}>
-    <PhraseCard label="Yo nunca" tone={deck.card.tono} hint="Quien lo haya hecho, lo dice. La historia es opcional.">
+    <PhraseCard dealKey={key} label="Yo nunca" tone={deck.card.tono} hint="Quien lo haya hecho, lo dice. La historia es opcional.">
       <p className={styles.cardText}>{deck.card.texto}</p>
     </PhraseCard>
     <DeckNav deck={deck} />

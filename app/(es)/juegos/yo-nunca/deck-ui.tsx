@@ -101,12 +101,16 @@ export function ToneChooser({ pool, value, onChange, legend = "Tono" }: { pool: 
  * Big card. Takes the focus when it appears (the button that opened it is gone)
  * and its text is announced when it changes.
  */
-export function PhraseCard({ label, tone, children, hint }: { label: string; tone?: GameTone; children: ReactNode; hint?: ReactNode }) {
+/**
+ * `dealKey` changes with every new card or turn: the text is dealt in again (.gs-deal),
+ * so a tap on «Siguiente» visibly lands even when two phrases look alike.
+ */
+export function PhraseCard({ label, tone, children, hint, dealKey }: { label: string; tone?: GameTone; children: ReactNode; hint?: ReactNode; dealKey?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { ref.current?.focus({ preventScroll: false }); }, []);
   return <div className={`gs-cardface ${styles.card}`} ref={ref} tabIndex={-1} role="group" aria-roledescription="tarjeta" aria-label={label}>
     <div className={`gs-label ${styles.cardTop}`} aria-hidden="true"><span>{label}</span>{tone && <span>{TONE_LABELS[tone]}</span>}</div>
-    <div aria-live="polite" aria-atomic="true">{children}</div>
+    <div aria-live="polite" aria-atomic="true"><div key={dealKey} className="gs-deal">{children}</div></div>
     {hint && <p className={styles.cardHint}>{hint}</p>}
   </div>;
 }

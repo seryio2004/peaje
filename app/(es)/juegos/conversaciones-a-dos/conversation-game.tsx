@@ -47,7 +47,7 @@ export default function ConversationGame() {
 
   const player = (turn.first + turn.offset) % players + 1;
   return <div className="gs-play">
-    <PhraseCard label={level.label}>
+    <PhraseCard dealKey={`${deck.deck?.round}:${deck.index}:${player}`} label={level.label}>
       <p className="gs-label">Turno de la persona {player}</p>
       <p className={styles.cardText}>{deck.card.pregunta}</p>
     </PhraseCard>

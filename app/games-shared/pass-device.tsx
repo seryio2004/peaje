@@ -13,6 +13,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  *   <p>Tu palabra es <strong>{word}</strong></p>
  * </PassDevice>
  */
+/** Longer than a double tap (about 300 ms), shorter than handing the phone over. */
+const REVEAL_GUARD_MS = 500;
+
 export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo: ver", doneLabel = "Ocultar y pasar el móvil", hint = "Que nadie más mire la pantalla.", passLabel = "Pasa el móvil a", privateLabel = "Solo para" }: {
   to: string;
   children: ReactNode;
@@ -25,6 +28,12 @@ export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo
 }) {
   const [revealed, setRevealed] = useState(false);
   const secretRef = useRef<HTMLDivElement>(null);
+  // A quick double tap on «Ocultar y pasar» (or on the start button) must not open the next
+  // person's secret, and one on «Ver» must not hide it unseen: each button ignores taps for a
+  // moment after the screen changes.
+  const shownAt = useRef(0);
+  useEffect(() => { shownAt.current = performance.now(); }, []);
+  const settled = () => performance.now() - shownAt.current >= REVEAL_GUARD_MS;
   useEffect(() => { if (revealed) secretRef.current?.focus(); }, [revealed]);
   return <div className="gs-pass" aria-live="polite">
     <p className="gs-pass-to">{revealed ? privateLabel : passLabel}</p>
@@ -32,11 +41,11 @@ export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo
     {revealed
       ? <>
           <div className="gs-pass-secret" ref={secretRef} tabIndex={-1}>{children}</div>
-          <button type="button" className="primary-button" onClick={() => { setRevealed(false); onDone(); }}>{doneLabel}</button>
+          <button type="button" className="primary-button" onClick={() => { if (!settled()) return; shownAt.current = performance.now(); setRevealed(false); onDone(); }}>{doneLabel}</button>
         </>
       : <>
           <p className="gs-pass-hint">{hint}</p>
-          <button type="button" className="primary-button" onClick={() => setRevealed(true)}>{revealLabel}</button>
+          <button type="button" className="primary-button" onClick={() => { if (!settled()) return; shownAt.current = performance.now(); setRevealed(true); }}>{revealLabel}</button>
         </>}
   </div>;
 }
