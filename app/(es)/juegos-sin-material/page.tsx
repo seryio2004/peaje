@@ -171,6 +171,10 @@ export default function JuegosSinMaterialPage() {
                   <Link prefetch={false} href="/juegos/dimelo-sin-decirmelo/palabras">240 palabras y restricciones</Link>.
                 </li>
               </ul>
+              <p>
+                Para mímica clásica con papelitos, sin móvil, usad las{" "}
+                <Link prefetch={false} href="/palabras-para-mimica">palabras para mímica por dificultad</Link>.
+              </p>
             </div>
           </section>
 
@@ -259,7 +263,8 @@ export default function JuegosSinMaterialPage() {
                 </li>
                 <li>
                   Dos verdades y una mentira: tres datos breves sobre ti (dos reales y uno
-                  inventado) y votación rápida del grupo.
+                  inventado) y votación rápida del grupo. Si no se os ocurren, tenéis{" "}
+                  <Link prefetch={false} href="/ejemplos-de-dos-verdades-y-una-mentira">ejemplos por temas</Link>.
                 </li>
               </ol>
               <p>

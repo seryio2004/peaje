@@ -1,7 +1,7 @@
 import Link from "next/link";
 import AdPlacement from "./ad-placement";
 import RelatedReading from "./games-shared/related-reading";
-import { situationLink } from "@/lib/editorial-links";
+import { situationGuides, situationLink } from "@/lib/editorial-links";
 import PageBreadcrumb from "./page-breadcrumb";
 import GameArt from "./games-shared/game-art";
 import { GameFacts } from "./games-shared/game-card";
@@ -89,6 +89,8 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
       </section>)}
 
       <RelatedReading title="Listas completas de los juegos" links={lists} />
+
+      <RelatedReading title="Más ideas para este plan" links={situationGuides(slug)} />
 
       <section className="content-section faq-section gs-split" aria-labelledby="faq-title">
         <div className="content-heading"><h2 id="faq-title">Preguntas frecuentes</h2></div>
