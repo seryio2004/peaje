@@ -286,6 +286,26 @@
 .gs-list-index .gs-links a::after { content: none; }
 .gs-index-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
+/* Long editorial lists (CC-04): items in rows with a hairline, readable without JavaScript. */
+.gs-list-lead, .gs-list-note { max-width: 44rem; margin: 0; color: var(--ink-soft); line-height: 1.7; }
+.gs-list-note { margin-top: 18px; }
+.gs-long-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 28px; margin: 18px 0 0; padding-left: 2.4rem; list-style: decimal; }
+.gs-long-list li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.5; }
+.gs-long-list li::marker { color: var(--tone-risas); font: 700 0.875rem var(--font-body); }
+.gs-word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 24px; margin: 8px 0 0; padding: 0; list-style: none; }
+.gs-word-grid li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.4; }
+.gs-list-sub { margin: 28px 0 0; color: var(--ink); font: 800 1.15rem/1.25 var(--font-display); }
+.gs-list-sub span { color: var(--muted); font: 600 1rem var(--font-body); }
+.gs-text-table :is(th, td) { min-width: 4.5rem; white-space: normal; line-height: 1.5; vertical-align: top; }
+/* Solved examples inside a list block: list and verdict close together, blocks apart. */
+.gs-list-block .gs-tips { margin-top: 24px; }
+.gs-tips .gs-steps { gap: 4px; margin-top: 8px; }
+.gs-tips .gs-list-note { margin-top: 10px; }
+@media (max-width: 520px) {
+  .gs-long-list { padding-left: 2rem; }
+  .gs-word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+}
+
 .gs-situations { max-width: 44rem; margin: 24px 0; color: var(--ink-soft); line-height: 1.7; }
 
 /* Questions: rows with a hairline */

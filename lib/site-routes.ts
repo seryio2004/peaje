@@ -1,3 +1,4 @@
+import { EDITORIAL_LIST_PAGES, EDITORIAL_LIST_PATHS } from "./editorial-lists";
 import { ENGLISH_CATALOG_PAGES } from "./english-catalog-routes";
 import { GAMES, giftDraw, contentPagePath, gamePath } from "./games";
 import { RECOMMENDER_PAGE } from "./recommender-page";
@@ -27,6 +28,7 @@ const STATIC_PAGES = {
   "/juegos-sin-material": { title: "Juegos sin material para jugar con amigos", description: "Juegos en grupo sin cartas, tablero ni papel: dinámicas con un solo móvil y reglas para jugar de memoria en cualquier quedada, piso, viaje o sobremesa.", label: "Juegos sin material" },
   "/como-elegir-juegos-para-un-grupo": { title: "Cómo elegir juegos según el grupo", description: "Cómo elegir juego para una quedada según cuántos sois, si os conocéis, la energía y el tiempo disponible, con tabla de decisión y enlaces al recomendador.", label: "Cómo elegir juego" },
   "/preguntas-para-conocer-a-tus-amigos": { title: "Preguntas para conocer mejor a tus amigos", description: "80 preguntas originales para conocer mejor a tus amigos, en cuatro niveles y con repreguntas para conversar en casa o en una quedada sin incomodar a nadie.", label: "Preguntas para conocer amigos" },
+  ...EDITORIAL_LIST_PAGES,
   "/modos-de-juego": { title: "Modos de juego de El Peaje: de 1 a 8 jugadores", description: "Compara los seis modos de El Peaje online gratis: Clásico, Por puntos, Cooperativo, Turnos rápidos para 2, Peaje seguro y La patata para grupos de 3 a 8.", label: "Modos de El Peaje", parent: "/juegos/el-peaje" },
   "/preguntas-frecuentes": { title: "Preguntas frecuentes de El Peaje: reglas y dudas", description: "Respuestas rápidas sobre El Peaje: qué pasa con los empates, cuánto vale el as, cómo funcionan los peajes en La patata y qué datos guarda tu navegador.", label: "Preguntas sobre El Peaje", parent: "/juegos/el-peaje" },
   "/sobre-el-juego": { title: "Qué es El Peaje: juego de cartas y catálogo para previas", description: "Qué es El Peaje, quién mantiene el proyecto y cómo funciona este sitio gratuito de cartas y juegos para previas con un solo móvil, sin registro.", label: "Sobre el sitio" },
@@ -67,5 +69,5 @@ export const FOOTER_GROUPS: { title: string; paths: SitePath[] }[] = [
   { title: "Juegos", paths: GAMES.map(game => gamePath(game.slug)) },
   { title: "Según el plan", paths: SITUATIONS.map(situation => situationPath(situation.slug)) },
   { title: "Guías de El Peaje", paths: ["/jugar", "/como-jugar", "/modos-de-juego", "/probabilidades", "/estrategia", "/preguntas-frecuentes", "/previa"] },
-  { title: "El sitio", paths: ["/recomendador-de-juegos", "/castigos-para-previas", "/como-organizar-una-previa-en-casa", "/juegos-sin-material", "/como-elegir-juegos-para-un-grupo", "/preguntas-para-conocer-a-tus-amigos", "/compartir", "/sobre-el-juego", "/contacto", "/privacidad", "/cookies", "/aviso-legal"] },
+  { title: "El sitio", paths: ["/recomendador-de-juegos", "/castigos-para-previas", "/como-organizar-una-previa-en-casa", "/juegos-sin-material", "/como-elegir-juegos-para-un-grupo", "/preguntas-para-conocer-a-tus-amigos", ...EDITORIAL_LIST_PATHS, "/compartir", "/sobre-el-juego", "/contacto", "/privacidad", "/cookies", "/aviso-legal"] },
 ];
