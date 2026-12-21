@@ -16,7 +16,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /** Longer than a double tap (about 300 ms), shorter than handing the phone over. */
 const REVEAL_GUARD_MS = 500;
 
-export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo: ver", doneLabel = "Ocultar y pasar el móvil", hint = "Que nadie más mire la pantalla.", passLabel = "Pasa el móvil a", privateLabel = "Solo para" }: {
+export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo: ver", doneLabel = "Ocultar y pasar el móvil", hint = "Que nadie más mire la pantalla.", passLabel = "Pasa el móvil a", privateLabel = "Solo para", doneDisabled = false }: {
   to: string;
   children: ReactNode;
   onDone: () => void;
@@ -25,6 +25,8 @@ export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo
   hint?: string;
   passLabel?: string;
   privateLabel?: string;
+  /** Keeps the done button off while the secret step is incomplete (e.g. a form to fill in). */
+  doneDisabled?: boolean;
 }) {
   const [revealed, setRevealed] = useState(false);
   const secretRef = useRef<HTMLDivElement>(null);
@@ -41,7 +43,7 @@ export default function PassDevice({ to, children, onDone, revealLabel = "Soy yo
     {revealed
       ? <>
           <div className="gs-pass-secret" ref={secretRef} tabIndex={-1}>{children}</div>
-          <button type="button" className="primary-button" onClick={() => { if (!settled()) return; shownAt.current = performance.now(); setRevealed(false); onDone(); }}>{doneLabel}</button>
+          <button type="button" className="primary-button" disabled={doneDisabled} onClick={() => { if (doneDisabled || !settled()) return; shownAt.current = performance.now(); setRevealed(false); onDone(); }}>{doneLabel}</button>
         </>
       : <>
           <p className="gs-pass-hint">{hint}</p>

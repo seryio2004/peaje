@@ -2,7 +2,7 @@
  * Symbols of the catalog (GameMeta.symbol) drawn as SVG paths for the share
  * images, so rendering never needs a remote font or emoji CDN at build time.
  * Outlines of ♠♥♦♣✕✹◠⇄↑→ come from DejaVu Sans Bold (Bitstream Vera / public
- * domain licence); ✋, ≈, ✎ and ⊞ (gift box) are drawn by hand in a 100×100 box. A symbol made
+ * domain licence); ✋, ≈, ✎, ≠ and ⊞ (gift box) are drawn by hand in a 100×100 box. A symbol made
  * only of characters in OG_FONT_CHARSET (e.g. «?» or «5») is drawn as text.
  */
 export type SymbolShape = { width: number; height: number; paths: readonly string[] };
@@ -26,6 +26,8 @@ export const SYMBOL_SHAPES: Readonly<Record<string, SymbolShape>> = {
   "✎": { width: 100, height: 100, paths: ["M6 94l9-27 18 18z", "M19 62l42-42 19 19-42 42z", "M65 16l8-8a7 7 0 0 1 10 0l9 9a7 7 0 0 1 0 10l-8 8z"] },
   // Closing quotation marks: two blocks with a curved tail.
   "❞": { width: 100, height: 100, paths: ["M8 16h35v34c0 18-11 30-28 33v-12c8-3 13-9 13-19H8z", "M57 16h35v34c0 18-11 30-28 33v-12c8-3 13-9 13-19H57z"] },
+  // Not equal (Dos verdades y una mentira: one of the three is not like the others): two bars and a slash.
+  "≠": { width: 100, height: 100, paths: ["M10 30h80v13h-80z", "M10 57h80v13h-80z", "M60 6h14l-34 88h-14z"] },
   // Gift: lid and box split by the ribbon, with a two-loop bow.
   "⊞": { width: 100, height: 100, paths: ["M6 32h38v16h-38z", "M56 32h38v16h-38z", "M12 52h32v42h-32z", "M56 52h32v42h-32z", "M48 30c-8-14-26-20-30-10-3 7 8 11 30 10z", "M52 30c8-14 26-20 30-10 3 7-8 11-30 10z"] },
 };

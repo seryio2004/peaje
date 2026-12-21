@@ -15,6 +15,7 @@ import { meta as paranoia } from "./paranoia/meta";
 import { meta as dimeloSinDecirmelo } from "./dimelo-sin-decirmelo/meta";
 import { meta as conversacionesADos } from "./conversaciones-a-dos/meta";
 import { meta as adivinaElDibujo } from "./adivina-el-dibujo/meta";
+import { meta as dosVerdadesYUnaMentira } from "./dos-verdades-y-una-mentira/meta";
 export { meta as giftDraw } from "./amigo-invisible/meta";
 
 export type { GameMeta, GameContent, GameTone, GameDuration, GameStatus, GameContentPage } from "./types";
@@ -23,7 +24,7 @@ export { GAME_TONES, GAME_DURATIONS, TONE_LABELS, DURATION_LABELS } from "./type
 // Display order and the recommender’s stable tie-break.
 export const GAMES: readonly GameMeta[] = [
   elPeaje, elImpostor, yoNunca, quienEsMasProbable, quePrefieres, verdadOReto, palabrasProhibidas, laBomba, mayorOMenor,
-  tresEnCinco, enLaFrente, enLaOnda, paranoia, dimeloSinDecirmelo, conversacionesADos, adivinaElDibujo,
+  tresEnCinco, enLaFrente, enLaOnda, paranoia, dimeloSinDecirmelo, conversacionesADos, adivinaElDibujo, dosVerdadesYUnaMentira,
 ];
 
 export function getGame(slug: string): GameMeta {

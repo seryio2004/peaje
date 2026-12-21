@@ -262,8 +262,9 @@ export default function JuegosSinMaterialPage() {
                   repite cambia el tema.
                 </li>
                 <li>
-                  Dos verdades y una mentira: tres datos breves sobre ti (dos reales y uno
-                  inventado) y votación rápida del grupo. Si no se os ocurren, tenéis{" "}
+                  <Link prefetch={false} href="/juegos/dos-verdades-y-una-mentira">Dos verdades y una mentira</Link>: tres
+                  datos breves sobre ti (dos reales y uno inventado) y votación rápida del grupo. El juego online los
+                  mezcla en un solo móvil, y si no se os ocurren tenéis{" "}
                   <Link prefetch={false} href="/ejemplos-de-dos-verdades-y-una-mentira">ejemplos por temas</Link>.
                 </li>
               </ol>
