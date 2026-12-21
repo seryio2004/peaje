@@ -1,10 +1,10 @@
-import { PIN_FEED_PATH_EN, PINTEREST_ORIGIN, PINS } from "../lib/pins";
-import { PIN_QUEUE_RESTARTS } from "../lib/pinterest-order";
+import { PIN_FEED_PATH_EN, PIN_TOPIC_FEEDS, PINTEREST_ORIGIN, PINS } from "../lib/pins";
+import { PIN_QUEUE_RESTARTS, PIN_TOPIC_START_INDEX, type PinTopic } from "../lib/pinterest-order";
 
 const DAY_MS = 86_400_000;
 const PINS_PER_DAY = 2;
 
-// Last intake days for the 2026 holidays, allowing Pinterest a day to import.
+// Last intake days for seasonal pins, allowing Pinterest a day to import.
 const SEASONAL_DEADLINES = new Map([
   ["juegos-para-navidad", "2026-12-23"],
   ["juegos--amigo-invisible", "2026-12-23"],
@@ -12,11 +12,20 @@ const SEASONAL_DEADLINES = new Map([
   ["juegos-para-nochevieja--2", "2026-12-30"],
   // Many groups do the draw for Reyes, on 6 January.
   ["juegos--amigo-invisible--2", "2027-01-03"],
+  // Carnaval 2027 ends on Ash Wednesday, 10 February.
+  ["juegos-para-fiestas-en-casa--carnaval", "2027-02-08"],
+  ["juegos--en-la-frente--palabras--carnaval", "2027-02-08"],
+  // Valentine's Day, 14 February 2027.
+  ["juegos-para-parejas-en-casa--san-valentin", "2027-02-12"],
+  ["juegos--que-prefieres--preguntas-para-parejas--san-valentin", "2027-02-12"],
+  ["juegos--conversaciones-a-dos--preguntas--san-valentin", "2027-02-12"],
+  ["en--couples-games-at-home--valentines", "2027-02-12"],
+  ["en--games--would-you-rather--questions--valentines", "2027-02-12"],
 ]);
 
 export const PIN_ROBOTS = "noindex, noimageindex";
 
-export function scheduledPins(start: string | undefined, now: number, language: "es" | "en" = "es") {
+export function scheduledPins(start: string | undefined, now: number, language: "es" | "en" = "es", topic?: PinTopic) {
   const midnight = Date.parse(`${start}T00:00:00Z`);
   if (!start || !Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0, 10) !== start) return [];
 
@@ -35,7 +44,9 @@ export function scheduledPins(start: string | undefined, now: number, language: 
 
     const deadline = SEASONAL_DEADLINES.get(pin.slug);
     if (deadline && date.toISOString().slice(0, 10) > deadline) continue;
-    entries.push({ pin, date });
+    if (!topic || (position >= PIN_TOPIC_START_INDEX && pin.topic === topic)) {
+      entries.push({ pin, date });
+    }
     released += 1;
   }
   return entries;
@@ -57,12 +68,16 @@ export function pinterestFeed(request: Request, start: string | undefined, now =
   }
   if (request.method === "HEAD") return new Response(null, { headers });
 
-  const english = new URL(request.url).pathname === PIN_FEED_PATH_EN;
+  const { pathname } = new URL(request.url);
+  const topicFeed = PIN_TOPIC_FEEDS[pathname];
+  const english = pathname === PIN_FEED_PATH_EN;
   const language = english ? "en" : "es";
-  const description = english
+  const channelTitle = topicFeed?.title ?? "El Peaje";
+  const channelLink = PINTEREST_ORIGIN + (topicFeed?.link ?? (english ? "/en/" : "/"));
+  const description = topicFeed?.description ?? (english
     ? "Free party games, questions and icebreakers for adults to play on one phone."
-    : "Juegos para previas con un solo móvil";
-  const items = scheduledPins(start, now, language).map(({ pin, date }) => `
+    : "Juegos para previas con un solo móvil");
+  const items = scheduledPins(start, now, language, topicFeed?.topic).map(({ pin, date }) => `
     <item xml:lang="${pin.language}">
       <title>${xml(pin.title)}</title>
       <description>${xml(pin.description)}</description>
@@ -74,10 +89,10 @@ export function pinterestFeed(request: Request, start: string | undefined, now =
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>El Peaje</title>
-    <link>${PINTEREST_ORIGIN}${english ? "/en/" : "/"}</link>
+    <title>${xml(channelTitle)}</title>
+    <link>${xml(channelLink)}</link>
     <language>${language}</language>
-    <description>${description}</description>${items}
+    <description>${xml(description)}</description>${items}
   </channel>
 </rss>`, { headers });
 }

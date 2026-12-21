@@ -30,6 +30,17 @@ export const PIN_ORDER = [
   // Added on 20 December 2026, after the 24 pins published until then.
   "/juegos-para-nochevieja#2",
   "/juegos/amigo-invisible#2",
+  // Seasonal wave (San Valentín and Carnaval, 6–8 weeks ahead) plus couples pages moved forward.
+  "/juegos-para-parejas-en-casa#san-valentin",
+  "/juegos/que-prefieres/preguntas-para-parejas#san-valentin",
+  "/juegos/conversaciones-a-dos/preguntas#san-valentin",
+  "/juegos-para-parejas-en-casa",
+  "/juegos-para-fiestas-en-casa#carnaval",
+  "/juegos/en-la-frente/palabras#carnaval",
+  "/juegos/conversaciones-a-dos",
+  "/juegos/conversaciones-a-dos/preguntas",
+  "/juegos-para-2-personas",
+  "/juegos-para-fiestas-en-casa",
   "/juegos/tres-en-cinco",
   "/juegos/tres-en-cinco/categorias",
   "/juegos/en-la-frente",
@@ -40,17 +51,12 @@ export const PIN_ORDER = [
   "/juegos/paranoia/preguntas",
   "/juegos/dimelo-sin-decirmelo",
   "/juegos/dimelo-sin-decirmelo/palabras",
-  "/juegos/conversaciones-a-dos",
-  "/juegos/conversaciones-a-dos/preguntas",
-  "/juegos-para-2-personas",
   "/juegos-para-grupos-grandes",
   "/juegos-para-romper-el-hielo",
   "/juegos-rapidos-para-previas",
   "/juegos-de-preguntas-para-amigos",
   "/juegos-para-cena-de-empresa",
-  "/juegos-para-fiestas-en-casa",
   "/juegos-para-cumpleanos-de-adultos",
-  "/juegos-para-parejas-en-casa",
   "/juegos-para-despedidas-de-soltera-y-soltero",
   "/recomendador-de-juegos",
   "/juegos-sin-material",
@@ -94,7 +100,71 @@ export const PIN_ORDER_EN = [
   "/en/games/truth-or-dare/questions-and-dares#2",
   "/en/games/most-likely-to",
   "/en/games/imposter/words#2",
+  "/en/couples-games-at-home#valentines",
+  "/en/games/would-you-rather/questions#valentines",
 ] as const;
+
+/** Number of Spanish pins already published on 20 December 2026 (excluded from topic feeds). */
+export const PIN_TOPIC_START_INDEX = 24;
+
+export type PinTopic = "parejas" | "fiestas" | "preguntas";
+
+/**
+ * Topic board for Spanish pins not yet published on 20 December 2026.
+ * Used by `/pinterest/<topic>.xml` so new niche boards only receive upcoming pins.
+ */
+export const PIN_TOPICS: Readonly<Record<string, PinTopic>> = {
+  "/juegos-para-parejas-en-casa#san-valentin": "parejas",
+  "/juegos/que-prefieres/preguntas-para-parejas#san-valentin": "parejas",
+  "/juegos/conversaciones-a-dos/preguntas#san-valentin": "parejas",
+  "/juegos-para-parejas-en-casa": "parejas",
+  "/juegos/conversaciones-a-dos": "parejas",
+  "/juegos/conversaciones-a-dos/preguntas": "parejas",
+  "/juegos/conversaciones-a-dos/preguntas#2": "parejas",
+  "/juegos-para-2-personas": "parejas",
+  "/juegos-para-2-personas#2": "parejas",
+  "/juegos/que-prefieres/preguntas-para-parejas#2": "parejas",
+
+  "/juegos-para-nochevieja#2": "fiestas",
+  "/juegos/amigo-invisible#2": "fiestas",
+  "/juegos-para-fiestas-en-casa#carnaval": "fiestas",
+  "/juegos/en-la-frente/palabras#carnaval": "fiestas",
+  "/juegos-para-fiestas-en-casa": "fiestas",
+  "/juegos/tres-en-cinco": "fiestas",
+  "/juegos/tres-en-cinco/categorias": "fiestas",
+  "/juegos/en-la-frente": "fiestas",
+  "/juegos/en-la-frente/palabras": "fiestas",
+  "/juegos/en-la-onda": "fiestas",
+  "/juegos/en-la-onda/escalas": "fiestas",
+  "/juegos/dimelo-sin-decirmelo": "fiestas",
+  "/juegos/dimelo-sin-decirmelo/palabras": "fiestas",
+  "/juegos-para-grupos-grandes": "fiestas",
+  "/juegos-para-romper-el-hielo": "fiestas",
+  "/juegos-rapidos-para-previas": "fiestas",
+  "/juegos-rapidos-para-previas#2": "fiestas",
+  "/juegos-para-cena-de-empresa": "fiestas",
+  "/juegos-para-cumpleanos-de-adultos": "fiestas",
+  "/juegos-para-despedidas-de-soltera-y-soltero": "fiestas",
+  "/recomendador-de-juegos": "fiestas",
+  "/juegos-sin-material": "fiestas",
+  "/como-organizar-una-previa-en-casa": "fiestas",
+  "/como-elegir-juegos-para-un-grupo": "fiestas",
+  "/castigos-para-previas": "fiestas",
+  "/juegos/el-impostor/palabras#2": "fiestas",
+  "/juegos/palabras-prohibidas/tarjetas#2": "fiestas",
+  "/juegos/la-bomba/categorias#2": "fiestas",
+
+  "/juegos/paranoia": "preguntas",
+  "/juegos/paranoia/preguntas": "preguntas",
+  "/juegos/paranoia/preguntas#2": "preguntas",
+  "/juegos-de-preguntas-para-amigos": "preguntas",
+  "/preguntas-para-conocer-a-tus-amigos": "preguntas",
+  "/preguntas-para-conocer-a-tus-amigos#2": "preguntas",
+  "/juegos/yo-nunca/frases#2": "preguntas",
+  "/juegos/que-prefieres/preguntas#2": "preguntas",
+  "/juegos/quien-es-mas-probable/preguntas#2": "preguntas",
+  "/juegos/verdad-o-reto/preguntas-y-retos#2": "preguntas",
+};
 
 /**
  * Queue position (within its language) → UTC day from which counting starts

@@ -6,14 +6,15 @@ import { QUE_PREFIERES } from "../lib/games/que-prefieres/data/dilemas";
 import { pinArt } from "../lib/og/pin-content";
 import { pinTexts } from "../lib/og/pinterest-card";
 import { assertCovered } from "../lib/og/share-card";
-import { PIN_FEED_PATH, PIN_FEED_PATH_EN, PINTEREST_ORIGIN, PINS } from "../lib/pins";
+import { PIN_FEED_PATH, PIN_FEED_PATH_EN, PIN_FEED_PATHS, PIN_TOPIC_FEEDS, PINTEREST_ORIGIN, PINS } from "../lib/pins";
+import { PIN_TOPIC_START_INDEX } from "../lib/pinterest-order";
 import { ENGLISH_CATALOG_PATHS, SITE_PATHS } from "../lib/site-routes";
 import { SITUATIONS } from "../lib/situations";
 import worker from "../worker/index";
 import { pinterestFeed, scheduledPins } from "../worker/pinterest";
 
 test("Games, guides and lists in both languages each get a trackable pin and a static image", () => {
-  assert.equal(PINS.length, 86);
+  assert.equal(PINS.length, 93);
   // Freeze the 24 Spanish pins that were already in the feed on 20 December 2026.
   const published = PINS.slice(0, 24).map(pin => pin.path).join(",");
   assert.equal(createHash("sha256").update(published).digest("hex"),
@@ -104,7 +105,7 @@ test("image route produces the vertical PNG and Worker preserves asset status", 
     METRICS: { idFromName: () => "", get: () => ({ fetch: async () => new Response(null) }) },
     STATS_KEY_SHA256: "",
   };
-  for (const path of [PIN_FEED_PATH, PIN_FEED_PATH_EN]) {
+  for (const path of PIN_FEED_PATHS) {
     const feed = await worker.fetch(new Request(PINTEREST_ORIGIN + path), env);
     assert.equal(feed.status, 200);
     assert.match(feed.headers.get("content-type") ?? "", /application\/rss/);
@@ -123,9 +124,9 @@ test("each board releases two pins per day from 9 December on its own schedule",
   assert.deepEqual(scheduledPins(start, Date.parse("2026-12-21")).slice(24).map(entry => entry.pin.slug),
     ["juegos-para-nochevieja--2", "juegos--amigo-invisible--2"]);
   assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "en").length, 9);
-  for (const [language, path, count] of [["es", PIN_FEED_PATH, 67], ["en", PIN_FEED_PATH_EN, 19]] as const) {
+  for (const [language, path, count] of [["es", PIN_FEED_PATH, 72], ["en", PIN_FEED_PATH_EN, 21]] as const) {
     const request = new Request(PINTEREST_ORIGIN + path);
-    const xml = await pinterestFeed(request, start, Date.parse("2027-01-11")).text();
+    const xml = await pinterestFeed(request, start, Date.parse("2027-01-14")).text();
     assert.ok(xml.includes(`<language>${language}</language>`));
     assert.ok(xml.includes(`<link>${PINTEREST_ORIGIN}${language === "en" ? "/en/" : "/"}</link>`));
     if (language === "es") assert.ok(!xml.includes("/en/"));
@@ -151,7 +152,7 @@ test("a restart never moves pins back in time or past a later start", () => {
   // Started after the restart date, the English queue simply keeps going.
   const late = scheduledPins("2026-12-25", Date.parse("2027-01-10"), "en");
   late.forEach((entry, index) => assert.equal(entry.date.getTime(), Date.UTC(2026, 11, 25 + Math.floor(index / 2))));
-  assert.equal(late.length, 19);
+  assert.equal(late.length, 21);
   // Nothing of the second batch appears before 21 December.
   assert.equal(scheduledPins("2026-12-09", Date.parse("2026-12-20T23:59:59Z"), "en").length, 9);
 });
@@ -160,4 +161,44 @@ test("the Reyes pin of the gift draw is not imported after 3 January", () => {
   const slugs = (start: string) => scheduledPins(start, Date.parse("2027-02-01")).map(entry => entry.pin.slug);
   assert.ok(slugs("2026-12-09").includes("juegos--amigo-invisible--2"));
   assert.ok(!slugs("2026-12-24").includes("juegos--amigo-invisible--2"));
+});
+
+test("San Valentín and Carnaval pins jump to their page section and expire after the holiday", () => {
+  const sanValentin = PINS.find(pin => pin.slug === "juegos-para-parejas-en-casa--san-valentin");
+  const carnaval = PINS.find(pin => pin.slug === "juegos-para-fiestas-en-casa--carnaval");
+  assert.equal(new URL(sanValentin!.url).hash, "#san-valentin");
+  assert.equal(new URL(carnaval!.url).hash, "#carnaval");
+  // Released on 22 and 24 December 2026 (6–8 weeks ahead).
+  const dec22 = scheduledPins("2026-12-09", Date.parse("2026-12-22")).slice(-2).map(entry => entry.pin.slug);
+  assert.deepEqual(dec22, [
+    "juegos-para-parejas-en-casa--san-valentin",
+    "juegos--que-prefieres--preguntas-para-parejas--san-valentin",
+  ]);
+  // Expired after their holidays.
+  const late = scheduledPins("2027-02-03", Date.parse("2027-03-01")).map(entry => entry.pin.slug);
+  assert.ok(!late.includes("juegos-para-fiestas-en-casa--carnaval"));
+  assert.ok(!late.includes("juegos-para-parejas-en-casa--san-valentin"));
+});
+
+test("topic feeds partition upcoming Spanish pins without duplicating already-published ones", async () => {
+  const start = "2026-12-09";
+  const allEs = PINS.filter(pin => pin.language === "es");
+  const publishedGuids = new Set(allEs.slice(0, PIN_TOPIC_START_INDEX).map(pin => pin.guid));
+  const seenInTopics = new Set<string>();
+
+  for (const [path, meta] of Object.entries(PIN_TOPIC_FEEDS)) {
+    // Nothing in topic feeds before 21 December.
+    assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "es", meta.topic).length, 0);
+    const entries = scheduledPins(start, Date.parse("2027-01-14"), "es", meta.topic);
+    assert.ok(entries.length > 0, path);
+    for (const { pin } of entries) {
+      assert.ok(!publishedGuids.has(pin.guid), `${pin.slug} already published`);
+      assert.ok(!seenInTopics.has(pin.guid), `${pin.slug} duplicated across topic feeds`);
+      seenInTopics.add(pin.guid);
+    }
+    const xml = await pinterestFeed(new Request(PINTEREST_ORIGIN + path), start, Date.parse("2027-01-14")).text();
+    assert.ok(xml.includes(`<title>${meta.title}</title>`));
+    assert.equal((xml.match(/<item /g) ?? []).length, entries.length);
+  }
+  assert.equal(seenInTopics.size, allEs.length - PIN_TOPIC_START_INDEX);
 });

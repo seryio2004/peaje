@@ -6,23 +6,34 @@
 
 | Tablero | Feed RSS | Pines en la cola |
 | --- | --- | --- |
-| Español | `https://elpejae.com/pinterest.xml` | 67 |
-| Inglés | `https://elpejae.com/pinterest-en.xml` | 19 |
+| Español (general) | `https://elpejae.com/pinterest.xml` | 72 |
+| Inglés | `https://elpejae.com/pinterest-en.xml` | 21 |
+| Juegos para parejas | `https://elpejae.com/pinterest/parejas.xml` | 10 (desde el 22 dic) |
+| Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 28 (desde el 21 dic) |
+| Preguntas y dilemas para amigos | `https://elpejae.com/pinterest/preguntas.xml` | 10 (desde el 30 dic) |
 
 ## Calendario de publicación
 
-Los dos feeds arrancan el 9 de diciembre de 2026 (`PINTEREST_START_DATE` en `wrangler.jsonc`). Cada uno añade hasta dos pines a medianoche UTC hasta agotar su cola. Los anteriores siguen disponibles con su fecha original. Sin fecha, ambos feeds quedan vacíos.
+Los feeds arrancan el 9 de diciembre de 2026 (`PINTEREST_START_DATE` en `wrangler.jsonc`). Cada cola principal añade hasta dos pines a medianoche UTC hasta agotarse. Los anteriores siguen disponibles con su fecha original. Sin fecha, los feeds quedan vacíos.
 
 El 13 de diciembre ya están disponibles los nueve pines en inglés. Al conectar ese tablero, conserva la fecha de arranque.
 
-### Segunda tanda (20 de diciembre de 2026)
+### Segunda tanda y tableros por tema (20 de diciembre de 2026)
 
-Se añaden 25 pines. Las fechas de los 24 pines en español ya publicados no cambian.
+Se añaden 32 pines nuevos (25 de la segunda tanda y 7 de temporada para febrero). Las fechas de los 24 pines en español ya publicados no cambian.
 
-- **Español, de temporada:** un segundo pin de Nochevieja (antes y después de las uvas) y otro del amigo invisible para Reyes salen el 21 de diciembre. Se admiten hasta el 30 de diciembre y el 3 de enero, respectivamente.
-- **Español, segundos pines:** 13 páginas con buenas búsquedas tienen un segundo pin con otra imagen y otro título. Salen del 5 al 11 de enero, cuando termina la cola actual.
-- **Inglés:** la cola se había agotado el 13 de diciembre. Vuelve a arrancar el 21 de diciembre (`PIN_QUEUE_RESTARTS` en `lib/pinterest-order.ts`) con las cinco fichas de juego y un segundo pin de cada lista, hasta el 25 de diciembre.
+- **Español, de temporada (con 6–8 semanas de adelanto):**
+  - **21 de diciembre:** segundo pin de Nochevieja (hasta el 30 dic) y amigo invisible para Reyes (hasta el 3 ene).
+  - **22 y 23 de diciembre:** tres pines de San Valentín (juegos para parejas en casa, ¿Qué prefieres? para parejas y preguntas de Conversaciones a dos), que enlazan a `#san-valentin` cuando existe sección propia, más la ficha de parejas en casa adelantada. Se admiten hasta el 12 de febrero.
+  - **24 de diciembre:** dos pines de Carnaval (fiesta de Carnaval en casa con enlace a `#carnaval` y palabras de En la frente para disfraces). Se admiten hasta el 8 de febrero.
+- **Español, segundos pines:** 13 páginas con buenas búsquedas tienen un segundo pin con otra imagen y otro título. Salen del 7 al 13 de enero, al final de la cola actual.
+- **Inglés:** la cola se había agotado el 13 de diciembre. Vuelve a arrancar el 21 de diciembre (`PIN_QUEUE_RESTARTS` en `lib/pinterest-order.ts`) con las cinco fichas de juego, cinco segundos pines de listas y dos pines de San Valentín el 26 de diciembre.
+- **Tableros por tema (nuevos):** los feeds `/pinterest/parejas.xml`, `/pinterest/fiestas.xml` y `/pinterest/preguntas.xml` reparten los 48 pines en español aún no publicados el 20 de diciembre, manteniendo su fecha original y sin repetir ninguno de los 24 ya subidos al tablero general. Conviene crear esos tres tableros en Pinterest con nombres claros y conectar cada RSS a su tablero.
 
-Un segundo pin se escribe como `"/ruta#2"` en la cola. Su título y descripción van en `VARIANT_COPY` (`lib/pins.ts`) y su imagen en `VARIANT_ART` (`lib/og/pin-content.ts`). Su enlace lleva `utm_campaign=<slug>--2`, así que el informe distingue qué imagen trae más visitas.
+### Pines de vídeo (reutilización de TikTok)
 
-Añade las rutas nuevas al final de la cola de su idioma en `lib/pinterest-order.ts`. Usa `PIN_ORDER` para español y `PIN_ORDER_EN` para inglés. Si la cola ya se ha agotado, añade una fecha de reinicio en `PIN_QUEUE_RESTARTS` para que los pines nuevos no salgan todos a la vez.
+El calendario de subida manual con los vídeos ya montados en `tiktok/` (títulos, descripciones sin hashtags de TikTok y enlaces con `utm_medium=video`) está en [docs/pinterest-videos.md](pinterest-videos.md).
+
+Un segundo pin o uno de temporada se escribe como `"/ruta#variante"` en la cola. Su título y descripción van en `VARIANT_COPY` (`lib/pins.ts`) y su imagen en `VARIANT_ART` (`lib/og/pin-content.ts`). Su enlace lleva `utm_campaign=<slug>--<variante>`, así que el informe distingue qué imagen trae más visitas.
+
+Añade las rutas nuevas al final de la cola de su idioma en `lib/pinterest-order.ts` (y asígnales tema en `PIN_TOPICS` si son en español). Usa `PIN_ORDER` para español y `PIN_ORDER_EN` para inglés. Si la cola ya se ha agotado, añade una fecha de reinicio en `PIN_QUEUE_RESTARTS` para que los pines nuevos no salgan todos a la vez.

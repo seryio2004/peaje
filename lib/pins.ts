@@ -13,7 +13,7 @@ import { CATEGORIAS_TRES } from "./games/tres-en-cinco/data/categorias";
 import { RETOS } from "./games/verdad-o-reto/data/retos";
 import { VERDADES } from "./games/verdad-o-reto/data/verdades";
 import { YO_NUNCA } from "./games/yo-nunca/data/frases";
-import { PIN_ORDER, PIN_ORDER_EN } from "./pinterest-order";
+import { PIN_ORDER, PIN_ORDER_EN, PIN_TOPICS, type PinTopic } from "./pinterest-order";
 import { DILEMMA_LISTS } from "./games/que-prefieres/lists";
 import { englishDecks } from "./translations/catalog-en/decks";
 import { ENGLISH_CATALOG_PAGES } from "./english-catalog-routes";
@@ -22,6 +22,27 @@ import { SITE_PAGES } from "./site-routes";
 export const PINTEREST_ORIGIN = "https://elpejae.com";
 export const PIN_FEED_PATH = "/pinterest.xml";
 export const PIN_FEED_PATH_EN = "/pinterest-en.xml";
+export const PIN_TOPIC_FEEDS: Readonly<Record<string, { topic: PinTopic; title: string; description: string; link: string }>> = {
+  "/pinterest/parejas.xml": {
+    topic: "parejas",
+    title: "El Peaje · Juegos para parejas",
+    description: "Juegos, preguntas y dilemas para jugar en pareja o entre dos con un solo móvil.",
+    link: "/juegos-para-parejas-en-casa/",
+  },
+  "/pinterest/fiestas.xml": {
+    topic: "fiestas",
+    title: "El Peaje · Juegos para fiestas en casa",
+    description: "Juegos rápidos, por equipos y de palabras para fiestas en casa con un solo móvil.",
+    link: "/juegos-para-fiestas-en-casa/",
+  },
+  "/pinterest/preguntas.xml": {
+    topic: "preguntas",
+    title: "El Peaje · Preguntas y dilemas para amigos",
+    description: "Preguntas de Yo nunca, ¿Qué prefieres?, Paranoia y Verdad o reto para jugar con amigos.",
+    link: "/juegos-de-preguntas-para-amigos/",
+  },
+};
+export const PIN_FEED_PATHS = [PIN_FEED_PATH, PIN_FEED_PATH_EN, ...Object.keys(PIN_TOPIC_FEEDS)] as const;
 export const PIN_IMAGE_DIR = "/pinterest/images/";
 
 type PinCopy = { title: string; description: string };
@@ -97,6 +118,26 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
     "Sorteo de amigo invisible para Reyes, en persona y sin email",
     "Apuntad de 3 a 20 nombres, marcad qué parejas no se regalan y elegid Reyes como fecha. Luego pasad el móvil: cada uno mantiene pulsado su nombre para ver a quién regala.",
   ],
+  "/juegos-para-parejas-en-casa#san-valentin": [
+    "Juegos para San Valentín en casa con un solo móvil",
+    "Plan para dos el 14 de febrero sin salir del piso: Conversaciones a dos, ¿Qué prefieres? para parejas, En la onda en cooperativo y Verdad o reto sin material.",
+  ],
+  "/juegos/que-prefieres/preguntas-para-parejas#san-valentin": [
+    "¿Qué prefieres en San Valentín: sorpresa un martes o detallazo?",
+    `Uno de los ${DILEMMA_LISTS.parejas.length} dilemas para parejas: ¿una sorpresa pequeña un martes cualquiera o un detallazo pensado durante meses? Votad en secreto con un solo móvil.`,
+  ],
+  "/juegos/conversaciones-a-dos/preguntas#san-valentin": [
+    "Preguntas para parejas en San Valentín sin parecer una entrevista",
+    "Cartas del nivel «En pareja» para responder por turnos el 14 de febrero, como «¿Qué detalle pequeño mío notas siempre aunque yo crea que pasa desapercibido?».",
+  ],
+  "/juegos-para-fiestas-en-casa#carnaval": [
+    "Juegos para una fiesta de Carnaval en casa con amigos",
+    "Sin quitarse el disfraz ni leer tarjetas largas: En la frente con profesiones y animales, Dímelo sin decírmelo por equipos y 3 en 5 antes de salir.",
+  ],
+  "/juegos/en-la-frente/palabras#carnaval": [
+    "Palabras para jugar a En la frente en Carnaval",
+    "Payaso, mago, astronauta o mimo: los packs de Profesiones y Animales funcionan en fiestas de disfraces incluso con música alta, usando un solo móvil.",
+  ],
   "/juegos/yo-nunca/frases#2": [
     "Yo nunca he mandado un audio de tres minutos para decir «vale»",
     `Es una de las ${YO_NUNCA.length} frases de Yo nunca, en tres tonos. Leed una por turno y que cuente la historia quien lo haya hecho.`,
@@ -169,6 +210,20 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
     "Who's most likely to lose their keys while holding them?",
     `One of ${englishDecks["most-likely-to"].length} Most Likely To questions. Read it aloud, run the three-second countdown and point at the same time.`,
   ],
+  "/en/couples-games-at-home#valentines": [
+    "Valentine's Day games for couples at home on one phone",
+    "Three games for two on February 14 with no sign-up: secret votes in Would You Rather, quick living-room rounds of Truth or Dare, and Never Have I Ever stories.",
+  ],
+  "/en/games/would-you-rather/questions#valentines": [
+    "Would you rather plan every stop on a trip or pick on the day?",
+    `A Valentine's Day date-night dilemma from our ${englishDecks["would-you-rather"].length} Would You Rather questions. Guess what your partner picks before revealing the vote.`,
+  ],
+};
+
+// Variants that land on a specific seasonal section of their target page.
+const VARIANT_ANCHORS: Partial<Record<PinVariant, string>> = {
+  "/juegos-para-parejas-en-casa#san-valentin": "san-valentin",
+  "/juegos-para-fiestas-en-casa#carnaval": "carnaval",
 };
 
 const catalog = new Map<string, PinCopy>(Object.entries(SITE_PAGES));
@@ -196,7 +251,20 @@ export const PINS = [...PIN_ORDER, ...PIN_ORDER_EN].map((entry: PinEntry) => {
     utm_medium: "social",
     utm_campaign: slug,
   }).toString();
-  return { path, variant, language: path.startsWith("/en/") ? "en" : "es", slug, title, description, guid, url: url.href, image: `${PIN_IMAGE_DIR}${slug}.png` };
+  const anchor = variant ? VARIANT_ANCHORS[entry as PinVariant] : undefined;
+  if (anchor) url.hash = anchor;
+  return {
+    path,
+    variant,
+    topic: PIN_TOPICS[entry],
+    language: path.startsWith("/en/") ? "en" : "es",
+    slug,
+    title,
+    description,
+    guid,
+    url: url.href,
+    image: `${PIN_IMAGE_DIR}${slug}.png`,
+  };
 });
 
 export type Pin = (typeof PINS)[number];

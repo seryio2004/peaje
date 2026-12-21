@@ -243,6 +243,25 @@ const VARIANT_ART: Readonly<Record<string, PinArt>> = {
     { text: "Exclusiones", note: "Parejas que no se regalan" },
     { text: "Presupuesto", note: "5, 10, 20 o 30 euros" },
   ])),
+  "/juegos-para-parejas-en-casa#san-valentin": variantList("San Valentín en casa", rows("saffron", [
+    { text: "Conversaciones a dos", note: "Nivel «En pareja»" },
+    { text: "¿Qué prefieres?", note: "Adivinad qué elige el otro" },
+    { text: "En la onda", note: "De «Romántico» a «Cursi»" },
+  ])),
+  "/juegos/que-prefieres/preguntas-para-parejas#san-valentin": variantList("¿Qué prefieres? San Valentín",
+    dilemma(DILEMMA_LISTS.parejas, "Una sorpresa pequeña un martes cualquiera", ["saffron", "cream"])),
+  "/juegos/conversaciones-a-dos/preguntas#san-valentin": variantList("Preguntas de San Valentín", rows("cream",
+    ["detalle pequeño mío", "cita sencilla entre semana"].map(fragment => pick(QUESTIONS["en-pareja"], entry => entry, fragment)))),
+  "/juegos-para-fiestas-en-casa#carnaval": variantList("Fiesta de Carnaval en casa", rows("cream", [
+    { text: "En la frente", note: "Pistas metidos en el disfraz" },
+    { text: "Dímelo sin decírmelo", note: "Mímica por equipos" },
+    { text: "3 en 5", note: "Turnos de cinco segundos" },
+  ])),
+  "/juegos/en-la-frente/palabras#carnaval": variantList("En la frente · Carnaval", rows("saffron", [
+    foreheadWord("Profesiones", "Payaso"),
+    foreheadWord("Profesiones", "Mago"),
+    foreheadWord("Profesiones", "Mimo"),
+  ])),
   "/juegos/yo-nunca/frases#2": variantList("Frases de Yo nunca",
     rows("cream", texts(YO_NUNCA, "literalmente «aaa»", "400 pestañas", "al 3 %"))),
   "/juegos/que-prefieres/preguntas#2": variantList("¿Qué prefieres?",
@@ -300,6 +319,15 @@ const VARIANT_ART: Readonly<Record<string, PinArt>> = {
     rows("cream", ["Lighthouse", "Laundromat", "Hammock"].map(fragment => pick(englishDecks.imposter, entry => entry, fragment)))),
   "/en/games/most-likely-to/questions#2": variantList("Most Likely To", rows("saffron",
     ["where they parked", "a shortcut"].map(fragment => pick(englishDecks["most-likely-to"], entry => entry, fragment)))),
+  "/en/couples-games-at-home#valentines": variantList("Valentine's Day at home", rows("cream", [
+    { text: "Would You Rather", note: "Guess your partner's vote" },
+    { text: "Truth or Dare", note: "Skip any card in one tap" },
+    { text: "Never Have I Ever", note: "Best of five fingers" },
+  ])),
+  "/en/games/would-you-rather/questions#valentines": variantList("Valentine's Would You Rather", (() => {
+    const [a, b] = pick(englishDecks["would-you-rather"], entry => entry[0], "Plan every stop");
+    return { kind: "versus", options: [{ text: a }, { text: b }], cards: ["saffron", "sky"] } as const;
+  })()),
 };
 
 export function pinArt(pin: Pin): PinArt {

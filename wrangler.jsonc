@@ -18,6 +18,9 @@
       "/api/*",
       "/pinterest.xml",
       "/pinterest-en.xml",
+      "/pinterest/parejas.xml",
+      "/pinterest/fiestas.xml",
+      "/pinterest/preguntas.xml",
       "/pinterest/images/*"
     ]
   },
