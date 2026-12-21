@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { catalogEquivalent, ENGLISH_GAME_INDEX, ENGLISH_GAME_SLUGS, englishGameRoute } from "@/lib/english-catalog-routes";
 import { getGame } from "@/lib/games";
 import { catalogCopy, englishGame, gameCopy, type EnglishGameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
+import { COUPLES_LEVELS } from "@/lib/translations/catalog-en/couples-questions";
 import { englishDecks } from "@/lib/translations/catalog-en/decks";
 import { ENGLISH_SITUATIONS, englishSituationPath, getEnglishSituation, type EnglishSituationSlug } from "@/lib/translations/catalog-en/situations";
 import { localPath } from "@/lib/i18n";
@@ -107,13 +109,18 @@ export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
       </section>
 
       <section className="content-section" aria-labelledby="examples-title">
-        <div className="content-heading"><h2 id="examples-title">{slug === "imposter" ? "Words from the deck" : "Cards from the deck"}</h2></div>
+        <div className="content-heading"><h2 id="examples-title">{copy.examplesTitle ?? (slug === "imposter" ? "Words from the deck" : "Cards from the deck")}</h2></div>
         <div className="variants-grid">{copy.examples.map(example => <article key={example.card}>
           <h3>{example.label ? `${example.label}: ` : ""}{example.card}</h3>
           <p>{example.note}</p>
         </article>)}</div>
         <ul className="gs-links"><li><Link href={listPath}>{copy.listTitle}</Link></li></ul>
       </section>
+
+      {copy.occasions && <section className="content-section" aria-labelledby="occasions-title">
+        <div className="content-heading"><h2 id="occasions-title">When to play it</h2></div>
+        {copy.occasions.map(item => <p key={item.slug}>{item.before}<Link href={englishSituationPath(item.slug)}>{item.link}</Link>{item.after}</p>)}
+      </section>}
 
       <section className="content-section faq-section gs-split" aria-labelledby="faq-title">
         <div className="content-heading"><h2 id="faq-title">Common questions about {copy.name}</h2></div>
@@ -155,7 +162,9 @@ export function EnglishListPage({ slug }: { slug: EnglishGameSlug }) {
       <section className="content-section">
         {slug === "truth-or-dare"
           ? <><h2>Truth questions</h2>{list(englishDecks[slug].Truth)}<h2>Dares</h2>{list(englishDecks[slug].Dare)}</>
-          : list(slug === "would-you-rather" ? englishDecks[slug].map(([a, b]) => `${a} or ${b}?`) : englishDecks[slug])}
+          : slug === "couples-questions"
+            ? COUPLES_LEVELS.map(level => <Fragment key={level}><h2>{level}</h2>{list(englishDecks[slug][level])}</Fragment>)
+            : list(slug === "would-you-rather" ? englishDecks[slug].map(([a, b]) => `${a} or ${b}?`) : englishDecks[slug])}
       </section>
       <AdPlacement position="after-list-faq" />
       <nav className="content-section" aria-labelledby="en-list-more">

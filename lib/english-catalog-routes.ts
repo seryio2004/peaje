@@ -9,6 +9,8 @@ const gameRoutes = {
   "truth-or-dare": { spanish: "verdad-o-reto", spanishList: "preguntas-y-retos", list: "questions-and-dares" },
   imposter: { spanish: "el-impostor", spanishList: "palabras", list: "words" },
   "most-likely-to": { spanish: "quien-es-mas-probable", spanishList: "preguntas", list: "questions" },
+  "couples-questions": { spanish: "conversaciones-a-dos", spanishList: "preguntas", list: "questions" },
+  "five-second-rule": { spanish: "tres-en-cinco", spanishList: "categorias", list: "categories" },
 } as const satisfies Record<EnglishGameSlug, { spanish: string; spanishList: string; list: string }>;
 
 export const ENGLISH_GAME_SLUGS = Object.keys(gameRoutes) as EnglishGameSlug[];

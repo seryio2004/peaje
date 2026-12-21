@@ -211,6 +211,10 @@ const englishSamples: Record<keyof typeof englishDecks, PinSample> = {
   "truth-or-dare": { kind: "versus", options: [{ label: "Truth", text: Truth[0] }, { label: "Dare", text: Dare[2] }], cards: ["sky", "cream"] },
   imposter: englishRows(englishDecks.imposter.slice(0, 3)),
   "most-likely-to": englishRows(englishDecks["most-likely-to"].slice(0, 2)),
+  "couples-questions": englishRows(["first thing you noticed about me", "a good Valentine's Day"]
+    .map(fragment => pick(englishDecks["couples-questions"]["For Couples"], entry => entry, fragment))),
+  "five-second-rule": englishRows(["forget to pack", "excuses for being late", "hide before your parents visit"]
+    .map(fragment => pick(englishDecks["five-second-rule"], entry => entry, fragment))),
 };
 for (const [slug, sample] of Object.entries(englishSamples)) {
   const route = englishGameRoute(slug)!;

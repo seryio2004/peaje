@@ -117,6 +117,11 @@ export const PIN_ORDER_EN = [
   "/en/couples-games-at-home#2",
   "/en/icebreaker-games#2",
   "/en/games#2",
+  // Couples Questions and Name 3 in 5 Seconds, added on 21 December 2026.
+  "/en/games/couples-questions",
+  "/en/games/couples-questions/questions",
+  "/en/games/five-second-rule",
+  "/en/games/five-second-rule/categories",
 ] as const;
 
 /** Number of Spanish pins already published on 20 December 2026 (excluded from topic feeds). */

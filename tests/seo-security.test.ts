@@ -87,7 +87,7 @@ test("translated pages describe themselves in their language and link to the sha
 
 test("English catalog pages pair only with their exact Spanish equivalents", async () => {
  const sitemap = (await import("../app/sitemap")).default();
- assert.equal(ENGLISH_CATALOG_PATHS.length, 16);
+ assert.equal(ENGLISH_CATALOG_PATHS.length, 20);
  for (const { es, en } of ENGLISH_CATALOG_PAGES) {
    assert.ok(es in SITE_PAGES, es);
    const languages = { es: siteUrl(es), en: siteUrl(en) };
