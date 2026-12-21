@@ -3,6 +3,7 @@
 .game > * { min-width: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .row > * { flex: 1 1 150px; }
+.game > .leave { justify-self: end; }
 
 /* Setup: game mode cards */
 .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }

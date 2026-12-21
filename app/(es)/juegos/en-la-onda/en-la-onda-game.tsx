@@ -199,7 +199,11 @@ export default function EnLaOndaGame() {
       <button type="button" className="primary-button" onClick={() => isOver(match) ? setPhase("over") : startTurn()}>{isOver(match) ? "Ver el resultado final" : `Siguiente: le toca a ${currentGiver(match).name}`}</button>
     </section>}
 
-    <button type="button" className="secondary-button gs-small" onClick={() => { setMatch(null); setCard(null); }}>Salir de la partida</button>
+    {/* Leaving sits apart, on the right (UI-06), and asks first once there are points to lose */}
+    <button type="button" className={`secondary-button gs-small ${styles.leave}`} onClick={() => {
+      if (match.turnsPlayed > 0 && !window.confirm("¿Salir de la partida? Se pierden los puntos de esta partida.")) return;
+      setMatch(null); setCard(null);
+    }}>Salir de la partida</button>
   </div>;
 }
 

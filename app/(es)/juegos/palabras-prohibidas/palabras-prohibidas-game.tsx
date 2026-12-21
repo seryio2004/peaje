@@ -195,9 +195,9 @@ export default function PalabrasProhibidasGame() {
     </div>
     {!timer.running && <p className="gs-message" role="status">En pausa: la tarjeta está oculta.</p>}
     {card && timer.running && <div className={`gs-cardface ${styles.card}`} ref={focusRef} tabIndex={-1} aria-live="polite" aria-atomic="true">
-      <p className="gs-cardface-word">{card.palabra}</p>
+      <p className="gs-cardface-word gs-deal" key={card.palabra}>{card.palabra}</p>
       <p className="gs-label" id="pp-prohibidas">No puedes decir</p>
-      <ul className={styles.forbidden} aria-labelledby="pp-prohibidas">{card.prohibidas.map(word => <li key={word}>{word}</li>)}</ul>
+      <ul className={`${styles.forbidden} gs-deal`} key={card.palabra} aria-labelledby="pp-prohibidas">{card.prohibidas.map(word => <li key={word}>{word}</li>)}</ul>
     </div>}
     <div className="gs-answers" hidden={!timer.running}>
       <button type="button" className="primary-button gs-hit gs-wide" onClick={() => respond("acierto")}>✓ Acierto (+1)</button>

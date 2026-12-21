@@ -199,7 +199,8 @@ body { font-family: var(--font-body); }
 
 /* Timer, players, inputs */
 .gs-timer { border: 2px solid transparent; background: var(--surface-2); font-family: var(--font-display); }
-.gs-timer[data-urgent="true"] { border-color: var(--red); color: var(--ink); }
+/* Last seconds: a filled alarm block, readable from across the table, not just a thin red edge (UI-10) */
+.gs-timer[data-urgent="true"] { border-color: var(--red); background: var(--alarm-bg); color: var(--ink); }
 .gs-players input, .gs-player-add input,
 .content-page :is(input[type="text"], input:not([type]), select) {
   border: 1px solid var(--line-strong);
@@ -429,3 +430,25 @@ fieldset { min-width: 0; }
 :is(.hero-card, .gs-pass-secret, .qr-ticket) :is(a, button, summary, input, select):focus-visible { outline-color: var(--card-ink); }
 /* Red on saffron is only 2:1: the main button on a card gets an ink edge so its shape still reads (3:1+) */
 :is(.content-page, .play-page) :is(.hero-card, .gs-pass-secret) .primary-button { border: 2px solid var(--card-ink); }
+
+/* ---------- Pulsación y foco (UI-10) ---------- */
+/* body hides the browser's tap flash, so the button itself must answer the thumb. On touch screens
+   :hover sticks after a tap and the 3px lift of editorial.css also beat :active: a pressed button
+   jumped up. The lift is for a mouse; a press always sinks a pixel and darkens. */
+@media (hover: none) {
+  :is(.content-page, .play-page) :is(.primary-button, .secondary-button):hover { transform: none; filter: none; }
+}
+:is(.content-page, .play-page) :is(.primary-button, .secondary-button):active:not(:disabled) {
+  filter: brightness(0.88);
+  transform: translateY(1px);
+  transition-duration: 40ms;
+}
+.rec-chip:active input:not(:checked) + span,
+:is(.gs-icon-button, .rec-players button):active:not(:disabled) { background: var(--surface-2); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.content-page, .play-page) :is(.primary-button, .secondary-button):active:not(:disabled) { transform: none; }
+}
+/* Chips: a checked chip is saffron like the focus ring, so the ring sits apart from it */
+.rec-chip input:focus-visible + span { outline-offset: 3px; }
+/* Short choices («1», «2», «Sí») stay a thumb wide */
+.rec-chip span { min-width: 44px; justify-content: center; }

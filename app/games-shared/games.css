@@ -173,3 +173,13 @@
   .site-footer-groups { grid-template-columns: 1fr; }
   .site-footer-groups nav a { white-space: normal; }
 }
+
+/* ---------- Pulsación (UI-10): a new card or word is dealt in ----------
+ * When «Siguiente», «He respondido» or «Acierto» swaps the text, it slides in for 180 ms,
+ * so the tap visibly lands even when two phrases look alike. Keyed elements only;
+ * without motion the text just changes.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .gs-deal { animation: gs-deal 180ms ease-out; }
+}
+@keyframes gs-deal { from { opacity: 0; transform: translateY(6px); } }
