@@ -328,6 +328,47 @@ const VARIANT_ART: Readonly<Record<string, PinArt>> = {
     const [a, b] = pick(englishDecks["would-you-rather"], entry => entry[0], "Plan every stop");
     return { kind: "versus", options: [{ text: a }, { text: b }], cards: ["saffron", "sky"] } as const;
   })()),
+  "/recomendador-de-juegos#2": variantList("¿A qué jugamos?", rows("saffron", [
+    { text: "Dos en el sofá", note: "¿Qué prefieres? o Conversaciones a dos" },
+    { text: "Seis con media hora", note: "¿Quién es más probable? o En la onda" },
+    { text: "Nueve antes de salir", note: "Yo nunca, La bomba o 3 en 5" },
+  ])),
+  "/juegos/conversaciones-a-dos#2": variantList("Conversaciones a dos", rows("cream", [
+    { text: pick(QUESTIONS["romper-el-hielo"], entry => entry, "plato de tu casa"), note: "Para romper el hielo" },
+    { text: pick(QUESTIONS["mas-a-fondo"], entry => entry, "decisión que te daba miedo"), note: "Más a fondo" },
+  ])),
+  "/juegos/en-la-onda#2": variantList("En la onda", { kind: "scales", scales: ["Infravalorado", "Main character", "Plan de domingo"].map(scale) }),
+  "/juegos-para-despedidas-de-soltera-y-soltero#2": variantList("Juegos para despedidas", rows("cream", [
+    ...texts(PREGUNTAS_PARANOIA, "discurso de boda", "cinco amigos nuevos"),
+    { text: pick(QUIEN_ES_MAS_PROBABLE, entry => entry.texto, "vuelva con un número nuevo").texto },
+  ])),
+  "/juegos-para-grupos-grandes#2": variantList("Juegos para grupos grandes", rows("saffron", [
+    { text: "La bomba", note: "El móvil cambia de manos cada pocos segundos" },
+    { text: "Palabras prohibidas", note: "Por equipos, da igual cuántos seáis" },
+    { text: "¿Quién es más probable?", note: "Todos señalan a la vez" },
+  ])),
+  "/en/party-games-for-adults#2": variantList("Party games for adults", rows("saffron", [
+    pick(englishDecks["most-likely-to"], entry => entry, "4% battery"),
+    pick(englishDecks["never-have-i-ever"], entry => entry, "fifty browser tabs"),
+  ])),
+  "/en/house-party-games#2": variantList("House party games", rows("cream", [
+    { text: "Most Likely To", note: "Works standing around the kitchen" },
+    { text: "Imposter", note: "One-word clues, then a vote" },
+    { text: "Never Have I Ever", note: "Late arrivals join on the next card" },
+  ])),
+  "/en/couples-games-at-home#2": variantList("Couples games at home", (() => {
+    const [a, b] = pick(englishDecks["would-you-rather"], entry => entry[0], "next door to your best friend");
+    return { kind: "versus", options: [{ text: a }, { text: b }], cards: ["sky", "saffron"] } as const;
+  })()),
+  "/en/icebreaker-games#2": variantList("Icebreaker games", rows("cream", [
+    { text: "Would You Rather", note: "Vote first, explain if you want" },
+    { text: "Imposter", note: "One clue per turn" },
+    { text: "Never Have I Ever", note: "Everyday habits, not secrets" },
+  ])),
+  "/en/games#2": variantList("Party games for one phone", rows("saffron",
+    (["imposter", "most-likely-to", "would-you-rather"] as const).map(slug => ({
+      text: gameCopy[slug].name, note: formatPlayers(getGame(englishGameRoute(slug)!.spanish), "en"),
+    })))),
 };
 
 export function pinArt(pin: Pin): PinArt {

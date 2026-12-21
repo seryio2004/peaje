@@ -109,6 +109,7 @@ const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
 // Second pins for pages that already have one. Each opens with a real entry of the
 // page, so the pin is not a copy of the first one with another picture.
 const impostorWords = IMPOSTOR_CATEGORIES.reduce((sum, pack) => sum + pack.words.length, 0);
+const conversationQuestions = Object.values(QUESTIONS).reduce((sum, questions) => sum + questions.length, 0);
 const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
   "/juegos-para-nochevieja#2": [
     "Juegos para Nochevieja: qué jugar antes y después de las uvas",
@@ -190,6 +191,26 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
     "¿Qué olor te transporta de golpe a un buen momento?",
     "Una de las 80 preguntas para conocer a tus amigos, repartidas en cuatro bloques: para calentar, divertidas, de recuerdos y para profundizar sin incomodar.",
   ],
+  "/recomendador-de-juegos#2": [
+    "¿A qué jugamos siendo seis amigos y con media hora?",
+    "Marcad cuántos sois, el ambiente, el tiempo y si os conocéis, y salen tres juegos para un solo móvil. Seis de confianza en tono atrevido: ¿Quién es más probable?, Verdad o reto y En la onda.",
+  ],
+  "/juegos/conversaciones-a-dos#2": [
+    "¿Qué plato de tu casa echarías más de menos si te mudaras mañana a otro país?",
+    `Una de las ${conversationQuestions} preguntas de Conversaciones a dos, en tres niveles: para romper el hielo, más a fondo y en pareja. Una pregunta por turno en un solo móvil, y cualquiera se puede saltar.`,
+  ],
+  "/juegos/en-la-onda#2": [
+    "En la onda: ¿el brunch está infravalorado o sobrevalorado?",
+    `Quien da la pista ve un punto secreto en la escala y dice una sola cosa, como «el brunch». El resto mueve la aguja para acertar. ${ESCALAS.length} escalas, en cooperativo desde dos o por equipos desde cuatro.`,
+  ],
+  "/juegos-para-despedidas-de-soltera-y-soltero#2": [
+    "¿Quién de aquí daría el discurso de boda que haría llorar a todo el mundo?",
+    "Una de las preguntas de Paranoia para despedidas. Junto a ¿Quién es más probable?, Palabras prohibidas por equipos y Dímelo sin decírmelo, para la sobremesa o la casa rural con un solo móvil.",
+  ],
+  "/juegos-para-grupos-grandes#2": [
+    "Juegos para diez o más personas sin que nadie espere su turno",
+    "En La bomba el móvil cambia de manos cada pocos segundos, Palabras prohibidas y Dímelo sin decírmelo van por equipos y en ¿Quién es más probable? señala todo el mundo a la vez.",
+  ],
   "/en/games/would-you-rather/questions#2": [
     "Would you rather never hit a red light or never wait in a grocery store line?",
     `One of ${englishDecks["would-you-rather"].length} Would You Rather questions. Everyone votes in secret, the phone shows the split and the minority explains.`,
@@ -204,7 +225,7 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
   ],
   "/en/games/imposter/words#2": [
     "Imposter game words: everyone gets the word except one",
-    `${englishDecks.imposter.length} secret words, like lighthouse, laundromat and hammock. Everyone sees the word except the impostor, who has to bluff through the clues.`,
+    `${englishDecks.imposter.length} secret words, like lighthouse, laundromat and hammock. Everyone sees the word except the imposter, who has to bluff through the clues.`,
   ],
   "/en/games/most-likely-to/questions#2": [
     "Who's most likely to lose their keys while holding them?",
@@ -217,6 +238,26 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
   "/en/games/would-you-rather/questions#valentines": [
     "Would you rather plan every stop on a trip or pick on the day?",
     `A Valentine's Day date-night dilemma from our ${englishDecks["would-you-rather"].length} Would You Rather questions. Guess what your partner picks before revealing the vote.`,
+  ],
+  "/en/party-games-for-adults#2": [
+    "Who's most likely to keep their phone at 4% battery all day?",
+    `One of ${englishDecks["most-likely-to"].length} Most Likely To prompts in our party games for adults, next to Imposter, Never Have I Ever and Truth or Dare. One shared phone, no apps, nothing explicit.`,
+  ],
+  "/en/house-party-games#2": [
+    "House party games you can start before everyone has arrived",
+    "Late arrivals join Never Have I Ever or Most Likely To on the next card, and Imposter quiets a noisy living room for two minutes. One phone, no cards, no pens.",
+  ],
+  "/en/couples-games-at-home#2": [
+    "Would you rather live next door to your best friend or your parents?",
+    "A two-player question from our couples games at home. Vote in secret on one phone and guess your partner's pick before the reveal, then try Truth or Dare or Never Have I Ever for two.",
+  ],
+  "/en/icebreaker-games#2": [
+    "Icebreaker games for people who just met, with no personal questions",
+    "Start with Would You Rather or one round of Imposter: everyone reacts to a shared dilemma or a secret word instead of answering questions about themselves. Free on one phone.",
+  ],
+  "/en/games#2": [
+    "Five party games for one phone, 120 cards each",
+    "Would You Rather, Never Have I Ever, Truth or Dare, Imposter and Most Likely To, free in the browser with no sign-up. The quick picker sorts them by group size, mood and time.",
   ],
 };
 

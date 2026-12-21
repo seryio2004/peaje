@@ -34,7 +34,8 @@ export function catalogAlternates(path: string) {
 export function englishCatalogMetadata(path: string): Metadata {
   const page = catalogEquivalent(path);
   if (!page) throw new Error("Unregistered English catalog route: " + path);
-  const title = page.title + " | El Peaje";
+  // Game pages carry a longer search title; pins and breadcrumbs keep the short one.
+  const title = ("seoTitle" in page ? page.seoTitle : page.title) + " | El Peaje";
   const { description } = page;
   const url = siteUrl(page.en);
   const images = [{ url: siteConfig.siteUrl + "/share-image.png", width: 1200, height: 630, alt: title }];

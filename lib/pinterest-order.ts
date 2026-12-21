@@ -77,6 +77,12 @@ export const PIN_ORDER = [
   "/juegos/palabras-prohibidas/tarjetas#2",
   "/juegos/la-bomba/categorias#2",
   "/preguntas-para-conocer-a-tus-amigos#2",
+  // Added on 21 December 2026: second pins for pages that only had one.
+  "/recomendador-de-juegos#2",
+  "/juegos/conversaciones-a-dos#2",
+  "/juegos/en-la-onda#2",
+  "/juegos-para-despedidas-de-soltera-y-soltero#2",
+  "/juegos-para-grupos-grandes#2",
 ] as const;
 
 export const PIN_ORDER_EN = [
@@ -102,6 +108,12 @@ export const PIN_ORDER_EN = [
   "/en/games/imposter/words#2",
   "/en/couples-games-at-home#valentines",
   "/en/games/would-you-rather/questions#valentines",
+  // Added on 21 December 2026: second pins for the occasion pages and the game index.
+  "/en/party-games-for-adults#2",
+  "/en/house-party-games#2",
+  "/en/couples-games-at-home#2",
+  "/en/icebreaker-games#2",
+  "/en/games#2",
 ] as const;
 
 /** Number of Spanish pins already published on 20 December 2026 (excluded from topic feeds). */
@@ -124,6 +136,7 @@ export const PIN_TOPICS: Readonly<Record<string, PinTopic>> = {
   "/juegos-para-2-personas": "parejas",
   "/juegos-para-2-personas#2": "parejas",
   "/juegos/que-prefieres/preguntas-para-parejas#2": "parejas",
+  "/juegos/conversaciones-a-dos#2": "parejas",
 
   "/juegos-para-nochevieja#2": "fiestas",
   "/juegos/amigo-invisible#2": "fiestas",
@@ -153,6 +166,10 @@ export const PIN_TOPICS: Readonly<Record<string, PinTopic>> = {
   "/juegos/el-impostor/palabras#2": "fiestas",
   "/juegos/palabras-prohibidas/tarjetas#2": "fiestas",
   "/juegos/la-bomba/categorias#2": "fiestas",
+  "/recomendador-de-juegos#2": "fiestas",
+  "/juegos/en-la-onda#2": "fiestas",
+  "/juegos-para-despedidas-de-soltera-y-soltero#2": "fiestas",
+  "/juegos-para-grupos-grandes#2": "fiestas",
 
   "/juegos/paranoia": "preguntas",
   "/juegos/paranoia/preguntas": "preguntas",

@@ -104,3 +104,21 @@ test("«Jugar» outside a game page lands on its play zone", async () => {
   assert.equal(startHref(getGame("la-bomba"), "?pack=navidad"), "/juegos/la-bomba/?pack=navidad#jugar");
   assert.equal(startHref(getGame("el-peaje")), "/jugar");
 });
+
+test("English game pages quote their own decks, answer four questions and never mention drinking", async () => {
+  const { ENGLISH_GAME_SLUGS } = await import("../lib/english-catalog-routes");
+  const { englishCards, gameCopy } = await import("../lib/translations/catalog-en/content");
+  const { englishCatalogMetadata } = await import("../lib/seo");
+  for (const slug of ENGLISH_GAME_SLUGS) {
+    const copy = gameCopy[slug];
+    const cards = englishCards(slug);
+    for (const example of copy.examples) assert.ok(cards.includes(example.card), `${slug}: «${example.card}» is not in the deck`);
+    assert.equal(copy.faqs.length, 4, slug);
+    assert.ok(copy.tips.length >= 3 && copy.rules.length >= 4 && copy.setup.length >= 2, slug);
+    const text = JSON.stringify(copy);
+    assert.doesNotMatch(text, /alcohol|drink|beer|\bshots?\b|drunk|impostor/i, slug);
+    assert.doesNotMatch(text, /\s—\s/, slug);
+    const { absolute: title } = englishCatalogMetadata(`/en/games/${slug}/`).title as { absolute: string };
+    assert.ok(title.length <= 60 && title.endsWith(" | El Peaje"), title);
+  }
+});

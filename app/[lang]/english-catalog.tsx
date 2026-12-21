@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { catalogEquivalent, ENGLISH_GAME_INDEX, ENGLISH_GAME_SLUGS, englishGameRoute } from "@/lib/english-catalog-routes";
 import { getGame } from "@/lib/games";
-import { catalogCopy, englishGame, gameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
+import { catalogCopy, englishGame, gameCopy, type EnglishGameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
 import { englishDecks } from "@/lib/translations/catalog-en/decks";
 import { ENGLISH_SITUATIONS, englishSituationPath, getEnglishSituation, type EnglishSituationSlug } from "@/lib/translations/catalog-en/situations";
 import { localPath } from "@/lib/i18n";
@@ -62,10 +62,19 @@ function Crumbs({ slug, list }: { slug: EnglishGameSlug; list: boolean }) {
 
 export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
   const game = cardModel(slug);
-  const copy = gameCopy[slug];
+  const copy: EnglishGameCopy = gameCopy[slug];
   const { path, listPath } = englishGameRoute(slug)!;
+  const others = ENGLISH_GAME_SLUGS.filter(other => other !== slug);
+  const faqPage = {
+    "@context": "https://schema.org", "@type": "FAQPage", "@id": siteUrl(path) + "#faq", url: siteUrl(path),
+    inLanguage: "en",
+    mainEntity: copy.faqs.map(item => ({
+      "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
   return <main className="content-page gs-page">
     <PageData path={path} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPage) }} />
     <div className="content-shell">
       <header className="hero-card gs-hero">
         <GameArt slug={game.art ?? game.slug} eager />
@@ -78,11 +87,53 @@ export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
         </div>
       </header>
       <section className="gs-stage" id="play"><h2>Play {copy.name}</h2><EnglishGame slug={slug} /></section>
-      <section className="content-section">
-        <h2>How to play</h2>
-        <ol className="gs-steps">{copy.rules.map(rule => <li key={rule}>{rule}</li>)}</ol>
-        <p><Link href={listPath}>{copy.listTitle}</Link></p>
+
+      <div className="gs-howto">
+        <section aria-labelledby="setup-title">
+          <h2 id="setup-title">Before you start</h2>
+          <ol className="gs-steps">{copy.setup.map(step => <li key={step}>{step}</li>)}</ol>
+        </section>
+        <section aria-labelledby="rules-title">
+          <h2 id="rules-title">How to play {copy.name} on one phone</h2>
+          <ol className="gs-rules">{copy.rules.map(rule => <li key={rule.title}><h3>{rule.title}</h3><p>{rule.text}</p></li>)}</ol>
+        </section>
+      </div>
+
+      <AdPlacement position="after-rules" />
+
+      <section className="content-section" aria-labelledby="tips-title">
+        <div className="content-heading"><h2 id="tips-title">Tips for a better round</h2></div>
+        <div className="gs-tips">{copy.tips.map(tip => <article key={tip.title}><h3>{tip.title}</h3><p>{tip.text}</p></article>)}</div>
       </section>
+
+      <section className="content-section" aria-labelledby="examples-title">
+        <div className="content-heading"><h2 id="examples-title">{slug === "imposter" ? "Words from the deck" : "Cards from the deck"}</h2></div>
+        <div className="variants-grid">{copy.examples.map(example => <article key={example.card}>
+          <h3>{example.label ? `${example.label}: ` : ""}{example.card}</h3>
+          <p>{example.note}</p>
+        </article>)}</div>
+        <ul className="gs-links"><li><Link href={listPath}>{copy.listTitle}</Link></li></ul>
+      </section>
+
+      <section className="content-section faq-section gs-split" aria-labelledby="faq-title">
+        <div className="content-heading"><h2 id="faq-title">Common questions about {copy.name}</h2></div>
+        <div className="faq-list">{copy.faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+      </section>
+
+      <AdPlacement position="after-faq" />
+
+      <section className="content-section" aria-labelledby="related-title">
+        <div className="content-heading"><h2 id="related-title">More games for one phone</h2></div>
+        <ul className="gs-list">{others.map(other => <li key={other}><GameCard game={cardModel(other)} locale="en" /></li>)}</ul>
+      </section>
+
+      <nav className="content-section" aria-labelledby="guides-title">
+        <div className="content-heading"><h2 id="guides-title">Game nights and prompt lists</h2></div>
+        <ul className="gs-links">
+          {ENGLISH_SITUATIONS.map(item => <li key={item.slug}><Link href={englishSituationPath(item.slug)}>{item.title}</Link></li>)}
+          {others.map(other => <li key={other}><Link href={englishGameRoute(other)!.listPath}>{gameCopy[other].listTitle}</Link></li>)}
+        </ul>
+      </nav>
     </div>
   </main>;
 }

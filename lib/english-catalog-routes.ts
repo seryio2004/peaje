@@ -29,7 +29,7 @@ export const ENGLISH_CATALOG_PAGES = [
     const { spanish, spanishList, path, listPath } = englishGameRoute(slug)!;
     const copy = gameCopy[slug];
     return [
-      { es: gamePath(spanish), en: path, title: copy.name + " online", description: copy.summary },
+      { es: gamePath(spanish), en: path, title: copy.name + " online", seoTitle: copy.seoTitle, description: copy.summary },
       { es: contentPagePath(spanish, spanishList), en: listPath, title: copy.listTitle, description: copy.listDescription },
     ];
   }),
