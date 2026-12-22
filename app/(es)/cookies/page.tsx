@@ -6,11 +6,11 @@ import PageHero from "../../page-hero";
 export const metadata = pageMetadata("/cookies");
 export default function CookiesPage() {
   return <main className="content-page legal-page"><div className="content-shell narrow-content">
-    <PageHero path="/cookies" title="Cookies y preferencias de privacidad"><p>Última actualización: 3 de diciembre de 2026.</p></PageHero>
+    <PageHero path="/cookies" title="Cookies y preferencias de privacidad"><p>Última actualización: 22 de diciembre de 2026.</p></PageHero>
     <div className="content-ad-layout">
       <div className="legal-copy">
       <section><h2>Para qué se utilizan</h2><p>El navegador guarda tus preferencias y algunos datos que permiten jugar sin conexión o retomar una partida. El inventario indica qué se guarda y cuándo se borra.</p></section>
-      <section><h2>Medición de visitas sin cookies</h2><p>Contamos páginas vistas, su procedencia y acciones de juego sin guardar identificadores ni usar el almacenamiento del navegador. La estimación de visitantes usa una huella temporal que se borra cada día en el servidor. Conservamos los recuentos 90 días. En la <Link prefetch={false} href="/privacidad">política de privacidad</Link> puedes ver qué datos se envían y cómo excluirte con un ajuste del navegador.</p></section>
+      <section><h2>Medición de visitas sin cookies</h2><p>Contamos páginas vistas, su procedencia y acciones de juego sin guardar identificadores ni usar el almacenamiento del navegador. La estimación de visitantes usa una huella temporal que se borra cada día en el servidor. Conservamos los recuentos 90 días. En la <Link prefetch={false} href="/privacidad">política de privacidad</Link> puedes ver qué datos se envían y cómo excluirte con un ajuste del navegador.</p><p>Cloudflare Web Analytics mide también las visitas y los tiempos de carga. Tampoco usa cookies ni el almacenamiento del navegador.</p></section>
       <section><h2>Tus preferencias</h2><ConsentControls /></section>
       <section><h2>Inventario de tecnologías</h2><div className="cookie-table-wrap"><table className="cookie-table">
         <thead><tr><th scope="col">Tecnología y proveedor</th><th scope="col">Finalidad</th><th scope="col">Duración y permiso</th></tr></thead>

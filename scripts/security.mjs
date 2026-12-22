@@ -10,6 +10,12 @@ export function inlineScriptHashes(html) {
   }
   return [...hashes];
 }
+/**
+ * Cloudflare Web Analytics. Cloudflare adds the script to the HTML itself; its URL changes with each
+ * version, so the whole folder is allowed. It reports to /cdn-cgi/rum on this domain ('self').
+ */
+const WEB_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com/beacon.min.js/";
+
 const AD_SCRIPT_ORIGINS = [
   "https://pagead2.googlesyndication.com",
   "https://fundingchoicesmessages.google.com",
@@ -57,7 +63,7 @@ export function documentPolicy(html, { adsEnabled = false } = {}) {
   const hashes = inlineScriptHashes(html).join(" ");
   return [
     "default-src 'self'",
-    "script-src 'self' " + hashes + (adsEnabled ? " " + AD_SCRIPT_ORIGINS : ""),
+    "script-src 'self' " + hashes + " " + WEB_ANALYTICS_SCRIPT + (adsEnabled ? " " + AD_SCRIPT_ORIGINS : ""),
     "script-src-attr 'none'",
     // The board uses React style attributes for movement and CSS variables.
     "style-src 'self' 'unsafe-inline'",

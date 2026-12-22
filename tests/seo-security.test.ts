@@ -11,14 +11,16 @@ import { FAQS } from "../lib/site-content";
 import { ENGLISH_CATALOG_PAGES } from "../lib/english-catalog-routes";
 import { ENGLISH_CATALOG_PATHS, SITE_PAGES, SITE_PATHS } from "../lib/site-routes";
 
-test("CSP permits only the exact inline metrics script and same-origin requests", () => {
+test("CSP permits only the exact inline metrics script, Cloudflare Web Analytics and same-origin requests", () => {
  const script = METRICS_SCRIPT;
  const html = '<head><script src="/app.js"></script><script>' + script + '</script></head>';
  const expected = "'sha256-" + createHash("sha256").update(script).digest("base64") + "'";
  assert.deepEqual(inlineScriptHashes(html), [expected]);
  assert.notDeepEqual(inlineScriptHashes(html.replace("/api/v", "/tampered")), [expected]);
  const policy = documentPolicy(html);
- assert.ok(policy.includes(expected)); assert.ok(!policy.includes("cloudflareinsights"));
+ assert.ok(policy.includes(expected)); 
+ assert.match(policy, /script-src [^;]* https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js\/;/);
+ assert.equal(policy.split("cloudflareinsights").length, 2);
  assert.ok(!/script-src [^;]*unsafe-inline/.test(policy)); assert.ok(!policy.includes("unsafe-eval"));
  assert.ok(policy.includes("connect-src 'self';"));
  assert.ok(policy.includes("frame-src 'none';"));

@@ -4,6 +4,8 @@
 
 > **Medición actual (MED-01):** el Worker recibe las métricas propias en `/api/v` y guarda recuentos en SQLite. Tras el despliegue, `npm run metricas -- --dias 7` consulta el informe con la clave de `.env.local`. Las instrucciones de Web Analytics y sus variables de entorno que siguen son históricas.
 
+> **Web Analytics (22 de diciembre de 2026):** Cloudflare inserta su script en el HTML (instalación automática) y la CSP de `scripts/security.mjs` lo permite. Se carga sin pedir consentimiento, como en el resto de sitios del titular, y las políticas lo explican. Los datos llegan al panel de métricas filtrados por el dominio `elpejae.com`. Para apagarlo: Cloudflare → Web Analytics → Manage site → Disable.
+
 Actualizado: 5 de octubre de 2026.
 
 ## Estado de la implementación
