@@ -52,6 +52,7 @@ type PinPath = Exclude<PinEntry, `${string}#${string}`>;
 type PinVariant = Extract<PinEntry, `${string}#${string}`>;
 
 // List counts come from the same decks that the Spanish pages render.
+// «/en» is here because its page title is almost the one on the /en/games pins.
 const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
   "/juegos/el-impostor/palabras": [
     `${IMPOSTOR_CATEGORIES.reduce((sum, pack) => sum + pack.words.length, 0)} palabras para El impostor`,
@@ -109,12 +110,18 @@ const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
     `${Object.values(QUESTIONS).reduce((sum, questions) => sum + questions.length, 0)} preguntas para conocerse en pareja`,
     "Elegid un nivel y leed una pregunta por turno. Podéis saltar cualquiera y seguir hablando de la que os dé conversación.",
   ],
+  "/en": [
+    "What should we play? Three picks for your group",
+    "Set how many of you there are, the mood and the time, and you get three games. Six people who don't know each other well get Would You Rather, Never Have I Ever and Imposter. Free on one phone.",
+  ],
 };
 
 // Second pins for pages that already have one. Each opens with a real entry of the
 // page, so the pin is not a copy of the first one with another picture.
 const impostorWords = IMPOSTOR_CATEGORIES.reduce((sum, pack) => sum + pack.words.length, 0);
 const conversationQuestions = Object.values(QUESTIONS).reduce((sum, questions) => sum + questions.length, 0);
+const coupleCards = englishDecks["couples-questions"];
+const coupleTotal = Object.values(coupleCards).reduce((sum, questions) => sum + questions.length, 0);
 const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
   "/juegos-para-nochevieja#2": [
     "Juegos para Nochevieja: qué jugar antes y después de las uvas",
@@ -264,6 +271,134 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
     "Five party games for one phone, 120 cards each",
     "Would You Rather, Never Have I Ever, Truth or Dare, Imposter and Most Likely To, free in the browser with no sign-up. The quick picker sorts them by group size, mood and time.",
   ],
+  "/en/games/couples-questions/questions#valentines": [
+    "Valentine's Day questions for couples who are staying in",
+    `Which of our dates would you happily repeat exactly as it was? It's one of ${coupleCards["For Couples"].length} questions written for couples, in a list of ${coupleTotal}. You both answer each one, and either of you can skip.`,
+  ],
+  "/en/games/five-second-rule/categories#valentines": [
+    "Name 3 Valentine's Day gifts that would go badly",
+    `Kitchen appliances count, and so does a gym membership if the group agrees. The list has ${englishDecks["five-second-rule"].length} categories for the 5 second game, with romantic movies and terrible pickup lines among them.`,
+  ],
+  "/en/games/most-likely-to#2": [
+    "Most Likely To: three seconds to think, then everyone points at once",
+    "The countdown stops the room copying the first finger that goes up. Read out who's most likely to still have Christmas lights up in March, wait for the phone to say Point now, then ask for one piece of evidence.",
+  ],
+  "/en/games/couples-questions#valentines": [
+    "A Valentine's Day game for two that doesn't need a restaurant",
+    "Pick the For Couples level and take turns on one phone after dinner. You both answer the same question out loud, any card can be skipped and nobody keeps score. Free, with no account.",
+  ],
+  "/en/games/imposter#2": [
+    "Imposter game clues that don't hand over the word",
+    "If the word is Lighthouse, coast is a fair clue, while tall tower with a lamp on top gives it to the imposter. Everyone else knows the word. For 3 to 12 people passing one phone.",
+  ],
+  "/en/games/would-you-rather#2": [
+    "Would You Rather with secret votes, so nobody follows the loudest person",
+    "Pass the phone round and tap an option without showing the screen. Show votes gives the percentage on each side, then someone from the minority explains. For two people or a whole room, with no names to enter.",
+  ],
+  "/en/games/five-second-rule#2": [
+    "Name 3 pizza toppings in five seconds",
+    "Pepperoni, mushrooms and cheese all count if you say them before the clock hits zero. Miss it and the category goes to the next player with a fresh clock. For 2 to 10 players on one phone.",
+  ],
+  "/en/games/couples-questions/questions#2": [
+    "What's a food you refused to eat as a kid and now order on purpose?",
+    `One of ${coupleCards.Icebreakers.length} icebreaker questions that work on a first date or with people who met an hour ago. The same list goes on to deeper questions and a level for couples, ${coupleTotal} in all.`,
+  ],
+  "/en/games/never-have-i-ever#2": [
+    "Never Have I Ever rules: five fingers, and zero means you're out",
+    "Your hand keeps the score, so late arrivals hold up five fingers and join on the next card. To keep everyone in, play twenty cards and see who has the most fingers left.",
+  ],
+  "/en/couples-games-at-home#3": [
+    "Date night games for two: draw ten cards, then stop",
+    "Would You Rather, Truth or Dare and Never Have I Ever all work with two players and one phone. If one of you is cooking or driving, the other can read from the plain question lists.",
+  ],
+  "/en/games/truth-or-dare#2": [
+    "Truth or Dare with a Pass button on every card",
+    "Pick a pile, answer or act it out, or tap Pass with no penalty. If everyone keeps choosing truths, add a house rule: after two in a row, your next turn has to be a dare.",
+  ],
+  "/en/games/most-likely-to/questions#3": [
+    "Who's most likely to send a screenshot to the person it is about?",
+    `The list has plenty on phone habits, from 99 unread emails to five-minute voice notes. There are ${englishDecks["most-likely-to"].length} Most Likely To questions to read aloud and answer by pointing.`,
+  ],
+  "/en/games/five-second-rule/categories#2": [
+    "Name 3 terrible names for a goldfish",
+    `Then try things a dog would say if it could talk, or lies people tell on a Monday morning. ${englishDecks["five-second-rule"].length} categories for the 5 second game, to read aloud or play with the timer.`,
+  ],
+  "/en/games/would-you-rather/questions#3": [
+    "Would you rather give up garlic forever or give up onions forever?",
+    `Ask it while someone is cooking. The ${englishDecks["would-you-rather"].length} Would You Rather questions also make you choose between a kitchen with no fridge and one with no oven, or unripe fruit and burnt cookies.`,
+  ],
+  "/en/icebreaker-games#3": [
+    "Would you rather give up playlists or podcasts for a year?",
+    "An icebreaker with an easy answer: shy guests vote first and explain only if they want to. With ten or more people, read the question aloud and vote with raised hands.",
+  ],
+  "/en/games/imposter/words#3": [
+    "Easy Imposter words for a first round: Popcorn, Umbrella, Penguin",
+    `Start with words everyone can picture, so new players have only the clues to think about. ${englishDecks.imposter.length} words to use in person: tell everyone except the imposter, then go round with one clue each.`,
+  ],
+  "/en/games/never-have-i-ever/questions#3": [
+    "Never have I ever typed a long reply, deleted all of it, and sent 'sounds good'",
+    `Ask who the message was for, because that's usually the better story. ${englishDecks["never-have-i-ever"].length} Never Have I Ever questions, with a good run of them about phones, group chats and video calls.`,
+  ],
+  "/en/games/couples-questions#2": [
+    "A question game in three levels, from first date to long-term couple",
+    `Icebreakers, Go Deeper and For Couples have ${coupleCards.Icebreakers.length} questions each. The first two also work with friends, up to six players, and everyone answers a card before the next one comes out.`,
+  ],
+  "/en/party-games-for-adults#3": [
+    "Party games for adults: what to play first and when to switch",
+    "Start with Imposter or Most Likely To while everyone is still at the table, then move to Would You Rather when the room splits into smaller chats. Stop each game while people are still laughing.",
+  ],
+  "/en/games/truth-or-dare/questions-and-dares#3": [
+    "Truth: which everyday adult skill do you still secretly look up online?",
+    `Or take the dare and act out losing a battle with a fitted bedsheet. ${englishDecks["truth-or-dare"].Truth.length} truths and ${englishDecks["truth-or-dare"].Dare.length} dares to read from one page, all playable in the room you're in.`,
+  ],
+  "/en/games/would-you-rather/questions#4": [
+    "Would you rather teleport only to places you know or fly at jogging speed?",
+    `Both powers come with a catch, so leave a minute to argue after the vote. Another from the ${englishDecks["would-you-rather"].length}: pause time for ten minutes once a day, or rewind any conversation by thirty seconds.`,
+  ],
+  "/en/house-party-games#3": [
+    "House party games for more than eight people in one living room",
+    "Pick one reader for Most Likely To or Never Have I Ever, so the phone stays put and the whole room answers at once. Keep Truth or Dare for later, after two quick rounds.",
+  ],
+  "/en/games/most-likely-to/questions#4": [
+    "Who's most likely to say they are not hungry and then eat half your fries?",
+    `Read it out while you wait for the food. The ${englishDecks["most-likely-to"].length} Most Likely To questions also ask who burns water while boiling pasta and who orders dessert before checking the main courses.`,
+  ],
+  "/en/games/five-second-rule/categories#3": [
+    "Name 3 red flags on a first date",
+    `The dating categories work better once everyone has warmed up on pizza toppings and board games. There are ${englishDecks["five-second-rule"].length} in the list, with polite ways to end a date for whoever needs them.`,
+  ],
+  "/en/games/couples-questions/questions#3": [
+    "What's a risk you didn't take that you still wonder about?",
+    `Give people a moment, because the first thing that comes to mind is rarely the real answer. It's one of ${coupleCards["Go Deeper"].length} Go Deeper questions, for friends or couples who already know the basics.`,
+  ],
+  "/en/games/imposter/words#4": [
+    "Harder Imposter words: Matinee, Observatory, Gondola",
+    `Someone who needs a second to place Matinee can look guilty without being the imposter. Pick from ${englishDecks.imposter.length} words, share yours with everyone but one player and vote out loud after the clues.`,
+  ],
+  "/en/games/never-have-i-ever/questions#4": [
+    "Never have I ever gotten lost in a city I have lived in for years",
+    `It splits the table into people with a sense of direction and people who still need the map to get home. ${englishDecks["never-have-i-ever"].length} Never Have I Ever questions, including missed stops and wrong exits.`,
+  ],
+  "/en/games/truth-or-dare/questions-and-dares#4": [
+    "Truth: which person in this room would be the worst roommate, and why?",
+    `Save it for a group that already knows each other, and don't let anyone skip the why. Several of the ${englishDecks["truth-or-dare"].Truth.length} truths are about the people in the room, and there are ${englishDecks["truth-or-dare"].Dare.length} dares too.`,
+  ],
+  "/en/games/would-you-rather/questions#5": [
+    "Would you rather live in a cabin in the mountains or an apartment by the beach?",
+    `Vote in secret, then ask the smaller side to explain. The ${englishDecks["would-you-rather"].length} Would You Rather questions have more for people who travel, like a slow camper van along the coast or a sleeper train across a continent.`,
+  ],
+  "/en/games/imposter#3": [
+    "What to say when you're the imposter and don't know the word",
+    "Listen to the clues before yours, then say something vague like summer or weekend without hesitating. Pausing gives you away faster than a weak clue. Start each round with a different person to keep it fair.",
+  ],
+  "/en/games/most-likely-to/questions#5": [
+    "Who's most likely to start a podcast that lasts exactly three episodes?",
+    `Best with friends who have some history, because someone will ask for evidence. The ${englishDecks["most-likely-to"].length} Most Likely To questions run from lost keys to getting voted off a reality show on day one.`,
+  ],
+  "/en/games/five-second-rule#3": [
+    "5 second game for a big group: two teams and one phone",
+    "Set the game to 2 players and let each team send a different person to the phone every turn. Teammates can't help once the clock is running. Name three things before zero to score the point.",
+  ],
 };
 
 // Variants that land on a specific seasonal section of their target page.
@@ -303,7 +438,7 @@ export const PINS = [...PIN_ORDER, ...PIN_ORDER_EN].map((entry: PinEntry) => {
     path,
     variant,
     topic: PIN_TOPICS[entry],
-    language: path.startsWith("/en/") ? "en" : "es",
+    language: path === "/en" || path.startsWith("/en/") ? "en" : "es",
     slug,
     title,
     description,

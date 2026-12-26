@@ -7,7 +7,7 @@
 | Tablero | Feed RSS | Pines en la cola |
 | --- | --- | --- |
 | Español (general) | `https://elpejae.com/pinterest.xml` | 79 |
-| Inglés | `https://elpejae.com/pinterest-en.xml` | 30 |
+| Inglés | `https://elpejae.com/pinterest-en.xml` | 64 |
 | Juegos para parejas | `https://elpejae.com/pinterest/parejas.xml` | 11 (desde el 22 dic) |
 | Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 34 (desde el 21 dic) |
 | Preguntas y dilemas para amigos | `https://elpejae.com/pinterest/preguntas.xml` | 10 (desde el 7 ene) |
@@ -31,6 +31,14 @@ Se añaden 32 pines nuevos (25 de la segunda tanda y 7 de temporada para febrero
 - **Español, segundos pines:** 13 páginas con buenas búsquedas tienen un segundo pin con otra imagen y otro título. Salen del 7 al 13 de enero, al final de la cola actual.
 - **Inglés:** la cola se había agotado el 13 de diciembre. Vuelve a arrancar el 21 de diciembre (`PIN_QUEUE_RESTARTS` en `lib/pinterest-order.ts`) con las cinco fichas de juego, cinco segundos pines de listas y dos pines de San Valentín el 26 de diciembre.
 - **Tableros por tema (nuevos):** los feeds `/pinterest/parejas.xml`, `/pinterest/fiestas.xml` y `/pinterest/preguntas.xml` reparten los 48 pines en español aún no publicados el 20 de diciembre, manteniendo su fecha original y sin repetir ninguno de los 24 ya subidos al tablero general. Conviene crear esos tres tableros en Pinterest con nombres claros y conectar cada RSS a su tablero.
+
+### Tercera tanda en inglés (26 de diciembre de 2026)
+
+La cola en inglés se acababa el 9 de enero. Se añaden 34 pines al final, uno al día del **10 de enero al 12 de febrero de 2027**, el mismo día en que termina la cola en español. Los 30 anteriores conservan fecha, orden y GUID, y como no hay hueco no hace falta fecha de reinicio.
+
+- **Primeros pines** de la portada en inglés (`/en/`) y del índice de juegos (`/en/games/`), que no tenían.
+- **San Valentín:** tres pines entre el 10 y el 14 de enero, con las preguntas para parejas y las categorías de 5 segundos. No tienen fecha límite en `SEASONAL_DEADLINES` porque con el arranque actual salen un mes antes. Si se cambia `PINTEREST_START_DATE`, hay que añadirla.
+- **Más pines** (del segundo al quinto) para las siete fichas, sus listas y las cuatro páginas por ocasión, cada uno con otra carta u otra regla del juego.
 
 ### Pines de vídeo (reutilización de TikTok)
 

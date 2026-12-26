@@ -200,6 +200,23 @@ ENGLISH_SITUATIONS.forEach(({ slug, picks }, index) => {
   });
 });
 
+artByPath.set("/en/games", {
+  kind: "situation", lead: "Party games", topic: "with friends", ground: "petrol",
+  // The four that the second pin of this page leaves out.
+  games: (["truth-or-dare", "couples-questions", "five-second-rule", "never-have-i-ever"] as const).map(slug => ({
+    name: gameCopy[slug].name, symbol: getGame(englishGameRoute(slug)!.spanish).symbol,
+  })),
+});
+// Real answers of the picker on that page (checked in tests/pinterest.test.ts).
+artByPath.set("/en", {
+  kind: "list", title: "What should we play?", bold: false,
+  sample: { kind: "rows", sheet: "cream", rows: [
+    { text: "Two of you", note: "Couples Questions" },
+    { text: "Six, just met", note: "Would You Rather or Imposter" },
+    { text: "Ten, in a hurry", note: "Most Likely To" },
+  ] },
+});
+
 const [early, late] = englishDecks["would-you-rather"][0];
 const { Truth, Dare } = englishDecks["truth-or-dare"];
 const englishRows = (entries: readonly string[]): PinSample => ({
@@ -243,6 +260,19 @@ const word = (fragment: string) => {
   return { text: entry.palabra, note: entry.pista };
 };
 const englishDare = (fragment: string) => pick(Dare, entry => entry, fragment);
+const englishTruth = (fragment: string) => pick(Truth, entry => entry, fragment);
+const englishDilemma = (fragment: string, cards: readonly [PinGround, PinGround]): PinSample => {
+  const [a, b] = pick(englishDecks["would-you-rather"], entry => entry[0], fragment);
+  return { kind: "versus", options: [{ text: a }, { text: b }], cards };
+};
+const nameThree = (...fragments: string[]) => fragments.map(fragment => pick(englishDecks["five-second-rule"], entry => entry, fragment));
+const coupleQuestions = (level: keyof typeof englishDecks["couples-questions"], ...fragments: string[]) =>
+  fragments.map(fragment => pick(englishDecks["couples-questions"][level], entry => entry, fragment));
+/** With the opening of the card as title, each row starts where the card differs and three of them fit. */
+const continued = (deck: readonly string[], opening: string, ...fragments: string[]) =>
+  fragments.map(fragment => "…" + pick(deck, entry => entry.startsWith(opening) && entry.includes(fragment) ? entry : "", fragment).slice(opening.length));
+const mostLikely = (...fragments: string[]) => continued(englishDecks["most-likely-to"], "Who's most likely to ", ...fragments);
+const neverHave = (...fragments: string[]) => continued(englishDecks["never-have-i-ever"], "Never have I ever ", ...fragments);
 const VARIANT_ART: Readonly<Record<string, PinArt>> = {
   "/juegos-para-nochevieja#2": variantList("Nochevieja con amigos", rows("cream", [
     { text: "Antes de las uvas", note: "3 en 5 o La bomba" },
@@ -380,6 +410,110 @@ const VARIANT_ART: Readonly<Record<string, PinArt>> = {
     (["imposter", "most-likely-to", "would-you-rather"] as const).map(slug => ({
       text: gameCopy[slug].name, note: formatPlayers(getGame(englishGameRoute(slug)!.spanish), "en"),
     })))),
+  "/en/games/couples-questions/questions#valentines": variantList("Valentine's questions for couples", rows("cream",
+    coupleQuestions("For Couples", "happily repeat exactly", "before next Valentine's Day"))),
+  "/en/games/five-second-rule/categories#valentines": variantList("5 second game for Valentine's", rows("saffron",
+    nameThree("gifts that would go badly", "romantic movies", "in a Valentine's card"))),
+  "/en/games/most-likely-to#2": variantList("How to play Most Likely To", rows("cream", [
+    { text: "Read the card", note: "Out loud, to the whole room" },
+    { text: "Count down", note: "Three seconds, nobody points" },
+    { text: "Point at once", note: "At yourself, if it fits" },
+  ])),
+  "/en/games/couples-questions#valentines": variantList("Valentine's night in", rows("saffron", [
+    { text: "Pick For Couples", note: "Questions about the two of you" },
+    { text: "Both answer", note: "Then compare what you said" },
+    { text: "Skip any card", note: "No need to explain why" },
+  ])),
+  "/en/games/imposter#2": variantList("Fair clues for Imposter", rows("cream", [
+    { text: pick(englishDecks.imposter, entry => entry, "Lighthouse"), note: "Say coast, not tall tower" },
+    { text: pick(englishDecks.imposter, entry => entry, "Origami"), note: "Say crane, not paper" },
+    { text: pick(englishDecks.imposter, entry => entry, "Laundromat"), note: "Say quarters, not washing" },
+  ])),
+  "/en/games/would-you-rather#2": variantList("Would You Rather, in secret", rows("saffron", [
+    { text: "Pass and vote", note: "Nobody sees your screen" },
+    { text: "Show the split", note: "The percentage on each side" },
+    { text: "Ask the minority", note: "One sentence, then the next card" },
+  ])),
+  "/en/games/five-second-rule#2": variantList("Name 3 in 5 Seconds", rows("cream",
+    nameThree("pizza toppings", "rhyme with cat", "in a junk drawer"))),
+  "/en/games/couples-questions/questions#2": variantList("Icebreaker questions", rows("saffron",
+    coupleQuestions("Icebreakers", "refused to eat as a kid", "straight back to being a kid"))),
+  "/en/games/never-have-i-ever#2": variantList("Never Have I Ever rules", rows("cream", [
+    { text: "Five fingers up", note: "Your hand keeps the score" },
+    { text: "Drop one", note: "If you've done what it says" },
+    { text: "Tell the story", note: "Or just smile and say nothing" },
+  ])),
+  "/en/couples-games-at-home#3": variantList("Truth or Dare for two", {
+    kind: "versus", cards: ["cream", "saffron"],
+    options: [
+      { label: "Truth", text: englishTruth("most awkward first-date") },
+      { label: "Dare", text: englishDare("messiest burger") },
+    ],
+  }),
+  "/en/games/truth-or-dare#2": variantList("Truth or Dare house rules", rows("saffron", [
+    { text: "Tap Pass", note: "No penalty on any card" },
+    { text: "Two truths, max", note: "Then your turn is a dare" },
+    { text: "The room judges", note: "Half-hearted dares get a retry" },
+  ])),
+  "/en/games/most-likely-to/questions#3": variantList("Who's most likely to…", rows("cream",
+    mostLikely("send a screenshot", "single thumbs-up", "99 unread emails"))),
+  "/en/games/five-second-rule/categories#2": variantList("5 second game categories", rows("cream",
+    nameThree("names for a goldfish", "a dog would say", "on a Monday morning"))),
+  "/en/games/would-you-rather/questions#3": variantList("Would You Rather: food", englishDilemma("Give up garlic", ["saffron", "cream"])),
+  "/en/icebreaker-games#3": variantList("Icebreaker for a new group", englishDilemma("Give up playlists", ["sky", "cream"])),
+  "/en/games/imposter/words#3": variantList("Easy Imposter words", rows("saffron",
+    ["Popcorn", "Umbrella", "Penguin"].map(fragment => pick(englishDecks.imposter, entry => entry, fragment)))),
+  "/en/games/never-have-i-ever/questions#3": variantList("Never have I ever…", rows("saffron",
+    neverHave("sent 'sounds good'", "muted a group chat", "internet froze"))),
+  "/en/games/couples-questions#2": variantList("A question game in three levels", rows("cream", [
+    { text: "Icebreakers", note: "First dates, friends of friends" },
+    { text: "Go Deeper", note: "Once you know the basics" },
+    { text: "For Couples", note: "Just the two of you" },
+  ])),
+  "/en/party-games-for-adults#3": variantList("Party games: what to play when", rows("cream", [
+    { text: "Imposter", note: "First, round the table" },
+    { text: "Most Likely To", note: "While you're all still sitting" },
+    { text: "Would You Rather", note: "When the room splits into chats" },
+  ])),
+  "/en/games/truth-or-dare/questions-and-dares#3": variantList("Truth or Dare", {
+    kind: "versus", cards: ["sky", "saffron"],
+    options: [
+      { label: "Truth", text: englishTruth("everyday adult skill") },
+      { label: "Dare", text: englishDare("fitted bedsheet") },
+    ],
+  }),
+  "/en/games/would-you-rather/questions#4": variantList("Would You Rather: powers", englishDilemma("teleport only to places", ["cream", "sky"])),
+  "/en/house-party-games#3": variantList("Games for a full living room", rows("saffron", [
+    { text: "One reader", note: "The phone stays in one place" },
+    { text: "All answer", note: "Point, or drop a finger" },
+    { text: "Dares later", note: "After two quick rounds" },
+  ])),
+  "/en/games/most-likely-to/questions#4": variantList("Who's most likely to…", rows("saffron",
+    mostLikely("eat half your fries", "burn water", "order dessert"))),
+  "/en/games/five-second-rule/categories#3": variantList("5 second game: dating", rows("saffron",
+    nameThree("red flags", "polite ways to end a date", "nicknames couples use"))),
+  "/en/games/couples-questions/questions#3": variantList("Deeper questions to ask", rows("cream",
+    coupleQuestions("Go Deeper", "a risk you didn't take", "last surprise yourself"))),
+  "/en/games/imposter/words#4": variantList("Harder Imposter words", rows("cream",
+    ["Matinee", "Observatory", "Gondola"].map(fragment => pick(englishDecks.imposter, entry => entry, fragment)))),
+  "/en/games/never-have-i-ever/questions#4": variantList("Never have I ever…", rows("cream",
+    neverHave("gotten lost in a city", "way too many outfits", "the wrong car"))),
+  "/en/games/truth-or-dare/questions-and-dares#4": variantList("Truths about the room", rows("cream", [
+    englishTruth("worst roommate"), englishTruth("best straight face"),
+  ])),
+  "/en/games/would-you-rather/questions#5": variantList("Would You Rather: home", englishDilemma("cozy cabin", ["sky", "saffron"])),
+  "/en/games/imposter#3": variantList("When you're the imposter", rows("saffron", [
+    { text: "Listen first", note: "Borrow from earlier clues" },
+    { text: "Stay vague", note: "Summer or weekend often fit" },
+    { text: "Don't pause", note: "It gives you away" },
+  ])),
+  "/en/games/most-likely-to/questions#5": variantList("Who's most likely to…", rows("cream",
+    mostLikely("start a podcast", "voted off a reality show", "wrong tour group"))),
+  "/en/games/five-second-rule#3": variantList("5 second game in teams", rows("saffron", [
+    { text: "Two teams", note: "Set the game to 2 players" },
+    { text: "Take turns", note: "A new person every time" },
+    { text: "No helping", note: "Once the clock is running" },
+  ])),
 };
 
 export function pinArt(pin: Pin): PinArt {
