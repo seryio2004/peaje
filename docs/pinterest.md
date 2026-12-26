@@ -6,11 +6,13 @@
 
 | Tablero | Feed RSS | Pines en la cola |
 | --- | --- | --- |
-| Español (general) | `https://elpejae.com/pinterest.xml` | 72 |
-| Inglés | `https://elpejae.com/pinterest-en.xml` | 21 |
-| Juegos para parejas | `https://elpejae.com/pinterest/parejas.xml` | 10 (desde el 22 dic) |
-| Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 28 (desde el 21 dic) |
-| Preguntas y dilemas para amigos | `https://elpejae.com/pinterest/preguntas.xml` | 10 (desde el 30 dic) |
+| Español (general) | `https://elpejae.com/pinterest.xml` | 79 |
+| Inglés | `https://elpejae.com/pinterest-en.xml` | 30 |
+| Juegos para parejas | `https://elpejae.com/pinterest/parejas.xml` | 11 (desde el 22 dic) |
+| Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 34 (desde el 21 dic) |
+| Preguntas y dilemas para amigos | `https://elpejae.com/pinterest/preguntas.xml` | 10 (desde el 7 ene) |
+
+A 26 de diciembre de 2026 solo están conectados los dos feeds generales. Los tres tableros por tema están pendientes de crear y conectar en Pinterest; mientras tanto, sus feeds sirven pines pero no se publican en ningún tablero.
 
 ## Calendario de publicación
 
