@@ -27,6 +27,7 @@ const SEASONAL_DEADLINES = new Map([
   ["juegos--tres-en-cinco--carnaval", "2027-02-08"],
   ["juegos--yo-nunca--carnaval", "2027-02-08"],
   ["juegos--que-prefieres--carnaval", "2027-02-08"],
+  ["juegos--en-la-frente--carnaval", "2027-02-08"],
   // Valentine's Day, 14 February 2027.
   ["juegos-para-parejas-en-casa--san-valentin", "2027-02-12"],
   ["juegos--que-prefieres--preguntas-para-parejas--san-valentin", "2027-02-12"],

@@ -5,7 +5,7 @@ import { CountdownDisplay, useCountdown } from "../../../games-shared/countdown"
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import { randomSeed } from "@/lib/games/shared/random";
 import {
-  COUNTDOWN_SECONDS, DEFAULT_SETTINGS, gestureResult, INITIAL_STATE, MIN_PLAYERS, PACKS, reduce, settingsError, standings,
+  COSTUME_PACK_ID, COUNTDOWN_SECONDS, DEFAULT_SETTINGS, gestureResult, INITIAL_STATE, MIN_PLAYERS, PACKS, reduce, settingsError, standings,
   TURN_SECONDS, turnPoints, type Result, type Settings,
 } from "@/lib/games/en-la-frente/logic";
 import { calibrate, createTiltState, pitchFromOrientation, updateTilt, uprightRotation, type TiltState } from "@/lib/games/en-la-frente/tilt";
@@ -50,6 +50,13 @@ export default function EnLaFrenteGame() {
   // «Terminar partida» between turns: a view over the "ready" phase, so going back loses nothing.
   const [finished, setFinished] = useState(false);
   const { start: startMetrics } = useMatchMetrics("en-la-frente", finished);
+  // Carnival links (?pack=carnaval) open with only the costume pack ticked.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("pack") !== "carnaval") return;
+    // Reading the URL after hydration is an external sync, not derived state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSettings(current => ({ ...current, packs: [COSTUME_PACK_ID] }));
+  }, []);
   const portrait = useSyncExternalStore(subscribePortrait, isPortrait, () => false);
 
   const rootRef = useRef<HTMLDivElement>(null);

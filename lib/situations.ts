@@ -275,6 +275,7 @@ export const SITUATIONS = [
       { slug: "quien-es-mas-probable", why: "Todos señalan a la vez al llegar a uno, así que funciona de pie o sentados y permite que quien acaba de entrar al salón se sume en la siguiente pregunta." },
       { slug: "yo-nunca", why: "240 frases en tres tonos para cuando la fiesta se sienta en círculo en el sofá y pasa del jaleo a contar anécdotas, siempre con la opción de saltar cualquier frase." },
       { slug: "adivina-el-dibujo", why: "La gente se arremolina alrededor de la pantalla mientras alguien dibuja «Hacer cola» o «Rojo como un tomate» con el dedo. Va por equipos o cada uno por su cuenta hasta diez personas." },
+      { slug: "concurso-de-disfraces", why: "Para fiestas de disfraces: cada persona desfila con una pose al azar, el móvil pasa para votar en secreto y se abren los sobres con premios como «El mejor de última hora»." },
     ],
     blocks: [
       { title: "Elegid según el ruido y el espacio", text: "Si hay música alta o media fiesta está de pie, priorizad juegos visuales o de gritar pistas como En la frente y Dímelo sin decírmelo. Cuando todos quepan en el sofá o alrededor de la mesa, cambiad a El impostor, Yo nunca o ¿Quién es más probable?" },
@@ -282,8 +283,9 @@ export const SITUATIONS = [
       { title: "Cero preparación y sin mover muebles", text: "Todos los juegos se abren en el navegador sin cartas, sin papel y sin tener que despejar el salón. Las pruebas se resuelven hablando o con gestos en el sitio, para no molestar a los vecinos ni tener que recoger nada al acabar." },
     ],
     seasonal: [
-      { id: "carnaval", title: "Juegos para una fiesta de Carnaval en casa", text: "En una fiesta de disfraces en casa nadie quiere estropearse el maquillaje ni quitarse la máscara para leer tarjetas largas. Para jugar en Carnaval entre adultos, lo más práctico son las rondas de gestos y turnos rápidos con un solo móvil. En la frente funciona desde tres personas con packs como Profesiones o Animales («Payaso», «Mago», «Astronauta» o «Flamenco») y deja dar pistas metidos en el personaje. Si sois cuatro o más, pasad a Dímelo sin decírmelo con restricciones como «Solo gestos» o «A cámara lenta». El impostor, La bomba, 3 en 5, Yo nunca y ¿Qué prefieres? traen además un pack de Carnaval: palabras como «Disfraz» o «Chirigota», categorías como «Dulces típicos de Carnaval» y dilemas como disfraz hecho a mano contra disfraz comprado.", links: [
-        { game: "en-la-frente" },
+      { id: "carnaval", title: "Juegos para una fiesta de Carnaval en casa", text: "En una fiesta de disfraces en casa nadie quiere estropearse el maquillaje ni quitarse la máscara para leer tarjetas largas. Para jugar en Carnaval entre adultos, lo más práctico son las rondas de gestos y turnos rápidos con un solo móvil. Empezad por el Concurso de disfraces, con desfile, voto secreto y premios como «El más original» o «El mejor de última hora». En la frente trae un pack Disfraces («Pirata», «Momia» o «Sábana con dos agujeros») y deja dar pistas metidos en el personaje. Si sois cuatro o más, pasad a Dímelo sin decírmelo con restricciones como «Solo gestos» o «A cámara lenta». El impostor, La bomba, 3 en 5, Yo nunca y ¿Qué prefieres? traen además un pack de Carnaval: palabras como «Disfraz» o «Chirigota», categorías como «Dulces típicos de Carnaval» y dilemas como disfraz hecho a mano contra disfraz comprado.", links: [
+        { game: "concurso-de-disfraces" },
+        { game: "en-la-frente", pack: "carnaval" },
         { game: "dimelo-sin-decirmelo" },
         { game: "el-impostor", pack: "carnaval" },
         { game: "la-bomba", pack: "carnaval" },
@@ -295,7 +297,7 @@ export const SITUATIONS = [
     faqs: [
       { question: "¿Qué juegos funcionan mejor en una fiesta en casa con ruido?", answer: "En la frente, Dímelo sin decírmelo y ¿Quién es más probable?: se basan en gestos, pistas rápidas o señalar a la vez, así que no obligan a bajar la música ni a leer párrafos largos." },
       { question: "¿Qué jugamos si en la fiesta somos solo tres o cuatro personas?", answer: "Con tres personas funcionan muy bien El impostor, La bomba y Yo nunca; al llegar a cuatro ya podéis formar dos equipos en Palabras prohibidas o Dímelo sin decírmelo." },
-      { question: "¿Sirven estos juegos para fiestas temáticas de adultos, como Carnaval?", answer: "Sí. En fiestas de disfraces o planes temáticos, Dímelo sin decírmelo, En la frente y Palabras prohibidas dan mucho juego por equipos, y El impostor, La bomba, 3 en 5, Yo nunca y ¿Qué prefieres? tienen un pack de Carnaval con palabras, categorías y dilemas de la fiesta." },
+      { question: "¿Sirven estos juegos para fiestas temáticas de adultos, como Carnaval?", answer: "Sí. El Concurso de disfraces está hecho para eso: desfile, voto secreto y premios. Dímelo sin decírmelo, En la frente y Palabras prohibidas dan mucho juego por equipos, y El impostor, La bomba, 3 en 5, Yo nunca y ¿Qué prefieres? tienen un pack de Carnaval con palabras, categorías y dilemas de la fiesta." },
       { question: "¿Hace falta algún material o instalar una app en todos los móviles?", answer: "No. Basta con un solo móvil conectado al navegador, gratis y sin registro. Si preferís jugar sin pantalla, tenéis las listas completas de palabras y frases y nuestra guía de juegos sin material." },
     ],
   },

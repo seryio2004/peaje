@@ -322,6 +322,11 @@ const VARIANT_ART: Readonly<Record<string, PinArt>> = {
     }))),
   "/juegos/yo-nunca#carnaval": variantList("Yo nunca · Carnaval",
     rows("cream", texts(YO_NUNCA_CARNAVAL, "guardado confeti", "purpurina en el sofá", "peluca torcida"))),
+  "/juegos/en-la-frente#carnaval": variantList("En la frente · Carnaval", rows("cream", [
+    foreheadWord("Disfraces", "Momia"),
+    foreheadWord("Disfraces", "Turista con chanclas"),
+    foreheadWord("Disfraces", "Sábana con dos agujeros"),
+  ])),
   "/juegos/que-prefieres#carnaval": variantList("¿Qué prefieres? · Carnaval",
     dilemma(QUE_PREFIERES_CARNAVAL, "disfraz hecho a mano", ["cream", "sky"])),
   "/juegos/yo-nunca/frases#2": variantList("Frases de Yo nunca",

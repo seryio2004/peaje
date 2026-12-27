@@ -15,6 +15,7 @@ const TOTAL = PACKS.reduce((sum, pack) => sum + pack.palabras.length, 0);
 const PACK_TIPS: { title: string; text: string }[] = [
   { title: "Para la primera ronda", text: "Comida, Animales y Objetos de casa. Son palabras que cualquiera imagina al momento, así que las pistas salen solas y quien adivina pilla enseguida el gesto de inclinar el móvil." },
   { title: "Para hacer mímica", text: "Deportes, Profesiones y Momentos cringe se representan mejor que se describen: un saque de tenis, un socorrista vigilando o alguien empujando una puerta que era de tirar." },
+  { title: "Para una fiesta de disfraces", text: "El pack Disfraces va de «Pirata» y «Momia» a «Sábana con dos agujeros». En Carnaval o Halloween, las pistas pueden señalar a alguien del salón que vaya de eso." },
   { title: "Para un grupo que vive en el móvil", text: "Lenguaje de TikTok y Cosas del grupo de WhatsApp. Las palabras son situaciones y expresiones de redes, así que las pistas tiran de ejemplos: «lo que haces cuando no contestas pero lo has leído»." },
   { title: "Para cuando ya hay confianza", text: "Piso compartido y Primera cita dan para anécdotas propias. Ojo con las pistas que solo entiende una persona del grupo: hacen gracia, pero no ayudan a acertar." },
 ];

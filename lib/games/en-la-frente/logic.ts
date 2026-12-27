@@ -17,6 +17,8 @@ export type Result = "acierto" | "paso";
 export type Entry = { readonly palabra: string; readonly result: Result };
 
 export const PACKS: readonly Pack[] = EN_LA_FRENTE_PACKS;
+/** Pack opened by the Carnival links. */
+export const COSTUME_PACK_ID = "disfraces";
 export const TURN_SECONDS = [45, 60, 90] as const;
 export const COUNTDOWN_SECONDS = 3;
 export const MIN_PLAYERS = 3;

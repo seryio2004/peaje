@@ -233,8 +233,8 @@ test("Dímelo: there are 10–14 distinct, clean restrictions", () => {
   assert.ok(RESTRICCIONES_DIMELO.some(restriction => restriction.voz) && RESTRICCIONES_DIMELO.some(restriction => !restriction.voz));
 });
 
-test("En la frente: 10 packs × 40 words, kebab-case ids and names", () => {
-  assert.equal(EN_LA_FRENTE_PACKS.length, 10);
+test("En la frente: 11 packs × 40 words, kebab-case ids and names", () => {
+  assert.equal(EN_LA_FRENTE_PACKS.length, 11);
   const ids = new Set<string>();
   for (const pack of EN_LA_FRENTE_PACKS) {
     assert.match(pack.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -254,7 +254,7 @@ test("En la frente: words: ≤ 40 characters, trimmed, no duplicates across pack
     assert.ok(!seen.has(key), `${word} (${pack.id}) duplicates ${seen.get(key)}`);
     seen.set(key, pack.id);
   }
-  assert.equal(seen.size, 400);
+  assert.equal(seen.size, 440);
 });
 
 test("En la frente: words and pack names avoid banned topics and brands", () => {

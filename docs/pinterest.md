@@ -6,10 +6,10 @@
 
 | Tablero | Feed RSS | Pines en la cola |
 | --- | --- | --- |
-| Español (general) | `https://elpejae.com/pinterest.xml` | 84 |
+| Español (general) | `https://elpejae.com/pinterest.xml` | 86 |
 | Inglés | `https://elpejae.com/pinterest-en.xml` | 64 |
 | Juegos para parejas | `https://elpejae.com/pinterest/parejas.xml` | 11 (desde el 22 dic) |
-| Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 39 (desde el 21 dic) |
+| Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 41 (desde el 21 dic) |
 | Preguntas y dilemas para amigos | `https://elpejae.com/pinterest/preguntas.xml` | 10 (desde el 7 ene) |
 
 A 26 de diciembre de 2026 solo están conectados los dos feeds generales. Los tres tableros por tema están pendientes de crear y conectar en Pinterest; mientras tanto, sus feeds sirven pines pero no se publican en ningún tablero.
@@ -44,7 +44,9 @@ La cola en inglés se acababa el 9 de enero. Se añaden 34 pines al final, uno a
 
 Los cinco juegos con pack de Carnaval estrenan pin propio en español: El impostor, La bomba, 3 en 5, Yo nunca y ¿Qué prefieres?. Van justo después de los dos pines de Carnaval ya publicados (26 y 27 de diciembre), así que salen del **28 de diciembre de 2026 al 1 de enero de 2027**, antes de que se acabe la fiesta, y su enlace abre el juego con `?pack=carnaval`. Se admiten hasta el 8 de febrero y se asignan al tablero de fiestas.
 
-La cola en español pasa de 79 a 84 pines y los posters publicados hasta el 27 de diciembre conservan fecha, orden y GUID. El último pin en español se mueve del 12 al **17 de febrero de 2027**; la cola en inglés no cambia y sigue terminando el 12 de febrero.
+El 27 de diciembre se suman la ficha de Concurso de disfraces (2 de enero) y En la frente con el pack Disfraces (3 de enero).
+
+La cola en español pasa de 79 a 86 pines y los posters publicados hasta el 27 de diciembre conservan fecha, orden y GUID. El último pin en español se mueve del 12 al **19 de febrero de 2027**; la cola en inglés no cambia y sigue terminando el 12 de febrero.
 
 ### Pines de vídeo (reutilización de TikTok)
 

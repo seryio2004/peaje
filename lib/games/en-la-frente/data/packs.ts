@@ -139,4 +139,18 @@ export const EN_LA_FRENTE_PACKS = [
       "Tirarte el café encima", "Correr detrás del bus y perderlo", "Beso que se queda en el aire", "Despedirse con un te quiero sin querer", "Quedarse en blanco al exponer",
     ],
   },
+  {
+    id: "disfraces",
+    nombre: "Disfraces",
+    palabras: [
+      "Pirata", "Vampiro", "Bruja con escoba", "Momia", "Esqueleto",
+      "Fantasma", "Zombi", "Hombre lobo", "Robot", "Extraterrestre",
+      "Superhéroe", "Princesa de cuento", "Caballero medieval", "Vikinga", "Faraón",
+      "Gladiador", "Ninja", "Vaquero", "Detective", "Espía con gabardina",
+      "Sirena", "Hada madrina", "Unicornio", "Dinosaurio hinchable", "Diablo con tridente",
+      "Ángel con alas", "Arlequín", "Cavernícola", "Espantapájaros", "Estatua viviente",
+      "Novia a la fuga", "Abuela con rulos", "Turista con chanclas", "Sábana con dos agujeros", "Disfraz de plátano",
+      "Hombre invisible", "Bigote que se despega", "Peluca que pica", "Capa pillada con la puerta", "Purpurina por toda la casa",
+    ],
+  },
 ] as const;

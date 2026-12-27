@@ -167,6 +167,10 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
     "Yo nunca en Carnaval: frases de disfraces y purpurina",
     "«Yo nunca he guardado confeti en un bolsillo y lo he encontrado semanas después» es una de las 40 frases del pack de Carnaval, en tonos tranquilo, risas y atrevido.",
   ],
+  "/juegos/en-la-frente#carnaval": [
+    "En la frente en Carnaval: 40 disfraces para adivinar",
+    "Ponte el móvil en la frente y adivina «Momia», «Turista con chanclas» o «Sábana con dos agujeros» con las pistas del grupo. El pack Disfraces se juega gratis desde tres personas.",
+  ],
   "/juegos/que-prefieres#carnaval": [
     "¿Qué prefieres? en Carnaval: disfraz a mano o comprado",
     "¿Ir de fiesta con un disfraz hecho a mano o con uno comprado en dos minutos? El pack de Carnaval trae 30 dilemas en tres tonos para votar en secreto en un solo móvil.",
@@ -433,6 +437,7 @@ const VARIANT_PACKS: Partial<Record<PinVariant, string>> = {
   "/juegos/tres-en-cinco#carnaval": "carnaval",
   "/juegos/yo-nunca#carnaval": "carnaval",
   "/juegos/que-prefieres#carnaval": "carnaval",
+  "/juegos/en-la-frente#carnaval": "carnaval",
 };
 
 const catalog = new Map<string, PinCopy>(Object.entries(SITE_PAGES));

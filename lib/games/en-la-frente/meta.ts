@@ -14,13 +14,13 @@ export const meta: GameMeta = {
   related: ["palabras-prohibidas", "tres-en-cinco", "el-impostor"],
   seo: {
     title: "En la frente, adivina la palabra con el móvil",
-    description: "Juego del móvil en la frente gratis y sin registro: 400 palabras en 10 packs para adivinar con pistas, acierta inclinando el móvil o con botones.",
+    description: "Juego del móvil en la frente gratis y sin registro: 440 palabras en 11 packs para adivinar con pistas, acierta inclinando el móvil o con botones.",
     h1: "En la frente, adivina la palabra con pistas",
   },
   contentPages: [{
     slug: "palabras",
-    title: "400 palabras para jugar a En la frente",
-    description: "Las 400 palabras de En la frente en 10 packs, de comida y animales a lenguaje de TikTok o primera cita, para jugar con papelitos o inventar vuestros packs.",
+    title: "440 palabras para jugar a En la frente",
+    description: "Las 440 palabras de En la frente en 11 packs, de comida y animales a lenguaje de TikTok o primera cita, para jugar con papelitos o inventar vuestros packs.",
     label: "Lista de palabras",
   }],
 };

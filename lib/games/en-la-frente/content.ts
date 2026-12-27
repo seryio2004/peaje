@@ -1,7 +1,7 @@
 import type { GameContent } from "../types";
 
 export const content: GameContent = {
-  intro: "En la frente es el juego del móvil en la frente online, gratis y sin registro: tú sujetas la pantalla hacia el grupo sin mirarla y los demás te dan pistas describiendo, imitando o cantando. Inclina el móvil hacia abajo cuando aciertes o hacia arriba para pasar. Hay 400 palabras en 10 packs (comida, animales, lenguaje de TikTok, piso compartido, primera cita y más) con temporizador y marcador.",
+  intro: "En la frente es el juego del móvil en la frente online, gratis y sin registro: tú sujetas la pantalla hacia el grupo sin mirarla y los demás te dan pistas describiendo, imitando o cantando. Inclina el móvil hacia abajo cuando aciertes o hacia arriba para pasar. Hay 440 palabras en 11 packs (comida, animales, disfraces, lenguaje de TikTok, piso compartido, primera cita y más) con temporizador y marcador.",
   setup: [
     "Abrid esta página en un solo móvil, con el volumen y el brillo altos.",
     "Apuntad los nombres de quienes van a jugar (mínimo tres); se recuerdan para la próxima vez.",

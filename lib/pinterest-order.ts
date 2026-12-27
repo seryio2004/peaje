@@ -43,6 +43,9 @@ export const PIN_ORDER = [
   "/juegos/tres-en-cinco#carnaval",
   "/juegos/yo-nunca#carnaval",
   "/juegos/que-prefieres#carnaval",
+  // Carnival games added on 27 December 2026.
+  "/juegos/concurso-de-disfraces",
+  "/juegos/en-la-frente#carnaval",
   "/juegos/conversaciones-a-dos",
   "/juegos/conversaciones-a-dos/preguntas",
   "/juegos-para-2-personas",
@@ -197,6 +200,8 @@ export const PIN_TOPICS: Readonly<Record<string, PinTopic>> = {
   "/juegos/tres-en-cinco#carnaval": "fiestas",
   "/juegos/yo-nunca#carnaval": "fiestas",
   "/juegos/que-prefieres#carnaval": "fiestas",
+  "/juegos/concurso-de-disfraces": "fiestas",
+  "/juegos/en-la-frente#carnaval": "fiestas",
   "/juegos-para-fiestas-en-casa": "fiestas",
   "/juegos/tres-en-cinco": "fiestas",
   "/juegos/tres-en-cinco/categorias": "fiestas",

@@ -163,7 +163,7 @@ export default function JuegosSinMaterialPage() {
                   persona sujeta el móvil en la frente y el resto da pistas a la vez. Encaja en cualquier edad
                   adulta y en{" "}
                   <Link prefetch={false} href="/juegos-para-navidad">sobremesas familiares</Link>, con{" "}
-                  <Link prefetch={false} href="/juegos/en-la-frente/palabras">400 palabras por packs</Link>.
+                  <Link prefetch={false} href="/juegos/en-la-frente/palabras">440 palabras por packs</Link>.
                 </li>
                 <li>
                   <Link prefetch={false} href="/juegos/dimelo-sin-decirmelo">Dímelo sin decírmelo</Link>:{" "}
