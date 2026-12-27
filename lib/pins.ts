@@ -151,6 +151,26 @@ const VARIANT_COPY: Record<PinVariant, readonly [string, string]> = {
     "Palabras para jugar a En la frente en Carnaval",
     "Payaso, mago, astronauta o mimo: los packs de Profesiones y Animales funcionan en fiestas de disfraces incluso con música alta, usando un solo móvil.",
   ],
+  "/juegos/el-impostor#carnaval": [
+    "El impostor en Carnaval: palabras de disfraces y chirigotas",
+    "¿Disfraz, chirigota o pasacalles? El pack de Carnaval trae 30 palabras con pista para jugar en una fiesta de disfraces. Gratis, de 3 a 12 personas y con un solo móvil.",
+  ],
+  "/juegos/la-bomba#carnaval": [
+    "La bomba en Carnaval: categorías de disfraces y confeti",
+    "Decid en voz alta dulces típicos de Carnaval o cosas que se caen de un disfraz antes de que explote la mecha. El pack de Carnaval añade 20 categorías en tres tonos.",
+  ],
+  "/juegos/tres-en-cinco#carnaval": [
+    "3 en 5 en Carnaval: Di 3 accesorios que llevas en un disfraz",
+    "Peluca, antifaz o capa. El pack de Carnaval suma 20 categorías con ejemplos para jugar a 3 en 5 en una fiesta de disfraces, con turnos de cinco segundos y un solo móvil.",
+  ],
+  "/juegos/yo-nunca#carnaval": [
+    "Yo nunca en Carnaval: frases de disfraces y purpurina",
+    "«Yo nunca he guardado confeti en un bolsillo y lo he encontrado semanas después» es una de las 40 frases del pack de Carnaval, en tonos tranquilo, risas y atrevido.",
+  ],
+  "/juegos/que-prefieres#carnaval": [
+    "¿Qué prefieres? en Carnaval: disfraz a mano o comprado",
+    "¿Ir de fiesta con un disfraz hecho a mano o con uno comprado en dos minutos? El pack de Carnaval trae 30 dilemas en tres tonos para votar en secreto en un solo móvil.",
+  ],
   "/juegos/yo-nunca/frases#2": [
     "Yo nunca he mandado un audio de tres minutos para decir «vale»",
     `Es una de las ${YO_NUNCA.length} frases de Yo nunca, en tres tonos. Leed una por turno y que cuente la historia quien lo haya hecho.`,
@@ -406,6 +426,14 @@ const VARIANT_ANCHORS: Partial<Record<PinVariant, string>> = {
   "/juegos-para-parejas-en-casa#san-valentin": "san-valentin",
   "/juegos-para-fiestas-en-casa#carnaval": "carnaval",
 };
+// Carnival pins open the game with its Carnival deck already selected.
+const VARIANT_PACKS: Partial<Record<PinVariant, string>> = {
+  "/juegos/el-impostor#carnaval": "carnaval",
+  "/juegos/la-bomba#carnaval": "carnaval",
+  "/juegos/tres-en-cinco#carnaval": "carnaval",
+  "/juegos/yo-nunca#carnaval": "carnaval",
+  "/juegos/que-prefieres#carnaval": "carnaval",
+};
 
 const catalog = new Map<string, PinCopy>(Object.entries(SITE_PAGES));
 for (const page of ENGLISH_CATALOG_PAGES) catalog.set(page.en.slice(0, -1), page);
@@ -432,6 +460,8 @@ export const PINS = [...PIN_ORDER, ...PIN_ORDER_EN].map((entry: PinEntry) => {
     utm_medium: "social",
     utm_campaign: slug,
   }).toString();
+  const pack = variant ? VARIANT_PACKS[entry as PinVariant] : undefined;
+  if (pack) url.searchParams.set("pack", pack);
   const anchor = variant ? VARIANT_ANCHORS[entry as PinVariant] : undefined;
   if (anchor) url.hash = anchor;
   return {

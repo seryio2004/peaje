@@ -9,9 +9,10 @@ import { nextActiveTurn } from "../shared/turns";
 import { createContentPacks } from "../yo-nunca/packs";
 import { CATEGORIAS_BOMBA } from "./data/categorias";
 import { CATEGORIAS_BOMBA_NAVIDAD } from "./data/navidad";
+import { CATEGORIAS_BOMBA_CARNAVAL } from "./data/carnaval";
 
 export type BombCategory = { readonly tono: GameTone; readonly texto: string };
-export const BOMB_PACKS = createContentPacks(CATEGORIAS_BOMBA, CATEGORIAS_BOMBA_NAVIDAD);
+export const BOMB_PACKS = createContentPacks(CATEGORIAS_BOMBA, CATEGORIAS_BOMBA_NAVIDAD, CATEGORIAS_BOMBA_CARNAVAL);
 
 export type FuseRange = { id: string; label: string; min: number; max: number };
 /** Seconds. */

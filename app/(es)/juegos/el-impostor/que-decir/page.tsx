@@ -142,7 +142,7 @@ export default function ImpostorQueDecirPage() {
               </p>
               <p>
                 Por ejemplo, en la categoría Comida de nuestra{" "}
-                <Link prefetch={false} href="/juegos/el-impostor/palabras">lista de 360 palabras</Link> conviven
+                <Link prefetch={false} href="/juegos/el-impostor/palabras">lista de 420 palabras</Link> conviven
                 Tortilla de patatas, Croqueta, Gazpacho, Helado, Sandía y Tostada. Si dices «horno» y la palabra es
                 Gazpacho, quedas fuera en el segundo turno. Si dices «compartir» o «mesa», encaja con casi cualquier
                 plato y nadie te mirará raro todavía.
@@ -367,7 +367,7 @@ export default function ImpostorQueDecirPage() {
               las más concretas (Comida o Animales) a las más abstractas (Grupo de WhatsApp o Primera cita). Abre{" "}
               <Link prefetch={false} href="/juegos/el-impostor">El impostor online</Link> para repartir papeles en un
               solo móvil, repasa las{" "}
-              <Link prefetch={false} href="/juegos/el-impostor/palabras">360 palabras por categorías</Link> o busca
+              <Link prefetch={false} href="/juegos/el-impostor/palabras">420 palabras por categorías</Link> o busca
               otros <Link prefetch={false} href="/juegos-para-romper-el-hielo">juegos para romper el hielo</Link>.
             </p>
           </section>
@@ -389,7 +389,7 @@ export default function ImpostorQueDecirPage() {
 
         <nav className="article-related" aria-label="Seguir leyendo">
           <Link prefetch={false} href="/juegos/el-impostor">Jugar a El impostor</Link>
-          <Link prefetch={false} href="/juegos/el-impostor/palabras">360 palabras para el impostor</Link>
+          <Link prefetch={false} href="/juegos/el-impostor/palabras">420 palabras para el impostor</Link>
           <Link prefetch={false} href="/juegos/palabras-prohibidas/tarjetas">Tarjetas de Palabras prohibidas</Link>
           <Link prefetch={false} href="/juegos-para-romper-el-hielo">Juegos para romper el hielo</Link>
           <Link prefetch={false} href="/juegos">Todos los juegos</Link>

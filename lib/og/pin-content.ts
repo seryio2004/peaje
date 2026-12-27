@@ -9,18 +9,23 @@ import { PALABRAS_DIMELO } from "../games/dimelo-sin-decirmelo/data/palabras";
 import { RESTRICCIONES_DIMELO } from "../games/dimelo-sin-decirmelo/data/restricciones";
 import { COMODINES_CATEGORIA } from "../games/el-impostor/data/comodines";
 import { IMPOSTOR_PACKS } from "../games/el-impostor/data/palabras";
+import { IMPOSTOR_PACK_CARNAVAL } from "../games/el-impostor/data/carnaval";
 import { EN_LA_FRENTE_PACKS } from "../games/en-la-frente/data/packs";
 import { ESCALAS } from "../games/en-la-onda/data/escalas";
 import { CATEGORIAS_BOMBA } from "../games/la-bomba/data/categorias";
+import { CATEGORIAS_BOMBA_CARNAVAL } from "../games/la-bomba/data/carnaval";
 import { TARJETAS } from "../games/palabras-prohibidas/data/tarjetas";
 import { PREGUNTAS_PARANOIA } from "../games/paranoia/data/preguntas";
 import { QUE_PREFIERES } from "../games/que-prefieres/data/dilemas";
+import { QUE_PREFIERES_CARNAVAL } from "../games/que-prefieres/data/carnaval";
 import { DILEMMA_LISTS } from "../games/que-prefieres/lists";
 import { QUIEN_ES_MAS_PROBABLE } from "../games/quien-es-mas-probable/data/preguntas";
 import { CATEGORIAS_TRES } from "../games/tres-en-cinco/data/categorias";
+import { CATEGORIAS_TRES_CARNAVAL } from "../games/tres-en-cinco/data/carnaval";
 import { RETOS } from "../games/verdad-o-reto/data/retos";
 import { VERDADES } from "../games/verdad-o-reto/data/verdades";
 import { YO_NUNCA } from "../games/yo-nunca/data/frases";
+import { YO_NUNCA_CARNAVAL } from "../games/yo-nunca/data/carnaval";
 import { PINS, type Pin } from "../pins";
 import { SITUATIONS, situationPath } from "../situations";
 
@@ -303,6 +308,22 @@ const VARIANT_ART: Readonly<Record<string, PinArt>> = {
     foreheadWord("Profesiones", "Mago"),
     foreheadWord("Profesiones", "Mimo"),
   ])),
+  "/juegos/el-impostor#carnaval": variantList("El impostor · Carnaval", rows("saffron",
+    ["Disfraz", "Chirigota", "Pasacalles"].map(fragment => {
+      const entry = pick(IMPOSTOR_PACK_CARNAVAL.palabras, candidate => candidate.palabra, fragment);
+      return { text: entry.palabra, note: entry.pista };
+    }))),
+  "/juegos/la-bomba#carnaval": variantList("La bomba · Carnaval", rows("cream",
+    texts(CATEGORIAS_BOMBA_CARNAVAL, "Dulces y frituras que se comen en Carnaval", "Cosas que ves pasar en una carroza de Carnaval", "Excusas para no ponerte el disfraz que prometiste"))),
+  "/juegos/tres-en-cinco#carnaval": variantList("3 en 5 · Carnaval", rows("saffron",
+    ["accesorios que llevas en un disfraz", "dulces típicos de Carnaval", "cosas que se caen de un disfraz"].map(fragment => {
+      const entry = pick(CATEGORIAS_TRES_CARNAVAL, candidate => candidate.texto, fragment);
+      return { text: entry.texto, note: entry.ejemplos.slice(0, 3).join(", ") };
+    }))),
+  "/juegos/yo-nunca#carnaval": variantList("Yo nunca · Carnaval",
+    rows("cream", texts(YO_NUNCA_CARNAVAL, "guardado confeti", "purpurina en el sofá", "peluca torcida"))),
+  "/juegos/que-prefieres#carnaval": variantList("¿Qué prefieres? · Carnaval",
+    dilemma(QUE_PREFIERES_CARNAVAL, "disfraz hecho a mano", ["cream", "sky"])),
   "/juegos/yo-nunca/frases#2": variantList("Frases de Yo nunca",
     rows("cream", texts(YO_NUNCA, "literalmente «aaa»", "400 pestañas", "al 3 %"))),
   "/juegos/que-prefieres/preguntas#2": variantList("¿Qué prefieres?",

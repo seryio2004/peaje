@@ -5,6 +5,7 @@
  */
 import { IMPOSTOR_PACKS } from "./data/palabras";
 import { IMPOSTOR_PACK_NAVIDAD } from "./data/navidad";
+import { IMPOSTOR_PACK_CARNAVAL } from "./data/carnaval";
 import { createRng, shuffle, type Rng } from "../shared/random";
 import { roundStarter, turnOrder } from "../shared/turns";
 
@@ -23,14 +24,15 @@ export const POINTS_IMPOSTOR_WIN = 2;
 export type ImpostorWord = { key: string; category: string; categoryName: string; word: string; hint: string };
 export type ImpostorCategory = { id: string; name: string; words: readonly ImpostorWord[] };
 
-export const IMPOSTOR_CATEGORIES: readonly ImpostorCategory[] = [...IMPOSTOR_PACKS, IMPOSTOR_PACK_NAVIDAD].map(pack => ({
+export const IMPOSTOR_CATEGORIES: readonly ImpostorCategory[] = [...IMPOSTOR_PACKS, IMPOSTOR_PACK_NAVIDAD, IMPOSTOR_PACK_CARNAVAL].map(pack => ({
   id: pack.id,
   name: pack.nombre,
   words: pack.palabras.map(entry => ({ key: wordKey(pack.id, entry.palabra), category: pack.id, categoryName: pack.nombre, word: entry.palabra, hint: entry.pista })),
 }));
 export const CATEGORY_IDS: readonly string[] = IMPOSTOR_CATEGORIES.map(category => category.id);
 export const CHRISTMAS_CATEGORY_ID = IMPOSTOR_PACK_NAVIDAD.id;
-const DEFAULT_CATEGORY_IDS = CATEGORY_IDS.filter(id => id !== CHRISTMAS_CATEGORY_ID);
+export const CARNIVAL_CATEGORY_ID = IMPOSTOR_PACK_CARNAVAL.id;
+const DEFAULT_CATEGORY_IDS = CATEGORY_IDS.filter(id => id !== CHRISTMAS_CATEGORY_ID && id !== CARNIVAL_CATEGORY_ID);
 
 export function wordKey(categoryId: string, word: string): string {
   return categoryId + "/" + word;

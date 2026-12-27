@@ -135,7 +135,7 @@ export default function JuegosSinMaterialPage() {
                 <Link prefetch={false} href="/juegos-para-romper-el-hielo">romper el hielo</Link> sin cortar
                 papelitos: en <Link prefetch={false} href="/juegos/el-impostor">El impostor</Link> el móvil reparte
                 los papeles, y las{" "}
-                <Link prefetch={false} href="/juegos/el-impostor/palabras">360 palabras para el impostor</Link>{" "}
+                <Link prefetch={false} href="/juegos/el-impostor/palabras">420 palabras para el impostor</Link>{" "}
                 sirven si preferís jugar con narrador.
               </p>
 

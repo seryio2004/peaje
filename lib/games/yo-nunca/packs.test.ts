@@ -8,13 +8,16 @@ import { GAME_TONES } from "../types";
 import { createDeck, currentCard, nextCard, type TonedCard } from "./engine/deck";
 import { createContentPacks, YO_NUNCA_PACKS, type ContentPack } from "./packs";
 
-test("regular, mixed and Christmas decks contain the right sources", () => {
+test("regular, mixed and seasonal decks contain the right sources", () => {
   const regular = ["Regular"];
   const christmas = ["Christmas"];
-  assert.deepEqual(createContentPacks(regular, christmas), {
+  const carnival = ["Carnival"];
+  assert.deepEqual(createContentPacks(regular, christmas, carnival), {
     habitual: regular,
     mixto: ["Regular", "Christmas"],
     navidad: christmas,
+    "mixto-carnaval": ["Regular", "Carnival"],
+    carnaval: carnival,
   });
 });
 
@@ -25,23 +28,27 @@ function assertCycle<Card>(dealt: readonly Card[], expected: readonly Card[]) {
   assert.notEqual(dealt.at(-1), dealt.at(-2), "no immediate repeat after reshuffling");
 }
 
+type SeasonalPack = Exclude<ContentPack, "habitual">;
+const SEASONAL_PACKS: readonly SeasonalPack[] = ["mixto", "navidad", "mixto-carnaval", "carnaval"];
+
 function expectedCards<Card extends TonedCard>(
   packs: Record<ContentPack, readonly Card[]>,
-  pack: "mixto" | "navidad",
+  pack: SeasonalPack,
   tones: readonly TonedCard["tono"][],
 ) {
-  const christmas = packs.navidad.filter(card => tones.includes(card.tono));
-  assert.ok(christmas.length > 0);
-  if (pack === "navidad") return christmas;
-  return [...packs.habitual.filter(card => tones.includes(card.tono)), ...christmas];
+  const seasonal = pack === "navidad" || pack === "mixto" ? packs.navidad : packs.carnaval;
+  const selected = seasonal.filter(card => tones.includes(card.tono));
+  assert.ok(selected.length > 0);
+  if (pack === "navidad" || pack === "carnaval") return selected;
+  return [...packs.habitual.filter(card => tones.includes(card.tono)), ...selected];
 }
 
 for (const [game, packs, categoryPool] of [
   ["La bomba", BOMB_PACKS, bombCategoryPool<BombCategory>],
   ["3 en 5", TRES_PACKS, tresCategoryPool<BombCategory>],
 ] as const) {
-  test(`${game}: Christmas packs shuffle without repeats for each tone and for all tones`, () => {
-    for (const pack of ["navidad", "mixto"] as const) {
+  test(`${game}: seasonal packs shuffle without repeats for each tone and for all tones`, () => {
+    for (const pack of SEASONAL_PACKS) {
       for (const tones of [[], ...GAME_TONES.map(tone => [tone])]) {
         const pool = categoryPool(packs[pack], tones);
         const expected = expectedCards<TonedCard>(packs, pack, tones.length ? tones : GAME_TONES);
@@ -62,8 +69,8 @@ for (const [game, packs] of [
   ["Yo nunca", YO_NUNCA_PACKS],
   ["¿Qué prefieres?", QUE_PREFIERES_PACKS],
 ] as const) {
-  test(`${game}: Christmas decks include the selected cards once per pass in every tone`, () => {
-    for (const pack of ["navidad", "mixto"] as const) {
+  test(`${game}: seasonal decks include the selected cards once per pass in every tone`, () => {
+    for (const pack of SEASONAL_PACKS) {
       for (const tones of [GAME_TONES, ...GAME_TONES.map(tone => [tone])]) {
         const pool = packs[pack];
         const expected = expectedCards<TonedCard>(packs, pack, tones);

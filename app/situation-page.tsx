@@ -80,11 +80,11 @@ export default function SituationPage({ slug }: { slug: SituationSlug }) {
       {situation.seasonal?.map(section => <section key={section.id} className="content-section" id={section.id} aria-labelledby={section.id + "-title"}>
         <div className="content-heading"><h2 id={section.id + "-title"}>{section.title}</h2></div>
         <p>{section.text}</p>
-        <ul className="gs-links">{section.links.map(({ game: gameSlug, contentPage }) => {
+        <ul className="gs-links">{section.links.map(({ game: gameSlug, contentPage, pack }) => {
           const game = getGame(gameSlug);
           const list = game.contentPages?.find(page => page.slug === contentPage);
-          const href = list ? contentPagePath(game.slug, list.slug) : gamePath(game.slug);
-          return <li key={href}><Link prefetch={false} href={href}>{list?.label ?? game.name}</Link></li>;
+          const href = list ? contentPagePath(game.slug, list.slug) : pack ? `${gamePath(game.slug)}/?pack=${pack}` : gamePath(game.slug);
+          return <li key={href}><Link prefetch={false} href={href}>{list?.label ?? (pack ? `${game.name} · ${pack === "carnaval" ? "Carnaval" : "Navidad"}` : game.name)}</Link></li>;
         })}</ul>
       </section>)}
 

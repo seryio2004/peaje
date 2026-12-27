@@ -5,7 +5,7 @@ import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } 
 import { readStored, removeStored, writeStored } from "@/lib/storage";
 import { randomSeed } from "@/lib/games/shared/random";
 import {
-  CHRISTMAS_CATEGORY_ID, CLUE_SECONDS, IMPOSTOR_CATEGORIES, IMPOSTOR_MAX_PLAYERS, IMPOSTOR_MIN_PLAYERS, maxImpostors, standings, totalVotes, TWO_IMPOSTORS_FROM,
+  CARNIVAL_CATEGORY_ID, CHRISTMAS_CATEGORY_ID, CLUE_SECONDS, IMPOSTOR_CATEGORIES, IMPOSTOR_MAX_PLAYERS, IMPOSTOR_MIN_PLAYERS, maxImpostors, standings, totalVotes, TWO_IMPOSTORS_FROM,
   type ClueSeconds, type ImpostorRound,
 } from "@/lib/games/el-impostor/logic";
 import {
@@ -48,9 +48,10 @@ export default function ImpostorGame() {
   };
 
   useEffect(() => {
-    const christmas = new URLSearchParams(window.location.search).get("pack") === "navidad";
-    // Keep an ongoing regular game available when opening a Christmas link.
-    const key = christmas ? `${IMPOSTOR_STATE_KEY}:${CHRISTMAS_CATEGORY_ID}` : IMPOSTOR_STATE_KEY;
+    const requestedPack = new URLSearchParams(window.location.search).get("pack");
+    const packId = requestedPack === "navidad" ? CHRISTMAS_CATEGORY_ID : requestedPack === "carnaval" ? CARNIVAL_CATEGORY_ID : null;
+    // Keep an ongoing regular game available when opening a seasonal link.
+    const key = packId ? `${IMPOSTOR_STATE_KEY}:${packId}` : IMPOSTOR_STATE_KEY;
     const saved = readStored(key, isImpostorState, "session");
     if (saved) dispatchAction({ type: "restore", state: saved });
     if (saved && saved.phase !== "setup") {
@@ -58,8 +59,8 @@ export default function ImpostorGame() {
       // Reading browser storage after hydration is an external sync, not derived state.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setRestored(true);
-    } else if (christmas) {
-      dispatchAction({ type: "settings", settings: { categories: [CHRISTMAS_CATEGORY_ID] } });
+    } else if (packId) {
+      dispatchAction({ type: "settings", settings: { categories: [packId] } });
     }
     setStorageKey(key);
   }, [resumeMetrics]);

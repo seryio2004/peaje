@@ -11,7 +11,7 @@ export default function Page() {
   return <GamePage playZoneTitleHidden game={meta} content={content}
     extra={<section className="content-section" aria-labelledby="sin-movil-title">
       <div className="content-heading"><h2 id="sin-movil-title">¿Preferís jugar con papelitos?</h2></div>
-      <p>Tenéis las 360 palabras del juego, ordenadas por categorías y con su pista, en <Link prefetch={false} href="/juegos/el-impostor/palabras">la lista de palabras para el impostor</Link>. Una persona hace de narrador, escribe la palabra en papeles para todos menos uno y el resto de reglas no cambia.</p>
+      <p>Tenéis las 420 palabras del juego, ordenadas por categorías y con su pista, en <Link prefetch={false} href="/juegos/el-impostor/palabras">la lista de palabras para el impostor</Link>. Una persona hace de narrador, escribe la palabra en papeles para todos menos uno y el resto de reglas no cambia.</p>
     </section>}>
     <ImpostorGame />
   </GamePage>;

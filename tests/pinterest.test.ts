@@ -24,7 +24,7 @@ const PUBLISHED_EN_HASH = "800ea490b3605cadee273f7fef425718d49ed1af2b537c6a627be
 const QUEUED_EN_HASH = "66ed2bf799ebbeec65be94badbb968ce03ed604b765b10ce87215eb802817d8f";
 
 test("Games, guides and lists in both languages each get a trackable pin and a static image", () => {
-  assert.equal(PINS.length, 143);
+  assert.equal(PINS.length, 148);
   // Freeze the 24 Spanish pins that were already in the feed on 20 December 2026.
   const published = PINS.slice(0, 24).map(pin => pin.path).join(",");
   assert.equal(createHash("sha256").update(published).digest("hex"),
@@ -39,9 +39,13 @@ test("Games, guides and lists in both languages each get a trackable pin and a s
     const url = new URL(pin.url);
     assert.equal(url.origin, PINTEREST_ORIGIN);
     assert.ok(sitePaths.has(url.pathname.slice(0, -1)));
-    assert.deepEqual([...url.searchParams], [
+    const params: [string, string][] = [
       ["utm_source", "pinterest"], ["utm_medium", "social"], ["utm_campaign", pin.slug],
-    ]);
+    ];
+    if (["/juegos/el-impostor", "/juegos/la-bomba", "/juegos/tres-en-cinco", "/juegos/yo-nunca", "/juegos/que-prefieres"].includes(pin.path) && pin.variant === "carnaval") {
+      params.push(["pack", "carnaval"]);
+    }
+    assert.deepEqual([...url.searchParams], params);
     assert.ok(!sitePaths.has(pin.image));
   }
   assert.equal(PINS.find(pin => pin.guid.endsWith("/que-prefieres/preguntas/"))?.title,
@@ -136,7 +140,7 @@ test("each board releases two pins/day through 21 Dec and slows to one pin/day f
   assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "en").length, 9);
   assert.equal(scheduledPins(start, Date.parse("2026-12-21"), "en").length, 11);
   assert.equal(scheduledPins(start, Date.parse("2026-12-22"), "en").length, 12);
-  for (const [language, path, count] of [["es", PIN_FEED_PATH, 79], ["en", PIN_FEED_PATH_EN, 64]] as const) {
+  for (const [language, path, count] of [["es", PIN_FEED_PATH, 84], ["en", PIN_FEED_PATH_EN, 64]] as const) {
     const request = new Request(PINTEREST_ORIGIN + path);
     const xml = await pinterestFeed(request, start, Date.parse("2027-02-20")).text();
     assert.ok(xml.includes(`<language>${language}</language>`));
@@ -178,6 +182,33 @@ test("the Reyes pin of the gift draw is not imported after 3 January", () => {
   const slugs = (start: string) => scheduledPins(start, Date.parse("2027-02-01")).map(entry => entry.pin.slug);
   assert.ok(slugs("2026-12-09").includes("juegos--amigo-invisible--2"));
   assert.ok(!slugs("2026-12-24").includes("juegos--amigo-invisible--2"));
+});
+
+test("Carnival pack pins open the game with its Carnival deck and keep earlier slots", () => {
+  const esPins = PINS.filter(pin => pin.language === "es");
+  const slugs = [
+    "juegos--el-impostor--carnaval",
+    "juegos--la-bomba--carnaval",
+    "juegos--tres-en-cinco--carnaval",
+    "juegos--yo-nunca--carnaval",
+    "juegos--que-prefieres--carnaval",
+  ];
+  assert.deepEqual(esPins.slice(32, 37).map(pin => pin.slug), slugs);
+  for (const pin of esPins.slice(32, 37)) {
+    const url = new URL(pin.url);
+    assert.equal(url.searchParams.get("pack"), "carnaval", pin.slug);
+    assert.equal(url.hash, "");
+    assert.equal(pin.topic, "fiestas");
+    assert.ok(pin.title.length <= 100 && pin.description.length <= 500, pin.slug);
+  }
+  const days = scheduledPins("2026-12-09", Date.parse("2027-03-01")).slice(32, 37).map(({ pin, date }) => `${date.toISOString().slice(0, 10)} ${pin.slug}`);
+  assert.deepEqual(days, [
+    "2026-12-28 juegos--el-impostor--carnaval",
+    "2026-12-29 juegos--la-bomba--carnaval",
+    "2026-12-30 juegos--tres-en-cinco--carnaval",
+    "2026-12-31 juegos--yo-nunca--carnaval",
+    "2027-01-01 juegos--que-prefieres--carnaval",
+  ]);
 });
 
 test("San Valentín and Carnaval pins jump to their page section and expire after the holiday", () => {
@@ -245,10 +276,10 @@ test("the 21 December batch adds second pins and Adivina el dibujo in each queue
     if (pin.language === "es") assert.ok(pin.topic, pin.slug);
     assert.ok(pin.title.length <= 100 && pin.description.length <= 500, pin.slug);
   }
-  // One a day from 22 December: the last Spanish pin lands on 12 February.
+  // One a day from 22 December: the five Carnival pins push the last Spanish pin to 17 February.
   const last = scheduledPins("2026-12-09", Date.parse("2027-03-01")).at(-1)!;
   assert.equal(last.pin.slug, "juegos--adivina-el-dibujo--palabras");
-  assert.equal(last.date.toISOString(), "2027-02-12T00:00:00.000Z");
+  assert.equal(last.date.toISOString(), "2027-02-17T00:00:00.000Z");
 });
 
 test("Couples Questions and Name 3 in 5 Seconds close the second English batch with a game pin and a list pin each", () => {

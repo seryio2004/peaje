@@ -22,6 +22,11 @@ const SEASONAL_DEADLINES = new Map([
   // Carnaval 2027 ends on Ash Wednesday, 10 February.
   ["juegos-para-fiestas-en-casa--carnaval", "2027-02-08"],
   ["juegos--en-la-frente--palabras--carnaval", "2027-02-08"],
+  ["juegos--el-impostor--carnaval", "2027-02-08"],
+  ["juegos--la-bomba--carnaval", "2027-02-08"],
+  ["juegos--tres-en-cinco--carnaval", "2027-02-08"],
+  ["juegos--yo-nunca--carnaval", "2027-02-08"],
+  ["juegos--que-prefieres--carnaval", "2027-02-08"],
   // Valentine's Day, 14 February 2027.
   ["juegos-para-parejas-en-casa--san-valentin", "2027-02-12"],
   ["juegos--que-prefieres--preguntas-para-parejas--san-valentin", "2027-02-12"],

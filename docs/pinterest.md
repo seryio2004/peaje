@@ -6,10 +6,10 @@
 
 | Tablero | Feed RSS | Pines en la cola |
 | --- | --- | --- |
-| Español (general) | `https://elpejae.com/pinterest.xml` | 79 |
+| Español (general) | `https://elpejae.com/pinterest.xml` | 84 |
 | Inglés | `https://elpejae.com/pinterest-en.xml` | 64 |
 | Juegos para parejas | `https://elpejae.com/pinterest/parejas.xml` | 11 (desde el 22 dic) |
-| Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 34 (desde el 21 dic) |
+| Juegos para fiestas en casa | `https://elpejae.com/pinterest/fiestas.xml` | 39 (desde el 21 dic) |
 | Preguntas y dilemas para amigos | `https://elpejae.com/pinterest/preguntas.xml` | 10 (desde el 7 ene) |
 
 A 26 de diciembre de 2026 solo están conectados los dos feeds generales. Los tres tableros por tema están pendientes de crear y conectar en Pinterest; mientras tanto, sus feeds sirven pines pero no se publican en ningún tablero.
@@ -39,6 +39,12 @@ La cola en inglés se acababa el 9 de enero. Se añaden 34 pines al final, uno a
 - **Primeros pines** de la portada en inglés (`/en/`) y del índice de juegos (`/en/games/`), que no tenían.
 - **San Valentín:** tres pines entre el 10 y el 14 de enero, con las preguntas para parejas y las categorías de 5 segundos. No tienen fecha límite en `SEASONAL_DEADLINES` porque con el arranque actual salen un mes antes. Si se cambia `PINTEREST_START_DATE`, hay que añadirla.
 - **Más pines** (del segundo al quinto) para las siete fichas, sus listas y las cuatro páginas por ocasión, cada uno con otra carta u otra regla del juego.
+
+### Cuarta tanda: packs de Carnaval (26 de diciembre de 2026)
+
+Los cinco juegos con pack de Carnaval estrenan pin propio en español: El impostor, La bomba, 3 en 5, Yo nunca y ¿Qué prefieres?. Van justo después de los dos pines de Carnaval ya publicados (26 y 27 de diciembre), así que salen del **28 de diciembre de 2026 al 1 de enero de 2027**, antes de que se acabe la fiesta, y su enlace abre el juego con `?pack=carnaval`. Se admiten hasta el 8 de febrero y se asignan al tablero de fiestas.
+
+La cola en español pasa de 79 a 84 pines y los posters publicados hasta el 27 de diciembre conservan fecha, orden y GUID. El último pin en español se mueve del 12 al **17 de febrero de 2027**; la cola en inglés no cambia y sigue terminando el 12 de febrero.
 
 ### Pines de vídeo (reutilización de TikTok)
 

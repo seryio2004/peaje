@@ -20,8 +20,8 @@ export const meta: GameMeta = {
   contentPages: [
     {
       slug: "palabras",
-      title: "Palabras para el impostor: 360 ideas en 12 temas",
-      description: "Lista de 360 palabras para jugar al impostor sin app, en 12 categorías y con una pista para el modo fácil. Consejos para elegir tema y repartirlas.",
+      title: "Palabras para el impostor: 420 ideas en 14 temas",
+      description: "Lista de 420 palabras para jugar al impostor sin app, en 14 categorías y con una pista para el modo fácil. Consejos para elegir tema y repartirlas.",
       label: "Palabras para el impostor",
     },
     {

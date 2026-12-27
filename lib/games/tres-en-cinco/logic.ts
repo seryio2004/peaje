@@ -13,9 +13,10 @@ import { normalizePlayers, playerCountError } from "../shared/players";
 import { createContentPacks } from "../yo-nunca/packs";
 import { CATEGORIAS_TRES } from "./data/categorias";
 import { CATEGORIAS_TRES_NAVIDAD } from "./data/navidad";
+import { CATEGORIAS_TRES_CARNAVAL } from "./data/carnaval";
 
 export type TresCategory = { readonly tono: GameTone; readonly texto: string; readonly ejemplos: readonly string[] };
-export const TRES_PACKS = createContentPacks(CATEGORIAS_TRES, CATEGORIAS_TRES_NAVIDAD);
+export const TRES_PACKS = createContentPacks(CATEGORIAS_TRES, CATEGORIAS_TRES_NAVIDAD, CATEGORIAS_TRES_CARNAVAL);
 
 export const MIN_PLAYERS = 2;
 export const SECONDS_OPTIONS = [5, 7, 10] as const;

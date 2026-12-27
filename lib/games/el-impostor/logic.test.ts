@@ -2,17 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createRng } from "../shared/random";
 import {
-  addPoints, assignImpostors, CHRISTMAS_CATEGORY_ID, clueOrder, createRound, DEFAULT_SETTINGS, IMPOSTOR_CATEGORIES, impostorCount, maxImpostors,
+  addPoints, assignImpostors, CARNIVAL_CATEGORY_ID, CHRISTMAS_CATEGORY_ID, clueOrder, createRound, DEFAULT_SETTINGS, IMPOSTOR_CATEGORIES, impostorCount, maxImpostors,
   normalizeCategories, pickWord, roundOutcome, roundPoints, standings, tallyVotes, totalVotes, wordPool,
 } from "./logic";
 import { currentSpeaker, impostorReducer, initialState, isImpostorState, startError, type ImpostorAction, type ImpostorState } from "./game-state";
 
 const BANNED = /alcohol|beber|bebid|trago|chupito|cerveza|borrach|resaca|\bvinos?\b|cubata|\bcopas?\b|brindis|sacacorchos|droga|fumar|tabaco|apuesta|sexo/i;
 
-test("word data: twelve categories, unique words and hints that never give the word away", () => {
-  assert.equal(IMPOSTOR_CATEGORIES.length, 13);
+test("word data: twelve regular categories plus two seasonal packs, unique words and hints that never give the word away", () => {
+  assert.equal(IMPOSTOR_CATEGORIES.length, 14);
   assert.equal(DEFAULT_SETTINGS.categories.length, 12);
   assert.ok(!DEFAULT_SETTINGS.categories.includes(CHRISTMAS_CATEGORY_ID));
+  assert.ok(!DEFAULT_SETTINGS.categories.includes(CARNIVAL_CATEGORY_ID));
   const all = wordPool(DEFAULT_SETTINGS.categories);
   assert.equal(all.length, 360);
   assert.equal(new Set(all.map(word => word.word.toLocaleLowerCase("es"))).size, all.length, "a word appears in two categories");
@@ -38,6 +39,22 @@ test("Christmas words can be played alone or mixed with other categories without
   const categories = ["comida", CHRISTMAS_CATEGORY_ID];
   const mixed = wordPool(categories);
   assert.deepEqual(mixed, [...wordPool(["comida"]), ...christmas]);
+  let used: string[] = [];
+  for (let roundIndex = 0; roundIndex < mixed.length; roundIndex++) {
+    const result = createRound({ playerCount: 3, settings: { ...DEFAULT_SETTINGS, categories }, roundIndex, used, seed: roundIndex });
+    assert.ok(!used.includes(result.round.word.key));
+    used = result.used;
+  }
+  assert.deepEqual(new Set(used), new Set(mixed.map(word => word.key)));
+});
+
+test("Carnival words can be played alone or mixed with other categories without repeats", () => {
+  const carnival = wordPool([CARNIVAL_CATEGORY_ID]);
+  assert.equal(carnival.length, 30);
+  assert.ok(carnival.every(word => word.category === CARNIVAL_CATEGORY_ID));
+  const categories = ["comida", CARNIVAL_CATEGORY_ID];
+  const mixed = wordPool(categories);
+  assert.deepEqual(mixed, [...wordPool(["comida"]), ...carnival]);
   let used: string[] = [];
   for (let roundIndex = 0; roundIndex < mixed.length; roundIndex++) {
     const result = createRound({ playerCount: 3, settings: { ...DEFAULT_SETTINGS, categories }, roundIndex, used, seed: roundIndex });
