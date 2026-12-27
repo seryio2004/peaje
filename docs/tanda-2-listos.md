@@ -9,18 +9,18 @@ Todos los artículos, correos y dominios de correo (MX) se han verificado el 8 d
 ### A. La BSK (subforo Enlaces)
 
 - [ ] **[Abrir subforo Enlaces en La BSK](https://labsk.net/enlaces/)** (requiere registro gratuito; abre un único hilo y responde si alguien comenta)
-- **Título del hilo:** `El Peaje: 15 juegos gratuitos de grupo para jugar con un solo móvil en el navegador`
+- **Título del hilo:** `El Peaje: 18 juegos gratuitos de grupo para jugar con un solo móvil en el navegador`
 
 ```text
 Hola a todos:
 
-Os presento un proyecto personal que llevo meses construyendo en mis ratos libres: El Peaje (https://elpejae.com/). Es una web gratuita y sin registro con 15 juegos de grupo pensados para jugar en persona pasando un solo móvil, cuando no hay cajas de juegos de mesa a mano en una sobremesa, una casa rural o una reunión.
+Os presento un proyecto personal que llevo meses construyendo en mis ratos libres: El Peaje (https://elpejae.com/). Es una web gratuita y sin registro con 18 juegos de grupo pensados para jugar en persona pasando un solo móvil, cuando no hay cajas de juegos de mesa a mano en una sobremesa, una casa rural o una reunión.
 
 No pretende sustituir a los juegos físicos (de hecho juego bastante en mesa), sino sacar del apuro cuando se junta un grupo grande sin haber llevado nada. Todo corre en el navegador sin cuentas ni descargas. Algunos ejemplos de lo que incluye:
 
 - El Peaje (https://elpejae.com/juegos/el-peaje/): el juego que da nombre a la web, con baraja francesa, seis modos y una ruta con peajes para 1 a 8 personas.
 - En la onda (https://elpejae.com/juegos/en-la-onda/): 150 escalas de extremos (como «Plan de domingo» a «Plan de sábado» o «Infravalorado» a «Sobrevalorado»), objetivo oculto y aguja para jugar en cooperativo o por equipos.
-- El impostor (https://elpejae.com/juegos/el-impostor/): reparto secreto pasando el mismo móvil, con 360 palabras en 12 temas (incluidos packs como Piso compartido con palabras tipo «Balda de la nevera» o «Tupper etiquetado», y un pack de Navidad).
+- El impostor (https://elpejae.com/juegos/el-impostor/): reparto secreto pasando el mismo móvil, con 420 palabras en 14 temas (incluidos packs como Piso compartido con palabras tipo «Balda de la nevera» o «Tupper etiquetado», y packs de Navidad y Carnaval).
 - Palabras prohibidas (150 tarjetas), En la frente, La bomba, Dímelo sin decírmelo y un recomendador rápido según cuánta gente seáis y cuánto tiempo tengáis.
 
 Si alguien se anima a probar algún juego en su próxima sobremesa y ve fallos de ritmo, reglas mal explicadas o mejoras en las mecánicas, se agradece cualquier crítica sincera.
@@ -30,23 +30,23 @@ Si alguien se anima a probar algún juego en su próxima sobremesa y ve fallos d
 
 - [ ] **[Crear proyecto en itch.io](https://itch.io/game/new)** (en *Kind of project*, marca **HTML** o añade un enlace externo a `https://elpejae.com/en/` en *Uploads → Add External File* y enlaza también `https://elpejae.com/` en la descripción)
 - **Título:** `El Peaje: Free Single-Phone Party Games`
-- **Short description / tagline:** `15 browser party games for one phone, zero signups, zero downloads (EN & ES).`
+- **Short description / tagline:** `18 browser party games for one phone, zero signups, zero downloads (EN & ES).`
 - **Genre / Tags:** `Card Game`, `Party`, `Local Multiplayer`, `Pass & Play`, `Browser`, `Free`, `Word Game`
 
 ```text
 El Peaje is a free, zero-signup web collection of pass-and-play party games designed for a single phone in the same room.
 
 Play directly in your browser (no app store, no accounts, no room codes):
-- English (6 games live): https://elpejae.com/en/
-- Español (15 games + Secret Santa draw): https://elpejae.com/
+- English (8 games live): https://elpejae.com/en/
+- Español (18 games + Secret Santa draw): https://elpejae.com/
 
 Included in English right now:
 - El Peaje: card prediction route with French deck and 6 game modes (1 to 8 players).
 - Imposter: secret word distribution on one phone, clue rounds, and group voting (3 to 12 players).
-- Would You Rather, Never Have I Ever, Truth or Dare, and Most Likely To.
+- Would You Rather, Never Have I Ever, Truth or Dare, Most Likely To, Couples Questions, and Name 3 in 5 Seconds.
 
 Included in Spanish (full catalog):
-- En la onda (150 spectrum scales), Palabras prohibidas (150 cards), El impostor (360 words across 12 themes), En la frente, La bomba, 3 en 5, Dímelo sin decírmelo, Paranoia, Conversaciones a dos, plus an in-person Secret Santa draw with pair exclusions.
+- En la onda (150 spectrum scales), Palabras prohibidas (150 cards), El impostor (420 words across 14 themes), En la frente, La bomba, 3 en 5, Dímelo sin decírmelo, Paranoia, Conversaciones a dos, plus an in-person Secret Santa draw with pair exclusions.
 
 Built as an indie project. Feedback on pacing, rules clarity, or mobile ergonomics is welcome in the comments.
 ```
