@@ -82,17 +82,17 @@ test("Conversaciones a dos appears in recommendations, the sitemap in production
   }
 });
 
-test("the English recommender ranks the nine English games and their registered lists", async () => {
+test("the English recommender ranks the eleven English games and their registered lists", async () => {
   const { ENGLISH_GAME_SLUGS, englishGameRoute } = await import("../lib/english-catalog-routes");
   const { englishGame } = await import("../lib/translations/catalog-en/content");
   const { getGame } = await import("../lib/games");
   const { recommend, DEFAULT_CRITERIA } = await import("../lib/recommender");
   const games = ENGLISH_GAME_SLUGS.map(slug => {
     const route = englishGameRoute(slug)!;
-    assert.ok(SITE_PAGES[`/juegos/${route.spanish}/${route.spanishList}`]);
+    if (route.spanishList) assert.ok(SITE_PAGES[`/juegos/${route.spanish}/${route.spanishList}`]);
     return englishGame(slug, getGame(route.spanish), route.path);
   });
-  assert.deepEqual(ENGLISH_GAME_SLUGS, ["would-you-rather", "never-have-i-ever", "truth-or-dare", "imposter", "most-likely-to", "couples-questions", "five-second-rule", "forbidden-words", "heads-up"]);
+  assert.deepEqual(ENGLISH_GAME_SLUGS, ["would-you-rather", "never-have-i-ever", "truth-or-dare", "imposter", "most-likely-to", "couples-questions", "five-second-rule", "forbidden-words", "heads-up", "two-truths-and-a-lie", "draw-and-guess"]);
   for (const entry of recommend(DEFAULT_CRITERIA, games)) {
     assert.equal(playHref(entry.game), `/en/games/${entry.game.slug}/`);
   }
@@ -146,6 +146,26 @@ test("Adivina el dibujo appears in recommendations, situations, share images and
   }
 });
 
+test("English drawing packs and writing prompts are complete and distinct", async () => {
+  const { englishDecks } = await import("../lib/translations/catalog-en/decks");
+  const { DIFFICULTIES, THEMES, wordPool } = await import("../lib/games/adivina-el-dibujo/logic");
+  const { IDEA_THEMES } = await import("../lib/games/dos-verdades-y-una-mentira/data/ideas");
+  const ideas = englishDecks["two-truths-and-a-lie"];
+  const words = englishDecks["draw-and-guess"];
+  assert.equal(ideas.length, 96);
+  assert.equal(words.length, 180);
+  for (const { id } of IDEA_THEMES) assert.equal(ideas.filter(idea => idea.tema === id).length, 16, id);
+  for (const level of DIFFICULTIES) for (const theme of THEMES) {
+    assert.equal(wordPool(words, [level], [theme]).length, 12, level + " " + theme);
+  }
+  for (const deck of [ideas, words]) {
+    const texts = deck.map(item => item.texto.trim().toLowerCase());
+    assert.equal(new Set(texts).size, deck.length);
+    assert.ok(texts.every(Boolean));
+    assert.doesNotMatch(texts.join(" "), /alcohol|drink|beer|wine|cocktail|\bshots?\b|drunk|\bbar\b|\bpub\b/i);
+  }
+});
+
 test("English decks, long game guides and Spanish pairs agree", async () => {
   const { englishGameRoute, catalogEquivalent } = await import("../lib/english-catalog-routes");
   const { englishGame, gameCopy } = await import("../lib/translations/catalog-en/content");
@@ -177,6 +197,8 @@ test("English decks, long game guides and Spanish pairs agree", async () => {
   assert.doesNotMatch(decks, /alcohol|drink|beer|wine|cocktail|\bshots?\b|drunk|\bbar\b|\bpub\b/i);
 
   const pairs = {
+    "two-truths-and-a-lie": { es: "/juegos/dos-verdades-y-una-mentira", list: null, esList: null, players: [3, 10], occasions: ["icebreaker-games", "house-party-games"] },
+    "draw-and-guess": { es: "/juegos/adivina-el-dibujo", list: "/en/games/draw-and-guess/words/", esList: "/juegos/adivina-el-dibujo/palabras", players: [3, null], occasions: ["party-games-for-adults", "house-party-games"] },
     "couples-questions": { es: "/juegos/conversaciones-a-dos", list: "/en/games/couples-questions/questions/", esList: "/juegos/conversaciones-a-dos/preguntas", players: [2, 6], occasions: ["couples-games-at-home", "icebreaker-games"] },
     "five-second-rule": { es: "/juegos/tres-en-cinco", list: "/en/games/five-second-rule/categories/", esList: "/juegos/tres-en-cinco/categorias", players: [2, 10], occasions: ["party-games-for-adults", "house-party-games"] },
     "forbidden-words": { es: "/juegos/palabras-prohibidas", list: "/en/games/forbidden-words/cards/", esList: "/juegos/palabras-prohibidas/tarjetas", players: [4, null], occasions: ["party-games-for-adults", "house-party-games"] },
@@ -186,8 +208,12 @@ test("English decks, long game guides and Spanish pairs agree", async () => {
     const route = englishGameRoute(slug)!;
     assert.equal(route.listPath, pair.list);
     assert.equal(catalogEquivalent(route.path)?.es, pair.es);
-    assert.equal(catalogEquivalent(route.listPath)?.es, pair.esList);
-    assert.equal(catalogEquivalent(pair.esList)?.en, pair.list);
+    assert.equal(catalogEquivalent(pair.es)?.en, route.path);
+    if (pair.esList) {
+      assert.ok(route.listPath);
+      assert.equal(catalogEquivalent(route.listPath)?.es, pair.esList);
+      assert.equal(catalogEquivalent(pair.esList)?.en, pair.list);
+    }
     const copy = gameCopy[slug];
     assert.deepEqual([copy.rules.length, copy.tips.length, copy.examples.length, copy.faqs.length], [5, 4, 4, 4]);
     assert.deepEqual(copy.occasions.map(item => item.slug), pair.occasions);
@@ -199,7 +225,13 @@ test("English decks, long game guides and Spanish pairs agree", async () => {
       ...copy.faqs.flatMap(faq => [faq.question, faq.answer]), ...copy.occasions.flatMap(item => [item.before, item.link, item.after])]
       .join(" ").split(/\s+/).filter(Boolean).length;
     assert.ok(words >= 800, `${slug}: ${words} words`);
-    assert.ok(copy.listDescription.length >= 110 && copy.listDescription.length <= 165, slug);
+    if (pair.list) assert.ok(copy.listDescription && copy.listDescription.length >= 110 && copy.listDescription.length <= 165, slug);
+    if (slug === "draw-and-guess" || slug === "two-truths-and-a-lie") {
+      assert.equal(copy.rules.length, 5);
+      assert.equal(copy.tips.length, 4);
+      assert.equal(copy.examples.length, 4);
+      assert.ok(words > 800);
+    }
     assert.ok(copy.summary.length >= 110 && copy.summary.length <= 165, slug);
   }
 });

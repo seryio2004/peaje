@@ -24,7 +24,7 @@ const PUBLISHED_EN_HASH = "800ea490b3605cadee273f7fef425718d49ed1af2b537c6a627be
 const QUEUED_EN_HASH = "66ed2bf799ebbeec65be94badbb968ce03ed604b765b10ce87215eb802817d8f";
 
 test("Games, guides and lists in both languages each get a trackable pin and a static image", () => {
-  assert.equal(PINS.length, 154);
+  assert.equal(PINS.length, 157);
   // Freeze the 24 Spanish pins that were already in the feed on 20 December 2026.
   const published = PINS.slice(0, 24).map(pin => pin.path).join(",");
   assert.equal(createHash("sha256").update(published).digest("hex"),
@@ -140,7 +140,7 @@ test("each board releases two pins/day through 21 Dec and slows to one pin/day f
   assert.equal(scheduledPins(start, Date.parse("2026-12-20"), "en").length, 9);
   assert.equal(scheduledPins(start, Date.parse("2026-12-21"), "en").length, 11);
   assert.equal(scheduledPins(start, Date.parse("2026-12-22"), "en").length, 12);
-  for (const [language, path, count] of [["es", PIN_FEED_PATH, 86], ["en", PIN_FEED_PATH_EN, 68]] as const) {
+  for (const [language, path, count] of [["es", PIN_FEED_PATH, 86], ["en", PIN_FEED_PATH_EN, 71]] as const) {
     const request = new Request(PINTEREST_ORIGIN + path);
     const xml = await pinterestFeed(request, start, Date.parse("2027-02-20")).text();
     assert.ok(xml.includes(`<language>${language}</language>`));
@@ -171,9 +171,9 @@ test("each board releases two pins/day through 21 Dec and slows to one pin/day f
 
 test("a restart never moves pins back in time or past a later start", () => {
   // Started after 22 Dec, the English queue releases one pin/day continuously.
-  const late = scheduledPins("2026-12-25", Date.parse("2027-03-02"), "en");
+  const late = scheduledPins("2026-12-25", Date.parse("2027-03-10"), "en");
   late.forEach((entry, index) => assert.equal(entry.date.getTime(), Date.UTC(2026, 11, 25 + index)));
-  assert.equal(late.length, 68);
+  assert.equal(late.length, 71);
   // Nothing of the second batch appears before 21 December.
   assert.equal(scheduledPins("2026-12-09", Date.parse("2026-12-20T23:59:59Z"), "en").length, 9);
 });
@@ -302,12 +302,12 @@ test("Couples Questions and Name 3 in 5 Seconds close the second English batch w
 
 test("the third English batch releases 34 pins, one a day from 10 January to 12 February", () => {
   const schedule = scheduledPins("2026-12-09", Date.parse("2027-03-01"), "en");
-  assert.equal(schedule.length, 68);
+  assert.equal(schedule.length, 71);
   // The 30 pins queued before this batch keep their slot, date and GUID.
   const queued = schedule.slice(0, 30).map(({ pin, date }) => `${date.toISOString().slice(0, 10)} ${pin.guid}`);
   assert.equal(createHash("sha256").update(queued.join("\n")).digest("hex"), QUEUED_EN_HASH);
 
-  const additions = schedule.slice(64);
+  const additions = schedule.slice(64, 68);
   assert.deepEqual(additions.map(({ pin }) => pin.path), [
     "/en/games/forbidden-words", "/en/games/forbidden-words/cards", "/en/games/heads-up", "/en/games/heads-up/words",
   ]);
@@ -325,6 +325,15 @@ test("the third English batch releases 34 pins, one a day from 10 January to 12 
   assert.equal(new Set(english.map(pin => pin.description)).size, english.length);
   // Every page of the English catalogue has at least one pin.
   assert.deepEqual(ENGLISH_CATALOG_PATHS.filter(path => !english.some(pin => pin.path + "/" === path)), []);
+});
+
+test("Two Truths and a Lie, Draw and Guess and its list follow Forbidden Words and Heads Up", () => {
+  const added = scheduledPins("2026-12-09", Date.parse("2027-03-01"), "en").slice(68);
+  assert.deepEqual(added.map(({ pin }) => pin.path), [
+    "/en/games/two-truths-and-a-lie", "/en/games/draw-and-guess", "/en/games/draw-and-guess/words",
+  ]);
+  assert.deepEqual(added.map(({ pin }) => pinArt(pin).kind), ["game", "game", "list"]);
+  assert.deepEqual(added.map(({ date }) => date.toISOString().slice(0, 10)), ["2027-02-17", "2027-02-18", "2027-02-19"]);
 });
 
 test("the English home pin quotes what its picker recommends", () => {

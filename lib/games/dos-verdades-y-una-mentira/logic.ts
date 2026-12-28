@@ -23,14 +23,14 @@ export function cleanSentence(text: string): string {
 }
 
 /** What is still missing before the sentences can be shown, or null when they are ready. */
-export function draftError(sentences: readonly string[], lie: number | null): string | null {
+export function draftError(sentences: readonly string[], lie: number | null, english = false): string | null {
   const missing = sentences.filter(sentence => !cleanSentence(sentence)).length;
-  if (sentences.length !== SENTENCE_COUNT) return "Hacen falta tres frases.";
-  if (missing === 1) return "Te falta una frase.";
-  if (missing > 1) return `Te faltan ${missing} frases.`;
-  if (lie === null || lie < 0 || lie >= SENTENCE_COUNT) return "Marca cuál de las tres es la mentira.";
+  if (sentences.length !== SENTENCE_COUNT) return english ? "Write three statements." : "Hacen falta tres frases.";
+  if (missing === 1) return english ? "Write one more statement." : "Te falta una frase.";
+  if (missing > 1) return english ? `Write ${missing} more statements.` : `Te faltan ${missing} frases.`;
+  if (lie === null || lie < 0 || lie >= SENTENCE_COUNT) return english ? "Mark the lie before you shuffle." : "Marca cuál de las tres es la mentira.";
   const keys = sentences.map(sentence => cleanSentence(sentence).toLocaleLowerCase("es"));
-  if (new Set(keys).size < SENTENCE_COUNT) return "Hay dos frases iguales.";
+  if (new Set(keys).size < SENTENCE_COUNT) return english ? "Two statements are the same." : "Hay dos frases iguales.";
   return null;
 }
 

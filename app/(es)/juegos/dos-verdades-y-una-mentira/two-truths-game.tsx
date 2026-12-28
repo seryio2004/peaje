@@ -5,7 +5,8 @@ import PassDevice from "../../../games-shared/pass-device";
 import GameEnd, { FinishButton } from "../../../games-shared/game-end";
 import { PlayerListEditor, usePlayerList } from "../../../games-shared/player-list";
 import { meta } from "@/lib/games/dos-verdades-y-una-mentira/meta";
-import type { Idea } from "@/lib/games/dos-verdades-y-una-mentira/data/ideas";
+import type { GameMeta } from "@/lib/games";
+import type { Idea, IdeaTheme } from "@/lib/games/dos-verdades-y-una-mentira/data/ideas";
 import { ideaPool, ideaThemeLabel } from "@/lib/games/dos-verdades-y-una-mentira/ideas";
 import {
   createMatch, currentLap, draftError, isOver, LAP_OPTIONS, LETTERS, matchSummary, MAX_PLAYERS, MIN_PLAYERS, narratorOf,
@@ -15,6 +16,85 @@ import {
 import { playerCountError } from "@/lib/games/shared/players";
 import { createDrawPile, createRng, draw, randomSeed, type DrawPile, type Rng } from "@/lib/games/shared/random";
 import styles from "./two-truths.module.css";
+
+const es = {
+  lead: "Cada uno escribe en secreto dos verdades y una mentira sobre su vida. El móvil las desordena y el resto señala la falsa.",
+  players: "Quién juega",
+  rounds: "Vueltas",
+  oneRound: "1 vuelta",
+  twoRounds: "2 vueltas",
+  hint: "En cada vuelta, cada persona escribe sus frases una vez.",
+  start: "Empezar partida",
+  group: "El grupo",
+  liveScores: "Marcador",
+  scores: "Marcador final",
+  who: "Quién",
+  points: "Puntos",
+  again: "Otra partida",
+  resume: "Seguir jugando",
+  settings: "Cambiar jugadores",
+  finish: "Terminar partida",
+  pass: "Pasa el móvil a",
+  private: "Solo para",
+  write: "Soy yo: escribir mis frases",
+  shuffle: "Mezclar y enseñar al grupo",
+  secret: "Que nadie mire. Vas a escribir dos verdades y una mentira sobre ti.",
+  statements: "Frases",
+  statement: "Frase",
+  reveal: "Revelar la mentira",
+  result: "Resultado",
+  caught: "Mentira pillada",
+  lie: "Mentira",
+  truth: "Verdad",
+  correct: "La señalasteis",
+  voted: "Votasteis esta",
+  final: "Ver el marcador final",
+  form: "Dos cosas ciertas sobre ti y una inventada. Marca la mentira: el grupo no sabrá en qué orden las escribiste.",
+  marked: "Esta es la mentira",
+  mark: "Marcar como mentira",
+  another: "Dame otra idea",
+  idea: "Dame una idea",
+  ready: "Listo. Al pulsar el botón, el móvil mezcla las frases.",
+};
+const en: typeof es = {
+  lead: "Take turns writing two truths and a lie in private. The phone shuffles them for everyone else to vote.",
+  players: "Players",
+  rounds: "Rounds",
+  oneRound: "1 round",
+  twoRounds: "2 rounds",
+  hint: "Everyone writes once per round.",
+  start: "Start game",
+  group: "The group",
+  liveScores: "Scores",
+  scores: "Final scores",
+  who: "Player",
+  points: "Points",
+  again: "Play again",
+  resume: "Keep playing",
+  settings: "Change players",
+  finish: "End game",
+  pass: "Pass the phone to",
+  private: "For your eyes only,",
+  write: "Write my statements",
+  shuffle: "Shuffle and show the group",
+  secret: "Keep the screen to yourself while you write two truths and a lie.",
+  statements: "Statements",
+  statement: "Statement",
+  reveal: "Reveal the lie",
+  result: "Result",
+  caught: "You caught the lie",
+  lie: "Lie",
+  truth: "Truth",
+  correct: "You got it",
+  voted: "Your vote",
+  final: "See final scores",
+  form: "Write two true things about yourself and make one up. Mark the lie. The group won’t see the order you wrote them in.",
+  marked: "This is the lie",
+  mark: "Mark as lie",
+  another: "Give me another idea",
+  idea: "Give me an idea",
+  ready: "Ready to shuffle. Check the lie before you tap.",
+};
 
 type Phase = "write" | "vote" | "reveal" | "over";
 type Draft = { sentences: readonly string[]; lie: number | null };
@@ -36,7 +116,12 @@ function useStepFocus(key: string) {
  * narrator writes (inside PassDevice, unmounted when covered); once shuffled,
  * the sentences stay until the next turn starts and are never stored.
  */
-export default function TwoTruthsGame() {
+export default function TwoTruthsGame({ english }: { english?: {
+  games: readonly GameMeta[];
+  ideas: readonly Idea[];
+  ideaThemes: Record<IdeaTheme, string>;
+} }) {
+  const ui = english ? en : es;
   const { players, setPlayers, ready } = usePlayerList();
   const [laps, setLaps] = useState<Laps>(1);
   const [match, setMatch] = useState<Match | null>(null);
@@ -52,7 +137,7 @@ export default function TwoTruthsGame() {
   const ideasRef = useRef<DrawPile<Idea> | null>(null);
   const rng = () => (rngRef.current ??= createRng(randomSeed()));
   const nextIdea = (): Idea => {
-    ideasRef.current ??= createDrawPile(ideaPool(), rng());
+    ideasRef.current ??= createDrawPile(english?.ideas ?? ideaPool(), rng());
     const next = draw(ideasRef.current, rng());
     ideasRef.current = next.pile;
     return next.item;
@@ -74,50 +159,58 @@ export default function TwoTruthsGame() {
   if (!match) {
     const error = playerCountError(players.length, MIN_PLAYERS, MAX_PLAYERS);
     return <div className="gs-play">
-      <p className="gs-lead">Cada uno escribe en secreto dos verdades y una mentira sobre su vida. El móvil las desordena y el resto señala la falsa.</p>
-      <PlayerListEditor players={players} onChange={setPlayers} min={MIN_PLAYERS} max={MAX_PLAYERS} label="Quién juega" />
+      <p className="gs-lead">{ui.lead}</p>
+      <PlayerListEditor players={players} onChange={setPlayers} min={MIN_PLAYERS} max={MAX_PLAYERS} english={!!english} label={ui.players} />
       <fieldset className="gs-field">
-        <legend>Vueltas</legend>
+        <legend>{ui.rounds}</legend>
         <div className="rec-options">{LAP_OPTIONS.map(option => <label key={option} className="rec-chip">
           <input type="radio" name="dos-verdades-vueltas" checked={laps === option} onChange={() => setLaps(option)} />
-          <span>{option === 1 ? "1 vuelta" : `${option} vueltas`}</span>
+          <span>{option === 1 ? ui.oneRound : ui.twoRounds}</span>
         </label>)}</div>
-        <p className="gs-note">{error ? "En cada vuelta, cada persona escribe sus frases una vez." : `Con ${players.length} personas y ${laps === 1 ? "una vuelta" : "dos vueltas"} son ${players.length * laps} turnos.`}</p>
+        <p className="gs-note">{error ? ui.hint : english ? `${players.length} players · ${players.length * laps} turns` : `Con ${players.length} personas y ${laps === 1 ? "una vuelta" : "dos vueltas"} son ${players.length * laps} turnos.`}</p>
       </fieldset>
-      <button type="button" className="primary-button gs-start" disabled={!!error} onClick={start}>Empezar partida</button>
+      <button type="button" className="primary-button gs-start" disabled={!!error} onClick={start}>{ui.start}</button>
     </div>;
   }
 
   const narrator = match.players[narratorOf(match)];
-  const scoreboard = <Scoreboard match={match} active={phase === "reveal" ? null : narratorOf(match)} />;
+  const scoreboard = <Scoreboard ui={ui} match={match} active={phase === "reveal" ? null : narratorOf(match)} />;
 
   if (phase === "over") {
     const table = standings(match);
-    const top = table[0]?.points ?? 0;
+    const top = table[0].points;
+    const name = (row: typeof table[number]) => row.group ? ui.group : row.name;
+    const leaders = table.filter(row => row.points === top).map(name);
+    const played = playedTurns(match);
+    const title = !played ? "No turns played" : leaders.length === 1 ? `${leaders[0]} wins` : `Tie between ${new Intl.ListFormat("en").format(leaders)}`;
+    const summary = played ? `The group caught ${match.group} out of ${played} ${played === 1 ? "lie" : "lies"}.` : "Nobody has voted yet.";
     return <div className="gs-play">
-      <FinalPanel headingRef={headingRef} title={winnerTitle(match)} summary={matchSummary(match)}>
+      <FinalPanel headingRef={headingRef} title={english ? title : winnerTitle(match)} summary={english ? summary : matchSummary(match)}>
         {playedTurns(match) > 0 && <table className="gs-table">
-          <caption>Marcador final</caption>
-          <thead><tr><th scope="col">Quién</th><th scope="col">Puntos</th></tr></thead>
-          <tbody>{table.map(row => <tr key={row.name} data-active={row.points === top}>
-            <th scope="row">{row.name}</th><td>{row.points}</td>
+          <caption>{ui.scores}</caption>
+          <thead><tr><th scope="col">{ui.who}</th><th scope="col">{ui.points}</th></tr></thead>
+          <tbody>{table.map(row => <tr key={row.group ? "group" : "player-" + row.name} data-active={row.points === top}>
+            <th scope="row">{name(row)}</th><td>{row.points}</td>
           </tr>)}</tbody>
         </table>}
       </FinalPanel>
-      <button type="button" className="primary-button" onClick={start}>Otra partida</button>
+      <button type="button" className="primary-button" onClick={start}>{ui.again}</button>
       <div className="gs-game-foot">
-        {!isOver(match) && <button type="button" className="secondary-button gs-small" onClick={resume}>Seguir jugando</button>}
-        <button type="button" className="secondary-button gs-small" onClick={leave}>Cambiar jugadores</button>
+        {!isOver(match) && <button type="button" className="secondary-button gs-small" onClick={resume}>{ui.resume}</button>}
+        <button type="button" className="secondary-button gs-small" onClick={leave}>{ui.settings}</button>
       </div>
-      <GameEnd game={meta.slug} players={match.players.length} tones={meta.tones} />
+      <GameEnd englishGames={english?.games} game={meta.slug} players={match.players.length} tones={meta.tones} />
     </div>;
   }
 
-  const progress = `Turno ${match.turn + (phase === "reveal" ? 0 : 1)} de ${totalTurns(match)}${match.laps > 1 ? ` · vuelta ${currentLap(match)} de ${match.laps}` : ""}`;
-  const foot = <div className="gs-game-foot"><FinishButton onClick={finish} /></div>;
+  const turn = match.turn + (phase === "reveal" ? 0 : 1);
+  const progress = english
+    ? `Turn ${turn} of ${totalTurns(match)}${match.laps > 1 ? ` · round ${currentLap(match)} of ${match.laps}` : ""}`
+    : `Turno ${turn} de ${totalTurns(match)}${match.laps > 1 ? ` · vuelta ${currentLap(match)} de ${match.laps}` : ""}`;
+  const foot = <div className="gs-game-foot"><FinishButton label={ui.finish} onClick={finish} /></div>;
 
   if (phase === "write") {
-    const error = draftError(draft.sentences, draft.lie);
+    const error = draftError(draft.sentences, draft.lie, !!english);
     const confirm = () => {
       if (error || draft.lie === null) return;
       setShown(shuffleSentences(draft.sentences, draft.lie, randomSeed()));
@@ -127,9 +220,9 @@ export default function TwoTruthsGame() {
     };
     return <div className="gs-play">
       <p className="gs-label">{progress}</p>
-      <PassDevice key={match.turn} to={narrator} revealLabel="Soy yo: escribir mis frases" doneLabel="Mezclar y enseñar al grupo"
-        hint="Que nadie mire. Vas a escribir dos verdades y una mentira sobre ti." doneDisabled={!!error} onDone={confirm}>
-        <SentenceForm draft={draft} onChange={setDraft} error={error} nextIdea={nextIdea} />
+      <PassDevice key={match.turn} to={narrator} passLabel={ui.pass} privateLabel={ui.private} revealLabel={ui.write} doneLabel={ui.shuffle}
+        hint={ui.secret} doneDisabled={!!error} onDone={confirm}>
+        <SentenceForm ui={ui} themes={english?.ideaThemes} draft={draft} onChange={setDraft} error={error} nextIdea={nextIdea} />
       </PassDevice>
       {foot}
     </div>;
@@ -148,18 +241,18 @@ export default function TwoTruthsGame() {
     return <div className="gs-play">
       <section className="gs-panel" aria-labelledby="dvm-vote">
         <p className="gs-label">{progress}</p>
-        <h3 id="dvm-vote" ref={headingRef} tabIndex={-1}>¿Cuál se ha inventado {narrator}?</h3>
-        <p className="gs-note">{narrator} lee las tres en voz alta y contesta a vuestras preguntas como si todas fueran verdad. Quien narra no vota.</p>
-        <ol className={styles.options} aria-label="Frases">
+        <h3 id="dvm-vote" ref={headingRef} tabIndex={-1}>{english ? `Which one did ${narrator} make up?` : `¿Cuál se ha inventado ${narrator}?`}</h3>
+        <p className="gs-note">{english ? `${narrator}, read all three aloud and answer questions as if they were all true. Everyone else, agree on one vote.` : `${narrator} lee las tres en voz alta y contesta a vuestras preguntas como si todas fueran verdad. Quien narra no vota.`}</p>
+        <ol className={styles.options} aria-label={ui.statements}>
           {shown.sentences.map((sentence, index) => <li key={index}>
             <button type="button" className={styles.option} aria-pressed={picked === index} onClick={() => setPicked(index)}>
               <span className={styles.letter} aria-hidden="true">{LETTERS[index]}</span>
-              <span className={styles.sentence}><span className="sr-only">Frase {LETTERS[index]}: </span>{sentence}</span>
+              <span className={styles.sentence}><span className="sr-only">{ui.statement} {LETTERS[index]}: </span>{sentence}</span>
             </button>
           </li>)}
         </ol>
         <button type="button" className="primary-button" disabled={picked === null} onClick={reveal}>
-          Revelar la mentira
+          {ui.reveal}
         </button>
       </section>
       {scoreboard}
@@ -172,25 +265,27 @@ export default function TwoTruthsGame() {
   return <div className="gs-play">
     <section className="gs-panel" aria-labelledby="dvm-reveal">
       <p className="gs-label">{progress}</p>
-      <h3 id="dvm-reveal" ref={headingRef} tabIndex={-1}>{result.caught ? "Mentira pillada" : `${teller} os la ha colado`}</h3>
+      <h3 id="dvm-reveal" ref={headingRef} tabIndex={-1}>{result.caught ? ui.caught : english ? `${teller} fooled the group` : `${teller} os la ha colado`}</h3>
       <p className={styles.verdict} role="status">
-        La mentira era la {LETTERS[result.lie]}. {result.caught ? "Punto para el grupo." : `Punto para ${teller}.`}
+        {english
+          ? `${LETTERS[result.lie]} was the lie. One point for ${result.caught ? "the group" : teller}.`
+          : `La mentira era la ${LETTERS[result.lie]}. ${result.caught ? "Punto para el grupo." : `Punto para ${teller}.`}`}
       </p>
-      <ol className={styles.reveal} aria-label="Resultado">
+      <ol className={styles.reveal} aria-label={ui.result}>
         {shown.sentences.map((sentence, index) => {
           const lie = index === result.lie;
           return <li key={index} className={styles.revealRow} data-lie={lie} style={{ "--order": index } as CSSProperties}>
             <span className={styles.letter} aria-hidden="true">{LETTERS[index]}</span>
             <span className={styles.sentence}>{sentence}</span>
             <span className={styles.tag}>
-              {lie ? "Mentira" : "Verdad"}
-              {index === result.picked && <small>{lie ? "La señalasteis" : "Votasteis esta"}</small>}
+              {lie ? ui.lie : ui.truth}
+              {index === result.picked && <small>{lie ? ui.correct : ui.voted}</small>}
             </span>
           </li>;
         })}
       </ol>
       <button type="button" className="primary-button" onClick={() => isOver(match) ? setPhase("over") : newTurn()}>
-        {isOver(match) ? "Ver el marcador final" : `Pasar el móvil a ${match.players[narratorOf(match)]}`}
+        {isOver(match) ? ui.final : `${ui.pass} ${match.players[narratorOf(match)]}`}
       </button>
     </section>
     {scoreboard}
@@ -198,7 +293,9 @@ export default function TwoTruthsGame() {
   </div>;
 }
 
-function SentenceForm({ draft, onChange, error, nextIdea }: {
+function SentenceForm({ ui, themes, draft, onChange, error, nextIdea }: {
+  ui: typeof es;
+  themes?: Record<IdeaTheme, string>;
   draft: Draft;
   onChange: (draft: Draft) => void;
   error: string | null;
@@ -209,31 +306,31 @@ function SentenceForm({ draft, onChange, error, nextIdea }: {
   const setSentence = (index: number, value: string) =>
     onChange({ ...draft, sentences: draft.sentences.map((sentence, position) => position === index ? value : sentence) });
   return <div className={styles.form}>
-    <p className={styles.formLead}>Dos cosas ciertas sobre ti y una inventada. Marca la mentira: el grupo no sabrá en qué orden las escribiste.</p>
+    <p className={styles.formLead}>{ui.form}</p>
     {draft.sentences.map((sentence, index) => {
       const isLie = draft.lie === index;
       return <div key={index} className={styles.field} data-lie={isLie}>
-        <label className={styles.fieldLabel} htmlFor={`${id}-${index}`}>Frase {index + 1}</label>
+        <label className={styles.fieldLabel} htmlFor={`${id}-${index}`}>{ui.statement} {index + 1}</label>
         <textarea id={`${id}-${index}`} className={styles.input} rows={2} maxLength={SENTENCE_MAX} value={sentence}
           autoComplete="off" enterKeyHint="next" onChange={event => setSentence(index, event.target.value)} />
         <label className={styles.lieToggle}>
           <input type="radio" name={`${id}-lie`} checked={isLie} onChange={() => onChange({ ...draft, lie: index })} />
-          <span>{isLie ? "Esta es la mentira" : "Marcar como mentira"}</span>
+          <span>{isLie ? ui.marked : ui.mark}</span>
         </label>
       </div>;
     })}
     <div className={styles.ideaBox}>
-      <button type="button" className="secondary-button gs-small" onClick={() => setIdea(nextIdea())}>{idea ? "Dame otra idea" : "Dame una idea"}</button>
-      {idea && <p className={styles.idea} aria-live="polite"><span className="gs-label">{ideaThemeLabel(idea.tema)}</span>{idea.texto}</p>}
+      <button type="button" className="secondary-button gs-small" onClick={() => setIdea(nextIdea())}>{idea ? ui.another : ui.idea}</button>
+      {idea && <p className={styles.idea} aria-live="polite"><span className="gs-label">{themes?.[idea.tema] ?? ideaThemeLabel(idea.tema)}</span>{idea.texto}</p>}
     </div>
-    <p className="gs-note" role="status">{error ?? "Listo. Al pulsar el botón, el móvil mezcla las frases."}</p>
+    <p className="gs-note" role="status">{error ?? ui.ready}</p>
   </div>;
 }
 
-function Scoreboard({ match, active }: { match: Match; active: number | null }) {
-  return <ul className="gs-scoreline" aria-label="Marcador">
+function Scoreboard({ match, active, ui }: { ui: typeof es; match: Match; active: number | null }) {
+  return <ul className="gs-scoreline" aria-label={ui.liveScores}>
     {match.players.map((name, index) => <li key={name} data-active={index === active}>{name} <strong>{match.scores[index]}</strong></li>)}
-    <li>El grupo <strong>{match.group}</strong></li>
+    <li>{ui.group} <strong>{match.group}</strong></li>
   </ul>;
 }
 

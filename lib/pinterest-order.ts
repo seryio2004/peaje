@@ -171,6 +171,9 @@ export const PIN_ORDER_EN = [
   "/en/games/forbidden-words/cards",
   "/en/games/heads-up",
   "/en/games/heads-up/words",
+  "/en/games/two-truths-and-a-lie",
+  "/en/games/draw-and-guess",
+  "/en/games/draw-and-guess/words",
 ] as const;
 
 /** Number of Spanish pins already published on 20 December 2026 (excluded from topic feeds). */

@@ -11,7 +11,13 @@ import {
 } from "@/lib/games/tres-en-cinco/logic";
 import { COUPLES_LEVELS, type CouplesLevel } from "@/lib/translations/catalog-en/couples-questions";
 import { englishDecks } from "@/lib/translations/catalog-en/decks";
-import { gameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
+import TwoTruthsGame from "../(es)/juegos/dos-verdades-y-una-mentira/two-truths-game";
+import DrawAndGuess from "../(es)/juegos/adivina-el-dibujo/adivina-el-dibujo-game";
+import { ENGLISH_GAME_SLUGS, englishGameRoute } from "@/lib/english-catalog-routes";
+import { getGame } from "@/lib/games";
+import { levels, topics } from "@/lib/translations/catalog-en/draw-and-guess";
+import { ideaThemes } from "@/lib/translations/catalog-en/two-truths-and-a-lie";
+import { englishGame, gameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
 import { CountdownDisplay, useCountdown } from "../games-shared/countdown";
 import PassDevice from "../games-shared/pass-device";
 import { beep, lowBuzzer, unlockAudio, vibrate } from "../games-shared/sound";
@@ -346,6 +352,11 @@ function FiveSecondRule() {
   </div>;
 }
 
+const games = ENGLISH_GAME_SLUGS.map(slug => {
+  const route = englishGameRoute(slug)!;
+  return englishGame(slug, getGame(route.spanish), route.path);
+});
+
 export default function EnglishGame({ slug }: { slug: EnglishGameSlug }) {
   switch (slug) {
     case "would-you-rather": return <DilemmaGame />;
@@ -355,6 +366,8 @@ export default function EnglishGame({ slug }: { slug: EnglishGameSlug }) {
     case "five-second-rule": return <FiveSecondRule />;
     case "forbidden-words": return <ForbiddenWords />;
     case "heads-up": return <HeadsUp />;
+    case "two-truths-and-a-lie": return <TwoTruthsGame english={{ games, ideas: englishDecks[slug], ideaThemes }} />;
+    case "draw-and-guess": return <DrawAndGuess english={{ games, words: englishDecks[slug], levels, topics }} />;
     default: return <QuestionGame slug={slug} />;
   }
 }

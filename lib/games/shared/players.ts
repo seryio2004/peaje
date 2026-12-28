@@ -32,8 +32,8 @@ export function defaultPlayers(count: number): string[] {
   return Array.from({ length: Math.max(0, Math.min(count, PLAYER_LIST_MAX)) }, (_, index) => `Jugador ${index + 1}`);
 }
 /** Whether a list can start a game that needs between min and max players (max null = no limit). */
-export function playerCountError(count: number, min: number, max: number | null): string | null {
-  if (count < min) return `Hacen falta al menos ${min} jugadores.`;
-  if (max !== null && count > max) return `Este juego admite como máximo ${max} jugadores.`;
+export function playerCountError(count: number, min: number, max: number | null, english = false): string | null {
+  if (count < min) return english ? `Add at least ${min} players.` : `Hacen falta al menos ${min} jugadores.`;
+  if (max !== null && count > max) return english ? `Choose up to ${max} players.` : `Este juego admite como máximo ${max} jugadores.`;
   return null;
 }

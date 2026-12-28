@@ -38,7 +38,8 @@ export function usePlayerList(initial: readonly string[] = []) {
  * Accessible editor: add, rename, reorder and remove players. Shows a message
  * when the count is outside [min, max] (max null = no limit).
  */
-export function PlayerListEditor({ players, onChange, min = 2, max = null, label = "Jugadores" }: {
+export function PlayerListEditor({ players, onChange, min = 2, max = null, english = false, label = english ? "Players" : "Jugadores" }: {
+  english?: boolean;
   players: readonly string[];
   onChange: (players: string[]) => void;
   min?: number;
@@ -48,7 +49,7 @@ export function PlayerListEditor({ players, onChange, min = 2, max = null, label
   const [draft, setDraft] = useState("");
   const id = useId();
   const limit = Math.min(max ?? PLAYER_LIST_MAX, PLAYER_LIST_MAX);
-  const error = playerCountError(players.length, min, max);
+  const error = playerCountError(players.length, min, max, english);
   const add = () => {
     const name = cleanPlayerName(draft);
     if (!name || players.length >= limit) return;
@@ -64,16 +65,16 @@ export function PlayerListEditor({ players, onChange, min = 2, max = null, label
     <legend>{label} ({players.length})</legend>
     {players.length > 0 && <ol className="gs-players">
       {players.map((name, index) => <li key={name + index}>
-        <input aria-label={`Nombre del jugador ${index + 1}`} defaultValue={name} maxLength={PLAYER_NAME_MAX}
+        <input aria-label={english ? `Player ${index + 1} name` : `Nombre del jugador ${index + 1}`} defaultValue={name} maxLength={PLAYER_NAME_MAX}
           onBlur={event => { const value = cleanPlayerName(event.currentTarget.value); if (value && value !== name) onChange(players.map((other, position) => position === index ? value : other)); else event.currentTarget.value = name; }} />
-        <button type="button" className="gs-icon-button" aria-label={`Subir a ${name}`} disabled={index === 0} onClick={() => move(index, index - 1)}>↑</button>
-        <button type="button" className="gs-icon-button" aria-label={`Quitar a ${name}`} onClick={() => onChange(players.filter((_, position) => position !== index))}>×</button>
+        <button type="button" className="gs-icon-button" aria-label={english ? `Move ${name} up` : `Subir a ${name}`} disabled={index === 0} onClick={() => move(index, index - 1)}>↑</button>
+        <button type="button" className="gs-icon-button" aria-label={english ? `Remove ${name}` : `Quitar a ${name}`} onClick={() => onChange(players.filter((_, position) => position !== index))}>×</button>
       </li>)}
     </ol>}
     <form className="gs-player-add" onSubmit={event => { event.preventDefault(); add(); }}>
-      <label className="sr-only" htmlFor={id}>Nombre del nuevo jugador</label>
-      <input id={id} value={draft} maxLength={PLAYER_NAME_MAX} placeholder="Nombre" autoComplete="off" enterKeyHint="done" onChange={event => setDraft(event.target.value)} disabled={players.length >= limit} />
-      <button type="submit" className="secondary-button" disabled={!cleanPlayerName(draft) || players.length >= limit}>Añadir</button>
+      <label className="sr-only" htmlFor={id}>{english ? "New player name" : "Nombre del nuevo jugador"}</label>
+      <input id={id} value={draft} maxLength={PLAYER_NAME_MAX} placeholder={english ? "Name" : "Nombre"} autoComplete="off" enterKeyHint="done" onChange={event => setDraft(event.target.value)} disabled={players.length >= limit} />
+      <button type="submit" className="secondary-button" disabled={!cleanPlayerName(draft) || players.length >= limit}>{english ? "Add player" : "Añadir"}</button>
     </form>
     {error && <p className="gs-error" role="status">{error}</p>}
   </fieldset>;

@@ -1,3 +1,4 @@
+import { drawGuide, twoTruthsGuide } from "./party-game-guides";
 import type { GameMeta } from "../../games/types";
 import { englishDecks } from "./decks";
 import type { EnglishSituationSlug } from "./situations";
@@ -5,13 +6,13 @@ import type { EnglishSituationSlug } from "./situations";
 export const catalogCopy = {
   "/en/": {
     title: "Party games for one phone",
-    description: "Play nine free party games on one shared phone, from Would You Rather and Imposter to Couples Questions and a five-second naming game.",
-    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter nine group games by players, mood, and time, or open any game below.",
+    description: "Play eleven free party games on one shared phone, from Would You Rather and Imposter to Heads Up, Forbidden Words and a drawing game.",
+    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter eleven group games by players, mood, and time, or open any game below.",
   },
   "/en/games/": {
     title: "Party games to play with friends",
-    description: "Browse nine free group games for one phone. Pick a game by group size or play with printed lists of questions, words and challenges.",
-    intro: "Choose a game by group size, mood and time. For teams, try Forbidden Words. If everyone wants to give clues at once, play Heads Up.",
+    description: "Browse eleven free party games for one phone. Draw a secret word, give clues in Forbidden Words or Heads Up, or play a question game for two.",
+    intro: "Choose a game by group size, mood and time, or scroll down to see all eleven. You only need one phone, even for teams and the drawing game.",
   },
 };
 
@@ -30,8 +31,8 @@ export type EnglishGameCopy = {
   examples: readonly { label?: string; card: string; note: string }[];
   /** Rendered visibly and mirrored in FAQPage JSON-LD. */
   faqs: readonly { question: string; answer: string }[];
-  listTitle: string;
-  listDescription: string;
+  listTitle: string | null;
+  listDescription: string | null;
   /** Heading over the examples when the deck is not made of cards. */
   examplesTitle?: string;
   /** Group size of the English version when it differs from the Spanish game. */
@@ -385,6 +386,8 @@ export const gameCopy = {
       { slug: "icebreaker-games", before: "For a group still learning names, start with Animals. Nobody needs to know your life story to recognize a flamingo. The ", link: "icebreaker games", after: " guide has more ways to get strangers talking." },
     ],
   },
+  "two-truths-and-a-lie": twoTruthsGuide,
+  "draw-and-guess": drawGuide,
 } satisfies Record<string, EnglishGameCopy>;
 
 export type EnglishGameSlug = keyof typeof gameCopy;
@@ -398,6 +401,7 @@ export function englishCards(slug: EnglishGameSlug): readonly string[] {
   if (slug === "couples-questions") return Object.values(englishDecks[slug]).flat();
   if (slug === "heads-up") return englishDecks[slug].flatMap(pack => pack.palabras);
   if (slug === "forbidden-words") return englishDecks[slug].map(card => card.palabra);
+  if (slug === "draw-and-guess" || slug === "two-truths-and-a-lie") return englishDecks[slug].map(item => item.texto);
   return englishDecks[slug];
 }
 

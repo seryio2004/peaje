@@ -31,13 +31,13 @@ export default function GameEnd({ game, players, tones, share = true, englishGam
   englishGames?: readonly GameMeta[];
 }) {
   const id = useId();
-  const english = englishGames?.find(item => item.slug === game);
-  const picks = nextGames({ current: game, players, tones }, 2, englishGames);
+  const english = englishGames?.find(item => item.slug === game || item.art === game);
+  const picks = nextGames({ current: english?.slug ?? game, players, tones }, 2, englishGames);
   return <section className="gs-end" aria-labelledby={id}>
     <h3 className="gs-label" id={id}>{english ? "Play next" : "Siguiente juego"}</h3>
     <ul className="gs-end-games">
       {picks.map(pick => <li key={pick.slug}>
-        <Link prefetch={false} className="gs-end-game" href={startHref(pick)} data-tone={pick.tones[0]}
+        <Link prefetch={false} className="gs-end-game" href={english ? playHref(pick) + "#play" : startHref(pick)} data-tone={pick.tones[0]}
           onClick={() => { trackEvent("game_next_click", { game_slug: game, target_slug: pick.slug }); }}>
           <span className="gs-end-symbol" aria-hidden="true">{pick.symbol}</span>
           <span className="gs-end-name">{pick.name}</span>
@@ -55,8 +55,8 @@ export default function GameEnd({ game, players, tones, share = true, englishGam
  * Quiet on purpose: the red button of the turn stays the only primary action.
  * Goes at the foot of the game, usually inside a .gs-game-foot row.
  */
-export function FinishButton({ onClick }: { onClick: () => void }) {
-  return <button type="button" className="secondary-button gs-small" onClick={onClick}>Terminar partida</button>;
+export function FinishButton({ onClick, label = "Terminar partida" }: { onClick: () => void; label?: string }) {
+  return <button type="button" className="secondary-button gs-small" onClick={onClick}>{label}</button>;
 }
 
 /**
@@ -136,7 +136,7 @@ function ShareWithGroup({ game, english }: { game: string; english?: GameMeta })
     }
   }
   return <div className="gs-end-share">
-    <button type="button" className="secondary-button gs-small" onClick={share} disabled={busy}>{english ? "Share game" : "Compártelo con el grupo"}</button>
+    <button type="button" className="secondary-button gs-small" onClick={share} disabled={busy}>{english ? "Share this game" : "Compártelo con el grupo"}</button>
     <p className="gs-note" role="status">{status}</p>
   </div>;
 }
