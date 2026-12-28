@@ -227,7 +227,7 @@ const { Truth, Dare } = englishDecks["truth-or-dare"];
 const englishRows = (entries: readonly string[]): PinSample => ({
   kind: "rows", sheet: "saffron", rows: entries.map(text => ({ text })),
 });
-const englishSamples: Record<keyof typeof englishDecks, PinSample> = {
+const englishSamples: Record<Exclude<keyof typeof englishDecks, "two-truths-and-a-lie">, PinSample> = {
   "would-you-rather": { kind: "versus", options: [{ text: early }, { text: late }], cards: ["saffron", "sky"] },
   "never-have-i-ever": englishRows(englishDecks["never-have-i-ever"].slice(0, 2)),
   "truth-or-dare": { kind: "versus", options: [{ label: "Truth", text: Truth[0] }, { label: "Dare", text: Dare[2] }], cards: ["sky", "cream"] },
@@ -235,12 +235,15 @@ const englishSamples: Record<keyof typeof englishDecks, PinSample> = {
   "most-likely-to": englishRows(englishDecks["most-likely-to"].slice(0, 2)),
   "couples-questions": englishRows(["first thing you noticed about me", "a good Valentine's Day"]
     .map(fragment => pick(englishDecks["couples-questions"]["For Couples"], entry => entry, fragment))),
+  "draw-and-guess": englishRows(["Umbrella", "Blowing out candles", "A needle in a haystack"]
+    .map(fragment => pick(englishDecks["draw-and-guess"], word => word.texto, fragment).texto)),
   "five-second-rule": englishRows(["forget to pack", "excuses for being late", "hide before your parents visit"]
     .map(fragment => pick(englishDecks["five-second-rule"], entry => entry, fragment))),
 };
 for (const [slug, sample] of Object.entries(englishSamples)) {
   const route = englishGameRoute(slug)!;
   const title = gameCopy[route.slug].listTitle;
+  if (!route.listPath || !title) throw new Error(`Missing list for ${slug}`);
   artByPath.set(route.listPath.slice(0, -1), { kind: "list", title, bold: false, sample });
 }
 

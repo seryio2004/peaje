@@ -11,7 +11,9 @@ const gameRoutes = {
   "most-likely-to": { spanish: "quien-es-mas-probable", spanishList: "preguntas", list: "questions" },
   "couples-questions": { spanish: "conversaciones-a-dos", spanishList: "preguntas", list: "questions" },
   "five-second-rule": { spanish: "tres-en-cinco", spanishList: "categorias", list: "categories" },
-} as const satisfies Record<EnglishGameSlug, { spanish: string; spanishList: string; list: string }>;
+  "two-truths-and-a-lie": { spanish: "dos-verdades-y-una-mentira", spanishList: null, list: null },
+  "draw-and-guess": { spanish: "adivina-el-dibujo", spanishList: "palabras", list: "words" },
+} as const satisfies Record<EnglishGameSlug, { spanish: string; spanishList: string | null; list: string | null }>;
 
 export const ENGLISH_GAME_SLUGS = Object.keys(gameRoutes) as EnglishGameSlug[];
 export const ENGLISH_GAME_INDEX = "/en/games/";
@@ -21,7 +23,7 @@ export function englishGameRoute(slug: string) {
   if (!Object.hasOwn(gameRoutes, slug)) return undefined;
   const key = slug as EnglishGameSlug;
   const route = gameRoutes[key];
-  return { ...route, slug: key, path: englishGamePath(key), listPath: englishGamePath(key) + route.list + "/" };
+  return { ...route, slug: key, path: englishGamePath(key), listPath: route.list ? englishGamePath(key) + route.list + "/" : null };
 }
 
 export const ENGLISH_CATALOG_PAGES = [
@@ -32,7 +34,9 @@ export const ENGLISH_CATALOG_PAGES = [
     const copy = gameCopy[slug];
     return [
       { es: gamePath(spanish), en: path, title: copy.name + " online", seoTitle: copy.seoTitle, description: copy.summary },
-      { es: contentPagePath(spanish, spanishList), en: listPath, title: copy.listTitle, description: copy.listDescription },
+      ...(spanishList && listPath && copy.listTitle && copy.listDescription
+        ? [{ es: contentPagePath(spanish, spanishList), en: listPath, title: copy.listTitle, description: copy.listDescription }]
+        : []),
     ];
   }),
   ...ENGLISH_SITUATIONS.map(situation => ({

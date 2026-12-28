@@ -110,6 +110,11 @@ const listCopy: Partial<Record<PinPath, readonly [string, string]>> = {
     `${Object.values(QUESTIONS).reduce((sum, questions) => sum + questions.length, 0)} preguntas para conocerse en pareja`,
     "Elegid un nivel y leed una pregunta por turno. Podéis saltar cualquiera y seguir hablando de la que os dé conversación.",
   ],
+  // This pin predates the catalogue expansion. Keep its published copy.
+  "/en/games": [
+    "Party games to play with friends",
+    "Browse seven free group games for one phone, including Truth or Dare, Most Likely To, Couples Questions and Name 3 in 5 Seconds, each with 120 prompts.",
+  ],
   "/en": [
     "What should we play? Three picks for your group",
     "Set how many of you there are, the mood and the time, and you get three games. Six people who don't know each other well get Would You Rather, Never Have I Ever and Imposter. Free on one phone.",

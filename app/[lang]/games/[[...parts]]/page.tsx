@@ -9,9 +9,10 @@ import LocalizedContent from "../../localized-content";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [[], ["el-peaje"], ...ENGLISH_GAME_SLUGS.flatMap(slug => [
-    [slug], [slug, englishGameRoute(slug)!.list],
-  ])].map(parts => ({ lang: "en", parts }));
+  return [[], ["el-peaje"], ...ENGLISH_GAME_SLUGS.flatMap(slug => {
+    const { list } = englishGameRoute(slug)!;
+    return list ? [[slug], [slug, list]] : [[slug]];
+  })].map(parts => ({ lang: "en", parts }));
 }
 
 async function resolve({ params }: PageProps<"/[lang]/games/[[...parts]]">) {
@@ -22,7 +23,7 @@ async function resolve({ params }: PageProps<"/[lang]/games/[[...parts]]">) {
   const route = englishGameRoute(parts[0]);
   if (!route) notFound();
   if (parts.length === 1) return { kind: "game", route } as const;
-  if (parts.length === 2 && parts[1] === route.list) return { kind: "list", route } as const;
+  if (parts.length === 2 && route.listPath && parts[1] === route.list) return { kind: "list", route, path: route.listPath } as const;
   notFound();
 }
 
@@ -32,7 +33,7 @@ export async function generateMetadata(props: PageProps<"/[lang]/games/[[...part
     const { title, description } = translations.en.pages.home;
     return localizedMetadata("en", "home", title, description);
   }
-  return englishCatalogMetadata(page.kind === "index" ? ENGLISH_GAME_INDEX : page.kind === "game" ? page.route.path : page.route.listPath);
+  return englishCatalogMetadata(page.kind === "index" ? ENGLISH_GAME_INDEX : page.kind === "game" ? page.route.path : page.path);
 }
 
 export default async function Page(props: PageProps<"/[lang]/games/[[...parts]]">) {

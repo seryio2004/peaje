@@ -1,3 +1,6 @@
+import { notFound } from "next/navigation";
+import { DIFFICULTIES, THEMES, wordPool } from "@/lib/games/adivina-el-dibujo/logic";
+import { levels, topics } from "@/lib/translations/catalog-en/draw-and-guess";
 import Link from "next/link";
 import { Fragment } from "react";
 import { catalogEquivalent, ENGLISH_GAME_INDEX, ENGLISH_GAME_SLUGS, englishGameRoute } from "@/lib/english-catalog-routes";
@@ -10,6 +13,7 @@ import { localPath } from "@/lib/i18n";
 import { serializeJsonLd, siteUrl } from "@/lib/seo";
 import AdPlacement from "../ad-placement";
 import HomeRecommender from "../home-recommender";
+import ListIndex from "../games-shared/list-index";
 import GameArt from "../games-shared/game-art";
 import GameCard, { GameFacts } from "../games-shared/game-card";
 import EnglishGame from "./english-game";
@@ -114,7 +118,7 @@ export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
           <h3>{example.label ? `${example.label}: ` : ""}{example.card}</h3>
           <p>{example.note}</p>
         </article>)}</div>
-        <ul className="gs-links"><li><Link href={listPath}>{copy.listTitle}</Link></li></ul>
+        {listPath && <ul className="gs-links"><li><Link href={listPath}>{copy.listTitle}</Link></li></ul>}
       </section>
 
       {copy.occasions && <section className="content-section" aria-labelledby="occasions-title">
@@ -138,16 +142,37 @@ export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
         <div className="content-heading"><h2 id="guides-title">Game nights and prompt lists</h2></div>
         <ul className="gs-links">
           {ENGLISH_SITUATIONS.map(item => <li key={item.slug}><Link href={englishSituationPath(item.slug)}>{item.title}</Link></li>)}
-          {others.map(other => <li key={other}><Link href={englishGameRoute(other)!.listPath}>{gameCopy[other].listTitle}</Link></li>)}
+          {others.map(other => {
+            const list = englishGameRoute(other)!.listPath;
+            return list && <li key={other}><Link href={list}>{gameCopy[other].listTitle}</Link></li>;
+          })}
         </ul>
       </nav>
     </div>
   </main>;
 }
 
+function DrawingWordList() {
+  const entries = DIFFICULTIES.map(level => ({ id: levels[level].toLowerCase(), title: levels[level] }));
+  return <>
+    <ListIndex id="levels" title="Jump to a level" entries={entries} />
+    {DIFFICULTIES.map((level, index) => <section key={level} className="content-section" aria-labelledby={entries[index].id}>
+      <h2 id={entries[index].id}>{levels[level]} drawing prompts</h2>
+      {THEMES.map(topic => <Fragment key={topic}>
+        <h3 className="gs-list-sub">{topics[topic]}</h3>
+        <ul className="gs-word-grid">
+          {wordPool(englishDecks["draw-and-guess"], [level], [topic]).map(word => <li key={word.texto}>{word.texto}</li>)}
+        </ul>
+      </Fragment>)}
+      <a className="gs-index-back" href="#levels">Back to levels</a>
+    </section>)}
+  </>;
+}
+
 export function EnglishListPage({ slug }: { slug: EnglishGameSlug }) {
   const copy = gameCopy[slug];
   const { path, listPath } = englishGameRoute(slug)!;
+  if (!listPath || slug === "two-truths-and-a-lie") notFound();
   const list = (items: readonly string[]) => <ol className="gs-steps">{items.map(item => <li key={item}>{item}</li>)}</ol>;
   return <main className="content-page">
     <PageData path={listPath} />
@@ -159,13 +184,13 @@ export function EnglishListPage({ slug }: { slug: EnglishGameSlug }) {
         <Link className="secondary-button" href={path}>Play {copy.name}</Link>
       </header>
       <AdPlacement position="after-list-editorial" />
-      <section className="content-section">
+      {slug === "draw-and-guess" ? <DrawingWordList /> : <section className="content-section">
         {slug === "truth-or-dare"
           ? <><h2>Truth questions</h2>{list(englishDecks[slug].Truth)}<h2>Dares</h2>{list(englishDecks[slug].Dare)}</>
           : slug === "couples-questions"
             ? COUPLES_LEVELS.map(level => <Fragment key={level}><h2>{level}</h2>{list(englishDecks[slug][level])}</Fragment>)
             : list(slug === "would-you-rather" ? englishDecks[slug].map(([a, b]) => `${a} or ${b}?`) : englishDecks[slug])}
-      </section>
+      </section>}
       <AdPlacement position="after-list-faq" />
       <nav className="content-section" aria-labelledby="en-list-more">
         <div className="content-heading"><h2 id="en-list-more">More party game guides</h2></div>
@@ -240,7 +265,7 @@ export function EnglishSituationPage({ slug }: { slug: EnglishSituationSlug }) {
 
       <section className="content-section" aria-labelledby="lists-title">
         <div className="content-heading"><h2 id="lists-title">Full prompt lists</h2></div>
-        <ul className="gs-links">{picks.map(({ route, copy }) => <li key={route.listPath}><Link href={route.listPath}>{copy.listTitle}</Link></li>)}</ul>
+        <ul className="gs-links">{picks.map(({ route, copy }) => route.listPath && <li key={route.listPath}><Link href={route.listPath}>{copy.listTitle}</Link></li>)}</ul>
       </section>
 
       <section className="content-section faq-section gs-split" aria-labelledby="faq-title">

@@ -1,3 +1,4 @@
+import { drawGuide, twoTruthsGuide } from "./party-game-guides";
 import type { GameMeta } from "../../games/types";
 import { englishDecks } from "./decks";
 import type { EnglishSituationSlug } from "./situations";
@@ -5,13 +6,13 @@ import type { EnglishSituationSlug } from "./situations";
 export const catalogCopy = {
   "/en/": {
     title: "Party games for one phone",
-    description: "Play seven free party games on one shared phone, from Would You Rather and Imposter to Couples Questions and a five-second naming game.",
-    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter seven group games by players, mood, and time, or open any game below.",
+    description: "Play nine free party games on one shared phone, from Would You Rather and Imposter to Couples Questions and a five-second naming game.",
+    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter nine group games by players, mood, and time, or open any game below.",
   },
   "/en/games/": {
     title: "Party games to play with friends",
-    description: "Browse seven free group games for one phone, including Truth or Dare, Most Likely To, Couples Questions and Name 3 in 5 Seconds, each with 120 prompts.",
-    intro: "Compare all seven shared-phone games below, use the quick picker to narrow down a match for your group, or jump straight into each prompt list.",
+    description: "Choose from nine free games for one phone. Draw a secret word, bluff your way through Two Truths and a Lie or pick a question game for two.",
+    intro: "Choose a game by group size and time, or scroll down to see all nine. You only need one phone, even for the drawing game.",
   },
 };
 
@@ -30,8 +31,8 @@ export type EnglishGameCopy = {
   examples: readonly { label?: string; card: string; note: string }[];
   /** Rendered visibly and mirrored in FAQPage JSON-LD. */
   faqs: readonly { question: string; answer: string }[];
-  listTitle: string;
-  listDescription: string;
+  listTitle: string | null;
+  listDescription: string | null;
   /** Heading over the examples when the deck is not made of cards. */
   examplesTitle?: string;
   /** Group size of the English version when it differs from the Spanish game. */
@@ -301,6 +302,8 @@ export const gameCopy = {
       { slug: "house-party-games", before: "Turns last five seconds, so it copes with people coming and going. The ", link: "house party games", after: " page has more games that late arrivals can join on the next card." },
     ],
   },
+  "two-truths-and-a-lie": twoTruthsGuide,
+  "draw-and-guess": drawGuide,
 } satisfies Record<string, EnglishGameCopy>;
 
 export type EnglishGameSlug = keyof typeof gameCopy;
@@ -312,6 +315,7 @@ export function englishCards(slug: EnglishGameSlug): readonly string[] {
   if (slug === "would-you-rather") return englishDecks[slug].map(([a, b]) => `Would you rather ${lowerFirst(a)} or ${lowerFirst(b)}?`);
   if (slug === "truth-or-dare") return [...englishDecks[slug].Truth, ...englishDecks[slug].Dare];
   if (slug === "couples-questions") return Object.values(englishDecks[slug]).flat();
+  if (slug === "draw-and-guess" || slug === "two-truths-and-a-lie") return englishDecks[slug].map(item => item.texto);
   return englishDecks[slug];
 }
 

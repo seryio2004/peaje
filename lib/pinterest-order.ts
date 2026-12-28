@@ -167,6 +167,9 @@ export const PIN_ORDER_EN = [
   "/en/games/imposter#3",
   "/en/games/most-likely-to/questions#5",
   "/en/games/five-second-rule#3",
+  "/en/games/two-truths-and-a-lie",
+  "/en/games/draw-and-guess",
+  "/en/games/draw-and-guess/words",
 ] as const;
 
 /** Number of Spanish pins already published on 20 December 2026 (excluded from topic feeds). */
