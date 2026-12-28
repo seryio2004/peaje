@@ -1,3 +1,5 @@
+import { FORBIDDEN_CARDS } from "./forbidden-words";
+import { HEADS_UP_PACKS } from "./heads-up";
 import { COUPLES_QUESTIONS } from "./couples-questions";
 import { FIVE_SECOND_CATEGORIES } from "./five-second-rule";
 
@@ -670,4 +672,6 @@ export const englishDecks = {
   ],
   "couples-questions": COUPLES_QUESTIONS,
   "five-second-rule": FIVE_SECOND_CATEGORIES,
+  "forbidden-words": FORBIDDEN_CARDS,
+  "heads-up": HEADS_UP_PACKS,
 } as const;

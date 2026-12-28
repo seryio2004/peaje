@@ -32,10 +32,10 @@ export function poolFor(packIds: readonly string[], packs: readonly Pack[] = PAC
   return packs.filter(pack => wanted.has(pack.id)).flatMap(pack => pack.palabras.map(palabra => ({ palabra, pack: pack.id })));
 }
 
-export function settingsError(settings: Settings, players: readonly string[], minPlayers = MIN_PLAYERS): string | null {
+export function settingsError(settings: Settings, players: readonly string[], minPlayers = MIN_PLAYERS, packs: readonly Pack[] = PACKS): string | null {
   const count = playerCountError(normalizePlayers(players).length, minPlayers, null);
   if (count) return count;
-  if (!poolFor(settings.packs).length) return "Elige al menos un pack de palabras.";
+  if (!poolFor(settings.packs, packs).length) return "Elige al menos un pack de palabras.";
   if (!(TURN_SECONDS as readonly number[]).includes(settings.seconds)) return "Elige la duración del turno.";
   return null;
 }
@@ -71,7 +71,7 @@ export const INITIAL_STATE: State = {
 };
 
 export type Action =
-  | { type: "start"; players: readonly string[]; settings: Settings; seed: number }
+  | { type: "start"; players: readonly string[]; settings: Settings; seed: number; packs?: readonly Pack[] }
   | { type: "countdown" }
   | { type: "cancel" }
   | { type: "go" }
@@ -100,9 +100,9 @@ export function turnPoints(log: readonly Entry[]): number {
 export function reduce(state: State, action: Action): State {
   switch (action.type) {
     case "start": {
-      if (settingsError(action.settings, action.players)) return state;
+      if (settingsError(action.settings, action.players, MIN_PLAYERS, action.packs)) return state;
       const players = normalizePlayers(action.players);
-      const pool = poolFor(action.settings.packs);
+      const pool = poolFor(action.settings.packs, action.packs);
       return {
         ...INITIAL_STATE, phase: "ready", settings: action.settings, players, scores: players.map(() => 0),
         seed: action.seed, pile: createDrawPile(pool, createRng(action.seed)),

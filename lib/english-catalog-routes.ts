@@ -1,5 +1,5 @@
-import { gamePath, contentPagePath } from "./games";
-import { catalogCopy, gameCopy, type EnglishGameSlug } from "./translations/catalog-en/content";
+import { getGame, gamePath, contentPagePath } from "./games";
+import { englishGame, catalogCopy, gameCopy, type EnglishGameSlug } from "./translations/catalog-en/content";
 import { ENGLISH_SITUATIONS, englishSituationPath } from "./translations/catalog-en/situations";
 
 /** Exact Spanish counterparts. Extra Spanish lists have no English alternate. */
@@ -11,6 +11,8 @@ const gameRoutes = {
   "most-likely-to": { spanish: "quien-es-mas-probable", spanishList: "preguntas", list: "questions" },
   "couples-questions": { spanish: "conversaciones-a-dos", spanishList: "preguntas", list: "questions" },
   "five-second-rule": { spanish: "tres-en-cinco", spanishList: "categorias", list: "categories" },
+  "forbidden-words": { spanish: "palabras-prohibidas", spanishList: "tarjetas", list: "cards" },
+  "heads-up": { spanish: "en-la-frente", spanishList: "palabras", list: "words" },
 } as const satisfies Record<EnglishGameSlug, { spanish: string; spanishList: string; list: string }>;
 
 export const ENGLISH_GAME_SLUGS = Object.keys(gameRoutes) as EnglishGameSlug[];
@@ -22,6 +24,11 @@ export function englishGameRoute(slug: string) {
   const key = slug as EnglishGameSlug;
   const route = gameRoutes[key];
   return { ...route, slug: key, path: englishGamePath(key), listPath: englishGamePath(key) + route.list + "/" };
+}
+
+export function englishGameModel(slug: EnglishGameSlug) {
+  const route = englishGameRoute(slug)!;
+  return englishGame(slug, getGame(route.spanish), route.path);
 }
 
 export const ENGLISH_CATALOG_PAGES = [

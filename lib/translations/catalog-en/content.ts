@@ -5,13 +5,13 @@ import type { EnglishSituationSlug } from "./situations";
 export const catalogCopy = {
   "/en/": {
     title: "Party games for one phone",
-    description: "Play seven free party games on one shared phone, from Would You Rather and Imposter to Couples Questions and a five-second naming game.",
-    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter seven group games by players, mood, and time, or open any game below.",
+    description: "Play nine free party games on one shared phone, from Would You Rather and Imposter to Couples Questions and a five-second naming game.",
+    intro: "Put one phone on the table and start playing with no accounts or downloads. Filter nine group games by players, mood, and time, or open any game below.",
   },
   "/en/games/": {
     title: "Party games to play with friends",
-    description: "Browse seven free group games for one phone, including Truth or Dare, Most Likely To, Couples Questions and Name 3 in 5 Seconds, each with 120 prompts.",
-    intro: "Compare all seven shared-phone games below, use the quick picker to narrow down a match for your group, or jump straight into each prompt list.",
+    description: "Browse nine free group games for one phone. Pick a game by group size or play with printed lists of questions, words and challenges.",
+    intro: "Choose a game by group size, mood and time. For teams, try Forbidden Words. If everyone wants to give clues at once, play Heads Up.",
   },
 };
 
@@ -301,6 +301,90 @@ export const gameCopy = {
       { slug: "house-party-games", before: "Turns last five seconds, so it copes with people coming and going. The ", link: "house party games", after: " page has more games that late arrivals can join on the next card." },
     ],
   },
+  "forbidden-words": {
+    name: "Forbidden Words",
+    seoTitle: "Forbidden Words online with 120 team cards",
+    summary: "Describe an umbrella without saying rain, wet, open, handle or dry. Play Forbidden Words on one phone with 120 cards, a timer and a team scoreboard.",
+    setup: [
+      "Split into two to four teams with at least two people on each. Give each team a letter. If there are five of you, the pair can take turns giving clues while the team of three rotates through all three speakers.",
+      "Seat the first speaker where one opponent can read over their shoulder. Everyone guessing should see the back of the phone. Check the window behind you, too. A dark window makes a surprisingly good mirror.",
+      "Choose 45, 60 or 90 seconds per turn, then set the number of passes and rounds. For four people, two rounds give everyone one go at describing. Start with two passes each turn so a single awkward card won't eat the whole minute.",
+    ],
+    rules: [
+      { title: "Give the phone to the speaker", text: "The handoff screen tells you which team goes next. Wait until the opponent checking your clues can see the screen, then tap Start turn. The clock starts as soon as the first card appears. Read the big word and scan all five words underneath before you say anything." },
+      { title: "Talk your way around the list", text: "Get your teammates to say the big word. You can describe a situation or give a definition. Keep your hands still and leave out the answer itself, its parts and the five words below it. Spelling it out or giving the first letter would make this a very short game." },
+      { title: "Mark each card as you go", text: "Tap Correct for a point when a teammate gets it. If the checker catches you saying a forbidden word, tap Foul. That costs one point even if someone guesses the answer a second later. Both buttons deal the next card straight away. The clock keeps running." },
+      { title: "Pass while you still can", text: "Pass moves you on without changing the score. The number on the button tells you how many passes you have left this turn. At zero, stick with the card and try another clue. When time runs out, the unfinished card disappears and neither side gets a point for it." },
+      { title: "Give every team the same number of turns", text: "Read the score, pass the phone and change speakers next time your team plays. Once every team has had a turn, the round is over. The highest score after the last round wins. A tie for first sends everyone into another full round until one team pulls ahead." },
+    ],
+    tips: [
+      { title: "Start with the last time you used it", text: "For Suitcase, your first thought might be packing for a trip. Both pack and trip are off limits. Try the moment you get home instead. ‘Mine sits in the hallway for a week after I get back, still full of dirty socks.’" },
+      { title: "Let the wrong guesses do some work", text: "If you hear ‘violin’ when you're after Guitar, the group is already in the right family. Say ‘Lower down against your body, and put the bow away.’ Starting over with a long description of a concert would throw away a good lead." },
+      { title: "Agree on close calls before the clock starts", text: "Count ordinary plurals and verb endings as the same word. If the list says wheels, wheel is out too. Decide separately whether to accept local names for an answer. A group split between the US and the UK will want a ruling on elevator and lift." },
+      { title: "Give the checker one job", text: "Have the checker say ‘foul’ and repeat the word they heard. The speaker can tap the button and carry on. Save the discussion about whether a particular hand movement was a clue for the break between turns." },
+    ],
+    examples: [
+      { card: "Umbrella", note: "Avoid rain, wet, open, handle and dry. Try ‘I left mine on the bus. The last one I owned turned inside out in the wind.’ If they guess a jacket, tell them you hold this above your head." },
+      { card: "Elevator", note: "Avoid floor, lift, button, up and stairs. ‘You stand in a small room with strangers, all facing the doors. A bell rings and somebody gets out.’ The strange bit is how everyone suddenly finds the numbers fascinating." },
+      { card: "Popcorn", note: "Avoid movie, corn, butter, cinema and snack. ‘It comes in a striped bucket. You reach the bottom and find a handful of little hard kernels that nearly break your teeth.’" },
+      { card: "Passport", note: "Avoid travel, photo, airport, country and stamp. ‘It's a little booklet with your date of birth. You check for it six times on the way to catch an international flight.’" },
+    ],
+    faqs: [
+      { question: "Can a teammate say one of the forbidden words?", answer: "Yes. Only the speaker can commit a foul. Let the guessers call out anything they like. If someone guesses rain on the Umbrella card, resist the urge to say ‘Yes, when it rains.’ That would cost your team a point." },
+      { question: "Can a team finish a turn below zero?", answer: "Yes. Two correct guesses and three fouls make minus one for the turn. Passes are free, so use one if the only clue you can think of contains a word on the list." },
+      { question: "What if somebody walks in halfway through a turn?", answer: "Tap Pause to hide the card and stop the timer. When the checker and speaker are back in position, tap Resume. The same card comes back with the time you had left. End turn closes it for good." },
+      { question: "Can we play with paper cards?", answer: "Yes. Open the full list and copy each bold word onto a slip with the five words underneath. Fold the slips, mix them in a bowl and give the checker a pencil to tally correct guesses and fouls. Use a kitchen timer for the turns." },
+    ],
+    listTitle: "120 Forbidden Words cards for teams",
+    listDescription: "Copy 120 Forbidden Words cards onto paper or play on one phone. Each card pairs an answer with five words the clue giver has to avoid.",
+    occasions: [
+      { slug: "party-games-for-adults", before: "If the same two people keep giving the clues, try one of the ", link: "party games for adults", after: " where everyone answers at once." },
+      { slug: "house-party-games", before: "Waiting for enough people to make two teams? The ", link: "house party games", after: " guide has games you can start while the others are on their way." },
+    ],
+  },
+  "heads-up": {
+    name: "Heads Up",
+    seoTitle: "Heads Up online with 200 words for one phone",
+    summary: "Hold the phone to your forehead and guess what your friends are acting out. Play Heads Up with 200 words in five packs, a timer and scores you can correct.",
+    setup: [
+      "Pick a spot with your back to a plain wall. Anyone giving clues should be able to read the screen above your eyebrows. If you can see your reflection in a TV across the room, swap seats with someone.",
+      "Choose how many people will guess, from 3 to 20. The scoreboard uses numbers, so count off around the room starting with the first guesser. Everyone else gives clues. Pick one person near the phone to handle the buttons if you need them.",
+      "Select one or more packs and choose 45, 60 or 90 seconds. Everyday objects makes a good first round. For a quieter game, choose Actions and habits and agree to act everything out in silence. Try tying an imaginary shoe before the first turn so everyone knows what to expect.",
+    ],
+    rules: [
+      { title: "Get the screen out of sight", text: "Tap Start turn and hold the phone sideways against your forehead with the screen facing the group. You have three seconds to get it into position before the first word appears. If you need longer, ask someone to tap Cancel during the countdown and try again." },
+      { title: "Give clues while one person guesses", text: "The group can describe the answer, act it out or make a sound unless you've agreed on a silent round. Leave out any part of the answer. For Dog walker, mime being dragged down the street by three invisible leashes. The person holding the phone calls out guesses." },
+      { title: "Mark a hit or pass", text: "Tilt the screen down for Correct and up for Pass, then bring it back upright before the next word. Each correct answer earns one point. Pass as often as you like for free. If you're using touch, a friend taps the left half to pass or the right half to score." },
+      { title: "Check the words together", text: "When the clock runs out, lower the phone and read through the answers. Tap any word you marked the wrong way to change its result. Check the total before you save it. A word still waiting for an answer when time runs out stays off the score sheet." },
+      { title: "Pass the phone in number order", text: "Save the turn and hand the phone to the next player. A round ends when everyone has guessed once. You can keep playing to add to your scores or tap End game between turns. Highest total wins, and players with the same score share a place." },
+    ],
+    tips: [
+      { title: "Give one person the first clue", text: "Three people shouting different things about a penguin is a lot to take in. Let the person to the guesser's left start each word. If the first clue draws a blank, everyone else can join in. Change the lead each time the phone moves." },
+      { title: "Show what went wrong", text: "A straight mime of toast could be bread, breakfast or a sandwich. Wave the smoke away, then scrape an imaginary slice over the sink. Suddenly the guesser has a reason to put the word burnt in front of toast." },
+      { title: "Use the pack as a hint", text: "With Jobs and roles alone, someone waving both arms might be an orchestra conductor. Mix in Animals and the same gesture could mean a bird. Start with a single pack if people keep getting the action right but naming the wrong thing." },
+      { title: "Keep one finger near the edge", text: "If you're on button duty, reach for the bottom corner on your side of the screen. A hand across the middle covers the word for the rest of the group. Wait for the next word to appear before tapping again." },
+    ],
+    examplesTitle: "Words and phrases from the packs",
+    examples: [
+      { card: "Lost sock", note: "Hold up a single sock and search the inside of a washing machine. When the guesser says ‘laundry’, point at the bare foot that's still waiting for its partner." },
+      { card: "Rolling pin", note: "Flatten some imaginary dough with both hands. If they guess pizza, keep your hands the same distance apart and ask what tool you'd use to get the base thin." },
+      { card: "Lifeguard", note: "Shade your eyes and scan the pool from a tall chair. A sharp whistle and a pointed finger at someone running along the edge usually separate this job from swimming instructor." },
+      { card: "Parallel parking", note: "Turn to look over your shoulder as you reverse. Straighten the wheel, look ahead and inch forward. Repeat the whole thing until the person giving directions starts looking worried." },
+    ],
+    faqs: [
+      { question: "Can we play without motion access?", answer: "Yes. Leave tilt off and have someone tap Correct or Pass. If your browser asks for permission and you decline, both buttons still work. You can also prop a laptop facing the group, sit behind it and let a friend press the down arrow for Correct or the up arrow for Pass." },
+      { question: "Does the guess have to match every word?", answer: "Decide before you start. We count ‘tying my shoes’ for Tying a shoe and ‘washing basket’ for Laundry basket. For Lost sock, just ‘sock’ leaves out the part that makes the clue interesting, so keep going." },
+      { question: "What if a tilt records a pass by mistake?", answer: "Carry on with the next word. At the end of the turn, find the word marked Pass and tap it once. The total goes up by one. You can also take a point off the same way before you save the turn." },
+      { question: "Will the same words come back next round?", answer: "The phone works through every word in the packs you picked before shuffling again. One pack gives you 40 entries and all five give you 200. Play again starts a fresh shuffle, so you might see something you guessed in the previous game." },
+    ],
+    listTitle: "200 Heads Up words in five packs",
+    listDescription: "Browse 200 Heads Up words and phrases by theme. Pick a pack for a round of clues on one phone or copy your favorites onto slips of paper.",
+    players: { min: 3, max: 20, ideal: [4, 10] },
+    occasions: [
+      { slug: "party-games-for-adults", before: "If you liked giving clues, look for Imposter in our ", link: "party games for adults", after: " guide. You get one clue each, and somebody has to bluff." },
+      { slug: "icebreaker-games", before: "For a group still learning names, start with Animals. Nobody needs to know your life story to recognize a flamingo. The ", link: "icebreaker games", after: " guide has more ways to get strangers talking." },
+    ],
+  },
 } satisfies Record<string, EnglishGameCopy>;
 
 export type EnglishGameSlug = keyof typeof gameCopy;
@@ -312,6 +396,8 @@ export function englishCards(slug: EnglishGameSlug): readonly string[] {
   if (slug === "would-you-rather") return englishDecks[slug].map(([a, b]) => `Would you rather ${lowerFirst(a)} or ${lowerFirst(b)}?`);
   if (slug === "truth-or-dare") return [...englishDecks[slug].Truth, ...englishDecks[slug].Dare];
   if (slug === "couples-questions") return Object.values(englishDecks[slug]).flat();
+  if (slug === "heads-up") return englishDecks[slug].flatMap(pack => pack.palabras);
+  if (slug === "forbidden-words") return englishDecks[slug].map(card => card.palabra);
   return englishDecks[slug];
 }
 

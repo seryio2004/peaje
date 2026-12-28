@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { catalogEquivalent, ENGLISH_GAME_INDEX, ENGLISH_GAME_SLUGS, englishGameRoute } from "@/lib/english-catalog-routes";
-import { getGame } from "@/lib/games";
-import { catalogCopy, englishGame, gameCopy, type EnglishGameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
+import { catalogEquivalent, englishGameModel, ENGLISH_GAME_INDEX, ENGLISH_GAME_SLUGS, englishGameRoute } from "@/lib/english-catalog-routes";
+import { catalogCopy, gameCopy, type EnglishGameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/content";
 import { COUPLES_LEVELS } from "@/lib/translations/catalog-en/couples-questions";
 import { englishDecks } from "@/lib/translations/catalog-en/decks";
 import { ENGLISH_SITUATIONS, englishSituationPath, getEnglishSituation, type EnglishSituationSlug } from "@/lib/translations/catalog-en/situations";
@@ -13,11 +12,6 @@ import HomeRecommender from "../home-recommender";
 import GameArt from "../games-shared/game-art";
 import GameCard, { GameFacts } from "../games-shared/game-card";
 import EnglishGame from "./english-game";
-
-function cardModel(slug: EnglishGameSlug) {
-  const route = englishGameRoute(slug)!;
-  return englishGame(slug, getGame(route.spanish), route.path);
-}
 
 function PageData({ path }: { path: string }) {
   const page = catalogEquivalent(path)!;
@@ -30,7 +24,7 @@ function PageData({ path }: { path: string }) {
 
 export function EnglishCatalog({ path }: { path: keyof typeof catalogCopy }) {
   const copy = catalogCopy[path];
-  const games = ENGLISH_GAME_SLUGS.map(cardModel);
+  const games = ENGLISH_GAME_SLUGS.map(englishGameModel);
   return <main className="content-page home-page">
     <PageData path={path} />
     <div className="content-shell">
@@ -63,7 +57,7 @@ function Crumbs({ slug, list }: { slug: EnglishGameSlug; list: boolean }) {
 }
 
 export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
-  const game = cardModel(slug);
+  const game = englishGameModel(slug);
   const copy: EnglishGameCopy = gameCopy[slug];
   const { path, listPath } = englishGameRoute(slug)!;
   const others = ENGLISH_GAME_SLUGS.filter(other => other !== slug);
@@ -131,7 +125,7 @@ export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
 
       <section className="content-section" aria-labelledby="related-title">
         <div className="content-heading"><h2 id="related-title">More games for one phone</h2></div>
-        <ul className="gs-list">{others.map(other => <li key={other}><GameCard game={cardModel(other)} locale="en" /></li>)}</ul>
+        <ul className="gs-list">{others.map(other => <li key={other}><GameCard game={englishGameModel(other)} locale="en" /></li>)}</ul>
       </section>
 
       <nav className="content-section" aria-labelledby="guides-title">
@@ -145,10 +139,33 @@ export function EnglishGamePage({ slug }: { slug: EnglishGameSlug }) {
   </main>;
 }
 
+function EnglishList({ slug }: { slug: EnglishGameSlug }) {
+  const list = (items: readonly string[]) => <ol className="gs-steps">{items.map(item => <li key={item}>{item}</li>)}</ol>;
+  switch (slug) {
+    case "truth-or-dare":
+      return <><h2>Truth questions</h2>{list(englishDecks[slug].Truth)}<h2>Dares</h2>{list(englishDecks[slug].Dare)}</>;
+    case "couples-questions":
+      return COUPLES_LEVELS.map(level => <Fragment key={level}><h2>{level}</h2>{list(englishDecks[slug][level])}</Fragment>);
+    case "heads-up":
+      return englishDecks[slug].map(pack => <Fragment key={pack.id}><h2>{pack.nombre}</h2>{list(pack.palabras)}</Fragment>);
+    case "forbidden-words":
+      return <>
+        <h2>Describe the word in bold</h2>
+        <p>Skip the five words beside it when you give clues.</p>
+        <ol className="gs-steps">{englishDecks[slug].map(card => <li key={card.palabra}>
+          <strong>{card.palabra}</strong> · {card.prohibidas.join(", ")}
+        </li>)}</ol>
+      </>;
+    case "would-you-rather":
+      return list(englishDecks[slug].map(([a, b]) => `${a} or ${b}?`));
+    default:
+      return list(englishDecks[slug]);
+  }
+}
+
 export function EnglishListPage({ slug }: { slug: EnglishGameSlug }) {
   const copy = gameCopy[slug];
   const { path, listPath } = englishGameRoute(slug)!;
-  const list = (items: readonly string[]) => <ol className="gs-steps">{items.map(item => <li key={item}>{item}</li>)}</ol>;
   return <main className="content-page">
     <PageData path={listPath} />
     <div className="content-shell">
@@ -160,11 +177,7 @@ export function EnglishListPage({ slug }: { slug: EnglishGameSlug }) {
       </header>
       <AdPlacement position="after-list-editorial" />
       <section className="content-section">
-        {slug === "truth-or-dare"
-          ? <><h2>Truth questions</h2>{list(englishDecks[slug].Truth)}<h2>Dares</h2>{list(englishDecks[slug].Dare)}</>
-          : slug === "couples-questions"
-            ? COUPLES_LEVELS.map(level => <Fragment key={level}><h2>{level}</h2>{list(englishDecks[slug][level])}</Fragment>)
-            : list(slug === "would-you-rather" ? englishDecks[slug].map(([a, b]) => `${a} or ${b}?`) : englishDecks[slug])}
+        <EnglishList slug={slug} />
       </section>
       <AdPlacement position="after-list-faq" />
       <nav className="content-section" aria-labelledby="en-list-more">
@@ -183,7 +196,7 @@ export function EnglishSituationPage({ slug }: { slug: EnglishSituationSlug }) {
   const path = englishSituationPath(slug);
   const picks = situation.picks.map(pick => {
     const route = englishGameRoute(pick.slug)!;
-    return { ...pick, route, game: cardModel(pick.slug), copy: gameCopy[pick.slug] };
+    return { ...pick, route, game: englishGameModel(pick.slug), copy: gameCopy[pick.slug] };
   });
   const others = ENGLISH_SITUATIONS.filter(item => item.slug !== slug);
   const itemList = {

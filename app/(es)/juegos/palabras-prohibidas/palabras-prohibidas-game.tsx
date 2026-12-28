@@ -1,20 +1,16 @@
 "use client";
-import { useMatchMetrics } from "@/app/games-shared/use-match-metrics";
-import { useEffect, useRef, useState } from "react";
-import { CountdownDisplay, useCountdown } from "../../../games-shared/countdown";
+import { useState } from "react";
+import { useForbiddenTurn } from "../../../games-shared/use-forbidden-turn";
+import { CountdownDisplay } from "../../../games-shared/countdown";
 import GameEnd from "../../../games-shared/game-end";
-import { createDrawPile, createRng, draw, randomSeed, type DrawPile, type Rng } from "@/lib/games/shared/random";
 import { PLAYER_NAME_MAX } from "@/lib/games/shared/players";
 import { TARJETAS } from "@/lib/games/palabras-prohibidas/data/tarjetas";
 import {
-  answer, canPass, createMatch, DEFAULT_SETTINGS, defaultTeamName, EMPTY_TURN, finishTurn, goalLabel, MAX_TEAMS, MIN_TEAMS,
-  PASS_OPTIONS, POINT_GOALS, ROUND_GOALS, standings, stopMatch, teamsError, TURN_SECONDS, turnPoints,
-  type Answer, type Goal, type Match, type Settings, type TabooCard, type TurnStats,
+  canPass, DEFAULT_SETTINGS, defaultTeamName, goalLabel, MAX_TEAMS, MIN_TEAMS, PASS_OPTIONS, POINT_GOALS, ROUND_GOALS,
+  standings, TURN_SECONDS, turnPoints, type Goal, type Match, type Settings, type TurnStats,
 } from "@/lib/games/palabras-prohibidas/logic";
-import { beep, descendingAlarm, unlockAudio, vibrate } from "../../../games-shared/sound";
 import styles from "./palabras-prohibidas.module.css";
 
-type Phase = "setup" | "handoff" | "playing" | "summary" | "final";
 const GOALS: { value: string; goal: Goal; label: string }[] = [
   ...POINT_GOALS.map(target => ({ value: "p" + target, goal: { kind: "puntos", target } as Goal, label: `Hasta ${target} puntos` })),
   ...ROUND_GOALS.map(target => ({ value: "r" + target, goal: { kind: "rondas", target } as Goal, label: `${target} rondas` })),
@@ -30,80 +26,12 @@ function Scores({ match, active }: { match: Match; active?: number }) {
 }
 
 export default function PalabrasProhibidasGame() {
-  const rngRef = useRef<Rng | null>(null);
-  const rng = () => (rngRef.current ??= createRng(randomSeed()));
   const [teams, setTeams] = useState<string[]>(["", ""]);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-  const [alerts, setAlerts] = useState(true);
-  const [phase, setPhase] = useState<Phase>("setup");
-  const [match, setMatch] = useState<Match | null>(null);
-  const { start: startMetrics } = useMatchMetrics("palabras-prohibidas", phase !== "setup" && (phase === "final" || !!match?.finished));
-  const [pile, setPile] = useState<DrawPile<TabooCard> | null>(null);
-  const [card, setCard] = useState<TabooCard | null>(null);
-  const [stats, setStats] = useState<TurnStats>(EMPTY_TURN);
-  const [lastTurn, setLastTurn] = useState<{ team: string; stats: TurnStats; timeUp: boolean } | null>(null);
-  const focusRef = useRef<HTMLDivElement>(null);
-  const error = teamsError(teams);
-
-  const timer = useCountdown(settings.seconds * 1000, {
-    onEnd: () => {
-      if (alerts) { descendingAlarm(); vibrate([200, 100, 200, 100, 400]); }
-      endTurn(true);
-    },
-  });
-
-  // Last five seconds: one short beep per second.
-  const secondsLeft = Math.ceil(timer.remaining / 1000);
-  useEffect(() => {
-    if (phase === "playing" && timer.running && alerts && secondsLeft <= 5 && secondsLeft > 0) beep(1200, { duration: 0.06, volume: 0.12 });
-  }, [secondsLeft, phase, timer.running, alerts]);
-
-  useEffect(() => { focusRef.current?.focus(); }, [phase]);
-
-  const nextCard = (current = pile) => {
-    const base = current ?? createDrawPile(TARJETAS, rng());
-    const result = draw(base, rng());
-    setPile(result.pile);
-    setCard(result.item);
-  };
-
-  const start = () => {
-    if (error) return;
-    startMetrics();
-    setMatch(createMatch(teams, settings));
-    setLastTurn(null);
-    setPhase("handoff");
-  };
-
-  const startTurn = () => {
-    if (alerts) unlockAudio();
-    setStats(EMPTY_TURN);
-    nextCard();
-    timer.reset(settings.seconds * 1000);
-    timer.start();
-    setPhase("playing");
-  };
-
-  const endTurn = (timeUp = false) => {
-    if (!match) return;
-    timer.pause();
-    const updated = finishTurn(match, stats);
-    setLastTurn({ team: match.teams[match.team], stats, timeUp });
-    setMatch(updated);
-    setCard(null);
-    setPhase("summary");
-  };
-
-  const respond = (kind: Answer) => {
-    if (!card || !match) return;
-    const next = answer(stats, card, kind, match.settings);
-    if (next === stats) return;
-    setStats(next);
-    if (alerts && kind === "prohibida") vibrate(120);
-    nextCard();
-  };
-
-  const finishNow = () => { if (match) { setMatch(stopMatch(match)); setPhase("final"); } };
+  const {
+    alerts, setAlerts, phase, setPhase, match, card, stats, lastTurn, focusRef, error, timer,
+    start, startTurn, endTurn, respond, finishNow,
+  } = useForbiddenTurn("palabras-prohibidas", TARJETAS, teams, settings);
 
   if (phase === "setup") return <div className={styles.game}>
     <fieldset className="gs-field">

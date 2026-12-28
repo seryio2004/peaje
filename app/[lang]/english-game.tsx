@@ -15,6 +15,7 @@ import { gameCopy, type EnglishGameSlug } from "@/lib/translations/catalog-en/co
 import { CountdownDisplay, useCountdown } from "../games-shared/countdown";
 import PassDevice from "../games-shared/pass-device";
 import { beep, lowBuzzer, unlockAudio, vibrate } from "../games-shared/sound";
+import { ForbiddenWords, HeadsUp } from "./english-word-games";
 import styles from "../(es)/juegos/tres-en-cinco/tres-en-cinco.module.css";
 
 function useSampleDeck<T>(items: readonly T[]) {
@@ -352,6 +353,8 @@ export default function EnglishGame({ slug }: { slug: EnglishGameSlug }) {
     case "imposter": return <Imposter />;
     case "couples-questions": return <CouplesQuestions />;
     case "five-second-rule": return <FiveSecondRule />;
+    case "forbidden-words": return <ForbiddenWords />;
+    case "heads-up": return <HeadsUp />;
     default: return <QuestionGame slug={slug} />;
   }
 }

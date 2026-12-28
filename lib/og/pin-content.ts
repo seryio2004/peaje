@@ -1,4 +1,4 @@
-import { ENGLISH_GAME_SLUGS, englishGameRoute } from "../english-catalog-routes";
+import { ENGLISH_GAME_SLUGS, englishGameModel, englishGameRoute } from "../english-catalog-routes";
 import { gameCopy } from "../translations/catalog-en/content";
 import { englishDecks } from "../translations/catalog-en/decks";
 import { ENGLISH_SITUATIONS } from "../translations/catalog-en/situations";
@@ -237,6 +237,13 @@ const englishSamples: Record<keyof typeof englishDecks, PinSample> = {
     .map(fragment => pick(englishDecks["couples-questions"]["For Couples"], entry => entry, fragment))),
   "five-second-rule": englishRows(["forget to pack", "excuses for being late", "hide before your parents visit"]
     .map(fragment => pick(englishDecks["five-second-rule"], entry => entry, fragment))),
+  "forbidden-words": {
+    kind: "rows", sheet: "cream",
+    rows: englishDecks["forbidden-words"].slice(0, 2).map(card => ({
+      text: card.palabra, note: "Avoid " + card.prohibidas.join(", "),
+    })),
+  },
+  "heads-up": englishRows(englishDecks["heads-up"].map(pack => pack.palabras[0]).slice(0, 3)),
 };
 for (const [slug, sample] of Object.entries(englishSamples)) {
   const route = englishGameRoute(slug)!;
@@ -247,7 +254,8 @@ for (const [slug, sample] of Object.entries(englishSamples)) {
 // English game pins: same layout as the Spanish ones, with the English copy.
 ENGLISH_GAME_SLUGS.forEach((slug, index) => {
   const route = englishGameRoute(slug)!;
-  const game = getGame(route.spanish);
+  // Older pins keep their original group sizes in the feed.
+  const game = slug === "heads-up" ? englishGameModel(slug) : getGame(route.spanish);
   artByPath.set(route.path.slice(0, -1), {
     kind: "game", name: gameCopy[slug].name, symbol: game.symbol, players: formatPlayers(game, "en"),
     line: gameCopy[slug].summary.split(/(?<=\.) /)[0],

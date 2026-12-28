@@ -1,3 +1,4 @@
+import { ENGLISH_GAME_SLUGS } from "../lib/english-catalog-routes";
 import { GAMES } from "../lib/games";
 import { FOREIGN_LOCALES, LOCAL_PAGES, localPath } from "../lib/i18n";
 import { ENGLISH_CATALOG_PATHS, SITE_PATHS } from "../lib/site-routes";
@@ -10,7 +11,7 @@ const MAX_RATE_ENTRIES = 4096;
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|prerender|preview|facebookexternalhit|curl\/|wget\/|python-requests|go-http-client/i;
 const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 const GAME_EVENTS = new Set(["game_start", "game_end", "game_share", "game_next_click"]);
-const GAME_SLUGS = new Set<string>(GAMES.map(game => game.slug));
+const GAME_SLUGS = new Set<string>([...GAMES.map(game => game.slug), ...ENGLISH_GAME_SLUGS]);
 const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
 const PATHS = new Set<string>([
   ...SITE_PATHS,

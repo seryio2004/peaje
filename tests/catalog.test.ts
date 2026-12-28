@@ -82,7 +82,7 @@ test("Conversaciones a dos appears in recommendations, the sitemap in production
   }
 });
 
-test("the English recommender ranks the seven English games and their registered lists", async () => {
+test("the English recommender ranks the nine English games and their registered lists", async () => {
   const { ENGLISH_GAME_SLUGS, englishGameRoute } = await import("../lib/english-catalog-routes");
   const { englishGame } = await import("../lib/translations/catalog-en/content");
   const { getGame } = await import("../lib/games");
@@ -92,7 +92,7 @@ test("the English recommender ranks the seven English games and their registered
     assert.ok(SITE_PAGES[`/juegos/${route.spanish}/${route.spanishList}`]);
     return englishGame(slug, getGame(route.spanish), route.path);
   });
-  assert.deepEqual(ENGLISH_GAME_SLUGS, ["would-you-rather", "never-have-i-ever", "truth-or-dare", "imposter", "most-likely-to", "couples-questions", "five-second-rule"]);
+  assert.deepEqual(ENGLISH_GAME_SLUGS, ["would-you-rather", "never-have-i-ever", "truth-or-dare", "imposter", "most-likely-to", "couples-questions", "five-second-rule", "forbidden-words", "heads-up"]);
   for (const entry of recommend(DEFAULT_CRITERIA, games)) {
     assert.equal(playHref(entry.game), `/en/games/${entry.game.slug}/`);
   }
@@ -146,7 +146,7 @@ test("Adivina el dibujo appears in recommendations, situations, share images and
   }
 });
 
-test("Couples Questions and Name 3 in 5 Seconds ship full English decks, pages and Spanish pairs", async () => {
+test("English decks, long game guides and Spanish pairs agree", async () => {
   const { englishGameRoute, catalogEquivalent } = await import("../lib/english-catalog-routes");
   const { englishGame, gameCopy } = await import("../lib/translations/catalog-en/content");
   const { englishDecks } = await import("../lib/translations/catalog-en/decks");
@@ -157,12 +157,30 @@ test("Couples Questions and Name 3 in 5 Seconds ship full English decks, pages a
   const categories = englishDecks["five-second-rule"];
   assert.equal(new Set(categories).size, 120);
   assert.ok(categories.every(category => category.startsWith("Name 3 ")));
-  const decks = JSON.stringify([couples, categories]);
+  const cards = englishDecks["forbidden-words"];
+  assert.equal(cards.length, 120);
+  assert.equal(new Set(cards.map(card => card.palabra.toLowerCase())).size, 120);
+  for (const { palabra, prohibidas } of cards) {
+    assert.equal(prohibidas.length, 5);
+    assert.equal(new Set([palabra.toLowerCase(), ...prohibidas]).size, 6, palabra);
+  }
+  const packs = englishDecks["heads-up"];
+  assert.equal(new Set(packs.map(pack => pack.id)).size, 5);
+  assert.equal(new Set(packs.flatMap(pack => pack.palabras)).size, 200);
+  const { reduce, INITIAL_STATE } = await import("../lib/games/en-la-frente/logic");
+  for (const pack of packs) {
+    assert.equal(pack.palabras.length, 40);
+    const ready = reduce(INITIAL_STATE, { type: "start", players: ["A", "B", "C"], seed: 1, packs, settings: { packs: [pack.id], seconds: 45 } });
+    assert.deepEqual(ready.pile?.pool.map(word => word.palabra), pack.palabras);
+  }
+  const decks = JSON.stringify([couples, categories, cards, packs]);
   assert.doesNotMatch(decks, /alcohol|drink|beer|wine|cocktail|\bshots?\b|drunk|\bbar\b|\bpub\b/i);
 
   const pairs = {
     "couples-questions": { es: "/juegos/conversaciones-a-dos", list: "/en/games/couples-questions/questions/", esList: "/juegos/conversaciones-a-dos/preguntas", players: [2, 6], occasions: ["couples-games-at-home", "icebreaker-games"] },
     "five-second-rule": { es: "/juegos/tres-en-cinco", list: "/en/games/five-second-rule/categories/", esList: "/juegos/tres-en-cinco/categorias", players: [2, 10], occasions: ["party-games-for-adults", "house-party-games"] },
+    "forbidden-words": { es: "/juegos/palabras-prohibidas", list: "/en/games/forbidden-words/cards/", esList: "/juegos/palabras-prohibidas/tarjetas", players: [4, null], occasions: ["party-games-for-adults", "house-party-games"] },
+    "heads-up": { es: "/juegos/en-la-frente", list: "/en/games/heads-up/words/", esList: "/juegos/en-la-frente/palabras", players: [3, 20], occasions: ["party-games-for-adults", "icebreaker-games"] },
   } as const;
   for (const [slug, pair] of Object.entries(pairs) as [keyof typeof pairs, (typeof pairs)[keyof typeof pairs]][]) {
     const route = englishGameRoute(slug)!;
@@ -171,6 +189,7 @@ test("Couples Questions and Name 3 in 5 Seconds ship full English decks, pages a
     assert.equal(catalogEquivalent(route.listPath)?.es, pair.esList);
     assert.equal(catalogEquivalent(pair.esList)?.en, pair.list);
     const copy = gameCopy[slug];
+    assert.deepEqual([copy.rules.length, copy.tips.length, copy.examples.length, copy.faqs.length], [5, 4, 4, 4]);
     assert.deepEqual(copy.occasions.map(item => item.slug), pair.occasions);
     const game = englishGame(slug, getGame(route.spanish), route.path);
     assert.deepEqual([game.players.min, game.players.max], pair.players);

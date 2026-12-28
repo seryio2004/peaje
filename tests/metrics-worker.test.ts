@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { METRICS_SCRIPT } from "../lib/metrics-client";
+import { ENGLISH_GAME_SLUGS } from "../lib/english-catalog-routes";
 import { GAMES, giftDraw } from "../lib/games";
 import { DAY_MS, createMetricsWorker, utcDay } from "../worker/metrics";
 import { Metrics } from "../worker/metrics-store";
@@ -137,7 +138,7 @@ test("stats aggregate starts and ends for every catalog game", async t => {
   t.after(() => db.close());
   const events = ["game_start", "game_end"];
   const expected = new Map<string, number>();
-  for (const { slug } of GAMES) {
+  for (const slug of [...GAMES.map(game => game.slug), ...ENGLISH_GAME_SLUGS]) {
     for (const event of events) {
       assert.equal((await post({ event, game_slug: slug })).status, 204, slug);
       expected.set(event + ":" + slug, 1);
